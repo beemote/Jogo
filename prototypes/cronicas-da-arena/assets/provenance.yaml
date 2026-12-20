@@ -1,123 +1,275 @@
 # Where each file in assets/ and vendor/ came from, one entry per file.
+- path: assets/canvas-pack.js
+  origin: code
+  tool: "escrito/gerado por script para este protótipo (manifesto de arte, classificação de cor, imagens embutidas)"
+  date: 2026-12-20
+  ships: true
 - path: assets/spell_elements.json
   origin: code
-  tool: "escrito para este protótipo (manifesto de arte / classificação de cor)"
+  tool: "escrito/gerado por script para este protótipo (manifesto de arte, classificação de cor, imagens embutidas)"
   date: 2026-12-20
   ships: true
 - path: assets/sprites.js
   origin: code
-  tool: "escrito para este protótipo (manifesto de arte / classificação de cor)"
+  tool: "escrito/gerado por script para este protótipo (manifesto de arte, classificação de cor, imagens embutidas)"
   date: 2026-12-20
   ships: true
-- path: assets/char/battleworn_knight.webp
+- path: assets/char/archer.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/clockwork_owl.webp
+- path: assets/char/bat.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/deepsea_knight.webp
+- path: assets/char/brazier.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/forest_archer.webp
+- path: assets/char/colossus.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/frog_paladin.webp
+- path: assets/char/crystal.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/gnome_merchant.webp
+- path: assets/char/cultist.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/monster_hunter.webp
+- path: assets/char/dead_tree.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/mouse_knight.webp
+- path: assets/char/dragon.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/mushroom_druid.webp
+- path: assets/char/eye.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/noble_vampire.webp
+- path: assets/char/gargoyle.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/pirate_crab.webp
+- path: assets/char/ghost.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/ragdoll_warriro.webp
+- path: assets/char/goblin.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/samurai_cat.webp
+- path: assets/char/grave.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/stout_dwarf.webp
+- path: assets/char/healer.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/turtle_monk.webp
+- path: assets/char/imp.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/char/wolf_barbarian.webp
+- path: assets/char/knight.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/lich.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/mage.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/orc.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/peasant.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/pillar.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/ram.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/rogue.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/runner.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/shieldbearer.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/shroom.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/skeleton.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/skulls.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/slime.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/soldier.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/spider.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/warden.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/warlord.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/wisp.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/wolf.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/wyrm.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/zombie.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
@@ -233,255 +385,276 @@
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/battleworn_knight.webp
+- path: assets/pixel/characters.png
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "copiado sem alteração"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/clockwork_owl.webp
+- path: assets/pixel/monsters.png
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "copiado sem alteração"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/deepsea_knight.webp
+- path: assets/port/archer.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/forest_archer.webp
+- path: assets/port/bat.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/frog_paladin.webp
+- path: assets/port/brazier.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/gnome_merchant.webp
+- path: assets/port/colossus.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/monster_hunter.webp
+- path: assets/port/crystal.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/mouse_knight.webp
+- path: assets/port/cultist.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/mushroom_druid.webp
+- path: assets/port/dead_tree.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/noble_vampire.webp
+- path: assets/port/dragon.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/pirate_crab.webp
+- path: assets/port/eye.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/ragdoll_warriro.webp
+- path: assets/port/gargoyle.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/samurai_cat.webp
+- path: assets/port/ghost.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/stout_dwarf.webp
+- path: assets/port/goblin.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/turtle_monk.webp
+- path: assets/port/grave.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/port/wolf_barbarian.webp
+- path: assets/port/healer.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/apple.webp
+- path: assets/port/imp.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/barrel.webp
+- path: assets/port/knight.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/bat.webp
+- path: assets/port/lich.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/bread.webp
+- path: assets/port/mage.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/chest_closed.webp
+- path: assets/port/orc.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/chest_open.webp
+- path: assets/port/peasant.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/crate_damaged.webp
+- path: assets/port/pillar.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/crate_intact.webp
+- path: assets/port/ram.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/door_closed.webp
+- path: assets/port/rogue.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/door_open.webp
+- path: assets/port/runner.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/meat.webp
+- path: assets/port/shieldbearer.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/pot.webp
+- path: assets/port/shroom.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/shield.webp
+- path: assets/port/skeleton.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/skeleton.webp
+- path: assets/port/skulls.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/slime.webp
+- path: assets/port/slime.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/stone_well.webp
+- path: assets/port/soldier.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/sword.webp
+- path: assets/port/spider.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/torch.webp
+- path: assets/port/warden.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/torch_stand.webp
+- path: assets/port/warlord.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
-- path: assets/prop/urn.webp
+- path: assets/port/wisp.webp
   origin: cc0
-  tool: "recortado e reduzido (PIL) das imagens do pacote"
-  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/wolf.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/wyrm.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/zombie.webp
+  origin: cc0
+  tool: "quadro recortado e ampliado (PIL, vizinho mais próximo) das folhas de Zuujis"
+  source: {vendor: "Zuujis", product: "free-game-assets-people (pixel)", url: "https://github.com/zuujis-cc0/free-game-assets-people"}
   licence: {id: CC0-1.0}
   date: 2026-12-20
   ships: true
@@ -1764,10 +1937,5 @@
   tool: "recortado e reduzido (PIL) das imagens do pacote"
   source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
   licence: {id: CC0-1.0}
-  date: 2026-12-20
-  ships: true
-- path: assets/canvas-pack.js
-  origin: code
-  tool: "gerado por script a partir dos arquivos de assets/char, prop e tex (mesma arte CC0 embutida como data URI)"
   date: 2026-12-20
   ships: true

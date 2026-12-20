@@ -1,7 +1,7 @@
-time	2026-12-20 02:56:20
+time	2026-12-20 03:39:55
 not_assessed	keep	the brief has no Keep section
 briefword	pixel art	shown	evidence/play.png
-checklist	L1	pass	evidence/play.png	Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Os personagens são as ilustrações livres do pacote CC0 e o movimento é simulado até haver folhas de sprite animadas no mesmo estilo (assets/sprites.js).	arena isométrica sombria com HUD dourado
+checklist	L1	pass	evidence/play.png	Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Heróis, monstros e chefes são sprites pixel art animados de um único pacote CC0 (Zuujis), no mesmo estilo; ataque, dano e morte são simulados em código.	arena isométrica sombria com HUD dourado
 checklist	L2	pass	evidence/play.png	References: Summoner Wars (estratégia de mapa e chefe), jogos idle de fases, ARPGs sombrios de pixel art isométrico.	idle de fases com chefes e fraquezas por bioma
 checklist	L3	pass	evidence/play.png	View: isometric · Camera: fixa, arena inteira na tela.	câmera fixa, arena inteira
 checklist	F1	pass	evidence/play.png	Arena livre com combate automático e habilidades automáticas (idle), com Jogar/Pausar e velocidade ×1 ×2 ×3	combate e habilidades automáticas; Jogar/Pausar e ×1 ×2 ×3 no HUD
@@ -23,34 +23,37 @@ scene	play	0	title
 scene	play	1	play
 digits	log	bold 22px Georgia, serif	tabular	0
 digits	log	bold 32px Georgia, serif	tabular	0
-measure	step-time	play	0.038	10.800	642
-lane	play	stop	10.7	277
+measure	step-time	play	0.043	14.300	642
+lane	play	stop	10.7	255
 uncaught	play	0
-text	play	canvas	547,120,582,133	24.0	19.77	inside	Vera
-text	play	canvas	549,224,571,240	30.0	6.03	inside	62
+text	play	canvas	466,347,500,360	24.0	19.77	inside	Vera
+text	play	canvas	463,363,474,379	30.0	2.17	inside	6
+text	play	canvas	451,300,460,315	30.0	2.20	inside	1
+text	play	canvas	440,330,462,346	30.0	13.60	inside	36
+text	play	canvas	370,330,544,347	30.0	14.39	inside	+Minério de Ferro
 text	play	html	120,22,225,38	21.0	17.47	inside	Vera · Cavaleira
-text	play	html	284,22,314,38	21.0	16.12	inside	Nv 1
-text	play	html	192,44,242,58	18.0	16.26	inside	516 / 582
+text	play	html	284,22,314,38	21.0	16.12	inside	Nv 2
+text	play	html	192,44,242,58	18.0	16.26	inside	650 / 650
 text	play	html	177,65,257,79	18.0	16.26	inside	Energia da ult
-text	play	html	185,86,249,100	18.0	16.26	inside	EXP 58 / 60
+text	play	html	188,86,246,100	18.0	16.26	inside	EXP 4 / 72
 text	play	html	551,19,690,38	24.0	17.47	inside	Floresta Sombria 1
 text	play	html	694,21,729,37	21.0	9.04	inside	(1/25)
-text	play	html	603,45,677,59	18.0	16.26	inside	Abates 9 / 14
+text	play	html	600,45,680,59	18.0	16.26	inside	Abates 10 / 14
 text	play	html	501,67,538,81	18.0	16.90	inside	Fraco:
 text	play	html	548,67,575,81	18.0	13.41	inside	Fogo
 text	play	html	645,67,673,81	18.0	13.87	inside	Água
 text	play	html	737,67,769,81	18.0	10.52	inside	Físico
-text	play	html	959,19,984,36	22.5	17.47	inside	139
-text	play	html	1041,19,1050,36	22.5	17.47	inside	7
-text	play	html	1107,19,1116,36	22.5	17.47	inside	6
-text	play	html	1173,19,1181,36	22.5	17.47	inside	2
-text	play	html	1239,19,1247,36	22.5	17.47	inside	0
+text	play	html	958,19,983,36	22.5	17.47	inside	147
+text	play	html	1039,19,1056,36	22.5	17.47	inside	10
+text	play	html	1111,19,1120,36	22.5	17.47	inside	5
+text	play	html	1176,19,1184,36	22.5	17.47	inside	3
+text	play	html	1240,19,1248,36	22.5	17.47	inside	0
 text	play	html	1135,160,1219,172	16.5	10.94	inside	Floresta Sombria 1
 text	play	html	1048,190,1095,205	21.0	17.47	inside	Missões
 text	play	html	1048,213,1061,227	18.0	8.76	inside	◆
 text	play	html	1061,213,1169,227	18.0	15.43	inside	Abata 14 monstros
 text	play	html	1048,232,1061,246	18.0	8.76	inside	◆
-text	play	html	1048,232,1216,260	18.0	15.43	inside	Chefe: Paladino Rã, Rei do Pântano
+text	play	html	1048,232,1207,260	18.0	15.43	inside	Chefe: Colosso Ósseo do Pântano
 text	play	html	1048,265,1061,279	18.0	8.76	inside	◆
 text	play	html	1061,265,1160,279	18.0	15.43	inside	Rating PVP 1000
 text	play	html	1048,284,1061,298	18.0	8.76	inside	◆
@@ -65,20 +68,20 @@ text	play	html	27,493,61,505	16.5	16.90	inside	Ajustes
 text	play	html	35,559,66,573	18.0	11.95	inside	Geral
 text	play	html	92,559,128,573	18.0	7.70	inside	Grupo
 text	play	html	154,559,191,573	18.0	7.70	inside	Guilda
-text	play	html	24,580,95,594	18.0	14.78	inside	Ravena_BR:
-text	play	html	98,580,243,594	18.0	14.20	inside	alguém pra boss da cripta?
-text	play	html	24,596,63,610	18.0	14.78	inside	ThorX:
-text	play	html	66,596,292,610	18.0	14.20	inside	build de gelo tankando o Vulcão, funciona!
-text	play	html	24,612,63,626	18.0	14.78	inside	LadyZ:
-text	play	html	67,612,200,626	18.0	14.20	inside	dropei lendário na tundra
-text	play	html	24,629,65,643	18.0	14.78	inside	Guilda:
-text	play	html	69,629,298,643	18.0	13.64	inside	[Guilda] Cassio: reunião de guilda hoje 20h
+text	play	html	24,580,63,594	18.0	14.78	inside	ThorX:
+text	play	html	66,580,292,594	18.0	14.20	inside	build de gelo tankando o Vulcão, funciona!
+text	play	html	24,596,63,610	18.0	14.78	inside	LadyZ:
+text	play	html	67,596,200,610	18.0	14.20	inside	dropei lendário na tundra
+text	play	html	24,612,65,626	18.0	14.78	inside	Guilda:
+text	play	html	69,612,298,626	18.0	13.64	inside	[Guilda] Cassio: reunião de guilda hoje 20h
+text	play	html	24,629,64,643	18.0	14.78	inside	Saque:
+text	play	html	67,629,264,643	18.0	10.60	inside	Coroa do Iniciante (Comum) · nível 1
 text	play	html	24,645,64,659	18.0	14.78	inside	Saque:
 text	play	html	67,645,264,659	18.0	10.60	inside	Coroa do Iniciante (Comum) · nível 1
 text	play	html	24,661,64,675	18.0	14.78	inside	Saque:
-text	play	html	67,661,264,675	18.0	10.60	inside	Coroa do Iniciante (Comum) · nível 1
-text	play	html	24,677,64,691	18.0	14.78	inside	Saque:
-text	play	html	67,677,275,691	18.0	10.60	inside	Amuleto do Iniciante (Comum) · nível 1
+text	play	html	67,661,275,675	18.0	10.60	inside	Amuleto do Iniciante (Comum) · nível 1
+text	play	html	24,677,74,691	18.0	14.78	inside	Sistema:
+text	play	html	77,677,203,691	18.0	16.12	inside	Vera chegou ao nível 2!
 text	play	html	430,638,436,652	18.0	19.94	inside	1
 text	play	html	503,638,509,652	18.0	19.94	inside	2
 text	play	html	576,638,582,652	18.0	19.94	inside	3
@@ -90,7 +93,9 @@ text	play	html	994,602,1090,623	27.0	16.90	inside	⏸ PAUSAR
 text	play	html	1215,602,1237,624	28.5	16.90	inside	×1
 text	play	html	961,668,1027,689	27.0	3.75	inside	CHEFE
 text	play	html	1159,668,1197,689	27.0	16.90	inside	PVP
+text	play	html	510,136,770,157	27.0	16.12	inside	NÍVEL 2!  +1 ponto(s) de talento
 screen	play	drawn
 shot	play	prototypes/cronicas-da-arena/evidence/play.png
 responds	changed	364
-overlap	play	◆	Chefe: Paladino Rã, Rei do Pântano
+overlap	play	36	+Minério de Ferro
+overlap	play	◆	Chefe: Colosso Ósseo do Pântano

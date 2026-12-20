@@ -1,62 +1,988 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// Manifesto da arte. Para usar animações reais, troque 'src' por uma folha de sprite e preencha fw/fh e 'anims' ({row, frames, fps, loop}).
-// Sem 'anims' a imagem é estática e o movimento é simulado (idle, andar, ataque, dano, morte).
+// Manifesto da arte: folhas de sprite pixel art animadas (2 quadros de animação por linha; o 3o quadro é a silhueta branca).
+// Para trocar a arte, aponte 'src' para outra folha e ajuste fw/fh e anims {row, frames, fps, loop}.
 window.SPRITES = {
- "battleworn_knight": {
-  "src": "assets/char/battleworn_knight.webp"
+ "soldier": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 0,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 0,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 0,
+    "frames": 2,
+    "fps": 9
+   }
+  }
  },
- "forest_archer": {
-  "src": "assets/char/forest_archer.webp"
+ "runner": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 1,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 1,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 1,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 1,
+    "frames": 2,
+    "fps": 9
+   }
+  }
  },
- "mushroom_druid": {
-  "src": "assets/char/mushroom_druid.webp"
+ "shieldbearer": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 2,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 2,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 2,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 2,
+    "frames": 2,
+    "fps": 9
+   }
+  }
  },
- "noble_vampire": {
-  "src": "assets/char/noble_vampire.webp"
+ "rogue": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 3,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 3,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 3,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 3,
+    "frames": 2,
+    "fps": 9
+   }
+  }
  },
- "stout_dwarf": {
-  "src": "assets/char/stout_dwarf.webp"
+ "healer": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 4,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 4,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 4,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 4,
+    "frames": 2,
+    "fps": 9
+   }
+  }
  },
- "wolf_barbarian": {
-  "src": "assets/char/wolf_barbarian.webp"
+ "goblin": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 5,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 5,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 5,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9
+   }
+  }
  },
- "frog_paladin": {
-  "src": "assets/char/frog_paladin.webp"
- },
- "deepsea_knight": {
-  "src": "assets/char/deepsea_knight.webp"
- },
- "pirate_crab": {
-  "src": "assets/char/pirate_crab.webp"
- },
- "ragdoll_warriro": {
-  "src": "assets/char/ragdoll_warriro.webp"
- },
- "samurai_cat": {
-  "src": "assets/char/samurai_cat.webp"
- },
- "clockwork_owl": {
-  "src": "assets/char/clockwork_owl.webp"
- },
- "gnome_merchant": {
-  "src": "assets/char/gnome_merchant.webp"
- },
- "monster_hunter": {
-  "src": "assets/char/monster_hunter.webp"
- },
- "mouse_knight": {
-  "src": "assets/char/mouse_knight.webp"
- },
- "turtle_monk": {
-  "src": "assets/char/turtle_monk.webp"
- },
- "slime": {
-  "src": "assets/prop/slime.webp"
+ "orc": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 6,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 6,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 6,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 6,
+    "frames": 2,
+    "fps": 9
+   }
+  }
  },
  "skeleton": {
-  "src": "assets/prop/skeleton.webp"
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 7,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 7,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 7,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 7,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "warlord": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 8,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 8,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 8,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 8,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "slime": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 9,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 9,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 9,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 9,
+    "frames": 2,
+    "fps": 9
+   }
+  }
  },
  "bat": {
-  "src": "assets/prop/bat.webp"
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 10,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 10,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 10,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 10,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "ram": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 11,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 11,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 11,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 11,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "wolf": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 12,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 12,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 12,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 12,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "dragon": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 13,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 13,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 13,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 13,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "knight": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 14,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 14,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 14,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 14,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "archer": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 15,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 15,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 15,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 15,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "mage": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 16,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 16,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 16,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 16,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "peasant": {
+  "src": "assets/pixel/characters.png",
+  "fw": 16,
+  "fh": 16,
+  "pixel": true,
+  "h": 104,
+  "anims": {
+   "idle": {
+    "row": 17,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 17,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 17,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 17,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "warden": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 0,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 0,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 0,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "ghost": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 1,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 1,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 1,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 1,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "zombie": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 2,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 2,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 2,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 2,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "cultist": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 3,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 3,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 3,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 3,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "imp": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 4,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 4,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 4,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 4,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "spider": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 5,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 5,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 5,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "eye": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 6,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 6,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 6,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 6,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "wisp": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 7,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 7,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 7,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 7,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "shroom": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 8,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 8,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 8,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 8,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "gargoyle": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 9,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 9,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 9,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 9,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "colossus": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 10,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 10,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 10,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 10,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "lich": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 11,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 11,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 11,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 11,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "wyrm": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 150,
+  "anims": {
+   "idle": {
+    "row": 12,
+    "frames": 2,
+    "fps": 2.5
+   },
+   "walk": {
+    "row": 12,
+    "frames": 2,
+    "fps": 7
+   },
+   "attack": {
+    "row": 12,
+    "frames": 2,
+    "fps": 11
+   },
+   "cast": {
+    "row": 12,
+    "frames": 2,
+    "fps": 9
+   }
+  }
+ },
+ "grave": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 110,
+  "anims": {
+   "idle": {
+    "row": 50,
+    "frames": 2,
+    "fps": 3
+   }
+  }
+ },
+ "brazier": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 110,
+  "anims": {
+   "idle": {
+    "row": 51,
+    "frames": 2,
+    "fps": 3
+   }
+  }
+ },
+ "pillar": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 110,
+  "anims": {
+   "idle": {
+    "row": 55,
+    "frames": 1,
+    "fps": 3
+   }
+  }
+ },
+ "crystal": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 110,
+  "anims": {
+   "idle": {
+    "row": 53,
+    "frames": 1,
+    "fps": 3
+   }
+  }
+ },
+ "dead_tree": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 110,
+  "anims": {
+   "idle": {
+    "row": 54,
+    "frames": 1,
+    "fps": 3
+   }
+  }
+ },
+ "skulls": {
+  "src": "assets/pixel/monsters.png",
+  "fw": 32,
+  "fh": 32,
+  "pixel": true,
+  "h": 110,
+  "anims": {
+   "idle": {
+    "row": 52,
+    "frames": 1,
+    "fps": 3
+   }
+  }
  }
 };

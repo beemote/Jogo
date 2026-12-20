@@ -32,19 +32,20 @@ function heroStats(cls, lvl, pts, itemsEq) {
 
 // ---- unidades ---------------------------------------------------------------------------------------------------
 let UID = 1;
+const spH = (key, d) => (window.SPRITES && window.SPRITES[key] && window.SPRITES[key].h) || d;
 function baseUnit(o) {
   return Object.assign({ id: UID++, x: ARENA.cx, y: ARENA.cy, face: 1, dead: false, deadT: 0, flash: 0, t: Math.random() * 6, st: {}, shield: 0, shieldT: 0, buffs: [], atkCd: 0.3, action: null, popAcc: 0, vx: 0, vy: 0, kx: 0, ky: 0 }, o);
 }
 function mkHero(cls, stats, team, x, y, name) {
   const C = CLASSES[cls];
-  return baseUnit({ kind: 'hero', team, cls, name: name || C.nome, x, y, hp: stats.hp, hpMax: stats.hp, atk: stats.atk, def: stats.def, crit: stats.crit, spd: stats.spd, m: stats.m, elem: stats.elem, r: 26, h: C.h,
+  return baseUnit({ kind: 'hero', team, cls, name: name || C.nome, x, y, hp: stats.hp, hpMax: stats.hp, atk: stats.atk, def: stats.def, crit: stats.crit, spd: stats.spd, m: stats.m, elem: stats.elem, r: 26, h: spH(C.img, C.h),
     skills: C.skills.map(s => ({ s, cd: s.ult ? 0 : Math.random() * 2 })), energy: 0, potionCd: 0, img: C.img, melee: !!C.melee, range: C.range || 120, shieldRegenT: 8, power: stats.power });
 }
 function mkMonster(kind, biome, stageIdx, opts = {}) {
   const k = kind, a = rng() * Math.PI * 2, x = ARENA.cx + Math.cos(a) * ARENA.rx * 0.95, y = ARENA.cy + Math.sin(a) * ARENA.ry * 0.95;
   const hp = tune.monsterBaseHp * k.hp * Math.pow(tune.stageHpGrow, stageIdx) * (opts.elite ? 2.2 : 1), atk = tune.monsterBaseAtk * k.atk * Math.pow(tune.stageAtkGrow, stageIdx) * (opts.elite ? 1.4 : 1);
-  return baseUnit({ kind: 'mob', team: 1, mk: k.id, name: k.nomes[biome], x, y, hp, hpMax: hp, atk, def: 4 + stageIdx * 2.2, spd: k.spd * (1 + rng() * 0.15), r: k.h * 0.22, h: k.h * (opts.elite ? 1.25 : 1), range: k.range, melee: true, fly: !!k.fly,
-    img: k.img, biome, elite: !!opts.elite, weak: BIOMES[biome].weak, res: BIOMES[biome].res, atkSpd: 1.3, stage: stageIdx, m: emptyMods(), elem: 'phys', crit: 0 });
+  return baseUnit({ kind: 'mob', team: 1, mk: k.id, name: k.nomes[biome], x, y, hp, hpMax: hp, atk, def: 4 + stageIdx * 2.2, spd: k.spd * (1 + rng() * 0.15), r: 22, h: spH(k.imgs[biome], k.h) * (opts.elite ? 1.25 : 1), range: k.range, melee: true, fly: !!k.fly,
+    img: k.imgs[biome], biome, elite: !!opts.elite, weak: BIOMES[biome].weak, res: BIOMES[biome].res, atkSpd: 1.3, stage: stageIdx, m: emptyMods(), elem: 'phys', crit: 0 });
 }
 function mkBoss(biome, stageIdx) {
   const b = BOSSES[biome], hp = tune.monsterBaseHp * tune.bossHpMul * b.hp * Math.pow(tune.stageHpGrow, stageIdx), atk = tune.monsterBaseAtk * tune.bossAtkMul * b.atk * Math.pow(tune.stageAtkGrow, stageIdx);

@@ -20,42 +20,42 @@ function hashStr(s) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0
 // ---- classes jogáveis (poucas habilidades; a árvore de talentos é o que muda a build) --------------
 // t: arc | proj | nova | ground | dash | buff | shield | heal ; m = multiplicador do ataque
 const CLASSES = {
-  vera: { nome: 'Vera', titulo: 'Cavaleira', img: 'battleworn_knight', h: 190, elem: 'phys', hp: 520, atk: 30, def: 18, spd: 120, melee: true,
+  vera: { nome: 'Vera', titulo: 'Cavaleira', img: 'knight', h: 190, elem: 'phys', hp: 520, atk: 30, def: 18, spd: 120, melee: true,
     desc: 'Guerreira resistente: avança, protege e pune. Boa para qualquer build de linha de frente.',
     skills: [
       { id: 'golpe', nome: 'Golpe de Espada', t: 'arc', m: 1.0, cd: 0.95, r: 120, icon: 'phys:0', desc: 'Ataque básico em arco.' },
       { id: 'escudo', nome: 'Investida do Escudo', t: 'dash', m: 1.7, cd: 7, r: 360, rad: 90, stun: 1, icon: 'shield:0', desc: 'Avança até o alvo e atordoa.' },
       { id: 'brado', nome: 'Brado de Guerra', t: 'buff', atk: 0.25, def: 0.25, dur: 8, cd: 14, icon: 'buff:0', desc: '+25% ataque e defesa por 8s.' },
       { id: 'julga', nome: 'Julgamento', t: 'nova', m: 3.6, cd: 30, r: 230, ult: 1, icon: 'phys:5', desc: 'Explosão enorme ao redor.' }] },
-  sylva: { nome: 'Sylva', titulo: 'Arqueira', img: 'forest_archer', h: 190, elem: 'phys', hp: 380, atk: 36, def: 10, spd: 130, range: 430,
+  sylva: { nome: 'Sylva', titulo: 'Arqueira', img: 'archer', h: 190, elem: 'phys', hp: 380, atk: 36, def: 10, spd: 130, range: 430,
     desc: 'Dano à distância. Mantém distância e abate de longe; frágil de perto.',
     skills: [
       { id: 'flecha', nome: 'Flecha', t: 'proj', m: 0.95, cd: 0.7, r: 430, spd: 720, pierce: 0, icon: 'arrow:0', desc: 'Disparo básico.' },
       { id: 'chuva', nome: 'Chuva de Flechas', t: 'ground', m: 2.2, cd: 8, r: 430, rad: 150, icon: 'arrow:2', desc: 'Dano em área no alvo.' },
       { id: 'perf', nome: 'Tiro Perfurante', t: 'proj', m: 2.4, cd: 6, r: 460, spd: 900, pierce: 6, icon: 'arrow:1', desc: 'Atravessa vários inimigos.' },
       { id: 'salva', nome: 'Salva Total', t: 'proj', m: 1.5, cd: 28, r: 460, spd: 760, n: 7, spread: 0.7, ult: 1, icon: 'arrow:3', desc: '7 flechas em leque.' }] },
-  mico: { nome: 'Mico', titulo: 'Druida', img: 'mushroom_druid', h: 170, elem: 'water', hp: 400, atk: 34, def: 12, spd: 115, range: 380,
+  mico: { nome: 'Mico', titulo: 'Druida', img: 'healer', h: 170, elem: 'water', hp: 400, atk: 34, def: 12, spd: 115, range: 380,
     desc: 'Mago de natureza. Magias em área e cura. Ótimo para virar qualquer elemento.',
     skills: [
       { id: 'orbe', nome: 'Orbe Natural', t: 'proj', m: 1.0, cd: 0.9, r: 380, spd: 520, pierce: 0, icon: 'water:0', desc: 'Orbe mágico básico.' },
       { id: 'espinhos', nome: 'Espinhos Vivos', t: 'ground', m: 2.0, cd: 7, r: 400, rad: 140, icon: 'nature:5', desc: 'Raízes ferem uma área.' },
       { id: 'cura', nome: 'Cura Silvestre', t: 'heal', heal: 0.28, cd: 16, icon: 'heal:0', desc: 'Cura 28% da vida.' },
       { id: 'furacao', nome: 'Furacão Selvagem', t: 'nova', m: 3.3, cd: 30, r: 260, ult: 1, icon: 'water:2', desc: 'Vendaval em volta.' }] },
-  valdemar: { nome: 'Valdemar', titulo: 'Conde Sombrio', img: 'noble_vampire', h: 190, elem: 'dark', hp: 420, atk: 35, def: 11, spd: 125, range: 360,
+  valdemar: { nome: 'Valdemar', titulo: 'Conde Sombrio', img: 'mage', h: 190, elem: 'dark', hp: 420, atk: 35, def: 11, spd: 125, range: 360,
     desc: 'Feiticeiro de sangue. Dano alto e roubo de vida; mais forte com Trevas.',
     skills: [
       { id: 'raio', nome: 'Raio Sombrio', t: 'proj', m: 1.0, cd: 0.8, r: 360, spd: 640, pierce: 0, icon: 'dark:0', desc: 'Projétil sombrio.' },
       { id: 'orbe', nome: 'Orbe Abissal', t: 'proj', m: 2.2, cd: 6, r: 400, spd: 480, pierce: 3, icon: 'dark:6', desc: 'Orbe lento que atravessa.' },
       { id: 'pacto', nome: 'Pacto de Sangue', t: 'nova', m: 1.8, cd: 10, r: 170, heal: 0.08, icon: 'dark:2', desc: 'Dano em volta e cura um pouco.' },
       { id: 'noite', nome: 'Noite Eterna', t: 'nova', m: 3.8, cd: 32, r: 290, ult: 1, icon: 'dark:12', desc: 'A escuridão engole tudo.' }] },
-  tork: { nome: 'Tork', titulo: 'Mestre Forjador', img: 'stout_dwarf', h: 170, elem: 'fire', hp: 600, atk: 28, def: 22, spd: 100, melee: true,
+  tork: { nome: 'Tork', titulo: 'Mestre Forjador', img: 'shieldbearer', h: 170, elem: 'fire', hp: 600, atk: 28, def: 22, spd: 100, melee: true,
     desc: 'Anão tanque de martelo. Lento, mas aguenta tudo e esmaga em área.',
     skills: [
       { id: 'martelo', nome: 'Martelada', t: 'arc', m: 1.15, cd: 1.15, r: 115, icon: 'fire:3', desc: 'Pancada pesada em arco.' },
       { id: 'sismica', nome: 'Martelada Sísmica', t: 'nova', m: 2.2, cd: 8, r: 190, stun: 1, icon: 'fire:6', desc: 'Abala o chão em volta.' },
       { id: 'forja', nome: 'Escudo de Forja', t: 'shield', shield: 0.3, def: 0.2, dur: 10, cd: 14, icon: 'shield:2', desc: 'Escudo de 30% da vida.' },
       { id: 'fornalha', nome: 'Fornalha', t: 'ground', m: 3.6, cd: 30, r: 330, rad: 250, ult: 1, icon: 'fire:9', desc: 'Erupção gigante no alvo.' }] },
-  gorak: { nome: 'Gorak', titulo: 'Bárbaro Lobo', img: 'wolf_barbarian', h: 195, elem: 'phys', hp: 480, atk: 33, def: 15, spd: 135, melee: true,
+  gorak: { nome: 'Gorak', titulo: 'Bárbaro Lobo', img: 'orc', h: 195, elem: 'phys', hp: 480, atk: 33, def: 15, spd: 135, melee: true,
     desc: 'Combatente veloz e agressivo. Salta nos inimigos e cresce com ataque rápido.',
     skills: [
       { id: 'machado', nome: 'Machado Selvagem', t: 'arc', m: 1.05, cd: 0.8, r: 125, icon: 'phys:8', desc: 'Golpes rápidos de machado.' },
@@ -186,25 +186,25 @@ const MATS = {
 
 // ---- mapas, biomas e monstros -------------------------------------------------------------------------------
 const BIOMES = [
-  { id: 'floresta', nome: 'Floresta Sombria', tex: 'grass', tint: 'none', sky: ['#0f2a22', '#1f4a38'], fog: '#79d6a0', weak: 'fire', res: 'water', fx: 'fireflies', prop: ['torch_stand', 'barrel', 'urn'], tip: 'Criaturas de seiva: fracas ao Fogo, resistentes à Água.' },
-  { id: 'tundra', nome: 'Tundra Gélida', tex: 'snow', tint: 'none', sky: ['#14243c', '#35557c'], fog: '#bfe6ff', weak: 'fire', res: 'ice', fx: 'snow', prop: ['torch_stand', 'crate_intact', 'urn'], tip: 'Seres do gelo: fracos ao Fogo, imunes ao Gelo.' },
-  { id: 'deserto', nome: 'Deserto Rubro', tex: 'dirt', tint: 'sepia(0.9) saturate(1.6) hue-rotate(-8deg) brightness(1.15)', sky: ['#3b1d12', '#a05a28'], fog: '#ffcf8a', weak: 'water', res: 'fire', fx: 'dust', prop: ['torch_stand', 'barrel', 'crate_damaged'], tip: 'Calor seco: fraco à Água, resistente ao Fogo.' },
-  { id: 'cripta', nome: 'Cripta Maldita', tex: 'dirt', tint: 'saturate(0.6) hue-rotate(230deg) brightness(0.7)', sky: ['#120a24', '#2c1850'], fog: '#b58cff', weak: 'lightning', res: 'dark', fx: 'wisps', prop: ['torch_stand', 'urn', 'stone_well'], tip: 'Mortos-vivos: fracos ao Raio, resistentes às Trevas.' },
-  { id: 'vulcao', nome: 'Vulcão Ardente', tex: 'dirt', tint: 'sepia(1) saturate(3) hue-rotate(-30deg) brightness(0.65)', sky: ['#260a06', '#6a2210'], fog: '#ff7a3a', weak: 'ice', res: 'fire', fx: 'embers', prop: ['torch_stand', 'urn', 'pot'], tip: 'Magma vivo: fraco ao Gelo, imune ao Fogo.' },
+  { id: 'floresta', nome: 'Floresta Sombria', tex: 'grass', tint: 'none', sky: ['#0f2a22', '#1f4a38'], fog: '#79d6a0', weak: 'fire', res: 'water', fx: 'fireflies', prop: ['brazier', 'dead_tree', 'crystal'], tip: 'Criaturas de seiva: fracas ao Fogo, resistentes à Água.' },
+  { id: 'tundra', nome: 'Tundra Gélida', tex: 'snow', tint: 'none', sky: ['#14243c', '#35557c'], fog: '#bfe6ff', weak: 'fire', res: 'ice', fx: 'snow', prop: ['brazier', 'crystal', 'pillar'], tip: 'Seres do gelo: fracos ao Fogo, imunes ao Gelo.' },
+  { id: 'deserto', nome: 'Deserto Rubro', tex: 'dirt', tint: 'sepia(0.9) saturate(1.6) hue-rotate(-8deg) brightness(1.15)', sky: ['#3b1d12', '#a05a28'], fog: '#ffcf8a', weak: 'water', res: 'fire', fx: 'dust', prop: ['brazier', 'skulls', 'pillar'], tip: 'Calor seco: fraco à Água, resistente ao Fogo.' },
+  { id: 'cripta', nome: 'Cripta Maldita', tex: 'dirt', tint: 'saturate(0.6) hue-rotate(230deg) brightness(0.7)', sky: ['#120a24', '#2c1850'], fog: '#b58cff', weak: 'lightning', res: 'dark', fx: 'wisps', prop: ['brazier', 'grave', 'pillar'], tip: 'Mortos-vivos: fracos ao Raio, resistentes às Trevas.' },
+  { id: 'vulcao', nome: 'Vulcão Ardente', tex: 'dirt', tint: 'sepia(1) saturate(3) hue-rotate(-30deg) brightness(0.65)', sky: ['#260a06', '#6a2210'], fog: '#ff7a3a', weak: 'ice', res: 'fire', fx: 'embers', prop: ['brazier', 'skulls', 'crystal'], tip: 'Magma vivo: fraco ao Gelo, imune ao Fogo.' },
 ];
 // monstros base (arte do pacote) e variações por bioma
 const MONSTER_KINDS = [
-  { id: 'slime', img: 'slime', h: 78, hp: 1.0, atk: 0.8, spd: 70, range: 46, melee: true, nomes: ['Gosma Verde', 'Gosma Gelada', 'Gosma de Areia', 'Gosma Arcana', 'Gosma de Lava'] },
-  { id: 'skel', img: 'skeleton', h: 120, hp: 1.1, atk: 1.0, spd: 80, range: 54, melee: true, nomes: ['Esqueleto Musgoso', 'Esqueleto Gélido', 'Múmia Rubra', 'Esqueleto Sombrio', 'Esqueleto de Magma'] },
-  { id: 'bat', img: 'bat', h: 78, hp: 0.6, atk: 0.9, spd: 130, range: 44, melee: true, fly: true, nomes: ['Morcego da Mata', 'Morcego de Gelo', 'Morcego Rubro', 'Morcego Vampírico', 'Morcego de Brasa'] },
+  { id: 'slime', imgs: ['slime', 'wolf', 'spider', 'ghost', 'imp'], h: 78, hp: 1.0, atk: 0.8, spd: 70, range: 46, melee: true, nomes: ['Gosma Verde', 'Lobo Cinzento', 'Aranha das Dunas', 'Fantasma Errante', 'Diabrete de Brasa'] },
+  { id: 'skel', imgs: ['goblin', 'orc', 'zombie', 'skeleton', 'gargoyle'], h: 120, hp: 1.1, atk: 1.0, spd: 80, range: 54, melee: true, nomes: ['Goblin da Mata', 'Orc da Geada', 'Zumbi Rubro', 'Esqueleto Sombrio', 'Gárgula de Magma'] },
+  { id: 'bat', imgs: ['bat', 'wisp', 'eye', 'wisp', 'bat'], h: 78, hp: 0.6, atk: 0.9, spd: 130, range: 44, melee: true, fly: true, nomes: ['Morcego da Mata', 'Fogo-fátuo Gélido', 'Olho das Dunas', 'Fogo-fátuo Sombrio', 'Morcego de Brasa'] },
 ];
-const BIOME_FILTER = ['none', 'hue-rotate(170deg) saturate(0.9) brightness(1.1)', 'sepia(1) saturate(2.4) hue-rotate(-5deg)', 'hue-rotate(250deg) saturate(1.1) brightness(0.85)', 'hue-rotate(-60deg) saturate(2) brightness(1.0)'];
+const BIOME_FILTER = ['none', 'none', 'none', 'none', 'none'];
 const BOSSES = [
-  { id: 'b0', nome: 'Paladino Rã, Rei do Pântano', img: 'frog_paladin', h: 250, hp: 1, atk: 1, filter: 'none', elem: 'water', skill: 'summon', tip: 'Invoca gosmas. Dano em área ajuda.' },
-  { id: 'b1', nome: 'Cavaleiro Abissal Congelado', img: 'deepsea_knight', h: 260, hp: 1.15, atk: 1, filter: 'hue-rotate(40deg) saturate(0.8) brightness(1.15)', elem: 'ice', skill: 'frost', tip: 'Congela quem fica perto. Mantenha distância.' },
-  { id: 'b2', nome: 'Capitão Caranguejo das Dunas', img: 'pirate_crab', h: 240, hp: 1.3, atk: 1.05, filter: 'sepia(0.5) saturate(1.5)', elem: 'fire', skill: 'slam', tip: 'Pancadas em área. Escudos e esquiva ajudam.' },
-  { id: 'b3', nome: 'Guerreiro Vudu, Senhor dos Ecos', img: 'ragdoll_warriro', h: 250, hp: 1.45, atk: 1.1, filter: 'hue-rotate(240deg) saturate(1.2) brightness(0.9)', elem: 'dark', skill: 'curse', tip: 'Amaldiçoa o herói. Cure e resista.' },
-  { id: 'b4', nome: 'Ronin das Cinzas', img: 'samurai_cat', h: 260, hp: 1.7, atk: 1.2, filter: 'hue-rotate(-40deg) saturate(1.8) brightness(0.85)', elem: 'fire', skill: 'dash', tip: 'Investidas rápidas. Gelo e controle vencem.' },
+  { id: 'b0', nome: 'Colosso Ósseo do Pântano', img: 'colossus', h: 250, hp: 1, atk: 1, filter: 'none', elem: 'water', skill: 'summon', tip: 'Invoca gosmas. Dano em área ajuda.' },
+  { id: 'b1', nome: 'Serpe Gélida', img: 'wyrm', h: 230, hp: 1.15, atk: 1, filter: 'none', elem: 'ice', skill: 'frost', tip: 'Congela quem fica perto. Mantenha distância.' },
+  { id: 'b2', nome: 'Dragão das Dunas', img: 'dragon', h: 200, hp: 1.3, atk: 1.05, filter: 'sepia(0.6) saturate(1.8) hue-rotate(-20deg)', elem: 'fire', skill: 'slam', tip: 'Pancadas em área. Escudos e esquiva ajudam.' },
+  { id: 'b3', nome: 'Lich, Senhor dos Ecos', img: 'lich', h: 230, hp: 1.45, atk: 1.1, filter: 'none', elem: 'dark', skill: 'curse', tip: 'Amaldiçoa o herói. Cure e resista.' },
+  { id: 'b4', nome: 'Senhor da Guerra das Cinzas', img: 'warlord', h: 210, hp: 1.7, atk: 1.2, filter: 'none', elem: 'fire', skill: 'dash', tip: 'Investidas rápidas. Gelo e controle vencem.' },
 ];
 const STAGES = [];
 BIOMES.forEach((b, bi) => { for (let s = 0; s < 5; s++) STAGES.push({ idx: bi * 5 + s, biome: bi, n: s + 1, boss: s === 4, nome: `${b.nome} ${s + 1}${s === 4 ? ' (Boss)' : ''}` }); });

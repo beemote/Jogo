@@ -4,7 +4,7 @@
 kind: check-run/1
 engine: web
 browser: "HeadlessChrome/158.0.0.0"
-time: "2026-12-20 02:56:20"
+time: "2026-12-20 03:39:55"
 checks:
   - id: boots
     result: pass
@@ -34,7 +34,7 @@ brief_checklist:
   - id: L1
     result: pass
     evidence: "evidence/play.png"
-    item: "Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Os personagens são as ilustrações livres do pacote CC0 e o movimento é simulado até haver folhas de sprite animadas no mesmo estilo (assets/sprites.js)."
+    item: "Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Heróis, monstros e chefes são sprites pixel art animados de um único pacote CC0 (Zuujis), no mesmo estilo; ataque, dano e morte são simulados em código."
   - id: L2
     result: pass
     evidence: "evidence/play.png"
@@ -97,10 +97,10 @@ brief_checklist:
     item: "O PVP traz adversários com builds de outros arquétipos e itens do mesmo nível."
 measures:
   - id: step-time
-    value: 10.800
+    value: 14.300
     unit: ms
     by: browser
-    detail: "mean 0.038 ms, slowest 10.800 ms, 642 steps"
+    detail: "mean 0.043 ms, slowest 14.300 ms, 642 steps"
 not_assessed:
   - what: "keep"
     why: "the brief has no Keep section"

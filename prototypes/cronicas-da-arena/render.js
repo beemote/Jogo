@@ -12,12 +12,10 @@ async function loadArt() {
   const jobs = [];
   for (const [k, d] of Object.entries(MANIFEST.sprites)) jobs.push(loadImg(d.src).then(img => { if (img) SPR[k] = Object.assign({ img, key: k, tints: {} }, d); }));
   for (const b of BIOMES) jobs.push(loadImg(`assets/tex/${b.tex}.webp`).then(img => { b.texImg = img; }));
-  for (const n of ['torch', 'torch_stand', 'barrel', 'urn', 'crate_intact', 'crate_damaged', 'stone_well', 'pot', 'chest_closed', 'chest_open', 'door_open', 'door_closed']) jobs.push(loadImg(`assets/prop/${n}.webp`));
   await Promise.all(jobs);
   for (const n of Object.keys(IMG)) IMG[n].then(i => { IMG[n] = i; });
   await Promise.all(Object.values(IMG));
 }
-const propImg = n => IMG[`assets/prop/${n}.webp`];
 const ctxSpell = {}; function spellImg(n) { const k = iconUrl(n); if (!IMG[k]) loadImg(k).then(i => { IMG[k] = i; }); return IMG[k]; }
 
 // tinta (filtro de cor) em cache por sprite
@@ -58,7 +56,7 @@ function floorFor(bi) {
   const cx = ARENA.cx, cy = ARENA.cy; x.save();
   x.fillStyle = '#10121c'; x.fillRect(0, 330, 1280, 390);
   x.beginPath(); x.ellipse(cx, cy + 8, ARENA.rx + 90, ARENA.ry + 70, 0, 0, 6.3); x.clip();
-  if (b.texImg) { const pat = document.createElement('canvas'); pat.width = pat.height = 256; const px = pat.getContext('2d'); if (b.tint !== 'none') px.filter = b.tint; px.drawImage(b.texImg, 0, 0, 256, 256); const p = x.createPattern(pat, 'repeat'); x.save(); x.translate(cx - 700, cy - 300); x.scale(1, 0.5); x.fillStyle = p; x.fillRect(0, 0, 1400, 1200); x.restore(); }
+  if (b.texImg) { const pat = document.createElement('canvas'); pat.width = pat.height = 256; const px = pat.getContext('2d'); if (b.tint !== 'none') px.filter = b.tint; const lo = document.createElement('canvas'); lo.width = lo.height = 48; lo.getContext('2d').drawImage(b.texImg, 0, 0, 48, 48); px.imageSmoothingEnabled = false; px.drawImage(lo, 0, 0, 256, 256); const p = x.createPattern(pat, 'repeat'); x.save(); x.translate(cx - 700, cy - 300); x.scale(1, 0.5); x.fillStyle = p; x.fillRect(0, 0, 1400, 1200); x.restore(); }
   const vg = x.createRadialGradient(cx, cy, 60, cx, cy, ARENA.rx + 120); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.65)'); x.fillStyle = vg; x.fillRect(0, 180, 1280, 540); x.restore();
   // anel de pedra
   for (let k = 0; k < 2; k++) { x.strokeStyle = k ? 'rgba(120,112,100,.9)' : 'rgba(30,26,22,.9)'; x.lineWidth = k ? 6 : 14; x.beginPath(); x.ellipse(cx, cy + 8, ARENA.rx + 90, ARENA.ry + 70, 0, 0, 6.3); x.stroke(); }
@@ -82,8 +80,15 @@ function drawAmbient(c, bi, t) {
   } c.restore();
 }
 function drawProps(c, bi, t) {
-  const b = BIOMES[bi], spots = [[150, 330, 'torch_stand', 78], [1130, 330, 'torch_stand', 78], [60, 470, b.prop[1], 70], [1220, 480, b.prop[2], 70], [260, 600, b.prop[1] === 'barrel' ? 'barrel' : 'urn', 60], [1040, 610, 'urn', 60]];
-  for (const [x, y, n, h] of spots) { const im = propImg(n); if (!im) continue; const w = im.width * h / im.height; c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(x, y, w * 0.45, 7, 0, 0, 6.3); c.fill(); c.drawImage(im, x - w / 2, y - h, w, h); if (n === 'torch_stand') { const g = c.createRadialGradient(x, y - h * 0.8, 4, x, y - h * 0.8, 130); g.addColorStop(0, `rgba(255,170,70,${0.35 + 0.08 * Math.sin(t * 9 + x)})`); g.addColorStop(1, 'rgba(255,170,70,0)'); c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(x - 130, y - h * 0.8 - 130, 260, 260); c.globalCompositeOperation = 'source-over'; } }
+  const b = BIOMES[bi], spots = [[150, 345, 'brazier', 1.0], [1130, 345, 'brazier', 1.0], [60, 480, b.prop[1], 1.0], [1220, 490, b.prop[2], 1.0], [250, 610, b.prop[1], 0.8], [1040, 620, b.prop[2], 0.8]];
+  c.save(); c.imageSmoothingEnabled = false;
+  for (const [x, y, n, k] of spots) {
+    const sp = SPR[n]; if (!sp) continue; const h = sp.h * k, w = h, fr = sheetFrame(sp, 'idle', t + x);
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(x, y, w * 0.3, 8, 0, 0, 6.3); c.fill();
+    c.drawImage(sp.img, fr.sx, fr.sy, fr.sw, fr.sh, x - w / 2, y - h, w, h);
+    if (n === 'brazier') { const g = c.createRadialGradient(x, y - h * 0.5, 4, x, y - h * 0.5, 150); g.addColorStop(0, `rgba(255,170,70,${0.35 + 0.08 * Math.sin(t * 9 + x)})`); g.addColorStop(1, 'rgba(255,170,70,0)'); c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(x - 150, y - h * 0.5 - 150, 300, 300); c.globalCompositeOperation = 'source-over'; }
+  }
+  c.restore();
 }
 
 // ---- desenho de unidades -------------------------------------------------------------------------------------------
@@ -105,9 +110,11 @@ function drawUnit(c, u, t) {
   if (sp) {
     const filt = u.filter || (u.kind === 'mob' ? BIOME_FILTER[u.biome] : 'none'); let src = tinted(sp, filt), fr = null;
     if (sp.anims) { const an = dead ? 'death' : u.action ? (u.action.type === 'attack' || u.action.type === 'arc' ? 'attack' : 'cast') : u.moving ? 'walk' : 'idle'; fr = sheetFrame(sp, MANIFEST.sprites[u.img].anims[an] ? an : 'idle', an === 'death' ? u.deadT : u.t); }
-    if (fr) c.drawImage(src, fr.sx, fr.sy, fr.sw, fr.sh, -w / 2, -h - bob, w, h); else c.drawImage(src, -w / 2, -h - bob, w, h);
-    if (u.flash > 0) { c.globalAlpha = alpha * Math.min(0.85, u.flash * 8); c.drawImage(silhouette(sp, '#ffffff'), -w / 2, -h - bob, w, h); c.globalAlpha = alpha; }
-    if (u.st.freeze) { c.globalAlpha = alpha * 0.55; c.globalCompositeOperation = 'source-atop'; c.drawImage(silhouette(sp, '#8fe4ff'), -w / 2, -h - bob, w, h); c.globalCompositeOperation = 'source-over'; c.globalAlpha = alpha; }
+    c.imageSmoothingEnabled = !sp.pixel;
+    const dr = (im) => fr ? c.drawImage(im, fr.sx, fr.sy, fr.sw, fr.sh, -w / 2, -h - bob, w, h) : c.drawImage(im, -w / 2, -h - bob, w, h);
+    dr(src);
+    if (u.flash > 0) { c.globalAlpha = alpha * Math.min(0.85, u.flash * 8); dr(silhouette(sp, '#ffffff')); c.globalAlpha = alpha; }
+    if (u.st.freeze) { c.globalAlpha = alpha * 0.55; c.globalCompositeOperation = 'source-atop'; dr(silhouette(sp, '#8fe4ff')); c.globalCompositeOperation = 'source-over'; c.globalAlpha = alpha; }
   }
   c.restore();
   if (dead) return;

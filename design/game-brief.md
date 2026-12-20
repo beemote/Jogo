@@ -25,7 +25,7 @@
 - No PVP a build é travada ao entrar: a decisão acontece antes da luta.
 
 ## Look and references
-- Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Os personagens são as ilustrações livres do pacote CC0 e o movimento é simulado até haver folhas de sprite animadas no mesmo estilo (assets/sprites.js).
+- Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Heróis, monstros e chefes são sprites pixel art animados de um único pacote CC0 (Zuujis), no mesmo estilo; ataque, dano e morte são simulados em código.
 - References: Summoner Wars (estratégia de mapa e chefe), jogos idle de fases, ARPGs sombrios de pixel art isométrico.
 - View: isometric · Camera: fixa, arena inteira na tela.
 
@@ -55,7 +55,7 @@ Cada bioma tem um elemento fraco e um resistente, e o chefe de cada mapa tem um 
 - [x] HUD completo: retrato, vida, energia, exp, minimapa, missões, barra de habilidades, chat, botões CHEFE e PVP
 
 ## Out of scope
-- Animações reais em folhas de sprite no mesmo estilo → arte ainda por fornecer, o jogo já lê o manifesto
+- Quadros próprios de ataque, dano e morte nos sprites → o pacote só traz parado e andando; o resto é simulado
 - PVP com jogadores de verdade, guilda e chat real → precisa de servidor: não feito
 - Troca e mercado entre jogadores → precisa de servidor: não feito
 
