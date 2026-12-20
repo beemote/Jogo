@@ -1,0 +1,1 @@
+Nearest game: jogos de batalha automática de times de monstros por tipo; this one differs in as 12 criaturas, golpes e nomes são originais, a arena é livre (as criaturas andam e usam golpes com recarga) e o time sobe uma escada de 10 arenas com vantagem de tipos.

@@ -1,0 +1,83 @@
+time	2026-12-20 04:35:13
+not_assessed	keep	the brief has no Keep section
+checklist	L1	pass	evidence/play.png	Look: pixel art de fantasia numa arena em elipse de pedra; criaturas animadas de um pacote CC0 (Zuujis); ataque, dano e morte simulados em código; HUD com cartas do time, rivais com vantagem de tipo e barra de golpes.	pixel art em arena de pedra com HUD
+checklist	L2	pass	evidence/play.png	References: jogos de batalha de criaturas por tipo e jogos de times de monstros; só as mecânicas gerais, sem nomes, criaturas ou arte de nenhum deles.	só mecânicas gerais, criaturas e nomes originais
+checklist	L3	pass	evidence/play.png	View: isometric · Camera: fixa, arena inteira na tela.	câmera fixa, arena inteira
+checklist	F1	pass	evidence/play.png	Arena livre com combate automático em times 3 contra 3, com Pausar e velocidade ×1 ×2 ×3	3 contra 3 automático; Pausar e ×1 no HUD
+checklist	F2	pass	evidence/figures.png	12 criaturas originais animadas, 6 tipos, 4 golpes cada com recarga e ultimate	12 criaturas originais, 6 tipos, 4 golpes
+checklist	F3	pass	evidence/tipos.png	Tabela de vantagem de tipos com aviso SUPER EFETIVO e pouco efetivo	tabela de vantagens; avisos SUPER EFETIVO em play.png
+checklist	F4	pass	evidence/play.png	Status de combate: lentidão, fraqueza, veneno, queimadura, escudo e cura	status de combate na simulação
+checklist	F5	pass	evidence/time.png	Escada de 10 arenas com times rivais e chefes, experiência, níveis até 50 e criaturas destravadas	10 arenas, XP, criaturas destravadas
+checklist	F6	pass	evidence/criaturas.png	Painéis Time, Criaturas e Tipos	painéis Time, Criaturas e Tipos
+checklist	M1	pass	evidence/play.png	Título → JOGAR.	título e JOGAR
+checklist	M2	pass	evidence/play.png	Um time de 3 criaturas já luta sozinho contra o primeiro time rival, aparecem avisos de SUPER EFETIVO, e a primeira arena acaba em cerca de 30 s, destravando uma criatura nova.	luta sozinha e avisos de tipo
+checklist	C1	pass	evidence/play.png	Cada arena traz um time rival mais forte, com 2 chefes (arenas 5 e 10).	times rivais e chefes por arena
+checklist	C2	pass	evidence/time.png	Montar o time com vantagem de tipo contra o rival e ter criaturas de nível alto vence; senão o jogo recua uma arena e dá experiência.	troca do time muda o resultado
+browser	HeadlessChrome/158.0.0.0
+saved	play	0	localstorage	arena-criaturas-v1
+scene	play	0	title
+scene	play	1	play
+digits	log	bold 22px Georgia, serif	tabular	0
+digits	log	bold 32px Georgia, serif	tabular	0
+measure	step-time	play	0.034	9.200	642
+lane	play	stop	10.7	230
+uncaught	play	0
+text	play	canvas	919,150,994,166	24.0	14.30	inside	Lumiágua
+text	play	canvas	859,223,920,236	24.0	19.77	inside	Lobrasa
+text	play	canvas	714,296,763,312	24.0	19.77	inside	Gotejo
+text	play	canvas	837,254,895,270	24.0	19.77	inside	Esporin
+text	play	canvas	883,180,904,195	30.0	1.96	inside	12
+text	play	canvas	891,184,943,201	30.0	4.67	inside	+vida
+text	play	html	79,29,130,44	18.0	9.96	inside	Lobrasa
+text	play	html	133,31,155,43	16.5	9.50	inside	Nv 1
+text	play	html	169,30,196,44	18.0	13.41	inside	Fogo
+text	play	html	79,86,120,101	18.0	16.90	inside	Gotejo
+text	play	html	124,88,146,100	16.5	16.12	inside	Nv 1
+text	play	html	160,87,188,101	18.0	13.87	inside	Água
+text	play	html	79,143,127,158	18.0	16.90	inside	Esporin
+text	play	html	131,145,153,157	16.5	16.12	inside	Nv 1
+text	play	html	167,144,216,158	18.0	12.33	inside	Natureza
+text	play	html	948,20,1004,34	18.0	10.24	inside	Time rival
+text	play	html	1001,45,1062,60	18.0	16.90	inside	Lumiágua
+text	play	html	1066,47,1088,59	16.5	16.12	inside	Nv 1
+text	play	html	1102,46,1130,60	18.0	13.87	inside	Água
+text	play	html	1008,93,1035,107	18.0	13.41	inside	Fogo
+text	play	html	1045,94,1082,106	16.5	10.94	inside	contra
+text	play	html	1092,93,1120,107	18.0	13.87	inside	Água
+text	play	html	1136,94,1163,106	16.5	9.25	inside	fraco
+text	play	html	1001,121,1049,136	18.0	16.90	inside	Esporin
+text	play	html	1053,123,1075,135	16.5	16.12	inside	Nv 1
+text	play	html	1089,122,1138,136	18.0	12.33	inside	Natureza
+text	play	html	1008,169,1035,183	18.0	13.41	inside	Fogo
+text	play	html	1045,170,1082,182	16.5	10.94	inside	contra
+text	play	html	1092,169,1141,183	18.0	12.33	inside	Natureza
+text	play	html	1157,170,1181,182	16.5	16.67	inside	forte
+text	play	html	1001,197,1037,212	18.0	16.90	inside	Zarpo
+text	play	html	1041,199,1063,211	16.5	16.12	inside	Nv 1
+text	play	html	1077,198,1113,212	18.0	14.11	inside	Trevas
+text	play	html	1008,245,1035,259	18.0	13.41	inside	Fogo
+text	play	html	1045,246,1082,258	16.5	10.94	inside	contra
+text	play	html	1092,245,1128,259	18.0	14.11	inside	Trevas
+text	play	html	1144,246,1179,258	16.5	10.94	inside	neutro
+text	play	html	499,19,579,38	24.0	17.47	inside	Arena 1/10
+text	play	html	579,19,714,38	24.0	17.47	inside	· Floresta Sombria
+text	play	html	714,21,761,37	21.0	9.04	inside	(0V 0D)
+text	play	html	485,44,775,58	18.0	16.90	inside	Vença para subir de arena e ganhar uma nova criatura
+text	play	html	24,590,311,620	18.0	12.94	inside	Arena 1: seu time contra Lumiágua Nv1, Esporin Nv1, Zarpo Nv
+text	play	html	24,622,242,636	18.0	12.94	inside	Bem-vindo à Arena de Criaturas (prévia).
+text	play	html	369,638,376,652	18.0	19.94	inside	1
+text	play	html	442,638,449,652	18.0	19.94	inside	2
+text	play	html	515,638,522,652	18.0	19.94	inside	3
+text	play	html	588,638,595,652	18.0	19.94	inside	4
+text	play	html	664,647,715,662	18.0	16.90	inside	Lobrasa
+text	play	html	728,648,756,662	18.0	13.41	inside	Fogo
+text	play	html	664,666,778,690	16.5	9.04	inside	Veloz e feroz: salta nos inimigos e queima.
+text	play	html	967,602,1047,623	27.0	16.90	inside	PAUSAR
+text	play	html	1215,602,1237,624	28.5	16.90	inside	×1
+text	play	html	883,668,927,689	27.0	16.90	inside	Time
+text	play	html	1012,668,1090,689	27.0	16.90	inside	Criaturas
+text	play	html	1173,668,1221,689	27.0	16.90	inside	Tipos
+screen	play	drawn
+shot	play	prototypes/arena-criaturas/evidence/play.png
+responds	changed	364
+overlap	play	12	+vida

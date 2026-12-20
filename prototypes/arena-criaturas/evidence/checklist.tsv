@@ -1,0 +1,13 @@
+L1	pass	evidence/play.png	pixel art em arena de pedra com HUD
+L2	pass	evidence/play.png	só mecânicas gerais, criaturas e nomes originais
+L3	pass	evidence/play.png	câmera fixa, arena inteira
+F1	pass	evidence/play.png	3 contra 3 automático; Pausar e ×1 no HUD
+F2	pass	evidence/figures.png	12 criaturas originais, 6 tipos, 4 golpes
+F3	pass	evidence/tipos.png	tabela de vantagens; avisos SUPER EFETIVO em play.png
+F4	pass	evidence/play.png	status de combate na simulação
+F5	pass	evidence/time.png	10 arenas, XP, criaturas destravadas
+F6	pass	evidence/criaturas.png	painéis Time, Criaturas e Tipos
+M1	pass	evidence/play.png	título e JOGAR
+M2	pass	evidence/play.png	luta sozinha e avisos de tipo
+C1	pass	evidence/play.png	times rivais e chefes por arena
+C2	pass	evidence/time.png	troca do time muda o resultado
