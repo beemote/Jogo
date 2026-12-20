@@ -1,0 +1,13 @@
+L1	pass	evidence/play.png	pixel art numa arena grande com HUD
+L2	pass	evidence/play.png	só mecânicas gerais, tudo original ou CC0
+L3	pass	evidence/play.png	câmera fixa, arena inteira
+F1	pass	evidence/play.png	andar e golpes 1 a 4
+F2	pass	evidence/pick.png	12 criaturas, 6 tipos, 4 golpes com ícone
+F3	pass	evidence/tipos.png	tabela de tipos
+F4	pass	evidence/play.png	bot usa os golpes; barra de recarga nos ícones
+F5	pass	evidence/pick.png	painel de escolha de criatura
+F6	pass	evidence/play.png	direcional por toque no celular
+M1	pass	evidence/pick.png	título e escolha
+M2	pass	evidence/play.png	duelo começa já
+C1	pass	evidence/play.png	bot usa recarga e tipo
+C2	pass	evidence/play.png	vence quem usa melhor distância e recarga

@@ -1,0 +1,90 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/158.0.0.0"
+time: "2026-12-20 04:51:47"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Look: pixel art numa arena grande de pedra com tochas e partículas; criaturas animadas de pacote CC0; HUD com vida, energia, ícones de golpes com recarga e adversário."
+  - id: L2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "References: jogos de duelo de criaturas por tipo; só mecânicas gerais, nomes, criaturas e arte são originais ou CC0."
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: isometric · Camera: fixa, arena inteira na tela."
+  - id: F1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Duelo em tempo real, movimento livre pela arena e golpes nas teclas 1 a 4"
+  - id: F2
+    result: pass
+    evidence: "evidence/pick.png"
+    item: "12 criaturas originais animadas, 6 tipos, 4 golpes cada com ícone e recarga na barra"
+  - id: F3
+    result: pass
+    evidence: "evidence/tipos.png"
+    item: "Tabela de vantagens de tipos com aviso SUPER EFETIVO"
+  - id: F4
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Bot que usa todos os golpes"
+  - id: F5
+    result: pass
+    evidence: "evidence/pick.png"
+    item: "Escolha de criatura e painel de tipos"
+  - id: F6
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Controle por toque com direcional na tela"
+  - id: M1
+    result: pass
+    evidence: "evidence/pick.png"
+    item: "Título → ESCOLHER CRIATURA → clica numa das 12 → o duelo começa já; em cerca de 30 s alguém vence, e R inicia a revanche."
+  - id: C1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "O bot usa todos os golpes na hora certa e a criatura dele é sorteada."
+  - id: C2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Vence quem usa melhor a distância, a recarga e o tipo."
+measures:
+  - id: step-time
+    value: 11.800
+    unit: ms
+    by: browser
+    detail: "mean 0.028 ms, slowest 11.800 ms, 642 steps"
+not_assessed:
+  - what: "keep"
+    why: "the brief has no Keep section"

@@ -1,0 +1,110 @@
+time	2026-12-20 04:51:47
+not_assessed	keep	the brief has no Keep section
+checklist	L1	pass	evidence/play.png	Look: pixel art numa arena grande de pedra com tochas e partículas; criaturas animadas de pacote CC0; HUD com vida, energia, ícones de golpes com recarga e adversário.	pixel art numa arena grande com HUD
+checklist	L2	pass	evidence/play.png	References: jogos de duelo de criaturas por tipo; só mecânicas gerais, nomes, criaturas e arte são originais ou CC0.	só mecânicas gerais, tudo original ou CC0
+checklist	L3	pass	evidence/play.png	View: isometric · Camera: fixa, arena inteira na tela.	câmera fixa, arena inteira
+checklist	F1	pass	evidence/play.png	Duelo em tempo real, movimento livre pela arena e golpes nas teclas 1 a 4	andar e golpes 1 a 4
+checklist	F2	pass	evidence/pick.png	12 criaturas originais animadas, 6 tipos, 4 golpes cada com ícone e recarga na barra	12 criaturas, 6 tipos, 4 golpes com ícone
+checklist	F3	pass	evidence/tipos.png	Tabela de vantagens de tipos com aviso SUPER EFETIVO	tabela de tipos
+checklist	F4	pass	evidence/play.png	Bot que usa todos os golpes	bot usa os golpes; barra de recarga nos ícones
+checklist	F5	pass	evidence/pick.png	Escolha de criatura e painel de tipos	painel de escolha de criatura
+checklist	F6	pass	evidence/play.png	Controle por toque com direcional na tela	direcional por toque no celular
+checklist	M1	pass	evidence/pick.png	Título → ESCOLHER CRIATURA → clica numa das 12 → o duelo começa já; em cerca de 30 s alguém vence, e R inicia a revanche.	título e escolha
+checklist	C1	pass	evidence/play.png	O bot usa todos os golpes na hora certa e a criatura dele é sorteada.	bot usa recarga e tipo
+checklist	C2	pass	evidence/play.png	Vence quem usa melhor a distância, a recarga e o tipo.	vence quem usa melhor distância e recarga
+browser	HeadlessChrome/158.0.0.0
+saved	play	0	localstorage	arena-elementais-v1
+scene	play	0	title
+scene	play	1	play
+digits	log	bold 22px Georgia, serif	tabular	0
+digits	log	bold 32px Georgia, serif	tabular	0
+measure	step-time	play	0.028	11.800	642
+lane	play	stop	10.7	239
+uncaught	play	0
+text	play	canvas	542,262,603,275	24.0	19.77	inside	Lobrasa
+text	play	canvas	695,218,741,231	24.0	14.30	inside	Névoa
+text	play	canvas	711,257,732,272	30.0	5.09	inside	17
+text	play	canvas	568,292,590,308	30.0	5.75	inside	63
+text	play	canvas	685,267,736,284	30.0	12.03	inside	+vida
+text	play	html	79,29,130,44	18.0	16.90	inside	Lobrasa
+text	play	html	133,31,162,43	16.5	16.12	inside	Nv 10
+text	play	html	175,30,202,44	18.0	13.41	inside	Fogo
+text	play	html	948,20,1041,34	18.0	10.24	inside	Adversário (bot)
+text	play	html	1001,45,1040,60	18.0	16.90	inside	Névoa
+text	play	html	1044,47,1072,59	16.5	16.12	inside	Nv 10
+text	play	html	1086,46,1122,60	18.0	14.11	inside	Trevas
+text	play	html	1008,93,1035,107	18.0	13.41	inside	Fogo
+text	play	html	1045,94,1082,106	16.5	10.94	inside	contra
+text	play	html	1092,93,1128,107	18.0	14.11	inside	Trevas
+text	play	html	1144,94,1179,106	16.5	10.94	inside	neutro
+text	play	html	500,19,630,38	24.0	17.47	inside	Arena Elementais
+text	play	html	634,21,760,37	21.0	9.04	inside	(0V 0D · sequência 0)
+text	play	html	460,44,800,58	18.0	16.90	inside	WASD ou setas: mover · 1 a 4 ou Espaço: golpes · R: revanche
+text	play	html	24,590,270,604	18.0	12.94	inside	Duelo: Lobrasa (Fogo) contra Névoa (Trevas).
+text	play	html	369,638,376,652	18.0	19.94	inside	1
+text	play	html	442,638,449,652	18.0	19.94	inside	2
+text	play	html	515,638,522,652	18.0	19.94	inside	3
+text	play	html	588,638,595,652	18.0	19.94	inside	4
+text	play	html	955,602,1035,623	27.0	16.90	inside	PAUSAR
+text	play	html	1182,604,1246,621	22.5	16.90	inside	Revanche
+text	play	html	906,668,977,689	27.0	16.90	inside	Criatura
+text	play	html	1137,668,1184,689	27.0	16.90	inside	Tipos
+text	play	html	119,69,332,94	30.0	17.47	inside	Escolha sua criatura
+text	play	html	1132,72,1147,92	24.0	16.90	inside	✕
+text	play	html	119,123,635,137	18.0	9.17	inside	Escolha a criatura que você vai controlar. O adversário é um
+text	play	html	222,265,269,282	22.5	15.01	inside	Gotejo
+text	play	html	210,287,281,299	16.5	8.03	inside	Gosma d'água
+text	play	html	231,304,260,318	18.0	13.87	inside	Água
+text	play	html	133,340,201,376	16.5	10.21	inside	Vida 933 · Atq 68 · Def 21 · Vel 105
+text	play	html	480,265,537,282	22.5	15.01	inside	Lobrasa
+text	play	html	473,287,544,299	16.5	8.03	inside	Lobo de brasa
+text	play	html	495,304,522,318	18.0	13.41	inside	Fogo
+text	play	html	392,340,468,376	16.5	10.21	inside	Vida 1042 · Atq 66 · Def 26 · Vel 140
+text	play	html	745,265,798,282	22.5	15.01	inside	Trovino
+text	play	html	733,287,810,299	16.5	8.03	inside	Carneiro-trovão
+text	play	html	759,304,784,318	18.0	10.42	inside	Raio
+text	play	html	656,340,730,376	16.5	10.21	inside	Vida 1128 · Atq 62 · Def 29 · Vel 125
+text	play	html	1005,265,1064,282	22.5	15.01	inside	Brasalar
+text	play	html	1003,287,1066,299	16.5	8.03	inside	Dragãozinho
+text	play	html	1021,304,1048,318	18.0	13.41	inside	Fogo
+text	play	html	922,340,990,376	16.5	10.21	inside	Vida 955 · Atq 72 · Def 22 · Vel 110
+text	play	html	220,570,271,587	22.5	15.01	inside	Glaciar
+text	play	html	211,592,280,604	16.5	8.03	inside	Serpe de gelo
+text	play	html	233,609,258,623	18.0	11.59	inside	Gelo
+text	play	html	133,645,201,681	16.5	10.21	inside	Vida 998 · Atq 66 · Def 24 · Vel 105
+text	play	html	487,570,530,587	22.5	15.01	inside	Névoa
+text	play	html	484,592,533,604	16.5	8.03	inside	Fantasma
+text	play	html	490,609,527,623	18.0	14.11	inside	Trevas
+text	play	html	396,645,464,681	16.5	10.21	inside	Vida 868 · Atq 74 · Def 15 · Vel 115
+text	play	html	750,570,793,587	22.5	15.01	inside	Zarpo
+text	play	html	751,592,792,604	16.5	8.03	inside	Diabrete
+text	play	html	753,609,790,623	18.0	14.11	inside	Trevas
+text	play	html	659,645,727,681	16.5	10.21	inside	Vida 911 · Atq 68 · Def 21 · Vel 135
+text	play	html	996,570,1073,587	22.5	15.01	inside	Teiaveneno
+text	play	html	1017,592,1052,604	16.5	8.03	inside	Aranha
+text	play	html	1010,609,1059,623	18.0	12.33	inside	Natureza
+text	play	html	922,645,990,681	16.5	10.21	inside	Vida 955 · Atq 64 · Def 22 · Vel 130
+text	play	html	225,875,266,892	22.5	15.01	outside	Olhão
+text	play	html	216,897,275,909	16.5	8.03	outside	Olho voador
+text	play	html	233,914,258,928	18.0	10.42	outside	Raio
+text	play	html	133,950,201,986	16.5	10.21	outside	Vida 825 · Atq 76 · Def 14 · Vel 100
+text	play	html	473,875,544,892	22.5	15.01	outside	Lumiágua
+text	play	html	482,897,535,909	16.5	8.03	outside	Fogo-fátuo
+text	play	html	494,914,523,928	18.0	13.87	outside	Água
+text	play	html	396,950,464,986	16.5	10.21	outside	Vida 977 · Atq 56 · Def 31 · Vel 110
+text	play	html	744,875,799,892	22.5	15.01	outside	Esporin
+text	play	html	746,897,797,909	16.5	8.03	outside	Cogumelo
+text	play	html	747,914,796,928	18.0	12.33	outside	Natureza
+text	play	html	655,950,731,986	16.5	10.21	outside	Vida 1302 · Atq 52 · Def 38 · Vel 90
+text	play	html	1011,875,1058,892	22.5	15.01	outside	Gargel
+text	play	html	995,897,1074,909	16.5	8.03	outside	Gárgula de gelo
+text	play	html	1022,914,1047,928	18.0	11.59	outside	Gelo
+text	play	html	918,950,994,986	16.5	10.21	outside	Vida 1345 · Atq 54 · Def 41 · Vel 90
+screen	play	drawn
+shot	play	prototypes/duelo-criaturas/evidence/play.png
+responds	changed	364
+overlap	play	17	+vida
+overlap	play	Duelo: Lobrasa (Fogo) contra Névoa (Trevas).	Serpe de gelo
+overlap	play	2	Vida 868 · Atq 74 · Def 15 · Vel 115
+overlap	play	PAUSAR	Natureza
+overlap	play	Criatura	Vida 955 · Atq 64 · Def 22 · Vel 130

@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!-- Question: Uma arena livre onde times de criaturas originais lutam sozinhos, com tipos fortes e fracos, é divertida de montar e assistir? -->
+<!-- Date: 2026-12-20 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Elementais</title>
+<style>
+:root { --gold:#c9a24e; --gold2:#ffe9a8; --bg:#120e1c; --bg2:#1c1630; --ink:#efe6d0; --red:#d6453a; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; background:#05030a; overflow:hidden; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); user-select:none; -webkit-user-select:none; }
+#stage { position:absolute; left:0; top:0; width:1280px; height:720px; transform-origin:0 0; overflow:hidden; background:#000; }
+#game { position:absolute; left:0; top:0; width:1280px; height:720px; display:block; }
+#hud { position:absolute; inset:0; pointer-events:none; }
+#hud button, #hud .tabs b, #panel, #title { pointer-events:auto; }
+.frame { position:absolute; background:linear-gradient(#251d3acc,#120d20dd); border:2px solid var(--gold); border-radius:6px; box-shadow:0 0 0 2px #000, inset 0 0 12px #000a, 0 4px 14px #000a; }
+.bar { position:relative; height:17px; background:#080510; border:1px solid #000; border-radius:3px; overflow:hidden; margin-top:4px; box-shadow:inset 0 0 4px #000; }
+.bar i { position:absolute; left:0; top:0; bottom:0; width:0; transition:width .12s; }
+.bar span { position:absolute; inset:0; text-align:center; font-size:12px; line-height:17px; text-shadow:0 1px 2px #000; font-family:Arial,sans-serif; font-weight:700; }
+.bar.hp i { background:linear-gradient(#ff6a5a,#a01818); } .bar.en i { background:linear-gradient(#7fd8ff,#1c6cc0); } .bar.en i.full { animation:glow .6s infinite alternate; } .bar.xp i { background:linear-gradient(#ffe14a,#b8801a); }
+.bar.kl i { background:linear-gradient(#8de06a,#2c8a2a); } .bar.kl i.boss { background:linear-gradient(#ff7a6a,#a01818); }
+@keyframes glow { to { filter:brightness(1.8); } }
+#portrait { left:14px; top:12px; width:310px; height:104px; display:flex; gap:10px; padding:8px; }
+.pimg { width:86px; height:86px; border:2px solid var(--gold); border-radius:6px; overflow:hidden; background:#0a0714; flex:none; } .pimg img { width:100%; height:100%; object-fit:cover; display:block; }
+.pbars { flex:1; min-width:0; } .pname { display:flex; justify-content:space-between; font-size:15px; margin-bottom:-1px; } .pname b { color:var(--gold2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .pname span { color:#ffe14a; font-weight:700; }
+#stageinfo { left:440px; top:10px; width:400px; padding:7px 12px 8px; text-align:center; } #sname { font-size:17px; color:var(--gold2); } #sname small { color:#aaa; } #sweak { font-size:12px; margin-top:5px; font-family:Arial,sans-serif; }
+.chip { display:inline-block; padding:1px 7px; border-radius:9px; background:color-mix(in srgb,var(--c) 28%,#000); border:1px solid var(--c); color:#fff; font-size:12px; font-family:Arial,sans-serif; margin:0 2px; }
+#res { right:14px; top:12px; width:350px; height:34px; display:flex; justify-content:space-around; align-items:center; font-size:15px; font-family:Arial,sans-serif; } #res b { color:var(--gold2); }
+#mini { right:14px; top:54px; width:178px; padding:5px; } #mini canvas { width:166px; height:97px; display:block; border-radius:4px; } #mmt { text-align:center; font-size:11px; padding-top:2px; color:#bbb; }
+#quest { right:14px; top:182px; width:230px; padding:6px 10px; } #quest h4 { margin:0 0 4px; color:var(--gold2); font-size:14px; } .q { font-size:12.5px; font-family:Arial,sans-serif; padding:2px 0; color:#e8dcc0; } .q span { color:var(--gold); } .q.done { color:#8fe08f; } .q.done span { color:#8fe08f; }
+#lefticons { position:absolute; left:14px; top:124px; display:flex; flex-direction:column; gap:6px; }
+.licon { width:60px; height:50px; border:2px solid var(--gold); border-radius:8px; background:linear-gradient(#2a2145,#140f24); color:var(--ink); cursor:pointer; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 0 2px #000; }
+.licon span { font-size:21px; line-height:22px; } .licon em { font-style:normal; font-size:10.5px; font-family:Arial,sans-serif; } .licon:hover, .licon.on { background:linear-gradient(#4a3a78,#241a40); border-color:var(--gold2); }
+#chat { left:14px; bottom:12px; width:350px; height:158px; padding:4px 8px; } .tabs { display:flex; gap:4px; } .tabs b { font-size:12px; padding:2px 10px; border:1px solid #5a4a2a; border-radius:4px 4px 0 0; cursor:pointer; background:#1a1428; color:#aaa; font-family:Arial,sans-serif; } .tabs b.on { color:var(--gold2); border-color:var(--gold); background:#2e2448; }
+#clog { height:122px; overflow:hidden; font-size:12px; font-family:Arial,sans-serif; line-height:1.35; padding-top:3px; }
+#skills { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); display:flex; gap:7px; padding:7px 10px; background:linear-gradient(#251d3acc,#120d20dd); border:2px solid var(--gold); border-radius:8px; box-shadow:0 0 0 2px #000; }
+.sk { position:relative; width:66px; height:66px; border:2px solid #7a6030; border-radius:7px; background:#0a0714; overflow:hidden; } .sk img { width:100%; height:100%; object-fit:cover; display:block; } .sk b { position:absolute; left:3px; top:1px; font-size:12px; font-family:Arial,sans-serif; color:#fff; text-shadow:0 0 3px #000,0 0 3px #000; }
+.sk .cd { position:absolute; left:0; right:0; bottom:0; height:0; background:#000b; } .sk.ult { border-color:#6fd0ff; } .sk .ring { position:absolute; inset:0; border-radius:4px; mix-blend-mode:screen; opacity:.4; } .sk.ult.ready { border-color:#fff; box-shadow:0 0 14px #6fd0ff, inset 0 0 12px #6fd0ff; animation:glow .5s infinite alternate; }
+.sk.pot img { object-fit:contain; padding:10px; image-rendering:pixelated; } .sk.auto { display:flex; align-items:center; justify-content:center; font:700 14px Arial; color:#888; } .sk.auto.on { color:#7fff9a; border-color:#7fff9a; }
+#btns { position:absolute; right:14px; bottom:12px; width:360px; } .row { display:flex; gap:8px; margin-top:8px; justify-content:flex-end; }
+button { font-family:Georgia,serif; cursor:pointer; color:var(--ink); border:2px solid var(--gold); border-radius:8px; background:linear-gradient(#3b2f66,#1c1536); padding:6px 12px; font-size:14px; } button:hover:not(:disabled) { background:linear-gradient(#5a4a96,#2a2050); } button:disabled { opacity:.45; cursor:default; }
+button.big { height:58px; flex:1; font-size:19px; letter-spacing:1px; } button.mid { width:104px; font-size:16px !important; height:58px; font-size:20px; } button.boss { border-color:#d6453a; background:linear-gradient(#6a2020,#2a0c0c); } button.pvp { border-color:#c07bff; background:linear-gradient(#4a2478,#1a0c30); } button.pvp.on { box-shadow:0 0 12px #c07bff; }
+button.pulse { animation:pulse 1s infinite alternate; } @keyframes pulse { to { box-shadow:0 0 18px #ff6a5a; filter:brightness(1.3); } }
+#toasts { position:absolute; left:50%; top:132px; transform:translateX(-50%); width:520px; text-align:center; } .toast { font-size:19px; text-shadow:0 2px 4px #000, 0 0 8px #000; margin-top:4px; font-weight:700; }
+#banner { position:absolute; left:50%; top:236px; transform:translateX(-50%); width:760px; text-align:center; display:none; pointer-events:none; } #banner h2 { margin:0; font-size:42px; text-shadow:0 3px 6px #000, 0 0 14px #000; letter-spacing:2px; } #banner p { margin:4px 0 0; font-size:18px; text-shadow:0 2px 4px #000; font-family:Arial,sans-serif; }
+#panel { position:absolute; left:100px; top:56px; width:1080px; height:600px; flex-direction:column; background:linear-gradient(#1d1630f4,#0e0a18f6); border:3px solid var(--gold); border-radius:10px; box-shadow:0 0 0 3px #000, 0 10px 40px #000c; display:none; }
+.ph { display:flex; justify-content:space-between; align-items:center; padding:8px 16px; border-bottom:2px solid #5a4a2a; } .ph h3 { margin:0; color:var(--gold2); font-size:22px; letter-spacing:1px; } .ph button { padding:2px 12px; font-size:18px; }
+.pb { flex:1; overflow:auto; padding:12px 16px; min-height:0; } h5 { margin:12px 0 6px; color:var(--gold); font-size:14px; letter-spacing:1px; text-transform:uppercase; } .hint { font-size:12.5px; color:#b7aa90; font-family:Arial,sans-serif; margin:4px 0; }
+.maprows { display:flex; flex-direction:column; gap:8px; } .mrow { display:flex; gap:14px; border:2px solid #4a3c22; border-radius:8px; padding:8px 14px; align-items:center; } .mhead { flex:1; } .mhead h4 { margin:0; font-size:18px; color:var(--gold2); } .mhead p { margin:2px 0 4px; font-size:12px; font-family:Arial; color:#cbbf9f; } .mhead .boss { font-size:12.5px; color:#ff9a8a; margin-top:4px; font-family:Arial; } .mst { display:flex; gap:8px; }
+.st { width:76px; height:68px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0; } .st b { font-size:24px; } .st small { font-size:11px; font-family:Arial; } .st.bs { border-color:#d6453a; } .st.cur { box-shadow:0 0 12px var(--gold2); border-color:#fff; }
+.hgrid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; } .hcard { border:2px solid #4a3c22; border-radius:8px; text-align:center; padding:6px; cursor:pointer; background:#150f24; } .hcard.on { border-color:var(--gold2); background:#2a2048; } .hcard img { width:72px; height:72px; object-fit:cover; border-radius:6px; } .hcard b { display:block; } .hcard small { font-family:Arial; font-size:11px; color:#bbb; }
+.hdet { display:flex; gap:20px; margin-top:12px; } .hl { width:230px; flex:none; text-align:center; } .hbig { height:300px; max-width:230px; object-fit:contain; filter:drop-shadow(0 8px 12px #000); } .hr { flex:1; } .hr h4 { margin:0; font-size:22px; color:var(--gold2); } .hr p { font-family:Arial; font-size:13px; color:#cbbf9f; }
+.stats { display:flex; flex-wrap:wrap; gap:6px 16px; font-family:Arial; font-size:14px; margin:8px 0; } .stats b { color:var(--gold2); } .skr { display:flex; gap:10px; align-items:center; margin:4px 0; } .skr img { width:44px; height:44px; border:2px solid #7a6030; border-radius:6px; } .skr small { display:block; font-size:12px; font-family:Arial; color:#aaa; } .skr em { font-size:10px; color:#6fd0ff; font-style:normal; border:1px solid #6fd0ff; border-radius:3px; padding:0 4px; }
+.isplit { display:flex; gap:20px; height:100%; } .ieq { width:44%; } .iinv { flex:1; overflow:auto; }
+.irow { display:flex; align-items:center; gap:10px; border:1px solid #3c3250; border-radius:6px; padding:5px 8px; margin:5px 0; background:#150f24; } .irow.empty { opacity:.5; } .irow img { width:36px; height:36px; image-rendering:pixelated; object-fit:contain; background:#0a0714; border-radius:4px; padding:3px; } .it { flex:1; min-width:0; } .it b { font-size:14px; } .it small { display:block; font-size:11.5px; font-family:Arial; color:#aaa; } .it small.ln { color:#9fd0ff; } .ib { display:flex; gap:5px; align-items:center; } .ib button { padding:3px 8px; font-size:12px; } .cmp.up { color:#7fff9a; } .cmp.dn { color:#ff7a7a; }
+.chk { display:flex; gap:8px; align-items:center; font-family:Arial; font-size:13px; margin:8px 0; cursor:pointer; } .slots { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0; } .slots button { display:flex; align-items:center; gap:6px; justify-content:center; } .slots img { width:22px; image-rendering:pixelated; } .slots button.on, .slots3 button.on, .modes button.on { border-color:#fff; background:linear-gradient(#6a58b0,#2c2260); } .cost { font-family:Arial; font-size:13px; margin:8px 0; color:var(--gold2); } .mats { display:flex; flex-direction:column; gap:4px; font-family:Arial; font-size:13px; } .mats img { width:18px; vertical-align:middle; image-rendering:pixelated; }
+.pvptop { display:flex; justify-content:space-between; font-size:17px; } .pvptop small { font-family:Arial; color:#aaa; } .oppgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0; } .opp { border:2px solid #5a3a78; border-radius:10px; background:#150f24; text-align:center; padding:12px; } .opp img { width:110px; height:110px; object-fit:cover; border-radius:8px; border:2px solid var(--gold); } .opp h4 { margin:6px 0 0; font-size:18px; } .opp small { font-family:Arial; color:#aaa; } .opp .pw { margin:8px 0; font-family:Arial; font-size:14px; } .opp em { font-style:normal; font-size:12px; } em.up { color:#7fff9a; } em.dn { color:#ff7a7a; } .opp button { width:100%; }
+.tnrow { display:flex; align-items:center; gap:8px; font-family:Arial; font-size:12px; margin:3px 0; } .tnrow span { width:130px; color:#cbbf9f; } .tnrow input { flex:1; } .tnrow b { width:44px; text-align:right; color:var(--gold2); }
+.tsplit { display:flex; gap:12px; height:100%; } #tview { flex:1; position:relative; border:2px solid #4a3c22; border-radius:8px; background:radial-gradient(#241a3c,#0a0714); overflow:hidden; cursor:grab; touch-action:none; min-height:440px; } #tsvg { display:block; } .thint { position:absolute; left:8px; bottom:6px; font:11px Arial; color:#8a7e66; pointer-events:none; }
+.tside { width:300px; flex:none; overflow:auto; font-family:Arial; font-size:13px; } .tpts { font-size:15px; } .tpts b { font-size:26px; color:var(--gold2); } .lock { background:#4a1a3a; border:1px solid #c07bff; border-radius:6px; padding:5px 8px; margin:6px 0; } .slots3 { display:flex; gap:6px; margin:6px 0; } .slots3 button { flex:1; display:flex; flex-direction:column; padding:4px; font-size:13px; } .slots3 small { font-size:10px; font-family:Arial; } .modes { display:flex; gap:6px; margin:6px 0; } .modes button { flex:1; padding:3px; font-size:13px; }
+.sug { display:flex; flex-direction:column; gap:5px; } .sug label { display:flex; justify-content:space-between; } .sug select { background:#0a0714; color:var(--ink); border:1px solid var(--gold); border-radius:4px; padding:2px 4px; } .sug button { font-size:12.5px; padding:4px; } .fxs div { font-size:12px; color:#bfd; } .tinfo { margin-top:8px; border:1px solid #5a4a2a; border-radius:6px; padding:6px 8px; min-height:80px; background:#120c20; color:#e0d6bd; }
+g.tn { cursor:pointer; } g.tn.can circle:first-child { animation:tpulse 1s infinite alternate; } @keyframes tpulse { to { stroke-width:6; } }
+#title { position:absolute; inset:0; background:rgba(5,3,12,.68); display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; } #title h1 { font-size:76px; margin:0; color:var(--gold2); letter-spacing:4px; text-shadow:0 4px 0 #000, 0 0 30px #c9a24e88; } #title p { font-size:19px; max-width:760px; color:#e8dcc0; text-shadow:0 2px 4px #000; font-family:Arial,sans-serif; } #title button { font-size:30px; padding:14px 50px; margin-top:20px; } #title small { margin-top:14px; font:13px Arial; color:#a99e80; max-width:760px; }
+.ic { width:20px; height:20px; image-rendering:pixelated; vertical-align:middle; object-fit:contain; } .ic.big { width:28px; height:28px; }
+.pimg img,.hcard img,.hbig,.opp img{image-rendering:pixelated}
+
+#team { left:14px; top:12px; width:360px; padding:6px; } #rival { right:14px; top:12px; width:330px; padding:6px; } .rh { font:700 12px Arial; color:#ff9a8a; margin:0 0 2px 4px; }
+.cc { display:flex; gap:8px; align-items:center; padding:3px; border:2px solid transparent; border-radius:6px; margin-bottom:3px; pointer-events:auto; cursor:pointer; } .cc.foc { border-color:var(--gold2); background:#3a2d5a66; } .cc.dead { opacity:.35; } .cc img { width:44px; height:44px; border:2px solid var(--gold); border-radius:6px; image-rendering:pixelated; background:#10091c; } .ci { flex:1; min-width:0; } .cn { font:13px Arial; white-space:nowrap; } .cn small { color:#ffe14a; } .cc .bar { height:8px; margin-top:2px; } .bar.mp i.full { animation:glow .5s infinite alternate; background:linear-gradient(#fff,#6fd0ff); }
+.adv { font:11px Arial; margin:-2px 0 3px 54px; color:#bbb; } .up { color:#7fff9a; } .dn { color:#ff8a8a; }
+#stageinfo { left:440px; top:10px; width:380px; } #chat { left:14px; bottom:12px; width:330px; height:130px; padding:6px 8px; } #clog { font:12px Arial; line-height:1.35; height:116px; overflow:hidden; }
+#btns { width:430px; } .skn { align-self:center; width:210px; font:13px Arial; padding-left:8px; } .skn small { display:block; font-size:11px; color:#aaa; margin-top:2px; }
+.slotrow { display:flex; gap:10px; margin:8px 0; } .slot { flex:1; text-align:center; padding:8px; border:2px solid #4a3c22; border-radius:8px; cursor:pointer; background:#150f24; } .slot.on { border-color:var(--gold2); background:#2a2048; }
+.crgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; } .cr { border:2px solid #4a3c22; border-radius:8px; padding:8px; text-align:center; background:#150f24; cursor:pointer; } .cr img { height:110px; image-rendering:pixelated; } .cr b { display:block; } .cr small { font:11px Arial; color:#aaa; } .cr .st { font:11px Arial; color:#cbbf9f; margin-top:4px; } .cr.lock { opacity:.6; cursor:default; }
+.mvs { grid-column:span 1; font:11px Arial; } .mv { display:flex; gap:6px; align-items:center; margin:3px 0; } .mv img { width:30px; height:30px; border:1px solid #7a6030; border-radius:4px; } .mv small { display:block; color:#999; } .mv em { color:#6fd0ff; font-style:normal; font-size:9px; }
+.tt { border-collapse:collapse; margin:10px auto; } .tt th, .tt td { border:1px solid #3c3250; padding:8px 14px; text-align:center; font:15px Arial; } .tt td.up { background:#1d4a2a; } .tt td.dn { background:#4a2020; }
+#skills { left:352px !important; max-width:470px; transform:none !important; } .skn { width:140px !important; } #skn { display:none; } .sk small { display:none; }
+#pad{display:none;position:absolute;left:30px;bottom:210px}@media (pointer:coarse){#pad{display:block}}#stick{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid #c9a24e88;display:flex;align-items:center;justify-content:center;touch-action:none;pointer-events:auto}#stick i{width:56px;height:56px;border-radius:50%;background:#c9a24ecc}.cr.on{outline:2px solid #ffd84a}.mvs2{display:flex;gap:4px;justify-content:center;margin-top:4px}.mvs2 img{width:30px;height:30px;border-radius:4px;border:1px solid #c9a24e66}.cr{cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="game"></canvas><div id="hud"></div><div id="panel"></div><div id="title"><h1>ARENA ELEMENTAIS</h1><p>Duelo em tempo real: escolha uma criatura elemental, ande pela arena e solte seus 4 golpes com recarga contra um bot. Tipos fortes contra fracos decidem a luta.</p><button data-act="start">▶ ESCOLHER CRIATURA</button><small>PRÉVIA DE PROTÓTIPO. Criaturas, golpes e nomes originais, com sprites pixel art livres (CC0). Quadros de ataque e dano são simulados em código.</small></div></div>
+<script src="config.js"></script>
+<script src="assets/sprites.js"></script>
+<script src="assets/canvas-pack.js"></script>
+<script src="data.js"></script>
+<script src="criaturas.js"></script>
+<script src="sim.js"></script>
+<script src="render.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+<script>
+'use strict';
+// ---- Built to be checked ----------------------------------------------------------------
+const params = new URLSearchParams(location.search);
+const tune = new Proxy({}, { get: (_, k) => CONFIG[k].value }); // live: tune.speed is CONFIG.speed.value
+const STEP = 1 / 60;            // simulation step in seconds; motion is per second, never per frame
+const W = 1280, H_ = 720;
+const TITLE = 'Arena Elementais';
+const clock = window.GAME_CLOCK || { now: () => performance.now() / 1000 }; // a check may inject one
+let seed = 1;
+function rng() { // mulberry32; every gameplay random call reads this, never Math.random
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const events = []; // window.game.events: anything the game wants a run to see
+
+// ---- Screen: the stage is 1280x720 and scales to any window ---------------------------------
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), stageEl = document.getElementById('stage');
+let STAGE_K = 1;
+function fit() {
+  const k = Math.min(innerWidth / W, innerHeight / H_); STAGE_K = k; const r = k * (devicePixelRatio || 1);
+  canvas.width = Math.round(W * r); canvas.height = Math.round(H_ * r); ctx.setTransform(r, 0, 0, r, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  stageEl.style.transform = `scale(${k})`; stageEl.style.left = Math.max(0, (innerWidth - W * k) / 2) + 'px'; stageEl.style.top = Math.max(0, (innerHeight - H_ * k) / 2) + 'px';
+}
+addEventListener('resize', fit); fit();
+function clear(c) { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H_); }
+function text(s, x, y, size, c, align = 'center') { ctx.fillStyle = c; ctx.font = `${size}px Georgia, serif`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+
+// ---- Input: keys by position (event.code), OS key repeat ignored ------------------------------
+const down = new Set(), hit = new Set();
+const pressed = code => hit.has(code);
+addEventListener('keydown', e => { startAudio(); if (!e.repeat) { down.add(e.code); hit.add(e.code); } if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keyup', e => down.delete(e.code));
+addEventListener('pointerdown', () => startAudio());
+addEventListener('blur', () => down.clear());
+
+// ---- Audio: tons simples (nenhum arquivo), iniciado no primeiro gesto; M silencia -------------
+let audio = null, muted = false;
+function startAudio() {
+  if (!audio) { try { const ac = window.GAME_AUDIO || new (window.AudioContext || window.webkitAudioContext)(); const out = ac.createGain(); out.gain.value = muted ? 0 : tune.volume; out.connect(ac.destination); audio = { ac, out }; } catch (e) { return; } }
+  if (audio.ac.state === 'suspended') audio.ac.resume();
+}
+function setMuted(m) { muted = m; if (audio) audio.out.gain.value = m ? 0 : tune.volume; }
+addEventListener('tune', () => setMuted(muted));
+function tone(freq, dur, type = 'square', vol = 0.3) {
+  if (!audio || muted) return; const t = audio.ac.currentTime, o = audio.ac.createOscillator(), g = audio.ac.createGain();
+  o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g).connect(audio.out); o.start(t); o.stop(t + dur);
+}
+function sfx() { // reações aos acontecimentos do passo
+  if (G.kill) { tone(300 + Math.random() * 80, 0.08, 'triangle', 0.12); G.kill = 0; } if (G.drop) { tone(880, 0.12, 'sine', 0.2); tone(1320, 0.18, 'sine', 0.15); G.drop = 0; }
+  if (G.ding) { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.2, 'triangle', 0.2), i * 90)); G.ding = 0; } if (G.cleared) { tone(660, 0.3, 'triangle', 0.2); G.cleared = 0; }
+}
+
+// ---- Scenes: title, play (idle arena), pause, figures (every figure side by side) -------------
+let scene, state;
+function reset() { seed = Number(params.get('seed')) || CONFIG.seed; state = { t: 0, score: 0, gained: '' }; }
+function applySpeed(n) { for (let i = 0; i < n; i++) simStep(STEP); sfx(); }
+function showTitle(on) { document.getElementById('title').style.display = on ? 'flex' : 'none'; document.getElementById('hud').style.visibility = on ? 'hidden' : 'visible'; }
+let titleOn = null;
+function setScene(s) { scene = s; const t = s === 'title'; if (t !== titleOn) { titleOn = t; showTitle(t); } if (s !== 'play') document.getElementById('hud').style.display = (s === 'figures') ? 'none' : ''; else document.getElementById('hud').style.display = ''; if (s === 'figures') document.getElementById('title').style.display = 'none'; }
+const scenes = {
+  figures: {
+    update(dt) { state.t += dt; },
+    draw() { // cada criatura do jogo, com nome e tipo
+      clear('#0e0a18'); const cols = 6, cw = W / cols;
+      CR_IDS.forEach((id, i) => { const u = mkHero(id, heroStats(id, 10, [], []), 0, 0, 0); const cx = (i % cols) * cw + cw / 2, cy = 190 + Math.floor(i / cols) * 270; u.x = cx; u.y = cy; u.t = state.t + i; u.action = null; u.moving = i % 2 === 0; u.name = ''; u.h *= 1.5; drawUnit(ctx, u, state.t); ctx.fillStyle = '#ddd'; ctx.font = '16px Georgia'; ctx.textAlign = 'center'; ctx.fillText(CLASSES[id].nome + ' · ' + ELEM[CLASSES[id].elem].nome, cx, cy + 28); });
+    },
+  },
+  title: {
+    update(dt) { if (pressed('Enter') || pressed('Space')) startPlay(); applySpeed(1); },
+    draw() { scenes.play.draw(); },
+  },
+  play: {
+    update(dt) {
+      if (pressed('KeyP') || pressed('Space')) { P.run = !P.run; updateHud(true); }
+      if (pressed('Escape') && PANEL) closePanel();
+      if (pressed('KeyR')) rematch();
+      state.t += dt; applySpeed(1);
+    },
+    draw() { drawArenaScene(ctx, A, A.biome); updateHud(); },
+  },
+};
+function startPlay() { P.run = true; setScene('play'); updateHud(true); if (!PANEL) openPanel('pick'); }
+document.addEventListener('click', e => { const t = e.target.closest('[data-act="start"]'); if (t) { startAudio(); startPlay(); } }, true);
+
+// ---- Loop: fixed step, frame time clamped ------------------------------------------------------
+function step() { if (pressed('KeyM')) { setMuted(!muted); hit.delete('KeyM'); } scenes[scene].update(STEP); hit.clear(); }
+let last, acc = 0, ALPHA = 1;
+function tick() { const now = clock.now(); acc += Math.min(now - last, 0.25); last = now; while (acc >= STEP) { step(); acc -= STEP; } ALPHA = acc / STEP; drawFrame(); }
+function drawFrame() { scenes[scene].draw(); }
+function frame() { tick(); requestAnimationFrame(frame); }
+function timer() { if (document.visibilityState === 'visible' && clock.now() - last > 0.1) tick(); }
+
+window.game = {
+  get scene() { return scene; },
+  get state() { return state; },
+  get save() { return P; },
+  get arena() { return A; },
+  press(code) { hit.add(code); },
+  hold(code, on) { on ? down.add(code) : down.delete(code); },
+  get events() { return events; },
+  step(n = 1, draw = true, alpha = 1) { for (let i = 0; i < n; i++) step(); if (draw) { ALPHA = alpha; drawFrame(); } },
+};
+
+(async function boot() {
+  reset(); buildHud(); await loadArt(); initGame(); P.run = true; last = clock.now();
+  const sc = params.get('scene') || 'title'; setScene(sc); if (sc === 'play') updateHud(true);
+  if (params.get('panel')) { PANEL = params.get('panel'); renderPanel(); }
+  if (params.get('manual') === '1') drawFrame(); else { requestAnimationFrame(frame); setInterval(timer, 50); }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>
