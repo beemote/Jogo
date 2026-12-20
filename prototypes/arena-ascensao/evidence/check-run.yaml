@@ -1,0 +1,115 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/158.0.0.0"
+time: "2026-12-20 02:09:31"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Look: 2D lateral, arena de coliseu à noite (índigo e pedra) com tochas laranja e plateia em silhueta; lutadores desenhados em código, cada um com silhueta própria (espada, lança longa, punhos, arco, cajado de mago, martelo gigante); ouro como cor de destaque do Poder; sinal marcante: runa dourada no chão da arena."
+  - id: L2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "References: jogos de luta 2D (a leitura de golpe leve/pesado/guarda), RPGs de coleção (lutadores, estrelas, itens por raridade)."
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 2D · Camera: fixa, arena inteira na tela."
+  - id: F1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Duelo 1v1 em tempo real: leve, pesado, guarda/parry, esquiva, 3 habilidades com Foco e recarga"
+  - id: F2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "6 lutadores colecionáveis, cada um com silhueta e 4 habilidades"
+  - id: F3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Rivais com IA que lê o jogador, 30 posições na Liga com Guardiões"
+  - id: F4
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Itens (arma, armadura, amuleto) por raridade, evolução, venda"
+  - id: F5
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Loja rotativa e forja (3 itens iguais → 1 melhor)"
+  - id: F6
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Ranking de Poder, nível e estrelas dos lutadores"
+  - id: F7
+    result: pass
+    evidence: "evidence/play.png"
+    item: "História em 5 capítulos ligada aos Guardiões"
+  - id: M1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Título → Liga."
+  - id: M2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Você já tem o Kael."
+  - id: M3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Enter lança o primeiro duelo: um rival fraco ensina na prática (ele ataca leve, você guarda; ele faz golpe pesado, você contra-ataca com leve)."
+  - id: M4
+    result: not_run
+    mark: not assessed
+    why: "Poder subir depois de 1 luta depende do drop; checado só em simulação"
+    item: "Em ~60 s a luta acaba, você recebe ouro e um item e vê o Poder subir no ranking."
+  - id: C1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "O primeiro rival é fácil; do 3º rival em diante o bot lê seu estilo (se você só guarda, ele usa golpe pesado)."
+  - id: C2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Guardiões a cada 6 posições têm estilo próprio."
+  - id: C3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Derrota não tira nada: dá ouro menor."
+  - id: C4
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Mais tarde: temporadas com rivais 1,5x mais fortes."
+measures:
+  - id: step-time
+    value: 2.400
+    unit: ms
+    by: browser
+    detail: "mean 0.028 ms, slowest 2.400 ms, 380 steps"
+not_assessed:
+  - what: "keep"
+    why: "the brief has no Keep section"

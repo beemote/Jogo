@@ -1,0 +1,52 @@
+time	2026-12-20 02:09:31
+not_assessed	keep	the brief has no Keep section
+briefword	2D	shown	evidence/play.png
+checklist	L1	unlisted	-	Look: 2D lateral, arena de coliseu à noite (índigo e pedra) com tochas laranja e plateia em silhueta; lutadores desenhados em código, cada um com silhueta própria (espada, lança longa, punhos, arco, cajado de mago, martelo gigante); ouro como cor de destaque do Poder; sinal marcante: runa dourada no chão da arena.	
+checklist	L2	unlisted	-	References: jogos de luta 2D (a leitura de golpe leve/pesado/guarda), RPGs de coleção (lutadores, estrelas, itens por raridade).	
+checklist	L3	unlisted	-	View: 2D · Camera: fixa, arena inteira na tela.	
+checklist	F1	unlisted	-	Duelo 1v1 em tempo real: leve, pesado, guarda/parry, esquiva, 3 habilidades com Foco e recarga	
+checklist	F2	unlisted	-	6 lutadores colecionáveis, cada um com silhueta e 4 habilidades	
+checklist	F3	unlisted	-	Rivais com IA que lê o jogador, 30 posições na Liga com Guardiões	
+checklist	F4	unlisted	-	Itens (arma, armadura, amuleto) por raridade, evolução, venda	
+checklist	F5	unlisted	-	Loja rotativa e forja (3 itens iguais → 1 melhor)	
+checklist	F6	unlisted	-	Ranking de Poder, nível e estrelas dos lutadores	
+checklist	F7	unlisted	-	História em 5 capítulos ligada aos Guardiões	
+checklist	M1	unlisted	-	Título → Liga.	
+checklist	M2	unlisted	-	Você já tem o Kael.	
+checklist	M3	unlisted	-	Enter lança o primeiro duelo: um rival fraco ensina na prática (ele ataca leve, você guarda; ele faz golpe pesado, você contra-ataca com leve).	
+checklist	M4	unlisted	-	Em ~60 s a luta acaba, você recebe ouro e um item e vê o Poder subir no ranking.	
+checklist	C1	unlisted	-	O primeiro rival é fácil; do 3º rival em diante o bot lê seu estilo (se você só guarda, ele usa golpe pesado).	
+checklist	C2	unlisted	-	Guardiões a cada 6 posições têm estilo próprio.	
+checklist	C3	unlisted	-	Derrota não tira nada: dá ouro menor.	
+checklist	C4	unlisted	-	Mais tarde: temporadas com rivais 1,5x mais fortes.	
+browser	HeadlessChrome/158.0.0.0
+saved	play	0	localstorage	arena-ascensao-v1
+scene	play	0	title
+scene	play	1	hub
+scene	play	5	prep
+scene	play	9	play
+digits	log	28px "Trebuchet MS", "Segoe UI", sans-serif	proportional	6.699
+digits	log	20px "Trebuchet MS", "Segoe UI", sans-serif	proportional	4.785
+digits	log	18px "Trebuchet MS", "Segoe UI", sans-serif	proportional	4.307
+digits	log	40px "Trebuchet MS", "Segoe UI", sans-serif	proportional	9.57
+digits	log	16px "Trebuchet MS", "Segoe UI", sans-serif	proportional	3.828
+digits	log	bold 26px "Trebuchet MS", "Segoe UI", sans-serif	proportional	6.373
+measure	step-time	play	0.028	2.400	380
+lane	play	stop	6.3	157
+uncaught	play	0
+text	play	canvas	41,5,84,22	31.5	19.88	inside	Kael
+text	play	canvas	411,5,509,21	30.0	13.51	inside	Poder 426
+text	play	canvas	1167,5,1240,26	31.5	19.88	inside	Vesper
+text	play	canvas	771,5,869,21	30.0	13.51	inside	Poder 435
+text	play	canvas	53,34,86,49	27.0	10.49	inside	778
+text	play	canvas	1194,34,1227,49	27.0	10.49	inside	947
+text	play	canvas	333,65,369,78	24.0	12.16	inside	Foco
+text	play	canvas	617,28,663,58	58.5	17.90	inside	72
+text	play	canvas	618,681,662,694	24.0	7.61	inside	U · 25
+text	play	canvas	717,681,754,694	24.0	7.61	inside	I · 30
+text	play	canvas	807,681,853,694	24.0	7.61	inside	O · 30
+text	play	canvas	318,700,961,717	24.0	7.07	inside	A/D andar · J leve · K pesado · L guarda · Espaço esquiva · 
+text	play	canvas	307,117,974,135	25.5	9.73	inside	Leve vence Pesado · Pesado quebra Guarda · Guarda (no início
+screen	play	drawn
+shot	play	prototypes/arena-ascensao/evidence/play.png
+responds	changed	168
