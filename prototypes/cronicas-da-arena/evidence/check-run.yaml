@@ -1,0 +1,106 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/158.0.0.0"
+time: "2026-12-20 02:56:20"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Os personagens são as ilustrações livres do pacote CC0 e o movimento é simulado até haver folhas de sprite animadas no mesmo estilo (assets/sprites.js)."
+  - id: L2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "References: Summoner Wars (estratégia de mapa e chefe), jogos idle de fases, ARPGs sombrios de pixel art isométrico."
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: isometric · Camera: fixa, arena inteira na tela."
+  - id: F1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Arena livre com combate automático e habilidades automáticas (idle), com Jogar/Pausar e velocidade ×1 ×2 ×3"
+  - id: F2
+    result: pass
+    evidence: "evidence/heroes.png"
+    item: "6 classes com 4 habilidades cada e ultimate carregada por energia"
+  - id: F3
+    result: pass
+    evidence: "evidence/talents.png"
+    item: "Árvore de talentos gigante: 9 ramos (5 elementos, ataque, debuff, defesa, tanque), híbridos, nós de classe e pedras-chave que convertem o elemento"
+  - id: F4
+    result: pass
+    evidence: "evidence/talents.png"
+    item: "3 slots de build por classe, sugestão automática de build e build ideal para o mapa"
+  - id: F5
+    result: pass
+    evidence: "evidence/map.png"
+    item: "5 biomas, 25 fases e 5 chefes com golpes próprios; fraqueza e resistência por bioma"
+  - id: F6
+    result: pass
+    evidence: "evidence/forge.png"
+    item: "Itens em 6 espaços e 5 raridades com afixos, equipar automático, forja, melhoria e venda"
+  - id: F7
+    result: pass
+    evidence: "evidence/pvp_fight.png"
+    item: "PVP contra jogadores simulados com a build travada antes da luta e rating"
+  - id: F8
+    result: pass
+    evidence: "evidence/play.png"
+    item: "HUD completo: retrato, vida, energia, exp, minimapa, missões, barra de habilidades, chat, botões CHEFE e PVP"
+  - id: M1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Título → JOGAR."
+  - id: M2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "O herói (Vera) já mata os primeiros monstros sozinho, sobe de nível, ganha ponto de talento e primeiro item, e a fase 1 acaba em cerca de 20 s, passando sozinha para a 2."
+  - id: C1
+    result: pass
+    evidence: "evidence/boss.png"
+    item: "Cada bioma tem um elemento fraco e um resistente, e o chefe de cada mapa tem um golpe próprio (invocação, gelo, pancada, maldição, investida)."
+  - id: C2
+    result: pass
+    evidence: "evidence/boss.png"
+    item: "Se o herói cair para o chefe, o jogo recua uma fase e pede para trocar a build."
+  - id: C3
+    result: pass
+    evidence: "evidence/pvp.png"
+    item: "O PVP traz adversários com builds de outros arquétipos e itens do mesmo nível."
+measures:
+  - id: step-time
+    value: 10.800
+    unit: ms
+    by: browser
+    detail: "mean 0.038 ms, slowest 10.800 ms, 642 steps"
+not_assessed:
+  - what: "keep"
+    why: "the brief has no Keep section"

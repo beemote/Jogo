@@ -1,66 +1,72 @@
-# Game Brief: Arena Ascensão
+# Game Brief: Crônicas da Arena
 
 ## In your words
-"Eu queria pensar numa classificação nova, num jogo diferente que ainda não existe, competitivo e divertido. Só que eu não tenho uma ideia para isso, porque MMORPG hoje está muito estagnado, muitas pessoas estão fazendo. Então eu pensei em algo com partidas rápidas, mais competitivo, ao mesmo tempo que a pessoa tem que ter a habilidade, estratégia, só que diferente do que temos hoje."
-Resposta ao pedido de conceito: "uma arena que precisa combater um contra um e você precisa conquistar combatentes e eu preciso de um jogo que não seja demorado cada partida seja rápido estilo luta que tenha estratégia e habilidades igual um RPG que tenha itens para que fique mais forte poder lutar que tem uma história que tenha competitividade ter ranking de poder do mais forte que tu ganha mais etc tem a troca para comprar mas ao mesmo tempo que tem uma evolução evoluir é sempre evoluindo mais forte"
+"O que me empolga, eu gosto muito de PVP. Muito de PVP. PVP estilo MMORPG. Entendeu? Onde você pega itens, crafta itens, farma itens, vai pro PVP, mata monstro, sobe de nível, vai pro PVP contra jogadores, sem toda aquela chatice ficar fazendo fazenda, pesca, profissão, isso, aquilo. O negócio é criar um personagem onde você já pode matar os primeiros monstros, vai subindo. Você tem que ter estratégia."
+"Summoner Wars [...] tem uns mapas, você tem que ter estratégia para passar cada mapa, tem cada habilidade para você poder passar o mapa [...] mas no estilo livre, como se fosse uma sala de boss, onde você tem que passar por monstros ou onda de monstros. E aí você tira PVP com outros jogadores, pegar itens."
+"Estilo idle. Você pode dar o play ali, o personagem solta as habilidades do jogo sozinho, ataca os monstros sozinho, mais livre [...] como se fosse uma arena mesmo, com vários biomas, vários tipos de mapas [...] vários personagens com itens, com craft, com tudo."
+"Não precisa ter uma variedade muito grande de habilidades, mas uma variedade muito grande de talentos para build. [...] mago elétrico, gelo, fogo, escuridão, água [...] híbrido, tanque, ataque, defesa, debuffs [...] árvore gigantesca de talentos [...] para todas as classes [...] pode mudar a build dependendo do mapa, boss, PVP."
+"No PVP a build é travada antes de ir pro PVP."
+"Mas tem que ser num gráfico bom. [...] Eu quero um gráfico profissional." (referência: captura de ARPG sombrio em pixel art isométrico, com retrato com vida/mana/exp, minimapa, missões, barra de habilidades 1 a 6, botões BOSS e PVP, chat Geral/Grupo/Guilda e coluna de ícones à esquerda)
+"Não adianta só os personagens ilustrados, tem que ter os assets de movimentação, né? E tem que ser todos no mesmo gráfico."
 
-**Working title:** Arena Ascensão
+**Working title:** Crônicas da Arena
 
-**Pitch:** Duelo-RPG: lutas 1v1 de ~75 segundos lidas por postura (golpe leve, pesado, guarda), em que cada vitória rende ouro, itens e novos combatentes para subir no ranking de Poder até o Vértice.
+**Pitch:** RPG idle de arena livre: o herói luta sozinho contra ondas de monstros e chefes em 5 biomas, e o jogador ganha poder montando, a cada mapa, chefe e PVP, uma build numa árvore de talentos gigante.
 
-**Genre:** duelo-RPG de arena (luta 2D lateral + coleção de lutadores + itens + ranking de Poder) *(inferred (strong))*
+**Genre:** ARPG idle de arena com árvore de talentos e PVP *(inferred (strong))*
 
-**Controls:** A/D ou setas andam · J golpe leve · K golpe pesado · L guarda (segurar) · Espaço esquiva · U/I/O (ou 1/2/3) habilidades · mouse/toque nos menus e botões na tela.
+**Controls:** Mouse ou toque nos botões (JOGAR/PAUSAR, velocidade ×1 ×2 ×3, CHEFE, PVP, painéis) · Espaço ou P: jogar/pausar · B: chefe · 1 2 3: velocidade · M: silenciar · Esc: fechar painel.
 
-**Question:** Uma luta curta de leitura (leve vence pesado, pesado quebra guarda, guarda defende leve) somada à evolução do lutador dá vontade de "só mais uma luta"?
+**Question:** Um RPG idle de arena livre, com árvore de talentos gigante, fica divertido ao trocar a build para cada mapa, boss e PVP?
 
 **Hooks:**
-- O triângulo leve › pesado › guarda, com defesa perfeita (parry) que pune.
-- Montar o lutador antes da luta: 3 de 4 habilidades + 3 itens, e o rival avisa o estilo dele.
-- Ranking pelo Poder: tudo que você evolui (nível, estrelas, itens) sobe o número, e a Liga mostra quem você ultrapassou.
+- Cada bioma resiste a um elemento e é fraco a outro: o mesmo herói vira mago de fogo, gelo, raio, trevas ou água (ou tanque) só trocando talentos.
+- A árvore é uma teia única de 160+ nós com pedras-chave que convertem todas as habilidades de elemento, e 3 slots de build por classe.
+- No PVP a build é travada ao entrar: a decisão acontece antes da luta.
 
 ## Look and references
-- Look: 2D lateral, arena de coliseu à noite (índigo e pedra) com tochas laranja e plateia em silhueta; lutadores desenhados em código, cada um com silhueta própria (espada, lança longa, punhos, arco, cajado de mago, martelo gigante); ouro como cor de destaque do Poder; sinal marcante: runa dourada no chão da arena.
-- References: jogos de luta 2D (a leitura de golpe leve/pesado/guarda), RPGs de coleção (lutadores, estrelas, itens por raridade).
-- View: 2D · Camera: fixa, arena inteira na tela.
+- Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Os personagens são as ilustrações livres do pacote CC0 e o movimento é simulado até haver folhas de sprite animadas no mesmo estilo (assets/sprites.js).
+- References: Summoner Wars (estratégia de mapa e chefe), jogos idle de fases, ARPGs sombrios de pixel art isométrico.
+- View: isometric · Camera: fixa, arena inteira na tela.
 
 ## First minute
-Título → Liga. Você já tem o Kael. Enter lança o primeiro duelo: um rival fraco ensina na prática (ele ataca leve, você guarda; ele faz golpe pesado, você contra-ataca com leve). Em ~60 s a luta acaba, você recebe ouro e um item e vê o Poder subir no ranking.
+Título → JOGAR. O herói (Vera) já mata os primeiros monstros sozinho, sobe de nível, ganha ponto de talento e primeiro item, e a fase 1 acaba em cerca de 20 s, passando sozinha para a 2.
 
 ## Challenge
-O primeiro rival é fácil; do 3º rival em diante o bot lê seu estilo (se você só guarda, ele usa golpe pesado). Guardiões a cada 6 posições têm estilo próprio. Derrota não tira nada: dá ouro menor. Mais tarde: temporadas com rivais 1,5x mais fortes.
+Cada bioma tem um elemento fraco e um resistente, e o chefe de cada mapa tem um golpe próprio (invocação, gelo, pancada, maldição, investida). Se o herói cair para o chefe, o jogo recua uma fase e pede para trocar a build. O PVP traz adversários com builds de outros arquétipos e itens do mesmo nível.
 
 ## Core loop
-- Escolher rival na Liga e montar o lutador (habilidades, itens) → lutar ~75 s.
-- Ganhar ouro, itens e fragmentos de lutadores → evoluir nível, estrelas, itens; comprar/forjar na loja.
-- Poder sobe, ranking sobe, desbloqueia o próximo capítulo da história e o próximo Guardião.
+- O herói luta sozinho: abates dão XP, ouro, materiais e itens.
+- O jogador ajusta a build (3 slots), itens e forja; escolhe fase, chefe ou PVP.
+- Concluir fases dá pontos de talento e destrava biomas; o PVP muda o rating.
 
 ## Goal & fail state
-- Chegar ao 1º lugar do ranking de Poder vencendo o Vértice; depois a próxima temporada recomeça mais difícil.
-- Perder uma luta (vida zero ou menos vida no tempo) só rende menos ouro e nenhuma perda de progresso.
+- Concluir as 25 fases (5 chefes) e subir o rating no PVP.
+- Cair para um chefe só recua uma fase e desliga o avanço automático de chefe; nada é perdido.
 
 ## Features
-- [x] Duelo 1v1 em tempo real: leve, pesado, guarda/parry, esquiva, 3 habilidades com Foco e recarga
-- [x] 6 lutadores colecionáveis, cada um com silhueta e 4 habilidades
-- [x] Rivais com IA que lê o jogador, 30 posições na Liga com Guardiões
-- [x] Itens (arma, armadura, amuleto) por raridade, evolução, venda
-- [x] Loja rotativa e forja (3 itens iguais → 1 melhor)
-- [x] Ranking de Poder, nível e estrelas dos lutadores
-- [x] História em 5 capítulos ligada aos Guardiões
+- [x] Arena livre com combate automático e habilidades automáticas (idle), com Jogar/Pausar e velocidade ×1 ×2 ×3
+- [x] 6 classes com 4 habilidades cada e ultimate carregada por energia
+- [x] Árvore de talentos gigante: 9 ramos (5 elementos, ataque, debuff, defesa, tanque), híbridos, nós de classe e pedras-chave que convertem o elemento
+- [x] 3 slots de build por classe, sugestão automática de build e build ideal para o mapa
+- [x] 5 biomas, 25 fases e 5 chefes com golpes próprios; fraqueza e resistência por bioma
+- [x] Itens em 6 espaços e 5 raridades com afixos, equipar automático, forja, melhoria e venda
+- [x] PVP contra jogadores simulados com a build travada antes da luta e rating
+- [x] HUD completo: retrato, vida, energia, exp, minimapa, missões, barra de habilidades, chat, botões CHEFE e PVP
 
 ## Out of scope
-- Multiplayer online e ranking real entre jogadores → precisa de servidor: não feito
-- Mais de 6 lutadores → grow it
-- Servidor e contas, troca de itens entre jogadores → precisa de servidor: não feito
+- Animações reais em folhas de sprite no mesmo estilo → arte ainda por fornecer, o jogo já lê o manifesto
+- PVP com jogadores de verdade, guilda e chat real → precisa de servidor: não feito
+- Troca e mercado entre jogadores → precisa de servidor: não feito
 
 ## Build order
-1. Duelo + bot (o coração: é divertido lutar?).
-2. Lutadores, itens, evolução e Poder.
-3. Liga, loja, forja, história.
+1. Combate idle e fases com chefes.
+2. Itens, forja e talentos.
+3. PVP, HUD e polimento visual.
 
 ---
-**Kill condition:** se o duelo não for divertido por 10 minutos depois de duas rodadas de ajuste.
+**Kill condition:** se trocar a build por mapa não mudar o jeito de lutar depois de duas rodadas de ajuste.
 
-**Who it's for / what they feel:** quem gosta de lutar rápido e de ver o personagem ficar mais forte; sensação de domínio.
+**Who it's for / what they feel:** quem gosta de PVP estilo MMORPG sem a parte de fazenda e profissão e quer sentir o herói ficando forte por escolhas de build.
 
-**Games you love / don't:** nenhum nomeado.
+**Games you love / don't:** Summoner Wars.

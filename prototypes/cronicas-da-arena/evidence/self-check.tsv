@@ -1,0 +1,96 @@
+time	2026-12-20 02:56:20
+not_assessed	keep	the brief has no Keep section
+briefword	pixel art	shown	evidence/play.png
+checklist	L1	pass	evidence/play.png	Look: 2D pixel art isométrico de fantasia sombria; arena em elipse de pedra com tochas, partículas e neblina por bioma; HUD dourado com retrato, minimapa, missões, barra de habilidades, chat e coluna de ícones, como a imagem de referência do usuário. Os personagens são as ilustrações livres do pacote CC0 e o movimento é simulado até haver folhas de sprite animadas no mesmo estilo (assets/sprites.js).	arena isométrica sombria com HUD dourado
+checklist	L2	pass	evidence/play.png	References: Summoner Wars (estratégia de mapa e chefe), jogos idle de fases, ARPGs sombrios de pixel art isométrico.	idle de fases com chefes e fraquezas por bioma
+checklist	L3	pass	evidence/play.png	View: isometric · Camera: fixa, arena inteira na tela.	câmera fixa, arena inteira
+checklist	F1	pass	evidence/play.png	Arena livre com combate automático e habilidades automáticas (idle), com Jogar/Pausar e velocidade ×1 ×2 ×3	combate e habilidades automáticas; Jogar/Pausar e ×1 ×2 ×3 no HUD
+checklist	F2	pass	evidence/heroes.png	6 classes com 4 habilidades cada e ultimate carregada por energia	6 classes, 4 habilidades cada, ultimate por energia
+checklist	F3	pass	evidence/talents.png	Árvore de talentos gigante: 9 ramos (5 elementos, ataque, debuff, defesa, tanque), híbridos, nós de classe e pedras-chave que convertem o elemento	166 nós, 9 ramos, híbridos, nós de classe, pedras-chave
+checklist	F4	pass	evidence/talents.png	3 slots de build por classe, sugestão automática de build e build ideal para o mapa	3 slots, Montar e Ideal para este mapa
+checklist	F5	pass	evidence/map.png	5 biomas, 25 fases e 5 chefes com golpes próprios; fraqueza e resistência por bioma	5 biomas, 25 fases, fraco/resiste, 5 chefes
+checklist	F6	pass	evidence/forge.png	Itens em 6 espaços e 5 raridades com afixos, equipar automático, forja, melhoria e venda	itens, 5 raridades, forja, melhoria
+checklist	F7	pass	evidence/pvp_fight.png	PVP contra jogadores simulados com a build travada antes da luta e rating	PVP com build travada e rating
+checklist	F8	pass	evidence/play.png	HUD completo: retrato, vida, energia, exp, minimapa, missões, barra de habilidades, chat, botões CHEFE e PVP	HUD completo
+checklist	M1	pass	evidence/play.png	Título → JOGAR.	título → JOGAR
+checklist	M2	pass	evidence/play.png	O herói (Vera) já mata os primeiros monstros sozinho, sobe de nível, ganha ponto de talento e primeiro item, e a fase 1 acaba em cerca de 20 s, passando sozinha para a 2.	herói luta sozinho; fase 1 em ~20 s no bot headless
+checklist	C1	pass	evidence/boss.png	Cada bioma tem um elemento fraco e um resistente, e o chefe de cada mapa tem um golpe próprio (invocação, gelo, pancada, maldição, investida).	chefe com golpe próprio; fraqueza/resistência no HUD
+checklist	C2	pass	evidence/boss.png	Se o herói cair para o chefe, o jogo recua uma fase e pede para trocar a build.	bot headless: cai no chefe, recua e passa depois de trocar a build
+checklist	C3	pass	evidence/pvp.png	O PVP traz adversários com builds de outros arquétipos e itens do mesmo nível.	3 adversários com arquétipos distintos
+browser	HeadlessChrome/158.0.0.0
+saved	play	0	localstorage	cronicas-da-arena-v1
+scene	play	0	title
+scene	play	1	play
+digits	log	bold 22px Georgia, serif	tabular	0
+digits	log	bold 32px Georgia, serif	tabular	0
+measure	step-time	play	0.038	10.800	642
+lane	play	stop	10.7	277
+uncaught	play	0
+text	play	canvas	547,120,582,133	24.0	19.77	inside	Vera
+text	play	canvas	549,224,571,240	30.0	6.03	inside	62
+text	play	html	120,22,225,38	21.0	17.47	inside	Vera · Cavaleira
+text	play	html	284,22,314,38	21.0	16.12	inside	Nv 1
+text	play	html	192,44,242,58	18.0	16.26	inside	516 / 582
+text	play	html	177,65,257,79	18.0	16.26	inside	Energia da ult
+text	play	html	185,86,249,100	18.0	16.26	inside	EXP 58 / 60
+text	play	html	551,19,690,38	24.0	17.47	inside	Floresta Sombria 1
+text	play	html	694,21,729,37	21.0	9.04	inside	(1/25)
+text	play	html	603,45,677,59	18.0	16.26	inside	Abates 9 / 14
+text	play	html	501,67,538,81	18.0	16.90	inside	Fraco:
+text	play	html	548,67,575,81	18.0	13.41	inside	Fogo
+text	play	html	645,67,673,81	18.0	13.87	inside	Água
+text	play	html	737,67,769,81	18.0	10.52	inside	Físico
+text	play	html	959,19,984,36	22.5	17.47	inside	139
+text	play	html	1041,19,1050,36	22.5	17.47	inside	7
+text	play	html	1107,19,1116,36	22.5	17.47	inside	6
+text	play	html	1173,19,1181,36	22.5	17.47	inside	2
+text	play	html	1239,19,1247,36	22.5	17.47	inside	0
+text	play	html	1135,160,1219,172	16.5	10.94	inside	Floresta Sombria 1
+text	play	html	1048,190,1095,205	21.0	17.47	inside	Missões
+text	play	html	1048,213,1061,227	18.0	8.76	inside	◆
+text	play	html	1061,213,1169,227	18.0	15.43	inside	Abata 14 monstros
+text	play	html	1048,232,1061,246	18.0	8.76	inside	◆
+text	play	html	1048,232,1216,260	18.0	15.43	inside	Chefe: Paladino Rã, Rei do Pântano
+text	play	html	1048,265,1061,279	18.0	8.76	inside	◆
+text	play	html	1061,265,1160,279	18.0	15.43	inside	Rating PVP 1000
+text	play	html	1048,284,1061,298	18.0	8.76	inside	◆
+text	play	html	1061,284,1208,298	18.0	15.43	inside	Pontos de talento livres: 0
+text	play	html	31,157,57,169	16.5	16.90	inside	Mapa
+text	play	html	29,213,59,225	16.5	16.90	inside	Heróis
+text	play	html	24,269,64,281	16.5	16.90	inside	Talentos
+text	play	html	33,325,55,337	16.5	16.90	inside	Itens
+text	play	html	32,381,56,393	16.5	16.90	inside	Forja
+text	play	html	33,437,55,449	16.5	16.90	inside	PVP
+text	play	html	27,493,61,505	16.5	16.90	inside	Ajustes
+text	play	html	35,559,66,573	18.0	11.95	inside	Geral
+text	play	html	92,559,128,573	18.0	7.70	inside	Grupo
+text	play	html	154,559,191,573	18.0	7.70	inside	Guilda
+text	play	html	24,580,95,594	18.0	14.78	inside	Ravena_BR:
+text	play	html	98,580,243,594	18.0	14.20	inside	alguém pra boss da cripta?
+text	play	html	24,596,63,610	18.0	14.78	inside	ThorX:
+text	play	html	66,596,292,610	18.0	14.20	inside	build de gelo tankando o Vulcão, funciona!
+text	play	html	24,612,63,626	18.0	14.78	inside	LadyZ:
+text	play	html	67,612,200,626	18.0	14.20	inside	dropei lendário na tundra
+text	play	html	24,629,65,643	18.0	14.78	inside	Guilda:
+text	play	html	69,629,298,643	18.0	13.64	inside	[Guilda] Cassio: reunião de guilda hoje 20h
+text	play	html	24,645,64,659	18.0	14.78	inside	Saque:
+text	play	html	67,645,264,659	18.0	10.60	inside	Coroa do Iniciante (Comum) · nível 1
+text	play	html	24,661,64,675	18.0	14.78	inside	Saque:
+text	play	html	67,661,264,675	18.0	10.60	inside	Coroa do Iniciante (Comum) · nível 1
+text	play	html	24,677,64,691	18.0	14.78	inside	Saque:
+text	play	html	67,677,275,691	18.0	10.60	inside	Amuleto do Iniciante (Comum) · nível 1
+text	play	html	430,638,436,652	18.0	19.94	inside	1
+text	play	html	503,638,509,652	18.0	19.94	inside	2
+text	play	html	576,638,582,652	18.0	19.94	inside	3
+text	play	html	649,638,655,652	18.0	19.94	inside	4
+text	play	html	722,638,728,652	18.0	19.94	inside	5
+text	play	html	803,660,842,676	19.5	15.83	inside	AUTO
+text	play	html	795,638,801,652	18.0	19.94	inside	6
+text	play	html	994,602,1090,623	27.0	16.90	inside	⏸ PAUSAR
+text	play	html	1215,602,1237,624	28.5	16.90	inside	×1
+text	play	html	961,668,1027,689	27.0	3.75	inside	CHEFE
+text	play	html	1159,668,1197,689	27.0	16.90	inside	PVP
+screen	play	drawn
+shot	play	prototypes/cronicas-da-arena/evidence/play.png
+responds	changed	364
+overlap	play	◆	Chefe: Paladino Rã, Rei do Pântano

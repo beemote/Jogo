@@ -1,0 +1,1773 @@
+# Where each file in assets/ and vendor/ came from, one entry per file.
+- path: assets/spell_elements.json
+  origin: code
+  tool: "escrito para este protótipo (manifesto de arte / classificação de cor)"
+  date: 2026-12-20
+  ships: true
+- path: assets/sprites.js
+  origin: code
+  tool: "escrito para este protótipo (manifesto de arte / classificação de cor)"
+  date: 2026-12-20
+  ships: true
+- path: assets/char/battleworn_knight.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/clockwork_owl.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/deepsea_knight.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/forest_archer.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/frog_paladin.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/gnome_merchant.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/monster_hunter.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/mouse_knight.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/mushroom_druid.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/noble_vampire.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/pirate_crab.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/ragdoll_warriro.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/samurai_cat.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/stout_dwarf.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/turtle_monk.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/char/wolf_barbarian.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/armour.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/arrows.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/axe.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/bag_of_gold.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/boot.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/bread.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/cube.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/health_potion.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/helmet.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/leaf.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/mana_potion.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/ring.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/scroll.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/shield.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/staff.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/inv/sword.png
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/battleworn_knight.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/clockwork_owl.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/deepsea_knight.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/forest_archer.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/frog_paladin.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/gnome_merchant.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/monster_hunter.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/mouse_knight.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/mushroom_druid.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/noble_vampire.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/pirate_crab.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/ragdoll_warriro.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/samurai_cat.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/stout_dwarf.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/turtle_monk.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/port/wolf_barbarian.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/apple.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/barrel.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/bat.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/bread.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/chest_closed.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/chest_open.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/crate_damaged.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/crate_intact.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/door_closed.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/door_open.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/meat.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/pot.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/shield.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/skeleton.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/slime.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/stone_well.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/sword.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/torch.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/torch_stand.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/prop/urn.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_1.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_10.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_100.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_101.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_102.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_103.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_104.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_105.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_106.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_107.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_108.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_109.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_11.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_110.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_111.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_112.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_113.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_114.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_115.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_116.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_117.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_118.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_119.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_12.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_120.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_121.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_122.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_123.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_124.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_125.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_126.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_127.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_128.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_129.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_13.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_130.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_131.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_132.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_133.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_134.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_135.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_136.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_137.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_138.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_139.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_14.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_140.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_141.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_142.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_143.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_144.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_145.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_146.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_147.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_148.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_149.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_15.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_150.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_151.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_152.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_153.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_154.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_155.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_156.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_157.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_158.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_159.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_16.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_160.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_161.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_162.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_163.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_164.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_165.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_166.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_167.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_168.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_169.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_17.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_170.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_171.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_172.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_173.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_174.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_175.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_176.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_177.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_178.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_179.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_18.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_19.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_2.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_20.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_21.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_22.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_23.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_24.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_25.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_26.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_27.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_28.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_29.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_3.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_30.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_31.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_32.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_33.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_34.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_35.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_36.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_37.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_38.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_39.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_4.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_40.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_41.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_42.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_43.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_44.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_45.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_46.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_47.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_48.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_49.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_5.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_50.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_51.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_52.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_53.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_54.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_55.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_56.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_57.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_58.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_59.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_6.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_60.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_61.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_62.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_63.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_64.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_65.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_66.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_67.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_68.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_69.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_7.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_70.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_71.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_72.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_73.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_74.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_75.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_76.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_77.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_78.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_79.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_8.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_80.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_81.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_82.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_83.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_84.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_85.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_86.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_87.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_88.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_89.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_9.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_90.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_91.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_92.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_93.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_94.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_95.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_96.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_97.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_98.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/spell/icon_99.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/tex/dirt.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/tex/grass.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/tex/snow.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/tex/water.webp
+  origin: cc0
+  tool: "recortado e reduzido (PIL) das imagens do pacote"
+  source: {vendor: "SpriteCook", product: "SpriteCook free game assets", url: "https://github.com/SpriteCook/spritecook-free-game-assets"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-20
+  ships: true
+- path: assets/canvas-pack.js
+  origin: code
+  tool: "gerado por script a partir dos arquivos de assets/char, prop e tex (mesma arte CC0 embutida como data URI)"
+  date: 2026-12-20
+  ships: true

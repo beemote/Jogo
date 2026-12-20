@@ -1,0 +1,16 @@
+L1	pass	evidence/play.png	arena isométrica sombria com HUD dourado
+L2	pass	evidence/play.png	idle de fases com chefes e fraquezas por bioma
+L3	pass	evidence/play.png	câmera fixa, arena inteira
+F1	pass	evidence/play.png	combate e habilidades automáticas; Jogar/Pausar e ×1 ×2 ×3 no HUD
+F2	pass	evidence/heroes.png	6 classes, 4 habilidades cada, ultimate por energia
+F3	pass	evidence/talents.png	166 nós, 9 ramos, híbridos, nós de classe, pedras-chave
+F4	pass	evidence/talents.png	3 slots, Montar e Ideal para este mapa
+F5	pass	evidence/map.png	5 biomas, 25 fases, fraco/resiste, 5 chefes
+F6	pass	evidence/forge.png	itens, 5 raridades, forja, melhoria
+F7	pass	evidence/pvp_fight.png	PVP com build travada e rating
+F8	pass	evidence/play.png	HUD completo
+M1	pass	evidence/play.png	título → JOGAR
+M2	pass	evidence/play.png	herói luta sozinho; fase 1 em ~20 s no bot headless
+C1	pass	evidence/boss.png	chefe com golpe próprio; fraqueza/resistência no HUD
+C2	pass	evidence/boss.png	bot headless: cai no chefe, recua e passa depois de trocar a build
+C3	pass	evidence/pvp.png	3 adversários com arquétipos distintos
