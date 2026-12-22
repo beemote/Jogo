@@ -318,7 +318,7 @@ func _p_incendio(e: Dictionary, dt: float) -> void:
 
 ## Põe fogo em algo de madeira, palha ou folha. O fogo passa para o que estiver encostado.
 func acender(b: RigidBody3D) -> void:
-	if queimando.size() > 140 or not b.has_meta("infl") or b.has_meta("queimada") or _molhado(b.global_position):
+	if queimando.size() > (28 if Arte.leve else 140) or not b.has_meta("infl") or b.has_meta("queimada") or _molhado(b.global_position):
 		return
 	b.set_meta("queimada", true)
 	var chama := Node3D.new()
@@ -373,7 +373,8 @@ func _queimar_tudo(dt: float) -> void:
 
 ## Deixa a peça carvão; folhas secam, brilham e caem.
 func _tostar(b: RigidBody3D) -> void:
-	j.cons.tirar_do_lote(b)
+	if j.cons.tingir_no_lote(b, Color(0.1, 0.075, 0.065)):
+		return
 	var alvo: Node = b.get_node("vis").get_child(0) if b.has_node("vis") else b
 	var malhas := [alvo] if alvo is MeshInstance3D else b.get_children().filter(func(c): return c is MeshInstance3D)
 	for mi in malhas:
@@ -536,8 +537,11 @@ func _p_gelo(e: Dictionary, dt: float) -> void:
 		if e.t > 0.85 and e.congelar.size() > 0:
 			for b in e.congelar:
 				if is_instance_valid(b):
-					j.cons.tirar_do_lote(b)
 					b.freeze = true
+					if Arte.leve and j.cons.tingir_no_lote(b, Color(1.1, 1.7, 2.4)):
+						j.cons.mover_no_lote(b)
+						continue
+					j.cons.tirar_do_lote(b)
 					for ch in b.get_children():
 						if ch is MeshInstance3D:
 							ch.material_override = mat_gelo

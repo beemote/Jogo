@@ -9,7 +9,9 @@ Abra a pasta `cataclismo/` no Godot 4.3 e aperte F5.
 - **[1]** contra o computador · **[2]** duelo local em tela dividida (J2 no controle)
 - WASD andar · mouse mirar · clique lançar · 1 a 9 ou roda trocar magia · espaço pular (e nadar)
 - Controle: analógicos · A pular · RT lançar · LB/RB trocar magia
-- **Celular (Android)**: alavanca à esquerda, arrastar à direita mira, toque numa magia escolhe (de novo lança), botão grande lança
+- **Mira**: Q (ou botão direito, ou R3) trava no rival; o contorno no chão mostra a área atingida e fica vermelho quando vai acertar
+- **Zoom**: + e − (ou Ctrl + roda, ou direcional do controle)
+- **Celular (Android)**: alavanca à esquerda, arrastar à direita mira, dois dedos dão zoom, toque numa magia escolhe (de novo lança), botão grande lança; a mira já começa travada no rival
 - Vence quem fizer 3 nocautes.
 
 ## As 9 magias
@@ -40,7 +42,8 @@ Abra a pasta `cataclismo/` no Godot 4.3 e aperte F5.
 
 ## Celular
 No Android o jogo liga sozinho os controles de toque (`scripts/toque.gd`) e os gráficos leves (`Arte.leve`):
-menos grama, sombra curta, sem brilho e magos com menos triângulos (`LEVE=1 python arte/mago_blender.py jade modelos/mago_jade_leve.glb`).
+física a 30 passos por segundo, no máximo 130 destroços soltos, menos grama, sombra curta, sem brilho e magos com menos triângulos (`LEVE=1 python arte/mago_blender.py jade modelos/mago_jade_leve.glb`).
+Se passar 2,5 s abaixo de 40 FPS, `Jogo.nivel` baixa a imagem sozinho (até 3 vezes).
 No computador, `TOQUE=1 LEVE=1` imita o celular. APK: `godot --headless --export-debug Android jogo.apk`.
 
 ## Testes
@@ -49,4 +52,5 @@ GODOT=/caminho/godot DEST=/tmp/fotos testes/fotos_rapidas.sh       # tira fotos 
 godot --headless --fixed-fps 60 --path . res://testes/estresse.tscn -- 1   # as 9 magias sem parar, mede o tempo por quadro
 TOQUE=1 LEVE=1 DEST=/tmp/fotos godot --path . res://testes/toque.tscn   # joga só com toques
 godot --path . res://testes/desenho.tscn   # conta o que a placa de vídeo desenha (LEVE=1 = celular)
+godot --headless --fixed-fps 60 --path . res://testes/perfil.tscn   # custo da física e do código por magia
 ```

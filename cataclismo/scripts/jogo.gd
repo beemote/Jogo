@@ -11,6 +11,11 @@ var feiticos: Feiticos
 var magos: Array = []
 var corpos: Array = []
 var predios: Array = []
+var soltos: Array = []          # destroços que a física ainda está movendo
+var arvores: Array = []
+var nivel := 0                  # celular: 0 = melhor imagem, 3 = mais leve (baixa sozinho se o FPS cair)
+var _fps_t := -3.0
+var _fps_n := 0
 var terreno: Terreno
 var agua: Agua
 var textos: Array = []          # [pos 3D, texto, vida, cor]
@@ -31,13 +36,20 @@ var telas: Array = []           # [Control, SubViewportContainer, SubViewport, C
 var tremor := [0.0, 0.0]
 var _ant := {}                  # estado anterior de botões (bordas)
 var _limpar_t := 0.0
+var zoom := [10.0, 10.0]        # distância da câmera de cada jogador
+var travado := [false, false]   # mira automática: a câmera segue o rival
+var alvos := [Vector3.ZERO, Vector3.ZERO]   # onde a magia de cada um vai cair
+var na_mira := [false, false]   # o rival está dentro da área marcada
+var _folhas_t := 0.0
+var _escondidas := []
 var toque: Toque                # só existe no celular
 
 
 func _ready() -> void:
 	randomize()
 	if Arte.leve:
-		Engine.max_physics_steps_per_frame = 3   # aparelho lento: câmera lenta em vez de travar
+		Engine.physics_ticks_per_second = 30     # metade das contas; suavizar() esconde a diferença
+		Engine.max_physics_steps_per_frame = 2   # aparelho lento: câmera lenta em vez de travar
 	for i in 2:
 		var tela := Control.new()
 		tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -70,6 +82,7 @@ func _ready() -> void:
 		telas.append([tela, cont, vp, cam, hud])
 	if Arte.toque:
 		toque = Toque.new()
+		travado[0] = true
 		toque.j = self
 		toque.set_anchors_preset(Control.PRESET_FULL_RECT)
 		telas[0][0].add_child(toque)
@@ -85,6 +98,9 @@ func _ready() -> void:
 func _criar_mundo() -> void:
 	cons = Construtor.new(self)
 	cons.construir()
+	if Arte.leve:
+		PhysicsServer3D.space_set_param(mundo.get_world_3d().space, PhysicsServer3D.SPACE_PARAM_SOLVER_ITERATIONS, 6)
+		_aplicar_nivel()
 	var cores := [Color(0.1, 0.36, 0.42), Color(0.55, 0.08, 0.1)]
 	var nomes := ["Arquimago Jade", "Feiticeira Rubra"]
 	var spawns := [Vector3(-4, 0, 44), Vector3(6, 0, -46)]
@@ -125,10 +141,13 @@ func _recriar() -> void:
 	magos.clear()
 	corpos.clear()
 	predios.clear()
+	soltos.clear()
+	arvores.clear()
 	feiticos.queimando.clear()
 	textos.clear()
 	var velho := mundo
 	velho.name = "velho"
+	_escondidas.clear()
 	telas[0][2].remove_child(velho)
 	velho.queue_free()
 	mundo = Node3D.new()
@@ -213,7 +232,7 @@ func nocaute(m: Mago, _dono) -> void:
 			return
 		aviso(o.nome.to_upper() + " DERRUBOU " + m.nome.to_upper() + "!", 2.5)
 	get_tree().create_timer(3.0).timeout.connect(func():
-		if estado != "fim":
+		if estado != "fim" and is_instance_valid(m):
 			m.renascer())
 
 
@@ -222,9 +241,16 @@ func nocaute(m: Mago, _dono) -> void:
 func liberar(b: RigidBody3D, vel: Vector3) -> void:
 	if not is_instance_valid(b):
 		return
-	cons.tirar_do_lote(b)
 	if b.freeze:
+		if soltos.size() > _max_soltos() * 1.3 and randf() < 0.8:
+			sumir(b)      # já tem destroço demais voando
+			return
 		b.freeze = false
+		# destroço não bate em destroço no celular (é o que mais pesava na física)
+		b.collision_layer = 4 if Arte.leve else 1
+		b.collision_mask = 1
+		b.set_meta("solto", tempo)
+		soltos.append(b)
 		if b.has_meta("pred"):
 			var pred: Dictionary = b.get_meta("pred")
 			pred.cel.erase(b.get_meta("cel"))
@@ -237,8 +263,79 @@ func liberar(b: RigidBody3D, vel: Vector3) -> void:
 		b.apply_torque_impulse(t)
 
 
+func _max_soltos() -> int:
+	return [130, 110, 90, 70][nivel] if Arte.leve else 450
+
+
+## Tira o destroço do jogo (a limpeza apaga da lista de corpos depois).
+func sumir(b: RigidBody3D) -> void:
+	if b.has_meta("pred"):
+		var pred: Dictionary = b.get_meta("pred")
+		pred.cel.erase(b.get_meta("cel"))
+		pred.sujo = true
+		b.remove_meta("pred")
+	cons.tirar_do_lote(b, false)
+	b.queue_free()
+
+
+## Destroços: acompanha no desenho, assenta os que pararam e some com o excesso mais antigo.
+func _cuidar_soltos(dt: float) -> void:
+	for b in soltos:
+		if is_instance_valid(b) and not b.sleeping and b.has_meta("lote"):
+			cons.mover_no_lote(b)
+	_limpar_t -= dt
+	if _limpar_t > 0.0:
+		return
+	_limpar_t = 0.4
+	corpos = corpos.filter(func(b): return is_instance_valid(b) and not b.is_queued_for_deletion())
+	var fica := []
+	var espera := 1.2 if Arte.leve else 4.0
+	for b in soltos:
+		if not is_instance_valid(b) or b.is_queued_for_deletion() or b.freeze:
+			continue
+		var p: Vector3 = b.global_position
+		if p.y < -30.0:
+			sumir(b)
+			continue
+		if tempo - b.get_meta("solto") > espera and b.linear_velocity.length() < (0.7 if Arte.leve else 0.25) \
+				and not (agua.ativa and agua.fundura(p.x, p.z) > 0.2):
+			b.freeze = true      # vira parte do cenário (continua destrutível)
+			b.collision_layer = 1
+			continue
+		fica.append(b)
+	for k in maxi(0, fica.size() - _max_soltos()):
+		sumir(fica[k])
+	soltos = fica.slice(maxi(0, fica.size() - _max_soltos()))
+
+
+# ------------------------------------------------------------ qualidade no celular
+
+func _aplicar_nivel() -> void:
+	telas[0][2].scaling_3d_scale = [0.75, 0.62, 0.52, 0.45][nivel]
+	cons.sol.shadow_enabled = nivel < 2
+	for g in get_tree().get_nodes_in_group("grama"):
+		g.visibility_range_end = [32.0, 32.0, 24.0, 16.0][nivel]
+	Arte.tufo().surface_get_material(0).set_shader_parameter("longe", [30.0, 30.0, 22.0, 14.0][nivel])
+
+
+## A cada 2,5 s de luta: se ficou abaixo de 40 quadros por segundo, baixa um nível.
+func _medir_fps(dt: float) -> void:
+	if estado != "luta" or nivel >= 3:
+		return
+	_fps_t += dt
+	if _fps_t <= 0.0:
+		return
+	_fps_n += 1
+	if _fps_t >= 2.5:
+		if _fps_n / _fps_t < 40.0:
+			nivel += 1
+			_aplicar_nivel()
+		_fps_t = 0.0
+		_fps_n = 0
+
+
 func engolir(b: RigidBody3D) -> void:
-	cons.tirar_do_lote(b)
+	cons.tirar_do_lote(b, false)
 	if b.has_meta("pred"):
 		var pred: Dictionary = b.get_meta("pred")
 		pred.cel.erase(b.get_meta("cel"))
@@ -346,29 +443,12 @@ func _physics_process(dt: float) -> void:
 			pred.prox = tempo + 0.12
 			_desabar(pred)
 			break
-	_limpar_t -= dt
-	if _limpar_t <= 0.0:
-		_limpar_t = 1.0
-		var vivos := []
-		var soltos := []
-		for b in corpos:
-			if is_instance_valid(b):
-				if b.global_position.y < -30.0:
-					b.queue_free()
-				else:
-					vivos.append(b)
-					if not b.freeze:
-						soltos.append(b)
-		# muitos destroços: os que já pararam viram parte do cenário (continuam destrutíveis)
-		if soltos.size() > (110 if Arte.leve else 260):
-			for b in soltos:
-				if b.linear_velocity.length() < 0.25 and not (agua.ativa and agua.fundura(b.global_position.x, b.global_position.z) > 0.2):
-					b.freeze = true
-		corpos = vivos
+	_cuidar_soltos(dt)
 	for m in magos:
 		if m.bot and estado != "menu":
 			_bot(m, dt)
 	_controles(dt)
+	_mirar(dt)
 	var k := 0
 	while k < textos.size():
 		textos[k][2] -= dt
@@ -380,6 +460,16 @@ func _physics_process(dt: float) -> void:
 
 
 func _process(dt: float) -> void:
+	if Arte.leve:
+		_medir_fps(dt)
+	var f := Engine.get_physics_interpolation_fraction()
+	var desvio := [Vector3.ZERO, Vector3.ZERO]
+	for i in 2:
+		var m: Mago = magos[i]
+		var d := outro(m).global_position - m.global_position
+		if estado == "luta" and not m.bot and travado[i] and m.vivo and outro(m).vivo and Vector2(d.x, d.z).length() > 1.5:
+			m.yaw = lerp_angle(m.yaw, atan2(-d.x, -d.z), minf(1.0, 9.0 * dt))
+		desvio[i] = m.suavizar(f)
 	for i in 2:
 		var cam: Camera3D = telas[i][3]
 		tremor[i] = maxf(0.0, tremor[i] - 1.8 * dt)
@@ -390,6 +480,7 @@ func _process(dt: float) -> void:
 			t = Transform3D(Basis(), p).looking_at(Vector3(0, 4, 0), Vector3.UP)
 		else:
 			t = magos[i].olho.global_transform
+			t.origin += desvio[i]
 		var tr: float = tremor[i] * tremor[i]
 		t.origin += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * tr * 0.6
 		cam.global_transform = t
@@ -456,6 +547,10 @@ func _input(ev: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		elif ev.button_index == MOUSE_BUTTON_LEFT:
 			m.tentar_lancar(m.mag, mira(0))
+		elif ev.button_index == MOUSE_BUTTON_RIGHT:
+			trocar_trava(0)
+		elif ev.ctrl_pressed and ev.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			mudar_zoom(0, -1.5 if ev.button_index == MOUSE_BUTTON_WHEEL_UP else 1.5)
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
 			m.mag = (m.mag + Mago.MAGIAS.size() - 1) % Mago.MAGIAS.size()
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -472,6 +567,10 @@ func _controles(dt: float) -> void:
 		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
 	if Input.is_physical_key_pressed(KEY_SPACE):
 		m.entrada.pular = true
+	mudar_zoom(0, 14.0 * dt * (float(Input.is_physical_key_pressed(KEY_MINUS) or Input.is_physical_key_pressed(KEY_KP_SUBTRACT))
+		- float(Input.is_physical_key_pressed(KEY_EQUAL) or Input.is_physical_key_pressed(KEY_KP_ADD))))
+	if _borda("q", Input.is_physical_key_pressed(KEY_Q)):
+		trocar_trava(0)
 	var dev_j1 := 0 if not modo_local else 1
 	mv += _joy(m, dev_j1, dt, "j1")
 	if toque:
@@ -494,6 +593,9 @@ func _joy(m: Mago, dev: int, dt: float, chave: String) -> Vector2:
 	if ol.length() > 0.15:
 		m.yaw -= ol.x * 2.8 * dt
 		m.pitch = clampf(m.pitch - ol.y * 2.0 * dt, -1.2, 0.6)
+	mudar_zoom(m.idx, 14.0 * dt * (float(Input.is_joy_button_pressed(dev, JOY_BUTTON_DPAD_DOWN)) - float(Input.is_joy_button_pressed(dev, JOY_BUTTON_DPAD_UP))))
+	if _borda(chave + "r3", Input.is_joy_button_pressed(dev, JOY_BUTTON_RIGHT_STICK)):
+		trocar_trava(m.idx)
 	if Input.is_joy_button_pressed(dev, JOY_BUTTON_A):
 		m.entrada.pular = true
 	if _borda(chave + "rt", Input.get_joy_axis(dev, JOY_AXIS_TRIGGER_RIGHT) > 0.5 or Input.is_joy_button_pressed(dev, JOY_BUTTON_X)):
@@ -505,17 +607,102 @@ func _joy(m: Mago, dev: int, dt: float, chave: String) -> Vector2:
 	return mv
 
 
-## Ponto do mundo no centro da mira do jogador i.
+func mudar_zoom(i: int, v: float) -> void:
+	zoom[i] = clampf(zoom[i] + v, 4.0, 26.0)
+
+
+func trocar_trava(i: int) -> void:
+	travado[i] = not travado[i]
+
+
+## Segue o rival quando a mira está travada, e guarda onde a magia vai cair (o Hud marca no chão).
+func _mirar(dt: float) -> void:
+	if estado != "luta":
+		return
+	for i in 2:
+		var m: Mago = magos[i]
+		if m.bot or not m.vivo:
+			continue
+		var o := outro(m)
+		alvos[i] = mira(i)
+		var longe := Vector2(alvos[i].x - m.global_position.x, alvos[i].z - m.global_position.z)
+		if longe.length() > Mago.ALCANCE:   # a magia não passa daqui
+			longe = longe.normalized() * Mago.ALCANCE
+			alvos[i] = Vector3(m.global_position.x + longe.x, alvos[i].y, m.global_position.z + longe.y)
+		if m.mag == 0:   # a bola de fogo explode no que estiver no caminho: marca ali
+			var h := feiticos._raio_bate(m.ponta_cajado(), alvos[i], m)
+			if h:
+				alvos[i] = h.position
+		na_mira[i] = o.vivo and _pega(m, m.mag, alvos[i], o.global_position)
+	_folhas_t -= dt
+	if _folhas_t <= 0.0:
+		_folhas_t = 0.15
+		_abrir_folhas()
+
+
+## O ponto p está dentro da área da magia k lançada por m em alvo?
+func _pega(m: Mago, k: int, alvo: Vector3, p: Vector3) -> bool:
+	var area = Mago.AREAS[k]
+	if area is float:
+		return Vector2(p.x - alvo.x, p.z - alvo.z).length() < area
+	var dir := Vector2(alvo.x - m.global_position.x, alvo.z - m.global_position.z).normalized()
+	var rel := Vector2(p.x - m.global_position.x, p.z - m.global_position.z)
+	var ao := rel.dot(dir)
+	return ao > 0.0 and ao < area[0] and absf(rel.dot(dir.orthogonal())) < (area[1] if k == 8 else 3.0 + ao * 0.5)
+
+
+## Árvore entre a câmera e o mago some (só a sombra fica), para não tapar a visão.
+func _abrir_folhas() -> void:
+	for mi in _escondidas:
+		if is_instance_valid(mi):
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_escondidas.clear()
+	for i in 2:
+		var m: Mago = magos[i]
+		if m.bot:
+			continue
+		var a := m.global_position + Vector3(0, 1.5, 0)
+		var c: Vector3 = m.olho.global_position
+		for b in arvores:
+			if is_instance_valid(b):
+				var mi: MeshInstance3D = b.get_node("vis").get_child(0)
+				var e: float = mi.scale.y
+				var copa: Vector3 = b.global_position + b.global_basis.y * 3.6 * e
+				if Geometry3D.get_closest_point_to_segment(copa, a, c).distance_to(copa) < 2.4 * e:
+					mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+					_escondidas.append(mi)
+
+
+## Onde vai cair a magia do jogador i: no rival, se travado ou se a mira passa perto dele; senão no centro da mira.
 func mira(i: int) -> Vector3:
-	var cam: Camera3D = telas[i][3]
-	var de := cam.global_position
-	var dir := -cam.global_basis.z
+	var m: Mago = magos[i]
+	var o := outro(m)
+	var olho: Transform3D = m.olho.global_transform
+	var dir := -olho.basis.z
+	if o.vivo:
+		var peito := o.global_position + Vector3(0, 1, 0)
+		if m.mag == 4 and not o.is_on_floor():
+			peito.y = cons.altura(peito.x, peito.z) + 1.0   # rival no ar: o meteoro cai no chão embaixo dele
+		if travado[i] or (peito - olho.origin).angle_to(dir) < deg_to_rad(7.0 if toque else 4.0):
+			var v := o.velocity
+			v.y = 0.0
+			var t: float = Mago.ADIANTA[m.mag]
+			if m.mag == 0:
+				t += m.global_position.distance_to(peito) / 34.0   # tempo de voo da bola de fogo
+			var p := peito + v.limit_length(Mago.VEL) * t
+			p.y += cons.altura(p.x, p.z) - cons.altura(peito.x, peito.z)   # acompanha o morro
+			return p
+	# começa depois do mago: o que está entre a câmera e ele não conta
+	var de := olho.origin + dir * m.braco.get_hit_length()
 	var q := PhysicsRayQueryParameters3D.create(de, de + dir * 220.0)
 	q.exclude = [magos[i].get_rid()]
 	var r := mundo.get_world_3d().direct_space_state.intersect_ray(q)
 	if r:
 		return r.position
-	return de + dir * 90.0
+	# mirou no céu: cai no chão, a 45 m na mesma direção
+	var p := m.global_position + m.frente() * 45.0
+	p.y = cons.altura(p.x, p.z)
+	return p
 
 
 # ------------------------------------------------------------ computador

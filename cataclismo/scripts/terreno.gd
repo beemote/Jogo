@@ -19,6 +19,11 @@ var _sujo_alt := false
 var _sujo_est := false
 
 
+## Camada 1 = tudo que colide; camada 2 = o que a câmera não pode atravessar (chão e prédios de pé).
+func _init() -> void:
+	collision_layer = 3
+
+
 func montar(cons) -> void:
 	alturas.resize(N * N)
 	img_est = Image.create(N, N, false, Image.FORMAT_RGBA8)
@@ -34,8 +39,9 @@ func montar(cons) -> void:
 	tex_est = ImageTexture.create_from_image(img_est)
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(MEIO * 2, MEIO * 2)
-	pm.subdivide_width = N - 2
-	pm.subdivide_depth = N - 2
+	var lados := (N - 1) / 2 if Arte.leve else N - 1   # no celular, um vértice a cada 2 m
+	pm.subdivide_width = lados - 1
+	pm.subdivide_depth = lados - 1
 	var m := Arte.com_ruido("terreno")
 	ligar(m)
 	var mi := MeshInstance3D.new()

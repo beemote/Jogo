@@ -6,7 +6,7 @@ extends MeshInstance3D
 const G := 76               # células por lado
 const CEL := 2.0
 const MEIO := 76.0
-const PASSO := 0.1
+static var PASSO := 0.2 if Arte.leve else 0.1
 
 var j
 var prof := PackedFloat32Array()
@@ -29,8 +29,8 @@ func montar(jogo) -> void:
 	_tex = ImageTexture.create_from_image(Image.create(G, G, false, Image.FORMAT_RGBAF))
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(MEIO * 2 - CEL, MEIO * 2 - CEL)
-	pm.subdivide_width = G * 2 - 3
-	pm.subdivide_depth = G * 2 - 3
+	pm.subdivide_width = G - 2 if Arte.leve else G * 2 - 3
+	pm.subdivide_depth = pm.subdivide_width
 	mesh = pm
 	_mat = Arte.com_ruido("agua", {"dados": _tex})
 	material_override = _mat
@@ -128,7 +128,7 @@ func _simular() -> void:
 				if gelo[i] > 0.0:
 					gelo[i] -= PASSO
 				else:
-					d = maxf(0.0, d - 0.0045)
+					d = maxf(0.0, d - 0.045 * PASSO)
 			novo[i] = d
 			total += d
 			var k := i * 4
@@ -150,7 +150,7 @@ func _simular() -> void:
 
 ## Empuxo e correnteza nos destroços soltos; blocos de pé também cedem com água funda.
 func _boiar(dt: float) -> void:
-	for b in j.corpos:
+	for b in j.soltos:
 		if not is_instance_valid(b) or b.freeze:
 			continue
 		var p: Vector3 = b.global_position

@@ -99,7 +99,7 @@ static func tufo() -> ArrayMesh:
 	rng.seed = 3
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for k in 9:
+	for k in (5 if leve else 9):
 		var a := rng.randf() * TAU
 		var o := Vector3(cos(a), 0, sin(a)) * rng.randf() * 0.26
 		var lado := Vector3.FORWARD.rotated(Vector3.UP, rng.randf() * TAU) * rng.randf_range(0.022, 0.036)
@@ -107,6 +107,13 @@ static func tufo() -> ArrayMesh:
 		var cai := Vector3(cos(a), 0, sin(a)) * h * rng.randf_range(0.15, 0.5)
 		var m := o + cai * 0.3 + Vector3(0, h * 0.6, 0)
 		var p := o + cai + Vector3(0, h, 0)
+		if leve:   # celular: folha de um triângulo só, mais larga
+			for v in [[o - lado * 1.9, 0.0], [o + lado * 1.9, 0.0], [p, 1.0]]:
+				st.set_color(Color.WHITE)
+				st.set_normal(Vector3.UP)
+				st.set_uv(Vector2(0, v[1]))
+				st.add_vertex(v[0])
+			continue
 		for v in [[o - lado, 0.0], [o + lado, 0.0], [m + lado * 0.8, 0.6], [o - lado, 0.0], [m + lado * 0.8, 0.6],
 				[m - lado * 0.8, 0.6], [m - lado * 0.8, 0.6], [m + lado * 0.8, 0.6], [p, 1.0]]:
 			st.set_color(Color.WHITE)
@@ -114,5 +121,5 @@ static func tufo() -> ArrayMesh:
 			st.set_uv(Vector2(0, v[1]))
 			st.add_vertex(v[0])
 	_c.tufo = st.commit()
-	_c.tufo.surface_set_material(0, shader("grama"))
+	_c.tufo.surface_set_material(0, shader("grama", {"longe": 30.0 if leve else 52.0}))
 	return _c.tufo

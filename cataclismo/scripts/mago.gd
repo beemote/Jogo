@@ -13,6 +13,11 @@ const MAGIAS := [
 	{"nome": "Fúria do Céu", "custo": 40, "recarga": 6.0, "cor": Color(0.7, 0.85, 1.0)},
 	{"nome": "Dilúvio", "custo": 60, "recarga": 11.0, "cor": Color(0.25, 0.65, 1.0)},
 ]
+## Área atingida por cada magia, para a marca no chão: raio do círculo, ou [comprimento, meia largura no fim].
+const AREAS := [13.0, 18.0, [58.0, 32.0], 16.0, 24.0, 20.0, 10.0, 13.0, [62.0, 24.0]]
+## Quanto a mira automática adianta o alvo que está andando (segundos).
+const ADIANTA := [0.45, 1.0, 0.5, 0.9, 2.4, 0.8, 0.5, 1.1, 0.5]
+const ALCANCE := 70.0
 const VEL := 7.5
 const PULO := 9.0
 const GRAV := 22.0
@@ -28,7 +33,7 @@ var vivo := true
 var mag := 0
 var recargas := []
 var yaw := 0.0
-var pitch := -0.2
+var pitch := -0.3
 var congelado := 0.0
 var conjurando := -1
 var conj_t := 0.0
@@ -47,6 +52,7 @@ var luz: OmniLight3D
 var gelo_vis: MeshInstance3D
 var _mov := 0.0
 var _voo := 0.0
+var pos_ant := Vector3.ZERO    # posição no passo de física anterior (para suavizar o desenho)
 var spawn := Vector3.ZERO
 
 
@@ -72,7 +78,8 @@ func montar(jogo_, i: int, cor_: Color, nome_: String) -> void:
 	piv.position = Vector3(0, 1.7, 0)
 	add_child(piv)
 	braco = SpringArm3D.new()
-	braco.spring_length = 4.3
+	braco.spring_length = 9.0
+	braco.collision_mask = 2
 	braco.margin = 0.3
 	braco.position = Vector3(1.0, 0.35, 0)
 	braco.add_excluded_object(get_rid())
@@ -143,7 +150,7 @@ func _montar_animacao(esq: Skeleton3D) -> void:
 	t.connect_node("output", 0, "conjurar")
 	arvore_anim = AnimationTree.new()
 	arvore_anim.tree_root = t
-	arvore_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	arvore_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 	ap.get_parent().add_child(arvore_anim)
 	arvore_anim.anim_player = arvore_anim.get_path_to(ap)
 	arvore_anim.active = true
@@ -183,6 +190,16 @@ func tentar_lancar(k: int, alvo: Vector3) -> bool:
 	return true
 
 
+## Desenho suave entre dois passos de física; devolve o deslocamento usado pela câmera.
+func suavizar(f: float) -> Vector3:
+	get_node("piv").rotation = Vector3(0, yaw, 0)
+	braco.rotation.x = pitch
+	var d := pos_ant - global_position
+	d = d * (1.0 - f) if d.length() < 3.0 else Vector3.ZERO
+	visual.position = d
+	return d
+
+
 func ponta_cajado() -> Vector3:
 	return cristal.global_position
 
@@ -199,8 +216,11 @@ func _physics_process(dt: float) -> void:
 		recargas[k] = maxf(0.0, recargas[k] - dt)
 	congelado = maxf(0.0, congelado - dt)
 	gelo_vis.visible = congelado > 0.0
-	get_node("piv").rotation = Vector3(0, yaw, 0)
-	braco.rotation.x = pitch
+	pos_ant = global_position
+	# zoom: quanto mais longe, mais alta e mais atrás do mago fica a câmera
+	var z: float = jogo.zoom[idx]
+	braco.spring_length = lerpf(braco.spring_length, z, minf(1.0, 10.0 * dt))
+	braco.position.y = 0.35 + braco.spring_length * 0.07
 	var m: Vector2 = entrada.mover if congelado <= 0.0 else Vector2.ZERO
 	var dir := Basis(Vector3.UP, yaw) * Vector3(m.x, 0, m.y)
 	if dir.length() > 1.0:

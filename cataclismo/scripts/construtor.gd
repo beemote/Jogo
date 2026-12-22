@@ -12,6 +12,7 @@ var mats := {}
 var forma_bloco := BoxShape3D.new()
 var forma_telha := BoxShape3D.new()
 var trilhas: Array = []    # segmentos [a, b] de caminho de terra
+var sol: DirectionalLight3D
 var rng := RandomNumberGenerator.new()
 
 
@@ -122,46 +123,67 @@ func construir() -> void:
 
 
 ## Os blocos parados de cada prédio são desenhados juntos (um MultiMesh por tipo de peça).
-## Quando um bloco se solta, queima ou congela, sai do lote e volta a ter malha própria.
+## Bloco solto continua no lote (mover_no_lote acompanha a física): o prédio inteiro voando custa poucas chamadas de desenho.
 func _fazer_lotes() -> void:
 	for pred in j.predios:
 		var grupos := {}
 		for b in pred.cel.values():
 			for mi in b.get_children():
-				if mi is MeshInstance3D and mi.scale.z > 0.0:   # peça espelhada fica fora
-					if not grupos.has(mi.mesh):
-						grupos[mi.mesh] = []
-					grupos[mi.mesh].append([b, mi])
-		for malha in grupos:
-			var g: Array = grupos[malha]
+				if mi is MeshInstance3D:
+					var chave := [mi.mesh, mi.scale.z < 0.0]   # peça espelhada vai num lote também espelhado
+					if not grupos.has(chave):
+						grupos[chave] = []
+					grupos[chave].append([b, mi])
+		for chave in grupos:
+			var g: Array = grupos[chave]
+			var esp := Transform3D(Basis.from_scale(Vector3(1, 1, -1 if chave[1] else 1)), Vector3.ZERO)
 			if g.size() < 3:
 				continue
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.mesh = malha
+			mm.use_colors = true
+			mm.mesh = chave[0]
 			mm.instance_count = g.size()
 			var o: Vector3 = g[0][0].position
 			for k in g.size():
 				var b: RigidBody3D = g[k][0]
 				var t: Transform3D = b.transform * g[k][1].transform
 				t.origin -= o
-				mm.set_instance_transform(k, t)
+				mm.set_instance_transform(k, esp * t)
+				mm.set_instance_color(k, Color.WHITE)
 				g[k][1].visible = false
 				var l: Array = b.get_meta("lote", [])
-				l.append([mm, k, g[k][1]])
+				l.append([mm, k, g[k][1], g[k][1].transform, o, esp])
 				b.set_meta("lote", l)
 			var mmi := MultiMeshInstance3D.new()
 			mmi.multimesh = mm
-			mmi.position = o
+			mmi.transform = Transform3D(esp.basis, o)
 			j.mundo.add_child(mmi)
 
 
-func tirar_do_lote(b: RigidBody3D) -> void:
+func mover_no_lote(b: RigidBody3D) -> void:
+	for l in b.get_meta("lote"):
+		var t: Transform3D = b.global_transform * l[3]
+		t.origin -= l[4]
+		l[0].set_instance_transform(l[1], l[5] * t)
+
+
+## Tinge o bloco (carvão, gelo). Devolve falso se ele não está num lote.
+func tingir_no_lote(b: RigidBody3D, cor: Color) -> bool:
+	if not b.has_meta("lote"):
+		return false
+	for l in b.get_meta("lote"):
+		l[0].set_instance_color(l[1], cor)
+	return true
+
+
+## Some com o bloco do lote; "mostrar" devolve a malha própria a ele.
+func tirar_do_lote(b: RigidBody3D, mostrar := true) -> void:
 	if not b.has_meta("lote"):
 		return
 	for l in b.get_meta("lote"):
 		l[0].set_instance_transform(l[1], Transform3D(Basis.from_scale(Vector3.ZERO), Vector3.ZERO))
-		l[2].visible = true
+		l[2].visible = mostrar
 	b.remove_meta("lote")
 
 
@@ -195,7 +217,7 @@ func _ambiente() -> void:
 	var we := WorldEnvironment.new()
 	we.environment = env
 	j.mundo.add_child(we)
-	var sol := DirectionalLight3D.new()
+	sol = DirectionalLight3D.new()
 	sol.rotation_degrees = Vector3(-42, 38, 0)
 	sol.light_energy = 1.7
 	sol.light_color = Color(1.0, 0.93, 0.78)
@@ -205,7 +227,7 @@ func _ambiente() -> void:
 	if Arte.leve:
 		sol.shadow_blur = 1.0
 		sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-		sol.directional_shadow_max_distance = 38.0
+		sol.directional_shadow_max_distance = 30.0
 	j.mundo.add_child(sol)
 
 
@@ -269,7 +291,11 @@ func _canteiro(malha: Mesh, pos: PackedVector3Array, meio: Vector2, flor: bool) 
 	var mmi := MultiMeshInstance3D.new()
 	mmi.multimesh = mm
 	mmi.position = o
-	mmi.visibility_range_end = 36.0 if Arte.leve else 60.0
+	mmi.visibility_range_end = 32.0 if Arte.leve else 60.0
+	if flor and Arte.leve:
+		mmi.visibility_range_end = 20.0
+	else:
+		mmi.add_to_group("grama")
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mmi.extra_cull_margin = 10.0
 	j.mundo.add_child(mmi)
@@ -296,6 +322,7 @@ func bloco(pos: Vector3, peca: String, pred: Dictionary, cel: Vector3i, incl := 
 	b.add_child(mi)
 	b.position = pos
 	b.rotation.z = incl
+	b.collision_layer = 3
 	b.set_meta("pred", pred)
 	b.set_meta("cel", cel)
 	if peca.left(4) in ["pare", "cant", "jane", "empe", "telh", "cume", "port", "piso"]:
@@ -452,6 +479,7 @@ func arvore(pos: Vector3, escala: float) -> RigidBody3D:
 	b.add_child(cs2)
 	b.position = pos - Vector3(0, 0.2, 0)
 	b.set_meta("arvore", true)
+	j.arvores.append(b)
 	b.set_meta("infl", true)
 	j.mundo.add_child(b)
 	j.corpos.append(b)
@@ -500,7 +528,10 @@ func objeto(nome: String, pos: Vector3, giro: float, massa: float, tam: Vector3,
 	b.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 	b.freeze = true
 	b.mass = massa
-	b.add_child(Modelos.peca(nome, esc))
+	var mi := Modelos.peca(nome, esc)
+	if Arte.leve and tam.length() < 3.0 and not nome.begins_with("praca"):
+		mi.visibility_range_end = 45.0      # miudeza longe não aparece mesmo
+	b.add_child(mi)
 	var cs := CollisionShape3D.new()
 	var f := BoxShape3D.new()
 	f.size = tam * esc

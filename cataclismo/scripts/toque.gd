@@ -11,6 +11,10 @@ var pular := false
 var _andar := -1            # dedo da alavanca
 var _olhar := -1            # dedo da câmera
 var _pulo := -1
+var _pinca := -1            # segundo dedo do lado direito: zoom
+var _lente := -1            # dedo segurando + ou −
+var _lente_v := 0.0
+var _pos := {}              # onde está cada dedo
 var _origem := Vector2.ZERO
 var _sair_t := 0.0
 
@@ -21,6 +25,8 @@ func _ready() -> void:
 
 func _process(dt: float) -> void:
 	_sair_t -= dt
+	if _lente >= 0:
+		j.mudar_zoom(0, _lente_v * 16.0 * dt)
 	if j.estado != "luta":
 		soltar()
 	queue_redraw()
@@ -30,6 +36,9 @@ func soltar() -> void:
 	_andar = -1
 	_olhar = -1
 	_pulo = -1
+	_pinca = -1
+	_lente = -1
+	_pos.clear()
 	mover = Vector2.ZERO
 	pular = false
 
@@ -47,6 +56,9 @@ func _botoes() -> Dictionary:
 	return {
 		"lancar": [Vector2(size.x - 175 * e, size.y - 270 * e), 100.0 * e],
 		"pular": [Vector2(size.x - 370 * e, size.y - 205 * e), 68.0 * e],
+		"travar": [Vector2(size.x - 175 * e, size.y - 450 * e), 54.0 * e],
+		"mais": [Vector2(size.x - 70 * e, 170 * e), 38.0 * e],
+		"menos": [Vector2(size.x - 70 * e, 262 * e), 38.0 * e],
 		"sair": [Vector2(size.x - 70 * e, 62 * e), 38.0 * e],
 	}
 
@@ -84,9 +96,15 @@ func _input(ev: InputEvent) -> void:
 	elif ev is InputEventScreenDrag and j.estado == "luta":
 		if ev.index == _andar:
 			mover = ((ev.position - _origem) / _raio()).limit_length(1.0)
+		elif _pinca >= 0 and (ev.index == _olhar or ev.index == _pinca):
+			var antes: float = _pos[_olhar].distance_to(_pos[_pinca])
+			_pos[ev.index] = ev.position
+			j.mudar_zoom(0, (antes - _pos[_olhar].distance_to(_pos[_pinca])) * 0.035 / _e())
 		elif ev.index == _olhar:
+			_pos[_olhar] = ev.position
 			var m: Mago = j.magos[0]
-			m.yaw -= ev.relative.x * SENS / _e()
+			if not j.travado[0]:
+				m.yaw -= ev.relative.x * SENS / _e()
 			m.pitch = clampf(m.pitch - ev.relative.y * SENS / _e(), -1.2, 0.6)
 
 
@@ -110,7 +128,13 @@ func _apertar(dedo: int, p: Vector2) -> void:
 	elif p.distance_to(b.lancar[0]) < b.lancar[1] * 1.15:
 		m.tentar_lancar(m.mag, j.mira(0))
 		if _olhar < 0:
+			_pos[dedo] = p
 			_olhar = dedo          # segurar e arrastar o botão também mira
+	elif p.distance_to(b.travar[0]) < b.travar[1] * 1.2:
+		j.trocar_trava(0)
+	elif p.distance_to(b.mais[0]) < b.mais[1] * 1.2 or p.distance_to(b.menos[0]) < b.menos[1] * 1.2:
+		_lente = dedo
+		_lente_v = -1.0 if p.distance_to(b.mais[0]) < p.distance_to(b.menos[0]) else 1.0
 	elif p.distance_to(b.pular[0]) < b.pular[1] * 1.2:
 		pular = true
 		_pulo = dedo
@@ -120,7 +144,11 @@ func _apertar(dedo: int, p: Vector2) -> void:
 			_origem = p
 			mover = Vector2.ZERO
 	elif _olhar < 0:
+		_pos[dedo] = p
 		_olhar = dedo
+	elif _pinca < 0:
+		_pos[dedo] = p
+		_pinca = dedo
 
 
 func _levantar(dedo: int) -> void:
@@ -128,7 +156,12 @@ func _levantar(dedo: int) -> void:
 		_andar = -1
 		mover = Vector2.ZERO
 	elif dedo == _olhar:
-		_olhar = -1
+		_olhar = _pinca        # se sobrou um dedo, ele continua mirando
+		_pinca = -1
+	elif dedo == _pinca:
+		_pinca = -1
+	elif dedo == _lente:
+		_lente = -1
 	elif dedo == _pulo:
 		_pulo = -1
 		pular = false
@@ -163,6 +196,19 @@ func _draw() -> void:
 	for q in 2:
 		var o: Vector2 = b.pular[0] + Vector2(0, (q * 24 - 8) * e)
 		draw_polyline(PackedVector2Array([o + Vector2(-26, 12) * e, o + Vector2(0, -14) * e, o + Vector2(26, 12) * e]), Color.WHITE, 6.0 * e, true)
+	# travar a mira no rival
+	var tr: bool = j.travado[0]
+	var ct := Color(1.0, 0.3, 0.22) if tr else Color(1, 1, 1, 0.75)
+	draw_circle(b.travar[0], b.travar[1], Color(0.3, 0.05, 0.05, 0.75) if tr else Color(0.08, 0.05, 0.16, 0.6))
+	draw_arc(b.travar[0], 26 * e, 0, TAU, 32, ct, 4.0 * e, true)
+	for q in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		draw_line(b.travar[0] + q * 14 * e, b.travar[0] + q * 38 * e, ct, 4.0 * e, true)
+	_texto(b.travar[0] + Vector2(0, -64 * e), "MIRA AUTOMÁTICA" if tr else "MIRA LIVRE", int(20 * e))
+	# zoom
+	for n in ["mais", "menos"]:
+		draw_circle(b[n][0], b[n][1], Color(0.08, 0.05, 0.16, 0.7))
+		draw_line(b[n][0] - Vector2(16 * e, 0), b[n][0] + Vector2(16 * e, 0), Color.WHITE, 5.0 * e)
+	draw_line(b.mais[0] - Vector2(0, 16 * e), b.mais[0] + Vector2(0, 16 * e), Color.WHITE, 5.0 * e)
 	# sair
 	draw_circle(b.sair[0], b.sair[1], Color(0.08, 0.05, 0.16, 0.7))
 	for q in [Vector2(1, 1), Vector2(1, -1)]:
