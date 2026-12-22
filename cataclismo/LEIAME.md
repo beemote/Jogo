@@ -6,7 +6,7 @@ vilarejo em que **tudo** se destrói: casas, torres, árvores, objetos e o próp
 ## Como jogar
 Abra a pasta `cataclismo/` no Godot 4.3 e aperte F5.
 
-- **[1]** contra o computador · **[2]** duelo local em tela dividida (J2 no controle)
+- **[1]** contra o computador · **[2]** duelo local em tela dividida (J2 no controle) · **[3]** treino sozinho (sem rival, sem dano, mana sem fim; R reconstrói o vilarejo)
 - WASD andar · mouse mirar · clique lançar · 1 a 9 ou roda trocar magia · espaço pular (e nadar)
 - Controle: analógicos · A pular · RT lançar · LB/RB trocar magia
 - **Mira**: Q (ou botão direito, ou R3) trava no rival; o contorno no chão mostra a área atingida e fica vermelho quando vai acertar

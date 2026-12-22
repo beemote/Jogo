@@ -69,7 +69,8 @@ func _opcoes() -> Array:
 	var t := Vector2(620, 112) * e
 	var x := size.x * 0.5
 	if j.estado == "menu":
-		return [[Rect2(Vector2(x - t.x / 2, size.y * 0.45), t), "JOGAR CONTRA O COMPUTADOR", func(): j.iniciar(false)]]
+		return [[Rect2(Vector2(x - t.x / 2, size.y * 0.355), t), "JOGAR CONTRA O COMPUTADOR", func(): j.iniciar(false)],
+			[Rect2(Vector2(x - t.x / 2, size.y * 0.355 + t.y + 18 * e), t), "TREINO SOZINHO", func(): j.iniciar(false, true)]]
 	if j.estado == "fim":
 		t.x = 340 * e
 		return [[Rect2(Vector2(x - t.x - 20 * e, size.y * 0.62), t), "REVANCHE", func(): j.iniciar(false)],
@@ -103,7 +104,7 @@ func _input(ev: InputEvent) -> void:
 		elif ev.index == _olhar:
 			_pos[_olhar] = ev.position
 			var m: Mago = j.magos[0]
-			if not j.travado[0]:
+			if not j.seguindo(0):
 				m.yaw -= ev.relative.x * SENS / _e()
 			m.pitch = clampf(m.pitch - ev.relative.y * SENS / _e(), -1.2, 0.6)
 
@@ -131,7 +132,10 @@ func _apertar(dedo: int, p: Vector2) -> void:
 			_pos[dedo] = p
 			_olhar = dedo          # segurar e arrastar o botão também mira
 	elif p.distance_to(b.travar[0]) < b.travar[1] * 1.2:
-		j.trocar_trava(0)
+		if j.solo:
+			j.reconstruir()
+		else:
+			j.trocar_trava(0)
 	elif p.distance_to(b.mais[0]) < b.mais[1] * 1.2 or p.distance_to(b.menos[0]) < b.menos[1] * 1.2:
 		_lente = dedo
 		_lente_v = -1.0 if p.distance_to(b.mais[0]) < p.distance_to(b.menos[0]) else 1.0
@@ -197,13 +201,18 @@ func _draw() -> void:
 		var o: Vector2 = b.pular[0] + Vector2(0, (q * 24 - 8) * e)
 		draw_polyline(PackedVector2Array([o + Vector2(-26, 12) * e, o + Vector2(0, -14) * e, o + Vector2(26, 12) * e]), Color.WHITE, 6.0 * e, true)
 	# travar a mira no rival
-	var tr: bool = j.travado[0]
+	var tr: bool = j.seguindo(0)
 	var ct := Color(1.0, 0.3, 0.22) if tr else Color(1, 1, 1, 0.75)
 	draw_circle(b.travar[0], b.travar[1], Color(0.3, 0.05, 0.05, 0.75) if tr else Color(0.08, 0.05, 0.16, 0.6))
-	draw_arc(b.travar[0], 26 * e, 0, TAU, 32, ct, 4.0 * e, true)
-	for q in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+	if j.solo:   # no treino, o mesmo botão refaz o vilarejo (casinha)
+		var c0: Vector2 = b.travar[0]
+		draw_polyline(PackedVector2Array([c0 + Vector2(-30, 0) * e, c0 + Vector2(0, -28) * e, c0 + Vector2(30, 0) * e]), Color.WHITE, 5.0 * e, true)
+		draw_rect(Rect2(c0 + Vector2(-20, 0) * e, Vector2(40, 26) * e), Color.WHITE, false, 5.0 * e)
+	else:
+		draw_arc(b.travar[0], 26 * e, 0, TAU, 32, ct, 4.0 * e, true)
+	for q in ([] if j.solo else [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]):
 		draw_line(b.travar[0] + q * 14 * e, b.travar[0] + q * 38 * e, ct, 4.0 * e, true)
-	_texto(b.travar[0] + Vector2(0, -64 * e), "MIRA AUTOMÁTICA" if tr else "MIRA LIVRE", int(20 * e))
+	_texto(b.travar[0] + Vector2(0, -64 * e), "RECONSTRUIR" if j.solo else "MIRA AUTOMÁTICA" if tr else "MIRA LIVRE", int(20 * e))
 	# zoom
 	for n in ["mais", "menos"]:
 		draw_circle(b[n][0], b[n][1], Color(0.08, 0.05, 0.16, 0.7))

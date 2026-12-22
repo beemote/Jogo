@@ -181,7 +181,7 @@ func tentar_lancar(k: int, alvo: Vector3) -> bool:
 	if not pode_lancar(k):
 		return false
 	mana -= MAGIAS[k].custo
-	recargas[k] = MAGIAS[k].recarga
+	recargas[k] = MAGIAS[k].recarga if not jogo.solo else 0.6
 	conjurando = k
 	conj_t = TEMPO_CONJURAR
 	conj_alvo = alvo
@@ -211,7 +211,7 @@ func frente() -> Vector3:
 func _physics_process(dt: float) -> void:
 	if not vivo:
 		return
-	mana = minf(100.0, mana + 11.0 * dt)
+	mana = minf(100.0, mana + 11.0 * dt) if not jogo.solo else 100.0
 	for k in recargas.size():
 		recargas[k] = maxf(0.0, recargas[k] - dt)
 	congelado = maxf(0.0, congelado - dt)

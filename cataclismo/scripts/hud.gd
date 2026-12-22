@@ -60,14 +60,17 @@ func _draw() -> void:
 		_area(m, e)
 		_rival(o, e)
 	# mira
-	if m.vivo and not j.travado[idx]:
+	if m.vivo and not j.seguindo(idx):
 		var cm: Color = Mago.MAGIAS[m.mag].cor
 		draw_arc(ce, 9 * e, 0, TAU, 24, Color(1, 1, 1, 0.85), 2.0)
 		draw_circle(ce, 2.0 * e, cm)
 	# placar
-	texto(Vector2(ce.x, 46 * e), "%d   x   %d" % [j.placar[0], j.placar[1]], int(40 * e), Color(1, 0.92, 0.6))
-	draw_circle(Vector2(ce.x - 90 * e, 32 * e), 10 * e, j.magos[0].cor.lightened(0.3))
-	draw_circle(Vector2(ce.x + 90 * e, 32 * e), 10 * e, j.magos[1].cor.lightened(0.3))
+	if j.solo:
+		texto(Vector2(ce.x, 42 * e), "TREINO" if j.toque else "TREINO  ·  R reconstrói o vilarejo", int(26 * e), Color(1, 0.92, 0.6))
+	else:
+		texto(Vector2(ce.x, 46 * e), "%d   x   %d" % [j.placar[0], j.placar[1]], int(40 * e), Color(1, 0.92, 0.6))
+		draw_circle(Vector2(ce.x - 90 * e, 32 * e), 10 * e, j.magos[0].cor.lightened(0.3))
+		draw_circle(Vector2(ce.x + 90 * e, 32 * e), 10 * e, j.magos[1].cor.lightened(0.3))
 	if j.toque:
 		texto(Vector2(30 * e, 140 * e), "%d FPS" % Engine.get_frames_per_second(), int(20 * e), Color(1, 1, 1, 0.7), HORIZONTAL_ALIGNMENT_LEFT, 4)
 	# vida e mana
@@ -197,8 +200,9 @@ func _menu(tam: Vector2, e: float) -> void:
 		HORIZONTAL_ALIGNMENT_CENTER, 22)
 	texto(Vector2(ce.x, tam.y * 0.24 + 56 * e), "Duelo de magos. Magias gigantes. Nem o chão sobrevive.", int(30 * e), Color(1, 1, 1))
 	if not j.toque:
-		texto(Vector2(ce.x, tam.y * 0.5), "[1]  Contra o computador", int(42 * e), Color(1, 1, 1))
-		texto(Vector2(ce.x, tam.y * 0.5 + 58 * e), "[2]  Duelo local — tela dividida (J2 no controle)", int(42 * e), Color(1, 1, 1))
+		texto(Vector2(ce.x, tam.y * 0.42), "[1]  Contra o computador", int(42 * e), Color(1, 1, 1))
+		texto(Vector2(ce.x, tam.y * 0.42 + 58 * e), "[2]  Duelo local — tela dividida (J2 no controle)", int(42 * e), Color(1, 1, 1))
+		texto(Vector2(ce.x, tam.y * 0.42 + 116 * e), "[3]  Treino sozinho — sem rival, magias à vontade", int(42 * e), Color(1, 1, 1))
 	var n := Mago.MAGIAS.size()
 	var lado := 64.0 * e
 	var esp := 16.0 * e

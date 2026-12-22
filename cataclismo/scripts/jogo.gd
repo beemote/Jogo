@@ -21,6 +21,7 @@ var agua: Agua
 var textos: Array = []          # [pos 3D, texto, vida, cor]
 var estado := "menu"            # menu | luta | fim
 var modo_local := false
+var solo := false               # treino: sem rival, sem dano, mana sem fim
 var placar := [0, 0]
 var tempo := 0.0
 var msg := ""
@@ -155,11 +156,12 @@ func _recriar() -> void:
 	_criar_mundo()
 
 
-func iniciar(local: bool) -> void:
+func iniciar(local: bool, sozinho := false) -> void:
 	if usado:
 		_recriar()
 	usado = true
 	modo_local = local
+	solo = sozinho
 	estado = "luta"
 	placar = [0, 0]
 	magos[0].bot = false
@@ -171,11 +173,29 @@ func iniciar(local: bool) -> void:
 	if not teste_sem_bot and not toque:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_layout()
-	aviso("LUTEM!")
+	if solo:      # o rival sai de cena
+		magos[0].pitch = -0.1    # olha mais longe: sem rival, a magia cai no centro da mira
+		magos[1].vivo = false
+		magos[1].visible = false
+		magos[1].global_position = Vector3(0, 500, 0)
+	aviso("TREINO LIVRE" if solo else "LUTEM!")
+
+
+## Treino: vilarejo novinho de novo, sem sair do modo.
+func reconstruir() -> void:
+	var k: int = magos[0].mag
+	iniciar(false, true)
+	magos[0].mag = k
+
+
+## A câmera do jogador i está seguindo o rival?
+func seguindo(i: int) -> bool:
+	return travado[i] and not solo
 
 
 func voltar_menu() -> void:
 	_recriar()
+	solo = false
 	usado = false
 	estado = "menu"
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -202,7 +222,7 @@ func outro(m: Mago) -> Mago:
 
 
 func dano(m: Mago, v: float, dono) -> void:
-	if not m.vivo or v <= 0.0:
+	if not m.vivo or v <= 0.0 or solo:
 		return
 	if dono == m:
 		v *= 0.3
@@ -222,7 +242,7 @@ func nocaute(m: Mago, _dono) -> void:
 	var p := m.global_position + Vector3(0, 1, 0)
 	feiticos.particulas(p, 150, 1.5, feiticos.grad_cor(m.cor), 4.0, 14.0, 0.6, -6.0, 0.6)
 	feiticos.flash(p, m.cor, 8.0, 15.0, 0.8)
-	if estado == "luta":
+	if estado == "luta" and not solo:
 		var o := outro(m)
 		placar[o.idx] += 1
 		if placar[o.idx] >= VITORIAS:
@@ -518,6 +538,8 @@ func _input(ev: InputEvent) -> void:
 					iniciar(false)
 				elif ev.physical_keycode in [KEY_2, KEY_KP_2]:
 					iniciar(true)
+				elif ev.physical_keycode in [KEY_3, KEY_KP_3]:
+					iniciar(false, true)
 			"fim":
 				if ev.physical_keycode == KEY_ENTER or ev.physical_keycode == KEY_R:
 					iniciar(modo_local)
@@ -529,6 +551,8 @@ func _input(ev: InputEvent) -> void:
 						Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 					else:
 						voltar_menu()
+				elif ev.physical_keycode == KEY_R and solo:
+					reconstruir()
 				elif ev.physical_keycode >= KEY_1 and ev.physical_keycode <= KEY_9:
 					magos[0].mag = ev.physical_keycode - KEY_1
 	if estado != "luta":
@@ -613,6 +637,8 @@ func mudar_zoom(i: int, v: float) -> void:
 
 func trocar_trava(i: int) -> void:
 	travado[i] = not travado[i]
+	if not travado[i]:
+		magos[i].pitch = maxf(magos[i].pitch, -0.1)
 
 
 ## Segue o rival quando a mira está travada, e guarda onde a magia vai cair (o Hud marca no chão).

@@ -843,7 +843,7 @@ func _p_tornado(e: Dictionary, dt: float) -> void:
 	var o: Mago = j.outro(e.dono)
 	var c: Vector3 = e.pos
 	var ir := Vector3(o.global_position.x - c.x, 0, o.global_position.z - c.z)
-	var mov := ir.normalized() * 5.0 if ir.length() > 2.0 else Vector3.ZERO
+	var mov := ir.normalized() * 5.0 if o.vivo and ir.length() > 2.0 else Vector3.ZERO
 	mov += Vector3(cos(e.t * 1.3 + e.fase), 0, sin(e.t * 1.1 + e.fase)) * 3.0
 	c += mov * dt
 	c.y = j.cons.altura(c.x, c.z)
