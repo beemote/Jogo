@@ -4,6 +4,9 @@ extends RefCounted
 ## Tudo fica guardado em cache estático (gera uma vez só).
 
 static var _c := {}
+## Celular: gráficos leves e controles de toque (LEVE=1 e TOQUE=1 imitam no computador).
+static var leve := OS.has_feature("mobile") or OS.get_environment("LEVE") != ""
+static var toque := OS.has_feature("mobile") or OS.get_environment("TOQUE") != ""
 
 
 static func ruido() -> ImageTexture:

@@ -82,7 +82,7 @@ func particulas(pos: Vector3, qtd: int, vida: float, g: Gradient, vmin: float, v
 		grav := 0.0, raio_em := 0.5, aditivo := true, um_tiro := true, pai: Node = null) -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	p.mesh = quad_add if aditivo else quad_alfa
-	p.amount = qtd
+	p.amount = maxi(4, qtd / 2) if Arte.leve else qtd
 	p.lifetime = vida
 	p.one_shot = um_tiro
 	p.explosiveness = 0.92 if um_tiro else 0.0
@@ -160,6 +160,7 @@ func circulo(pos: Vector3, raio: float, cor: Color, dur: float, giro := 0.6, pai
 	sm.set_shader_parameter("cor", cor)
 	sm.set_shader_parameter("giro", giro)
 	sm.set_shader_parameter("alfa", 0.0)
+	sm.set_shader_parameter("perto", 1.0 if raio < 4.0 else 0.0)
 	mi.material_override = sm
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	(pai if pai else j.mundo).add_child(mi)
@@ -372,6 +373,7 @@ func _queimar_tudo(dt: float) -> void:
 
 ## Deixa a peça carvão; folhas secam, brilham e caem.
 func _tostar(b: RigidBody3D) -> void:
+	j.cons.tirar_do_lote(b)
 	var alvo: Node = b.get_node("vis").get_child(0) if b.has_node("vis") else b
 	var malhas := [alvo] if alvo is MeshInstance3D else b.get_children().filter(func(c): return c is MeshInstance3D)
 	for mi in malhas:
@@ -534,6 +536,7 @@ func _p_gelo(e: Dictionary, dt: float) -> void:
 		if e.t > 0.85 and e.congelar.size() > 0:
 			for b in e.congelar:
 				if is_instance_valid(b):
+					j.cons.tirar_do_lote(b)
 					b.freeze = true
 					for ch in b.get_children():
 						if ch is MeshInstance3D:

@@ -5,17 +5,24 @@ config_version=5
 
 config/name="Cataclismo Arcano"
 run/main_scene="res://principal.tscn"
+config/icon="res://icone.png"
+config/quit_on_go_back=false
+boot_splash/bg_color=Color(0.07, 0.04, 0.14, 1)
+boot_splash/image="res://icone.png"
+boot_splash/fullsize=false
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [display]
 
 window/size/viewport_width=1600
 window/size/viewport_height=900
+window/handheld/orientation=4
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [rendering]
 
+textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_3d=2

@@ -31,10 +31,13 @@ var telas: Array = []           # [Control, SubViewportContainer, SubViewport, C
 var tremor := [0.0, 0.0]
 var _ant := {}                  # estado anterior de botões (bordas)
 var _limpar_t := 0.0
+var toque: Toque                # só existe no celular
 
 
 func _ready() -> void:
 	randomize()
+	if Arte.leve:
+		Engine.max_physics_steps_per_frame = 3   # aparelho lento: câmera lenta em vez de travar
 	for i in 2:
 		var tela := Control.new()
 		tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -47,6 +50,11 @@ func _ready() -> void:
 		var vp := SubViewport.new()
 		vp.msaa_3d = Viewport.MSAA_2X
 		vp.positional_shadow_atlas_size = 1024
+		if Arte.leve:
+			vp.msaa_3d = Viewport.MSAA_DISABLED
+			vp.positional_shadow_atlas_size = 0
+			vp.scaling_3d_scale = 0.75
+			vp.mesh_lod_threshold = 5.0
 		cont.add_child(vp)
 		var cam := Camera3D.new()
 		cam.fov = 66.0
@@ -60,6 +68,11 @@ func _ready() -> void:
 		hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 		tela.add_child(hud)
 		telas.append([tela, cont, vp, cam, hud])
+	if Arte.toque:
+		toque = Toque.new()
+		toque.j = self
+		toque.set_anchors_preset(Control.PRESET_FULL_RECT)
+		telas[0][0].add_child(toque)
 	mundo = Node3D.new()
 	telas[0][2].add_child(mundo)
 	feiticos = Feiticos.new(self)
@@ -136,7 +149,7 @@ func iniciar(local: bool) -> void:
 		m.renascer()
 	magos[0].yaw = 0.0
 	magos[1].yaw = PI
-	if not teste_sem_bot:
+	if not teste_sem_bot and not toque:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_layout()
 	aviso("LUTEM!")
@@ -209,6 +222,7 @@ func nocaute(m: Mago, _dono) -> void:
 func liberar(b: RigidBody3D, vel: Vector3) -> void:
 	if not is_instance_valid(b):
 		return
+	cons.tirar_do_lote(b)
 	if b.freeze:
 		b.freeze = false
 		if b.has_meta("pred"):
@@ -224,6 +238,7 @@ func liberar(b: RigidBody3D, vel: Vector3) -> void:
 
 
 func engolir(b: RigidBody3D) -> void:
+	cons.tirar_do_lote(b)
 	if b.has_meta("pred"):
 		var pred: Dictionary = b.get_meta("pred")
 		pred.cel.erase(b.get_meta("cel"))
@@ -301,7 +316,7 @@ func cavar(c: Vector3, raio: float, prof: float, torroes := 0) -> void:
 			liberar(b, Vector3(0, 2, 0))
 	for m in magos:
 		m.global_position.y = maxf(m.global_position.y, terreno.altura(m.global_position.x, m.global_position.z) + 0.05)
-	for k in torroes:
+	for k in (torroes / 2 if Arte.leve else torroes):
 		var a := randf() * TAU
 		var r := sqrt(randf()) * raio * 0.8
 		var x := c.x + cos(a) * r
@@ -345,7 +360,7 @@ func _physics_process(dt: float) -> void:
 					if not b.freeze:
 						soltos.append(b)
 		# muitos destroços: os que já pararam viram parte do cenário (continuam destrutíveis)
-		if soltos.size() > 260:
+		if soltos.size() > (110 if Arte.leve else 260):
 			for b in soltos:
 				if b.linear_velocity.length() < 0.25 and not (agua.ativa and agua.fundura(b.global_position.x, b.global_position.z) > 0.2):
 					b.freeze = true
@@ -388,7 +403,23 @@ func _borda(nome: String, agora: bool) -> bool:
 	return agora and not antes
 
 
+## Botão voltar do Android.
+func _notification(o: int) -> void:
+	if o == NOTIFICATION_WM_GO_BACK_REQUEST:
+		match estado:
+			"menu":
+				get_tree().quit()
+			"fim":
+				voltar_menu()
+			_:
+				toque.pedir_saida()
+	elif (o == NOTIFICATION_APPLICATION_FOCUS_OUT or o == NOTIFICATION_APPLICATION_PAUSED) and toque:
+		toque.soltar()
+
+
 func _input(ev: InputEvent) -> void:
+	if toque and ev is InputEventMouse:
+		return      # o Android também manda o toque como mouse
 	if ev is InputEventKey and ev.pressed and not ev.echo:
 		match estado:
 			"menu":
@@ -443,6 +474,10 @@ func _controles(dt: float) -> void:
 		m.entrada.pular = true
 	var dev_j1 := 0 if not modo_local else 1
 	mv += _joy(m, dev_j1, dt, "j1")
+	if toque:
+		mv += toque.mover
+		if toque.pular:
+			m.entrada.pular = true
 	m.entrada.mover = mv.limit_length(1.0)
 	if modo_local:
 		var m2: Mago = magos[1]

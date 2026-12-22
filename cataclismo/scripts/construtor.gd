@@ -118,6 +118,51 @@ func construir() -> void:
 	_cercas()
 	_objetos(praca)
 	_horizonte()
+	_fazer_lotes()
+
+
+## Os blocos parados de cada prédio são desenhados juntos (um MultiMesh por tipo de peça).
+## Quando um bloco se solta, queima ou congela, sai do lote e volta a ter malha própria.
+func _fazer_lotes() -> void:
+	for pred in j.predios:
+		var grupos := {}
+		for b in pred.cel.values():
+			for mi in b.get_children():
+				if mi is MeshInstance3D and mi.scale.z > 0.0:   # peça espelhada fica fora
+					if not grupos.has(mi.mesh):
+						grupos[mi.mesh] = []
+					grupos[mi.mesh].append([b, mi])
+		for malha in grupos:
+			var g: Array = grupos[malha]
+			if g.size() < 3:
+				continue
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.mesh = malha
+			mm.instance_count = g.size()
+			var o: Vector3 = g[0][0].position
+			for k in g.size():
+				var b: RigidBody3D = g[k][0]
+				var t: Transform3D = b.transform * g[k][1].transform
+				t.origin -= o
+				mm.set_instance_transform(k, t)
+				g[k][1].visible = false
+				var l: Array = b.get_meta("lote", [])
+				l.append([mm, k, g[k][1]])
+				b.set_meta("lote", l)
+			var mmi := MultiMeshInstance3D.new()
+			mmi.multimesh = mm
+			mmi.position = o
+			j.mundo.add_child(mmi)
+
+
+func tirar_do_lote(b: RigidBody3D) -> void:
+	if not b.has_meta("lote"):
+		return
+	for l in b.get_meta("lote"):
+		l[0].set_instance_transform(l[1], Transform3D(Basis.from_scale(Vector3.ZERO), Vector3.ZERO))
+		l[2].visible = true
+	b.remove_meta("lote")
 
 
 func _perto_de_construcao(p: Vector2, folga: float) -> bool:
@@ -143,7 +188,7 @@ func _ambiente() -> void:
 	env.fog_light_color = Color(0.6, 0.76, 0.93)
 	env.fog_density = 0.0035
 	env.fog_sky_affect = 0.0
-	env.glow_enabled = true
+	env.glow_enabled = not Arte.leve
 	env.glow_intensity = 0.5
 	env.glow_hdr_threshold = 1.2
 	env.glow_bloom = 0.0
@@ -157,6 +202,10 @@ func _ambiente() -> void:
 	sol.shadow_enabled = true
 	sol.shadow_blur = 1.6
 	sol.directional_shadow_max_distance = 90.0
+	if Arte.leve:
+		sol.shadow_blur = 1.0
+		sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sol.directional_shadow_max_distance = 38.0
 	j.mundo.add_child(sol)
 
 
@@ -182,7 +231,7 @@ func _grama() -> void:
 				continue
 			var pos := PackedVector3Array()
 			var flores: Array[PackedVector3Array] = [PackedVector3Array(), PackedVector3Array(), PackedVector3Array(), PackedVector3Array()]
-			for k in 520:
+			for k in (170 if Arte.leve else 520):
 				var p := Vector2(cx + rng.randf(), cz + rng.randf()) * lado
 				if _perto_de_construcao(p, -1.4):
 					continue
@@ -210,7 +259,7 @@ func _canteiro(malha: Mesh, pos: PackedVector3Array, meio: Vector2, flor: bool) 
 	mm.instance_count = pos.size()
 	var o := Vector3(meio.x, 0, meio.y)
 	for k in pos.size():
-		var e := rng.randf_range(0.85, 1.4)
+		var e := rng.randf_range(0.85, 1.4) * (1.35 if Arte.leve and not flor else 1.0)
 		mm.set_instance_transform(k, Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(e, e, e)), pos[k] - o))
 		var g := ruido.get_noise_2d(pos[k].x * 2.5, pos[k].z * 2.5) + 0.5 + rng.randf_range(-0.2, 0.2)
 		var c := Color(0.13, 0.36, 0.035).lerp(Color(0.36, 0.56, 0.06), clampf(g, 0, 1))
@@ -220,7 +269,7 @@ func _canteiro(malha: Mesh, pos: PackedVector3Array, meio: Vector2, flor: bool) 
 	var mmi := MultiMeshInstance3D.new()
 	mmi.multimesh = mm
 	mmi.position = o
-	mmi.visibility_range_end = 60.0
+	mmi.visibility_range_end = 36.0 if Arte.leve else 60.0
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mmi.extra_cull_margin = 10.0
 	j.mundo.add_child(mmi)
@@ -538,20 +587,25 @@ func _horizonte() -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		j.mundo.add_child(mi)
 	# bosque na encosta que cerca a arena
+	# (no celular em 9 gomos por espécie: só desenha o lado para onde a câmera olha, com menos detalhe longe)
+	var gomos := 9 if Arte.leve else 1
 	for nome in ["carvalho0", "carvalho1", "betula", "outono", "pinheiro0", "pinheiro1", "pinheiro0"]:
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = Modelos.malha(nome)
-		mm.instance_count = 45
-		for k in 45:
-			var a := rng.randf() * TAU
-			var r := rng.randf_range(79.0, 114.0)
-			var x := cos(a) * r
-			var z := sin(a) * r
-			var e := rng.randf_range(1.2, 2.1)
-			mm.set_instance_transform(k, Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(e, e, e)), Vector3(x, altura(x, z) - 0.2, z)))
-		var mmi := MultiMeshInstance3D.new()
-		mmi.multimesh = mm
-		j.mundo.add_child(mmi)
-
-
+		for s in gomos:
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.mesh = Modelos.malha(nome)
+			mm.instance_count = 45 / gomos
+			var meio := Vector3(cos((s + 0.5) * TAU / gomos), 0, sin((s + 0.5) * TAU / gomos)) * (96.0 if Arte.leve else 0.0)
+			for k in mm.instance_count:
+				var a := (s + rng.randf()) * TAU / gomos
+				var r := rng.randf_range(79.0, 114.0)
+				var x := cos(a) * r
+				var z := sin(a) * r
+				var e := rng.randf_range(1.2, 2.1)
+				mm.set_instance_transform(k, Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(e, e, e)), Vector3(x, altura(x, z) - 0.2, z) - meio))
+			var mmi := MultiMeshInstance3D.new()
+			mmi.multimesh = mm
+			mmi.position = meio
+			if Arte.leve:
+				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			j.mundo.add_child(mmi)

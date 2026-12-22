@@ -83,7 +83,7 @@ func montar(jogo_, i: int, cor_: Color, nome_: String) -> void:
 
 ## Personagem modelado e animado no Blender (arte/mago_blender.py).
 func _montar_visual() -> void:
-	visual = load("res://modelos/%s.glb" % ["mago_jade", "mago_rubra"][idx]).instantiate()
+	visual = load("res://modelos/%s%s.glb" % [["mago_jade", "mago_rubra"][idx], "_leve" if Arte.leve else ""]).instantiate()
 	add_child(visual)
 	corpo_vis = visual.find_children("*", "MeshInstance3D", true, false)[0]
 	for k in corpo_vis.mesh.get_surface_count():

@@ -479,6 +479,13 @@ anima("parado", 90, parado, 5); anima("correr", 20, correr, 1); anima("ar", 30, 
 anima("magia", 24, chaves([(0, P0), (.22, P1), (.42, P2), (.7, P3), (1, P0)]), 1)
 
 for q in rig.animation_data.nla_tracks: q.mute = False
+if os.environ.get("LEVE"):                                   # versão de celular: menos triângulos, texturas menores
+    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+        bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o
+        d = o.modifiers.new("leve", "DECIMATE"); d.ratio = .12; bpy.ops.object.modifier_move_to_index(modifier=d.name, index=0); bpy.ops.object.modifier_apply(modifier=d.name)
+        print("leve", o.name, len(o.data.polygons))
+    for im in bpy.data.images:
+        if im.size[0] > 512: im.scale(512, 512 * im.size[1] // im.size[0])
 bpy.ops.object.select_all(action="SELECT")
 os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=SAIDA, export_format="GLB", export_yup=True, export_animations=True, export_animation_mode="NLA_TRACKS", export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_image_format="AUTO", export_materials="EXPORT")

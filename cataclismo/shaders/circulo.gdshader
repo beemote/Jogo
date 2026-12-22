@@ -5,16 +5,17 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabl
 uniform vec4 cor : source_color = vec4(0.4, 0.8, 1.0, 1.0);
 uniform float giro = 0.5;
 uniform float alfa = 1.0;
+uniform float perto = 0.0;   // 1 = círculo pequeno do próprio mago: não esmaece
 
 float anel(float r, float c, float w) {
-	return smoothstep(w, 0.0, abs(r - c));
+	return 1.0 - smoothstep(0.0, w, abs(r - c));
 }
 
 float linha(vec2 p, vec2 a, vec2 b, float w) {
 	vec2 pa = p - a;
 	vec2 ba = b - a;
 	float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
-	return smoothstep(w, 0.0, length(pa - ba * h));
+	return 1.0 - smoothstep(0.0, w, length(pa - ba * h));
 }
 
 void fragment() {
@@ -36,5 +37,5 @@ void fragment() {
 	v += (1.0 - smoothstep(0.0, 1.0, r)) * 0.15;
 	v *= step(r, 1.0);
 	ALBEDO = cor.rgb * v * 2.2;
-	ALPHA = clamp(v, 0.0, 1.0) * alfa;
+	ALPHA = clamp(v, 0.0, 1.0) * alfa * smoothstep(1.0, 7.0, length(VERTEX) + 5.0 * perto);   // linha colada na câmera some
 }

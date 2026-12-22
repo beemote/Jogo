@@ -24,6 +24,15 @@ func texto(p: Vector2, t: String, tam: int, cor: Color, alinh := HORIZONTAL_ALIG
 	draw_string(fonte, Vector2(x, p.y), t, alinh, w, tam, cor)
 
 
+## Quadrado da magia k na barra de baixo (também usado pelo toque).
+func caixa(k: int) -> Rect2:
+	var e: float = clampf(size.y / 900.0, 0.55, 1.5)
+	var lado := (84.0 if j.toque else 74.0) * e
+	var esp := 10.0 * e
+	var n := Mago.MAGIAS.size()
+	return Rect2(size.x / 2 - (n * lado + (n - 1) * esp) / 2 + k * (lado + esp), size.y - lado - 24 * e, lado, lado)
+
+
 func _draw() -> void:
 	var tam := size
 	var ce := tam * 0.5
@@ -58,7 +67,7 @@ func _draw() -> void:
 	draw_circle(Vector2(ce.x + 90 * e, 32 * e), 10 * e, j.magos[1].cor.lightened(0.3))
 	# vida e mana
 	var x0 := 30.0 * e
-	var y0 := tam.y - 150.0 * e
+	var y0 := (56.0 if j.toque else tam.y / e - 150.0) * e
 	texto(Vector2(x0, y0 - 8 * e), m.nome, int(26 * e), m.cor.lightened(0.4), HORIZONTAL_ALIGNMENT_LEFT)
 	draw_rect(Rect2(x0, y0, 360 * e, 24 * e), Color(0.05, 0.02, 0.08, 0.75))
 	var v: float = clampf(m.hp / 100.0, 0, 1)
@@ -67,13 +76,10 @@ func _draw() -> void:
 	draw_rect(Rect2(x0 + 3, y0 + 33 * e, (360 * e - 6) * clampf(m.mana / 100.0, 0.0, 1.0), 14 * e - 6), Color(0.35, 0.6, 1.0))
 	# barra de magias
 	var n := Mago.MAGIAS.size()
-	var lado := 74.0 * e
-	var esp := 10.0 * e
-	var larg := n * lado + (n - 1) * esp
-	var bx := ce.x - larg / 2
-	var by := tam.y - lado - 24 * e
+	var lado := caixa(0).size.x
+	var by := caixa(0).position.y
 	for k in n:
-		var r := Rect2(bx + k * (lado + esp), by, lado, lado)
+		var r := caixa(k)
 		var mg: Dictionary = Mago.MAGIAS[k]
 		var pode := m.pode_lancar(k)
 		draw_rect(r, Color(0.08, 0.05, 0.14, 0.82))
@@ -110,7 +116,8 @@ func _draw() -> void:
 		var venc: Mago = j.magos[0] if j.placar[0] > j.placar[1] else j.magos[1]
 		texto(Vector2(ce.x, tam.y * 0.42), venc.nome.to_upper() + " VENCE O DUELO!", int(70 * e), venc.cor.lightened(0.5), HORIZONTAL_ALIGNMENT_CENTER, 14)
 		texto(Vector2(ce.x, tam.y * 0.52), "%d  x  %d" % [j.placar[0], j.placar[1]], int(48 * e), Color(1, 0.9, 0.6))
-		texto(Vector2(ce.x, tam.y * 0.64), "Enter ou Start — revanche        Esc — menu", int(30 * e), Color(0.9, 0.9, 1.0))
+		if not j.toque:
+			texto(Vector2(ce.x, tam.y * 0.64), "Enter ou Start — revanche        Esc — menu", int(30 * e), Color(0.9, 0.9, 1.0))
 
 
 func _menu(tam: Vector2, e: float) -> void:
@@ -120,8 +127,9 @@ func _menu(tam: Vector2, e: float) -> void:
 	texto(Vector2(ce.x, tam.y * 0.24), "CATACLISMO ARCANO", int(110 * e), Color(1, 0.85, 0.45).lerp(Color(1, 0.6, 1.0), pulso),
 		HORIZONTAL_ALIGNMENT_CENTER, 22)
 	texto(Vector2(ce.x, tam.y * 0.24 + 56 * e), "Duelo de magos. Magias gigantes. Nem o chão sobrevive.", int(30 * e), Color(1, 1, 1))
-	texto(Vector2(ce.x, tam.y * 0.5), "[1]  Contra o computador", int(42 * e), Color(1, 1, 1))
-	texto(Vector2(ce.x, tam.y * 0.5 + 58 * e), "[2]  Duelo local — tela dividida (J2 no controle)", int(42 * e), Color(1, 1, 1))
+	if not j.toque:
+		texto(Vector2(ce.x, tam.y * 0.5), "[1]  Contra o computador", int(42 * e), Color(1, 1, 1))
+		texto(Vector2(ce.x, tam.y * 0.5 + 58 * e), "[2]  Duelo local — tela dividida (J2 no controle)", int(42 * e), Color(1, 1, 1))
 	var n := Mago.MAGIAS.size()
 	var lado := 64.0 * e
 	var esp := 16.0 * e
@@ -131,13 +139,17 @@ func _menu(tam: Vector2, e: float) -> void:
 		draw_rect(r, Color(0.08, 0.05, 0.14, 0.8))
 		draw_rect(r, Color(Mago.MAGIAS[k].cor, 0.8), false, 2.0)
 		icone(k, r.get_center(), lado * 0.36, 1.0)
+	if j.toque:
+		texto(Vector2(ce.x, tam.y * 0.68 + lado + 44 * e), "Esquerda: andar · Direita: mirar · Toque numa magia para escolher e no botão grande para lançar",
+			int(24 * e), Color(0.95, 0.95, 1.0))
+		return
 	texto(Vector2(ce.x, tam.y * 0.68 + lado + 36 * e), "WASD andar · mouse mirar · clique lançar · 1-9 ou roda trocar magia · espaço pular",
 		int(24 * e), Color(0.95, 0.95, 1.0))
 	texto(Vector2(ce.x, tam.y * 0.68 + lado + 68 * e), "Controle: analógicos · A pular · RT lançar · LB/RB trocar magia",
 		int(24 * e), Color(0.95, 0.95, 1.0))
 
 
-func icone(k: int, c: Vector2, s: float, a: float) -> void:
+func icone(k: int, c: Vector2, s: float, a: float, em: CanvasItem = self) -> void:
 	var cor: Color = Mago.MAGIAS[k].cor
 	cor.a = a
 	match k:
@@ -147,37 +159,37 @@ func icone(k: int, c: Vector2, s: float, a: float) -> void:
 				var t := q / 23.0 * TAU
 				var r := s * (0.55 + 0.45 * absf(sin(t * 0.5)))
 				pts.append(c + Vector2(sin(t) * r * 0.75, -cos(t) * r * 1.1 + s * 0.2))
-			draw_colored_polygon(pts, cor)
-			draw_circle(c + Vector2(0, s * 0.35), s * 0.35, Color(1, 0.95, 0.5, a))
+			em.draw_colored_polygon(pts, cor)
+			em.draw_circle(c + Vector2(0, s * 0.35), s * 0.35, Color(1, 0.95, 0.5, a))
 		1:
 			for q in 3:
 				var d := Vector2.from_angle(q * PI / 3.0) * s
-				draw_line(c - d, c + d, cor, 3.0)
+				em.draw_line(c - d, c + d, cor, 3.0)
 				for lado in [-1, 1]:
 					var p: Vector2 = c + d * 0.6 * lado
-					draw_line(p, p + d.rotated(0.7 * lado).normalized() * s * 0.3 * -lado, cor, 2.0)
+					em.draw_line(p, p + d.rotated(0.7 * lado).normalized() * s * 0.3 * -lado, cor, 2.0)
 		2:
 			for q in 3:
-				draw_arc(c + Vector2(-s * 0.1, (q - 1) * s * 0.5), s * (0.8 - q * 0.15), PI * 1.1, PI * 2.2, 16, cor, 3.0)
+				em.draw_arc(c + Vector2(-s * 0.1, (q - 1) * s * 0.5), s * (0.8 - q * 0.15), PI * 1.1, PI * 2.2, 16, cor, 3.0)
 		3:
-			draw_rect(Rect2(c + Vector2(-s * 0.12, s * 0.2), Vector2(s * 0.24, s * 0.8)), Color(0.5, 0.33, 0.2, a))
-			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s * 0.8, s * 0.3), c + Vector2(-s * 0.8, s * 0.3)]), cor)
+			em.draw_rect(Rect2(c + Vector2(-s * 0.12, s * 0.2), Vector2(s * 0.24, s * 0.8)), Color(0.5, 0.33, 0.2, a))
+			em.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s * 0.8, s * 0.3), c + Vector2(-s * 0.8, s * 0.3)]), cor)
 		4:
 			for q in 3:
-				draw_line(c + Vector2(s * 0.2 + q * s * 0.2, -s * 0.2 - q * s * 0.2), c + Vector2(s, -s), Color(1, 0.7, 0.2, a), 3.0)
-			draw_circle(c + Vector2(-s * 0.15, s * 0.15), s * 0.6, Color(0.45, 0.25, 0.15, a))
-			draw_arc(c + Vector2(-s * 0.15, s * 0.15), s * 0.6, 0, TAU, 20, cor, 2.0)
+				em.draw_line(c + Vector2(s * 0.2 + q * s * 0.2, -s * 0.2 - q * s * 0.2), c + Vector2(s, -s), Color(1, 0.7, 0.2, a), 3.0)
+			em.draw_circle(c + Vector2(-s * 0.15, s * 0.15), s * 0.6, Color(0.45, 0.25, 0.15, a))
+			em.draw_arc(c + Vector2(-s * 0.15, s * 0.15), s * 0.6, 0, TAU, 20, cor, 2.0)
 		5:
-			draw_arc(c, s * 0.95, 0, TAU, 32, cor, 3.0)
-			draw_arc(c, s * 0.7, 0.5, 4.5, 24, Color(1, 0.7, 1, a), 2.0)
-			draw_circle(c, s * 0.5, Color(0, 0, 0, a))
+			em.draw_arc(c, s * 0.95, 0, TAU, 32, cor, 3.0)
+			em.draw_arc(c, s * 0.7, 0.5, 4.5, 24, Color(1, 0.7, 1, a), 2.0)
+			em.draw_circle(c, s * 0.5, Color(0, 0, 0, a))
 		6:
 			for q in 5:
 				var w := s * (1.0 - q * 0.17)
 				var y := c.y - s * 0.8 + q * s * 0.4
-				draw_line(Vector2(c.x - w + q * s * 0.08, y), Vector2(c.x + w + q * s * 0.08, y), cor, 3.0)
+				em.draw_line(Vector2(c.x - w + q * s * 0.08, y), Vector2(c.x + w + q * s * 0.08, y), cor, 3.0)
 		7:
-			draw_polyline(PackedVector2Array([c + Vector2(s * 0.3, -s), c + Vector2(-s * 0.3, -s * 0.05), c + Vector2(s * 0.25, s * 0.05),
+			em.draw_polyline(PackedVector2Array([c + Vector2(s * 0.3, -s), c + Vector2(-s * 0.3, -s * 0.05), c + Vector2(s * 0.25, s * 0.05),
 				c + Vector2(-s * 0.35, s)]), Color(1, 0.95, 0.5, a), 4.0)
 		8:
 			for q in 3:
@@ -185,5 +197,5 @@ func icone(k: int, c: Vector2, s: float, a: float) -> void:
 				var pts := PackedVector2Array()
 				for i in 13:
 					pts.append(Vector2(c.x - s + i * s / 6.0, y + sin(i * 1.05) * s * 0.16))
-				draw_polyline(pts, cor, 3.0)
-			draw_arc(c + Vector2(s * 0.1, -s * 0.35), s * 0.5, PI * 0.9, PI * 2.1, 18, Color(0.9, 0.98, 1.0, a), 4.0)
+				em.draw_polyline(pts, cor, 3.0)
+			em.draw_arc(c + Vector2(s * 0.1, -s * 0.35), s * 0.5, PI * 0.9, PI * 2.1, 18, Color(0.9, 0.98, 1.0, a), 4.0)
