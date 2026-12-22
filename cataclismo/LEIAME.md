@@ -1,34 +1,44 @@
 # Cataclismo Arcano
 
-Duelo PvP de magos em **Godot 4.3**. As magias são gigantes e surreais e destroem o mundo pixel a pixel.
+Duelo PvP de magos em 3D, terceira pessoa, feito em **Godot 4.3**. Magias gigantescas e um
+vilarejo em que **tudo** se destrói: casas, torres, árvores, objetos e o próprio chão.
 
 ## Como jogar
 Abra a pasta `cataclismo/` no Godot 4.3 e aperte F5.
-- **[1]** Duelo local, 2 jogadores no mesmo PC.
-- **[2]** Contra o computador.
 
-| | Jogador 1 | Jogador 2 | Controle |
-|---|---|---|---|
-| Andar | A / D | ← / → | analógico / direcional |
-| Pular | W ou Espaço | ↑ | A |
-| Faísca (tiro básico) | F | K | X |
-| Magia gigante | G | L | B |
-| Trocar magia | Q / E | O / P | LB / RB |
+- **[1]** contra o computador · **[2]** duelo local em tela dividida (J2 no controle)
+- WASD andar · mouse mirar · clique lançar · 1 a 9 ou roda trocar magia · espaço pular (e nadar)
+- Controle: analógicos · A pular · RT lançar · LB/RB trocar magia
+- Vence quem fizer 3 nocautes.
 
-Quem cair no abismo ou ficar sem vida perde a rodada. Vence quem ganhar 3 rodadas.
+## As 9 magias
+| Magia | O que faz com o mundo |
+|---|---|
+| 1 Bola de Fogo Colossal | fênix de fogo que explode, abre cratera e começa um incêndio que se espalha |
+| 2 Inverno Eterno | cidade de cristais de gelo; congela blocos no ar, o chão, a água e o rival |
+| 3 Sopro do Titã | lâminas de vento que arrastam tudo por quase 60 m |
+| 4 Floresta Instantânea | árvores colossais e raízes espinhosas estouram o chão |
+| 5 Meteoro | explosão de 24 m de raio, cratera funda e fogo |
+| 6 Buraco Negro | suga casas, árvores e o chão, e depois explode |
+| 7 Tornado | 50 m de altura, persegue o rival e leva o vilarejo embora |
+| 8 Fúria do Céu | chuva de raios; incendeia madeira e dá choque em quem estiver na água |
+| 9 Dilúvio | onda gigante e enchente de verdade |
 
-## Magias gigantes (custam mana)
-- **Meteoro Colossal (70):** uma rocha em chamas cai do céu onde está o inimigo e abre uma cratera enorme.
-- **Buraco Negro (80):** suga os magos e o próprio terreno, depois implode.
-- **Tsunami de Lava (60):** uma onda de lava corre pelo chão, derrete a superfície e arrasta o inimigo.
-- **Raio Rachador (50):** racha o mapa de cima a baixo, criando um abismo.
-- **Chuva de Bigornas (55):** dezenas de bigornas caem sobre o inimigo.
-- **Gravidade Invertida (65):** o inimigo e os detritos caem para cima.
-
-## Testes
-- Fotos: `xvfb-run godot --rendering-driver opengl3 --resolution 1600x900 --path cataclismo res://testes/fotos.tscn` (pasta na variável `DEST`).
-- Estresse: `godot --headless --path cataclismo res://testes/estresse.tscn`, dois bots duelando em velocidade 4x.
+## Mundo
+- **Construções**: blocos de 1 m com apoio; o que perde a base desaba.
+- **Fogo**: passa de peça em peça e pela grama; o que queima vira carvão e cai.
+- **Água**: escorre para os lugares baixos, enche crateras, faz destroços boiarem, apaga fogo e seca.
+- **Chão**: pode ser cavado, erguido, queimado e congelado; a grama acompanha.
 
 ## Arquivos
-- `scripts/terreno.gd`: terreno destrutível e detritos que voam e se reassentam.
-- `scripts/jogo.gd`: magos, magias, bot, rodadas, desenho e HUD.
+- `arte/` modelos feitos no **Blender** por script (`pip install bpy scikit-image pillow`, Python 3.11):
+  `mago_blender.py` (os dois magos, esqueleto e animações) e `cenario_blender.py` (construção, natureza, objetos, magias)
+- `modelos/` os `.glb` prontos · `shaders/` materiais e efeitos
+- `scripts/`: `jogo` (partida e física), `construtor` (vilarejo), `terreno` (chão), `agua` (enchente),
+  `feiticos` (magias e fogo), `mago`, `modelos`, `arte`, `hud`
+
+## Testes
+```
+GODOT=/caminho/godot DEST=/tmp/fotos testes/fotos_rapidas.sh       # tira fotos (FOTOS=nome1,nome2 escolhe)
+godot --headless --fixed-fps 60 --path . res://testes/estresse.tscn -- 1   # as 9 magias sem parar, mede o tempo por quadro
+```
