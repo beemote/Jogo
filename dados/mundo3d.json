@@ -2,11 +2,11 @@
  "_nota": "Tudo do visual 3D: câmera, luz do dia e da noite, neblina, morros, capim, distância dos objetos. 1 ladrilho do mapa = 1 metro.",
  "camera": {
   "distancias": {
-   "perto": 15,
-   "medio": 20,
-   "longe": 27
+   "perto": 11.5,
+   "medio": 15,
+   "longe": 22
   },
-  "inclina": 52,
+  "inclina": 50,
   "inclinaMin": 24,
   "inclinaMax": 72,
   "campo": 34,
@@ -220,7 +220,7 @@
   "nomes": 38
  },
  "salas": {
-  "inclina": 52,
+  "inclina": 50,
   "margem": 1.12,
   "altura": 2.7,
   "luz": 1.0,

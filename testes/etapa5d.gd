@@ -69,6 +69,21 @@ func monstro_perto(de: Vector2) -> Dictionary:   # o monstro (não animal) mais 
 			melhor = v
 	return melhor
 
+# usa a habilidade e espera o efeito; só tenta de novo quando o servidor avisou que o golpe ERROU (acerto é sorteio, regra do jogo)
+func usar_ate_acertar(pedido: Callable, chegou: Callable, s := 4.0) -> Dictionary:
+	var r := {}
+	for vez in 5:
+		var i := avisos.size()
+		r = await Rede.pedir("hab:usar", pedido.call())
+		if not r.get("ok", false) or await esperar(func(): return chegou.call(i), s):
+			r["chegou"] = r.get("ok", false)
+			return r
+		if depois_de(i, "mob:dano", func(d): return d.get("errou", false)).is_empty():
+			return r
+		print("      errou o golpe, tenta de novo")
+		await pausa(maxf(0.2, float(r.get("recargaMs", 1000)) / 1000.0 - s + 0.3))
+	return r
+
 func _ready() -> void:
 	await get_tree().process_frame
 	OS.set_environment("ELY_LADOS_TESTE", "1")
@@ -102,16 +117,17 @@ func _ready() -> void:
 	conf("…e o golpe chega no monstro (mob:dano)", await esperar(func(): return depois_de(i0, "mob:dano", func(d): return d.id == m.id).size() > 0, 3.0))
 	conf("usar de novo antes da recarga: recusado", (await Rede.pedir("hab:usar", {"id": "SKL_TANK_01", "alvo": m.id})).get("erro", "") == "recarga")
 	conf("habilidade de outra classe: recusada", "não é da sua classe" in (await Rede.pedir("hab:usar", {"id": "SKL_ICE_MAGE_01", "alvo": m.id})).get("erro", ""))
-	i0 = avisos.size()
-	var r2: Dictionary = await Rede.pedir("hab:usar", {"id": "SKL_BERSERK_02", "alvo": m.id})
-	conf("Rasgo Sangrento: Sangramento no monstro e dano a cada segundo", r2.get("ok", false) and await esperar(func(): return depois_de(i0, "mob:ef", func(d): return d.ef == "sangramento").size() > 0 and depois_de(i0, "mob:dano", func(d): return d.get("o") == "sangramento").size() > 0, 4.0), r2)
+	var r2: Dictionary = await usar_ate_acertar(func(): return {"id": "SKL_BERSERK_02", "alvo": m.id}, func(i): return depois_de(i, "mob:ef", func(d): return d.ef == "sangramento").size() > 0 and depois_de(i, "mob:dano", func(d): return d.get("o") == "sangramento").size() > 0)
+	conf("Rasgo Sangrento: Sangramento no monstro e dano a cada segundo", r2.get("chegou", false), r2)
 	var r3: Dictionary = await Rede.pedir("hab:usar", {"id": "SKL_TANK_03"})
 	conf("Baluarte: Barreira (escudo de %s) — a vida mostra o escudo" % r3.get("escudo"), r3.get("ok", false) and float(r3.get("escudo", 0)) > 0 and await esperar(func(): return avisos.any(func(x): return x.t == "jog:vida" and int(x.d.get("escudo", 0)) > 0), 3.0), r3)
 	var alvo2 := monstro_perto(Vector2(m.x, m.y))
-	var ponto := Vector2(alvo2.x + 10, alvo2.y)
-	i0 = avisos.size()
-	var r4: Dictionary = await Rede.pedir("hab:usar", {"id": "SKL_TANK_02", "ponto": {"x": ponto.x, "y": ponto.y}})
-	conf("Investida Trovejante: teleporta para o ponto escolhido (%s) e atordoa quem está perto" % str(r4.get("mover")), r4.get("ok", false) and r4.get("mover") is Dictionary and Vector2(r4.mover.x, r4.mover.y).distance_to(ponto) < 100 and await esperar(func(): return depois_de(i0, "mob:ef", func(d): return d.ef == "atordoamento").size() > 0, 3.0), r4)
+	var alvo_ponto := [Vector2.ZERO]
+	var r4: Dictionary = await usar_ate_acertar(func():
+		alvo2 = monstro_perto(Vector2(alvo2.x, alvo2.y))
+		alvo_ponto[0] = Vector2(alvo2.x + 10, alvo2.y)
+		return {"id": "SKL_TANK_02", "ponto": {"x": alvo_ponto[0].x, "y": alvo_ponto[0].y}}, func(i): return depois_de(i, "mob:ef", func(d): return d.ef == "atordoamento").size() > 0, 3.0)
+	conf("Investida Trovejante: teleporta para o ponto escolhido (%s) e atordoa quem está perto" % str(r4.get("mover")), r4.get("chegou", false) and r4.get("mover") is Dictionary and Vector2(r4.mover.x, r4.mover.y).distance_to(alvo_ponto[0]) < 100, r4)
 	var semimp: Dictionary = await Rede.pedir("atacar", {"alvo": alvo2.id})
 	await pausa(0.6)
 	var r5: Dictionary = await Rede.pedir("hab:usar", {"id": "SKL_BERSERK_03"})
