@@ -1,0 +1,293 @@
+{
+ "_note": "12 tipos de terreno da legenda do mapa-múndi aprovado (capa do Documento Mestre). Cada região tem bioma primário e secundário.",
+ "biomes": [
+  {
+   "id": "grama",
+   "name": "Grama",
+   "ambient": "campo"
+  },
+  {
+   "id": "floresta",
+   "name": "Floresta",
+   "ambient": "floresta"
+  },
+  {
+   "id": "montanha",
+   "name": "Montanha",
+   "ambient": "vento"
+  },
+  {
+   "id": "neve",
+   "name": "Neve",
+   "ambient": "vento_frio"
+  },
+  {
+   "id": "deserto",
+   "name": "Deserto",
+   "ambient": "vento_quente"
+  },
+  {
+   "id": "pantano",
+   "name": "Pântano",
+   "ambient": "pantano"
+  },
+  {
+   "id": "rochoso",
+   "name": "Rochoso",
+   "ambient": "vento"
+  },
+  {
+   "id": "praia",
+   "name": "Praia",
+   "ambient": "ondas"
+  },
+  {
+   "id": "cidade",
+   "name": "Cidade",
+   "ambient": "cidade"
+  },
+  {
+   "id": "ruinas",
+   "name": "Ruínas",
+   "ambient": "ruinas"
+  },
+  {
+   "id": "vulcao",
+   "name": "Vulcão",
+   "ambient": "vulcao"
+  },
+  {
+   "id": "oceano",
+   "name": "Oceano",
+   "ambient": "mar_aberto"
+  }
+ ],
+ "regionBiomes": {
+  "REG_AER_01": [
+   "grama",
+   "praia"
+  ],
+  "REG_AER_02": [
+   "praia",
+   "grama"
+  ],
+  "REG_AER_03": [
+   "grama",
+   "floresta"
+  ],
+  "REG_AER_04": [
+   "floresta",
+   "grama",
+   "rio"
+  ],
+  "REG_AER_05": [
+   "grama",
+   "floresta",
+   "rio"
+  ],
+  "REG_AER_06": [
+   "grama",
+   "floresta"
+  ],
+  "REG_AER_07": [
+   "grama",
+   "rochoso"
+  ],
+  "REG_AER_08": [
+   "pantano",
+   "floresta"
+  ],
+  "REG_AER_09": [
+   "rochoso",
+   "montanha"
+  ],
+  "REG_AER_10": [
+   "montanha",
+   "rochoso"
+  ],
+  "REG_AER_11": [
+   "praia",
+   "rochoso"
+  ],
+  "REG_AER_12": [
+   "praia",
+   "grama",
+   "ilha"
+  ],
+  "REG_AER_13": [
+   "floresta",
+   "grama",
+   "lago"
+  ],
+  "REG_AER_14": [
+   "ruinas",
+   "grama"
+  ],
+  "REG_AER_15": [
+   "ruinas",
+   "floresta"
+  ],
+  "REG_AER_16": [
+   "grama",
+   "floresta"
+  ],
+  "REG_AER_17": [
+   "montanha",
+   "rochoso"
+  ],
+  "REG_AER_18": [
+   "grama",
+   "floresta",
+   "lago"
+  ],
+  "REG_AER_19": [
+   "grama",
+   "floresta"
+  ],
+  "REG_AER_20": [
+   "grama",
+   "rochoso",
+   "rio"
+  ],
+  "REG_AER_21": [
+   "oceano",
+   "praia"
+  ],
+  "REG_KAR_22": [
+   "praia",
+   "deserto"
+  ],
+  "REG_KAR_23": [
+   "floresta",
+   "pantano",
+   "rio"
+  ],
+  "REG_KAR_24": [
+   "deserto",
+   "rochoso"
+  ],
+  "REG_KAR_25": [
+   "deserto",
+   "grama",
+   "lago"
+  ],
+  "REG_KAR_26": [
+   "deserto",
+   "rochoso"
+  ],
+  "REG_KAR_27": [
+   "montanha",
+   "deserto"
+  ],
+  "REG_KAR_28": [
+   "vulcao",
+   "rochoso"
+  ],
+  "REG_KAR_29": [
+   "cidade",
+   "deserto"
+  ],
+  "REG_KAR_30": [
+   "floresta",
+   "grama",
+   "lago"
+  ],
+  "REG_KAR_31": [
+   "ruinas",
+   "deserto"
+  ],
+  "REG_KAR_32": [
+   "grama",
+   "pantano",
+   "lago"
+  ],
+  "REG_KAR_33": [
+   "rochoso",
+   "grama"
+  ],
+  "REG_KAR_34": [
+   "deserto",
+   "grama"
+  ],
+  "REG_KAR_35": [
+   "ruinas",
+   "rochoso"
+  ],
+  "REG_KAR_36": [
+   "praia",
+   "grama"
+  ],
+  "REG_KAR_37": [
+   "praia",
+   "floresta",
+   "ilha"
+  ],
+  "REG_KAR_38": [
+   "oceano",
+   "praia"
+  ],
+  "REG_KAR_39": [
+   "rochoso",
+   "deserto"
+  ],
+  "REG_KAR_40": [
+   "rochoso",
+   "vulcao"
+  ],
+  "REG_KAR_41": [
+   "vulcao",
+   "rochoso"
+  ],
+  "REG_KAR_42": [
+   "praia",
+   "vulcao"
+  ],
+  "REG_VYR_43": [
+   "neve",
+   "praia"
+  ],
+  "REG_VYR_44": [
+   "neve",
+   "rochoso"
+  ],
+  "REG_VYR_45": [
+   "neve",
+   "floresta"
+  ],
+  "REG_VYR_46": [
+   "neve",
+   "rochoso"
+  ],
+  "REG_VYR_47": [
+   "montanha",
+   "neve"
+  ],
+  "REG_VYR_48": [
+   "neve",
+   "rochoso"
+  ],
+  "REG_VYR_49": [
+   "cidade",
+   "neve"
+  ],
+  "REG_VYR_50": [
+   "floresta",
+   "neve",
+   "lago"
+  ],
+  "REG_VYR_51": [
+   "vulcao",
+   "rochoso",
+   "ilha"
+  ],
+  "REG_VYR_52": [
+   "oceano",
+   "neve"
+  ],
+  "REG_ILH_53": [
+   "vulcao",
+   "rochoso",
+   "ilha"
+  ]
+ }
+}

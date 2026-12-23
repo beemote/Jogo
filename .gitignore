@@ -1,0 +1,14 @@
+# Godot
+.godot/
+export_presets.cfg.bak
+build/*
+!build/.gdignore
+# chaves de assinatura NUNCA vão para o GitHub
+*.keystore
+*.jks
+# banco local de teste
+*.db
+*.db-wal
+*.db-shm
+# os arquivos .import do Godot ficam fora por enquanto (25 mil desenhos; o Godot gera de novo ao abrir — ver docs/DECISOES.md)
+*.import

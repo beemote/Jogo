@@ -1,0 +1,2648 @@
+{
+ "_nota": "SONS DO JOGO. Gerado por tools/inserir_sons.py (edite lá, ou no editor F2 → Dados → audio). Só entra som CC0/domínio público (fontes abaixo). sons = efeitos (vários arquivos = variações sorteadas; volume 0..1; tom = variação aleatória de altura; sint = som sintetizado de reserva se o arquivo não carregar). atalhos = nomes antigos usados no código. porClasse = troca o som do golpe pela classe/especialização. eventos = acontecimento do jogo → som. musicas + lugares = qual música toca em cada lugar. faltando = o que ainda não tem gravação livre.",
+ "versao": 1,
+ "fontes": {
+  "KRPG": {
+   "nome": "Kenney — RPG Audio (RPG sounds)",
+   "autor": "Kenney (kenney.nl)",
+   "licenca": "CC0 1.0",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "obtido": "github.com/iwenzhou/kenney — \"Audio (295 files)/RPG sounds (50 sounds)\""
+  },
+  "KJIN": {
+   "nome": "Kenney — Music Jingles",
+   "autor": "Kenney (kenney.nl)",
+   "licenca": "CC0 1.0",
+   "url": "https://kenney.nl/assets/music-jingles",
+   "obtido": "github.com/iwenzhou/kenney — \"Audio (295 files)/Jingle sounds (85 sounds)\""
+  },
+  "KDIG": {
+   "nome": "Kenney — Digital Audio (Digital sounds)",
+   "autor": "Kenney (kenney.nl)",
+   "licenca": "CC0 1.0",
+   "url": "https://kenney.nl/assets/digital-audio",
+   "obtido": "github.com/iwenzhou/kenney — \"Audio (295 files)/Digital sounds (60 sounds)\""
+  },
+  "KIF": {
+   "nome": "Kenney — Interface Sounds",
+   "autor": "Kenney (kenney.nl)",
+   "licenca": "CC0 1.0",
+   "url": "https://kenney.nl/assets/interface-sounds",
+   "obtido": "github.com/Calinou/kenney-interface-sounds"
+  },
+  "KUI": {
+   "nome": "Kenney — UI Audio",
+   "autor": "Kenney (kenney.nl)",
+   "licenca": "CC0 1.0",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "obtido": "github.com/Calinou/kenney-ui-audio"
+  },
+  "KARC": {
+   "nome": "Kenney — efeitos digitais (moeda, golpe, explosão)",
+   "autor": "Kenney (kenney.nl)",
+   "licenca": "CC0 1.0",
+   "url": "https://kenney.nl/assets",
+   "obtido": "pacote Python \"arcade\" (PyPI) — arcade/resources/assets/sounds (License.txt: CC0)"
+  },
+  "FREEPD": {
+   "nome": "FreePD.com — músicas em domínio público",
+   "autor": "vários (ver cada música)",
+   "licenca": "CC0 1.0 / domínio público",
+   "url": "https://freepd.com",
+   "obtido": "github.com/SoundSafari/CC0-1.0-Music — pasta freepd.com/"
+  },
+  "PROGRAMA": {
+   "nome": "Feito por programa (Elyndra)",
+   "licenca": "CC0",
+   "url": "tools/gerar_sons_programa.py",
+   "nota": "sintetizado do zero por tools/gerar_sons_programa.py (numpy): nada gravado nem copiado"
+  }
+ },
+ "sons": {
+  "SFX_UI_CLIQUE": {
+   "nome": "Clique de botão",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/kui_click1.mp3",
+    "assets/audio/sfx/kui_click2.mp3",
+    "assets/audio/sfx/kui_click3.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.05,
+   "sint": "ui_click",
+   "onde": "qualquer botão, aba ou item clicado",
+   "fonte": [
+    "KUI"
+   ]
+  },
+  "SFX_UI_ABRIR": {
+   "nome": "Abrir janela",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/kif_open_001.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.03,
+   "sint": "ui_open",
+   "onde": "abrir janela (inventário, personagem, mapa, loja…)",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_UI_FECHAR": {
+   "nome": "Fechar janela",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/kif_close_001.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.03,
+   "sint": "ui_close",
+   "onde": "fechar janela; ação recusada antiga",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_UI_ERRO": {
+   "nome": "Não pode",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/kif_error_004.mp3",
+    "assets/audio/sfx/kif_error_008.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.03,
+   "sint": "ui_close",
+   "onde": "ação recusada (sem espaço, sem dinheiro, missão não entregue)",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_UI_CONFIRMA": {
+   "nome": "Confirmar",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/kif_confirmation_001.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.02,
+   "sint": "ui_open",
+   "onde": "confirmar uma escolha",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_UI_ABA": {
+   "nome": "Trocar de aba",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/kif_select_001.mp3",
+    "assets/audio/sfx/kif_select_002.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "ui_click",
+   "onde": "abas das janelas",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_UI_ALTERNAR": {
+   "nome": "Liga/desliga",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/kif_toggle_001.mp3",
+    "assets/audio/sfx/kif_toggle_002.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.03,
+   "sint": "ui_click",
+   "onde": "opções de liga/desliga",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_LIVRO_ABRIR": {
+   "nome": "Abrir o livro de missões",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/krpg_bookopen.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.03,
+   "sint": "ui_open",
+   "onde": "janela Missões e conquistas",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_LIVRO_PAGINA": {
+   "nome": "Virar página",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/krpg_bookflip2.mp3",
+    "assets/audio/sfx/krpg_bookflip3.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.05,
+   "sint": "ui_click",
+   "onde": "abas do livro de missões",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_LIVRO_FECHAR": {
+   "nome": "Fechar o livro",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/krpg_bookclose.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.03,
+   "sint": "ui_close",
+   "onde": "fechar o livro de missões",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_NPC_FALA": {
+   "nome": "Conversa com NPC",
+   "grupo": "interface",
+   "arquivos": [
+    "assets/audio/sfx/kui_rollover3.mp3",
+    "assets/audio/sfx/kui_rollover4.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.06,
+   "sint": "ui_open",
+   "onde": "abrir a conversa com qualquer NPC",
+   "fonte": [
+    "KUI"
+   ]
+  },
+  "SFX_ITEM_PEGAR": {
+   "nome": "Pegar item",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/krpg_handlesmallleather.mp3",
+    "assets/audio/sfx/krpg_handlesmallleather2.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.06,
+   "sint": "ui_click",
+   "onde": "pegar item do chão, receber item",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_ITEM_SOLTAR": {
+   "nome": "Largar item",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/krpg_dropleather.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.05,
+   "sint": "ui_click",
+   "onde": "largar/guardar item",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_EQUIPAR": {
+   "nome": "Equipar",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/krpg_clothbelt.mp3",
+    "assets/audio/sfx/krpg_clothbelt2.mp3",
+    "assets/audio/sfx/krpg_belthandle1.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.04,
+   "sint": "ui_open",
+   "onde": "equipar arma, armadura ou acessório",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_MOEDAS": {
+   "nome": "Moedas",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/krpg_handlecoins.mp3",
+    "assets/audio/sfx/krpg_handlecoins2.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.05,
+   "sint": "ui_click",
+   "onde": "comprar, vender, trocar moeda, receber recompensa",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_POCAO": {
+   "nome": "Beber poção",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/kif_glass_002.mp3",
+    "assets/audio/sfx/kif_glass_005.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.05,
+   "sint": "heal",
+   "onde": "usar poção de vida ou de mana",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_BAU": {
+   "nome": "Baú / banco",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/krpg_metallatch.mp3",
+    "assets/audio/sfx/krpg_creak3.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.04,
+   "sint": "ui_open",
+   "onde": "guardar no banco ou no baú da casa",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_PACOTE": {
+   "nome": "Pacote",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/krpg_bookplace1.mp3",
+    "assets/audio/sfx/krpg_bookplace2.mp3"
+   ],
+   "volume": 0.85,
+   "tom": 0.05,
+   "sint": "ui_open",
+   "onde": "fazer pacote na máquina, carregar no veículo",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_PORTA_ABRIR": {
+   "nome": "Porta abrindo",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/krpg_dooropen_1.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.03,
+   "sint": "zone_enter",
+   "onde": "entrar numa casa ou loja",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_PORTA_FECHAR": {
+   "nome": "Porta fechando",
+   "grupo": "itens",
+   "arquivos": [
+    "assets/audio/sfx/krpg_doorclose_1.mp3",
+    "assets/audio/sfx/krpg_doorclose_2.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.03,
+   "sint": "zone_enter",
+   "onde": "sair de uma casa ou loja",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_PASSO": {
+   "nome": "Passos",
+   "grupo": "movimento",
+   "arquivos": [
+    "assets/audio/sfx/krpg_footstep00.mp3",
+    "assets/audio/sfx/krpg_footstep01.mp3",
+    "assets/audio/sfx/krpg_footstep02.mp3",
+    "assets/audio/sfx/krpg_footstep03.mp3",
+    "assets/audio/sfx/krpg_footstep04.mp3",
+    "assets/audio/sfx/krpg_footstep05.mp3",
+    "assets/audio/sfx/krpg_footstep06.mp3",
+    "assets/audio/sfx/krpg_footstep07.mp3",
+    "assets/audio/sfx/krpg_footstep08.mp3",
+    "assets/audio/sfx/krpg_footstep09.mp3"
+   ],
+   "volume": 0.3,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "andando a pé (10 variações)",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_BARCO": {
+   "nome": "Madeira do barco",
+   "grupo": "movimento",
+   "arquivos": [
+    "assets/audio/sfx/krpg_creak1.mp3",
+    "assets/audio/sfx/krpg_creak2.mp3",
+    "assets/audio/sfx/prg_remo.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.05,
+   "sint": "zone_enter",
+   "onde": "chamar o barco, embarcar e desembarcar",
+   "fonte": [
+    "KRPG",
+    "PROGRAMA"
+   ]
+  },
+  "SFX_ATAQUE_CORPO": {
+   "nome": "Golpe de arma",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_ataque_corpo_1.mp3",
+    "assets/audio/sfx/cmb_ataque_corpo_2.mp3",
+    "assets/audio/sfx/cmb_ataque_corpo_3.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.06,
+   "sint": "attack_melee",
+   "onde": "ataque básico corpo a corpo",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [
+    "assets/audio/sfx/krpg_drawknife1.mp3",
+    "assets/audio/sfx/krpg_drawknife2.mp3",
+    "assets/audio/sfx/krpg_drawknife3.mp3"
+   ],
+   "volumeAntes2810": 0.7,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_ATAQUE_PESADO": {
+   "nome": "Golpe pesado",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_ataque_pesado_1.mp3",
+    "assets/audio/sfx/cmb_ataque_pesado_2.mp3",
+    "assets/audio/sfx/cmb_ataque_pesado_3.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.05,
+   "sint": "attack_heavy",
+   "onde": "habilidades de guerreiro/ladino, picareta",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [
+    "assets/audio/sfx/krpg_chop.mp3",
+    "assets/audio/sfx/karc_rockhit2.mp3"
+   ],
+   "volumeAntes2810": 0.8,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_ARCO": {
+   "nome": "Disparo de arco",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_arco_1.mp3",
+    "assets/audio/sfx/cmb_arco_2.mp3",
+    "assets/audio/sfx/cmb_arco_3.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.05,
+   "sint": "attack_bow",
+   "onde": "flechas do arqueiro",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [
+    "assets/audio/sfx/kif_pluck_002.mp3"
+   ],
+   "volumeAntes2810": 0.75,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_MAGIA": {
+   "nome": "Magia",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_magia_1.mp3",
+    "assets/audio/sfx/cmb_magia_2.mp3",
+    "assets/audio/sfx/cmb_magia_3.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.05,
+   "sint": "attack_magic",
+   "onde": "magias do mago e do alquimista",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [
+    "assets/audio/sfx/kdig_phaserup1.mp3",
+    "assets/audio/sfx/kdig_phaserup3.mp3",
+    "assets/audio/sfx/kdig_phaserup6.mp3"
+   ],
+   "volumeAntes2810": 0.5,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_MAGIA_GELO": {
+   "nome": "Magia de gelo",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_magia_gelo_1.mp3",
+    "assets/audio/sfx/cmb_magia_gelo_2.mp3",
+    "assets/audio/sfx/cmb_magia_gelo_3.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.05,
+   "sint": "attack_ice",
+   "onde": "magias de gelo",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [
+    "assets/audio/sfx/kif_glass_004.mp3",
+    "assets/audio/sfx/kdig_highup.mp3"
+   ],
+   "volumeAntes2810": 0.55,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_MAGIA_SOMBRA": {
+   "nome": "Magia sombria",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_magia_sombra_1.mp3",
+    "assets/audio/sfx/cmb_magia_sombra_2.mp3",
+    "assets/audio/sfx/cmb_magia_sombra_3.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.05,
+   "sint": "attack_dark",
+   "onde": "magias do bruxo",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [
+    "assets/audio/sfx/kdig_lowdown.mp3",
+    "assets/audio/sfx/kdig_phaserdown3.mp3"
+   ],
+   "volumeAntes2810": 0.55,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_ACERTO": {
+   "nome": "Acertou o alvo",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_acerto_1.mp3",
+    "assets/audio/sfx/cmb_acerto_2.mp3",
+    "assets/audio/sfx/cmb_acerto_3.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.07,
+   "sint": "hit",
+   "onde": "golpe acertando monstro",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [
+    "assets/audio/sfx/karc_hit1.mp3",
+    "assets/audio/sfx/karc_hit2.mp3",
+    "assets/audio/sfx/karc_hit3.mp3"
+   ],
+   "volumeAntes2810": 0.55,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_CORTE": {
+   "nome": "Corte",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/krpg_knifeslice.mp3",
+    "assets/audio/sfx/krpg_knifeslice2.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.06,
+   "sint": "attack_melee",
+   "onde": "cortar plantação, foice",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_DANO_JOGADOR": {
+   "nome": "Você levou dano",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/karc_hurt1.mp3",
+    "assets/audio/sfx/karc_hurt2.mp3",
+    "assets/audio/sfx/karc_hurt3.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.06,
+   "sint": "hit",
+   "onde": "personagem ferido; peixe escapando",
+   "fonte": [
+    "KARC"
+   ]
+  },
+  "SFX_MONSTRO_MORRE": {
+   "nome": "Monstro derrotado",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/kdig_phaserdown1.mp3",
+    "assets/audio/sfx/kdig_phaserdown2.mp3"
+   ],
+   "volume": 0.5,
+   "tom": 0.08,
+   "sint": "death",
+   "onde": "monstro morrendo",
+   "fonte": [
+    "KDIG"
+   ]
+  },
+  "SFX_CURA": {
+   "nome": "Cura",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/kdig_powerup2.mp3",
+    "assets/audio/sfx/kdig_powerup5.mp3"
+   ],
+   "volume": 0.45,
+   "tom": 0.04,
+   "sint": "heal",
+   "onde": "cura, descanso, reparo, água",
+   "fonte": [
+    "KDIG"
+   ]
+  },
+  "SFX_CANHAO": {
+   "nome": "Tiro de canhão",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/karc_explosion2.mp3",
+    "assets/audio/sfx/prg_canhao_prg.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.06,
+   "sint": "attack_heavy",
+   "onde": "canhão do barco",
+   "fonte": [
+    "KARC",
+    "PROGRAMA"
+   ]
+  },
+  "SFX_EXPLOSAO": {
+   "nome": "Explosão",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/karc_explosion1.mp3",
+    "assets/audio/sfx/prg_explosao_prg.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.05,
+   "sint": "attack_heavy",
+   "onde": "bala acertando, barco afundando",
+   "fonte": [
+    "KARC",
+    "PROGRAMA"
+   ]
+  },
+  "SFX_SUCESSO": {
+   "nome": "Deu certo",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza04.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.0,
+   "sint": "level_up",
+   "onde": "criação pronta, obra concluída, pesca, recompensa",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_FALHA": {
+   "nome": "Não deu",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza09.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.0,
+   "sint": "ui_close",
+   "onde": "peixe escapou, tempo acabou",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_NIVEL": {
+   "nome": "Subiu de nível",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza02.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.0,
+   "sint": "level_up",
+   "onde": "subir de nível",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_MISSAO_ACEITA": {
+   "nome": "Missão aceita",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza08.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.0,
+   "sint": "ui_click",
+   "onde": "aceitar missão",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_MISSAO_PRONTA": {
+   "nome": "Missão pronta para entregar",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza16.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.0,
+   "sint": "heal",
+   "onde": "objetivos completos",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_MISSAO_CONCLUIDA": {
+   "nome": "Missão concluída",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza10.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.0,
+   "sint": "level_up",
+   "onde": "entregar missão",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_CONQUISTA": {
+   "nome": "Conquista",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza15.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.0,
+   "sint": "level_up",
+   "onde": "conquista desbloqueada",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_ZONA_SEGURA": {
+   "nome": "Chegou num lugar seguro",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza13.mp3"
+   ],
+   "volume": 0.5,
+   "tom": 0.0,
+   "sint": "zone_enter",
+   "onde": "entrar numa vila ou capital",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_MORTE": {
+   "nome": "Você morreu",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_pizza01.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.0,
+   "sint": "death",
+   "onde": "morte do personagem",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_CHEFE_ALERTA": {
+   "nome": "Chefe à vista",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/kjin_jingles_hit15.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.0,
+   "sint": "attack_dark",
+   "onde": "chefe aparecendo (usado quando os chefes entrarem)",
+   "fonte": [
+    "KJIN"
+   ]
+  },
+  "SFX_COLETA_MADEIRA": {
+   "nome": "Machado na madeira",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/krpg_chop.mp3"
+   ],
+   "volume": 0.85,
+   "tom": 0.1,
+   "sint": "attack_melee",
+   "onde": "cortar árvore",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_COLETA_MINERIO": {
+   "nome": "Picareta na pedra",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/karc_rockhit2.mp3",
+    "assets/audio/sfx/krpg_metalclick.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.08,
+   "sint": "attack_heavy",
+   "onde": "minerar",
+   "fonte": [
+    "KARC",
+    "KRPG"
+   ]
+  },
+  "SFX_COLETA_PLANTA": {
+   "nome": "Colher erva",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/krpg_cloth1.mp3",
+    "assets/audio/sfx/krpg_cloth3.mp3",
+    "assets/audio/sfx/krpg_cloth4.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "colher ervas e fibras",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_PLANTAR": {
+   "nome": "Plantar",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/krpg_cloth2.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "plantar semente ou muda",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_REGAR": {
+   "nome": "Água",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/prg_regar_prg.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.0,
+   "sint": "agua",
+   "onde": "regar, encher o balde (som sintetizado — falta gravação)",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_COLHER": {
+   "nome": "Colheita",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/kif_pluck_001.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.08,
+   "sint": "heal",
+   "onde": "colher a plantação",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_ANIMAL": {
+   "nome": "Produto do animal",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/krpg_handlesmallleather2.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.05,
+   "sint": "heal",
+   "onde": "recolher ovo, leite, lã (falta a voz do animal)",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_PESCA_LANCAR": {
+   "nome": "Lançar a linha",
+   "grupo": "trabalho",
+   "arquivos": [],
+   "volume": 0.8,
+   "tom": 0.0,
+   "sint": "attack_bow",
+   "onde": "lançar a vara (som sintetizado)",
+   "fonte": []
+  },
+  "SFX_PESCA_AGUA": {
+   "nome": "Peixe na água",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/prg_pesca_mergulho.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.0,
+   "sint": "agua",
+   "onde": "boia caindo, peixe pulando (som sintetizado — falta gravação)",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_PESCA_FISGADA": {
+   "nome": "Fisgou",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/kif_drop_002.mp3",
+    "assets/audio/sfx/kif_drop_003.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.05,
+   "sint": "zone_enter",
+   "onde": "peixe mordeu a isca",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_FORJA": {
+   "nome": "Metal na forja",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/krpg_metalpot1.mp3",
+    "assets/audio/sfx/krpg_metalpot2.mp3",
+    "assets/audio/sfx/krpg_metalpot3.mp3",
+    "assets/audio/sfx/prg_bigorna.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.05,
+   "sint": "attack_heavy",
+   "onde": "ferreiro, fundição, evoluir arma",
+   "fonte": [
+    "KRPG",
+    "PROGRAMA"
+   ]
+  },
+  "SFX_CRAFT": {
+   "nome": "Criar item",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/krpg_metalclick.mp3",
+    "assets/audio/sfx/krpg_metallatch.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.05,
+   "sint": "ui_open",
+   "onde": "criar item nas outras bancadas",
+   "fonte": [
+    "KRPG"
+   ]
+  },
+  "SFX_GEMA": {
+   "nome": "Gema",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/kif_glass_001.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.05,
+   "sint": "heal",
+   "onde": "joalheiro, lapidar e colocar gema",
+   "fonte": [
+    "KIF"
+   ]
+  },
+  "SFX_ENCANTAR": {
+   "nome": "Encantamento",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/kdig_powerup1.mp3",
+    "assets/audio/sfx/kdig_zapthreetoneup.mp3"
+   ],
+   "volume": 0.5,
+   "tom": 0.03,
+   "sint": "attack_magic",
+   "onde": "encantar equipamento",
+   "fonte": [
+    "KDIG"
+   ]
+  },
+  "SFX_OBRA": {
+   "nome": "Obra",
+   "grupo": "trabalho",
+   "arquivos": [
+    "assets/audio/sfx/krpg_chop.mp3",
+    "assets/audio/sfx/krpg_creak2.mp3",
+    "assets/audio/sfx/prg_serrote.mp3",
+    "assets/audio/sfx/prg_martelo_obra.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.08,
+   "sint": "ui_click",
+   "onde": "entregar material na obra (barco, cerca, casa)",
+   "fonte": [
+    "KRPG",
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_RATO": {
+   "nome": "Voz de rato (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_rato.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família RATO atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_RATO_MORTE": {
+   "nome": "Voz de rato (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_rato_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família RATO morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_GOBLIN": {
+   "nome": "Voz de goblin (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_goblin.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família GOBLIN atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_GOBLIN_MORTE": {
+   "nome": "Voz de goblin (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_goblin_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família GOBLIN morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_ORC": {
+   "nome": "Voz de orc (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_orc.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família ORC atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_ORC_MORTE": {
+   "nome": "Voz de orc (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_orc_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família ORC morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_GNOLL": {
+   "nome": "Voz de gnoll (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_gnoll.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família GNOLL atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_GNOLL_MORTE": {
+   "nome": "Voz de gnoll (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_gnoll_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família GNOLL morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_LAGARTO": {
+   "nome": "Voz de lagarto (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_lagarto.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família LAGARTO atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_LAGARTO_MORTE": {
+   "nome": "Voz de lagarto (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_lagarto_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família LAGARTO morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_COGUMELO": {
+   "nome": "Voz de cogumelo (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_cogumelo.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família COGUMELO atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_COGUMELO_MORTE": {
+   "nome": "Voz de cogumelo (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_cogumelo_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família COGUMELO morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_PLANTA": {
+   "nome": "Voz de planta (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_planta.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família PLANTA atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_PLANTA_MORTE": {
+   "nome": "Voz de planta (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_planta_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família PLANTA morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_ENT": {
+   "nome": "Voz de ent (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_ent.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família ENT atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_ENT_MORTE": {
+   "nome": "Voz de ent (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_ent_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família ENT morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_GOLEM": {
+   "nome": "Voz de golem (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_golem.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família GOLEM atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_GOLEM_MORTE": {
+   "nome": "Voz de golem (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_golem_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família GOLEM morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_BEHOLDER": {
+   "nome": "Voz de olho flutuante (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_beholder.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família BEHOLDER atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_BEHOLDER_MORTE": {
+   "nome": "Voz de olho flutuante (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_beholder_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família BEHOLDER morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_ZUMBI": {
+   "nome": "Voz de zumbi (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_zumbi.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família ZUMBI atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_ZUMBI_MORTE": {
+   "nome": "Voz de zumbi (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_zumbi_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família ZUMBI morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_ESQUELETO": {
+   "nome": "Voz de esqueleto (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_esqueleto.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família ESQUELETO atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_ESQUELETO_MORTE": {
+   "nome": "Voz de esqueleto (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_esqueleto_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família ESQUELETO morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_FANTASMA": {
+   "nome": "Voz de fantasma (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_fantasma.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família FANTASMA atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_FANTASMA_MORTE": {
+   "nome": "Voz de fantasma (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_fantasma_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família FANTASMA morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_LICH": {
+   "nome": "Voz de lich (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_lich.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família LICH atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_LICH_MORTE": {
+   "nome": "Voz de lich (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_lich_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família LICH morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_VAMPIRO": {
+   "nome": "Voz de vampiro (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_vampiro.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família VAMPIRO atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_VAMPIRO_MORTE": {
+   "nome": "Voz de vampiro (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_vampiro_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família VAMPIRO morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_DIABRETE": {
+   "nome": "Voz de diabrete (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_diabrete.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família DIABRETE atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_DIABRETE_MORTE": {
+   "nome": "Voz de diabrete (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_diabrete_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família DIABRETE morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_DEMONIO": {
+   "nome": "Voz de demônio (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_demonio.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família DEMONIO atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_DEMONIO_MORTE": {
+   "nome": "Voz de demônio (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_demonio_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família DEMONIO morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_MARINHO": {
+   "nome": "Voz de monstro marinho (ataque)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_marinho.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família MARINHO atacando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_VOZ_MARINHO_MORTE": {
+   "nome": "Voz de monstro marinho (morte)",
+   "grupo": "monstros",
+   "arquivos": [
+    "assets/audio/sfx/prg_voz_marinho_morte.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "death",
+   "onde": "monstro da família MARINHO morrendo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_CHUVA": {
+   "nome": "Chuva",
+   "grupo": "clima",
+   "arquivos": [
+    "assets/audio/sfx/prg_chuva.mp3"
+   ],
+   "volume": 0.45,
+   "tom": 0,
+   "sint": "agua",
+   "onde": "chovendo (tocado em sequência)",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_TROVAO": {
+   "nome": "Trovão",
+   "grupo": "clima",
+   "arquivos": [
+    "assets/audio/sfx/prg_trovao_1.mp3",
+    "assets/audio/sfx/prg_trovao_2.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0.08,
+   "sint": "crack",
+   "onde": "tempestade: relâmpago",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_AREIA": {
+   "nome": "Tempestade de areia",
+   "grupo": "clima",
+   "arquivos": [
+    "assets/audio/sfx/prg_areia.mp3"
+   ],
+   "volume": 0.45,
+   "tom": 0,
+   "sint": "ui_click",
+   "onde": "tempestade de areia (tocado em sequência)",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_ANIMAL_GALINHA": {
+   "nome": "Galinha",
+   "grupo": "fazenda",
+   "arquivos": [
+    "assets/audio/sfx/prg_animal_galinha.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "bird",
+   "onde": "galinha da fazenda",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_ANIMAL_VACA": {
+   "nome": "Vaca",
+   "grupo": "fazenda",
+   "arquivos": [
+    "assets/audio/sfx/prg_animal_vaca.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "ui_click",
+   "onde": "vaca da fazenda",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_ANIMAL_OVELHA": {
+   "nome": "Ovelha",
+   "grupo": "fazenda",
+   "arquivos": [
+    "assets/audio/sfx/prg_animal_ovelha.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "ui_click",
+   "onde": "ovelha da fazenda",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_ANIMAL_PORCO": {
+   "nome": "Porco",
+   "grupo": "fazenda",
+   "arquivos": [
+    "assets/audio/sfx/prg_animal_porco.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "ui_click",
+   "onde": "porco da fazenda",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_ANIMAL_BURRO": {
+   "nome": "Burro",
+   "grupo": "fazenda",
+   "arquivos": [
+    "assets/audio/sfx/prg_animal_burro.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "ui_click",
+   "onde": "burro da fazenda",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_MAGIA_FOGO": {
+   "nome": "Magia de fogo",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_magia_fogo_1.mp3",
+    "assets/audio/sfx/cmb_magia_fogo_2.mp3",
+    "assets/audio/sfx/cmb_magia_fogo_3.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "attack_magic",
+   "onde": "habilidade de fogo",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [
+    "assets/audio/sfx/prg_magia_fogo.mp3"
+   ],
+   "volumeAntes2810": 0.6,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_MAGIA_RAIO": {
+   "nome": "Magia de raio",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/prg_magia_raio.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "attack_magic",
+   "onde": "habilidade de raio/trovão",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_MAGIA_CURA": {
+   "nome": "Magia de cura",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/prg_magia_cura.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "heal",
+   "onde": "habilidade de cura",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_METAL": {
+   "nome": "Espada no escudo",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/prg_metal.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "hit",
+   "onde": "golpe bloqueado / metal",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_FLECHA_ACERTO": {
+   "nome": "Flecha acertando",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/prg_flecha_acerto.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "hit",
+   "onde": "flecha acertando o alvo",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_CANHAO_PRG": {
+   "nome": "Canhão (programa)",
+   "grupo": "naval",
+   "arquivos": [
+    "assets/audio/sfx/prg_canhao_prg.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.04,
+   "sint": "crack",
+   "onde": "variação do canhão",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "variacaoDe": "SFX_CANHAO"
+  },
+  "SFX_EXPLOSAO_PRG": {
+   "nome": "Explosão (programa)",
+   "grupo": "naval",
+   "arquivos": [
+    "assets/audio/sfx/prg_explosao_prg.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.04,
+   "sint": "crack",
+   "onde": "variação da explosão",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "variacaoDe": "SFX_EXPLOSAO"
+  },
+  "SFX_MADEIRA_QUEBRA": {
+   "nome": "Madeira quebrando",
+   "grupo": "naval",
+   "arquivos": [
+    "assets/audio/sfx/prg_madeira_quebra.mp3"
+   ],
+   "volume": 0.8,
+   "tom": 0.04,
+   "sint": "crack",
+   "onde": "navio afundando",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_BIGORNA": {
+   "nome": "Martelo na bigorna",
+   "grupo": "oficios",
+   "arquivos": [
+    "assets/audio/sfx/prg_bigorna.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "hit",
+   "onde": "ferreiro forjando",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "variacaoDe": "SFX_FORJA"
+  },
+  "SFX_SERROTE": {
+   "nome": "Serrote",
+   "grupo": "oficios",
+   "arquivos": [
+    "assets/audio/sfx/prg_serrote.mp3"
+   ],
+   "volume": 0.5,
+   "tom": 0.04,
+   "sint": "ui_click",
+   "onde": "obra/carpintaria",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "variacaoDe": "SFX_OBRA"
+  },
+  "SFX_MARTELO_OBRA": {
+   "nome": "Martelo de obra",
+   "grupo": "oficios",
+   "arquivos": [
+    "assets/audio/sfx/prg_martelo_obra.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "hit",
+   "onde": "obra/construção",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "variacaoDe": "SFX_OBRA"
+  },
+  "SFX_PASSO_GRAMA": {
+   "nome": "Passo na grama",
+   "grupo": "passos",
+   "arquivos": [
+    "assets/audio/sfx/prg_passo_grama_1.mp3",
+    "assets/audio/sfx/prg_passo_grama_2.mp3",
+    "assets/audio/sfx/prg_passo_grama_3.mp3",
+    "assets/audio/sfx/prg_passo_grama_4.mp3"
+   ],
+   "volume": 0.35,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "andando na grama",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_PASSO_AREIA": {
+   "nome": "Passo na areia",
+   "grupo": "passos",
+   "arquivos": [
+    "assets/audio/sfx/prg_passo_areia_1.mp3",
+    "assets/audio/sfx/prg_passo_areia_2.mp3",
+    "assets/audio/sfx/prg_passo_areia_3.mp3",
+    "assets/audio/sfx/prg_passo_areia_4.mp3"
+   ],
+   "volume": 0.35,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "andando na areia",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_PASSO_NEVE": {
+   "nome": "Passo na neve",
+   "grupo": "passos",
+   "arquivos": [
+    "assets/audio/sfx/prg_passo_neve_1.mp3",
+    "assets/audio/sfx/prg_passo_neve_2.mp3",
+    "assets/audio/sfx/prg_passo_neve_3.mp3",
+    "assets/audio/sfx/prg_passo_neve_4.mp3"
+   ],
+   "volume": 0.35,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "andando na neve",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_PASSO_MADEIRA": {
+   "nome": "Passo na madeira",
+   "grupo": "passos",
+   "arquivos": [
+    "assets/audio/sfx/prg_passo_madeira_1.mp3",
+    "assets/audio/sfx/prg_passo_madeira_2.mp3",
+    "assets/audio/sfx/prg_passo_madeira_3.mp3",
+    "assets/audio/sfx/prg_passo_madeira_4.mp3"
+   ],
+   "volume": 0.35,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "andando na madeira",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_PASSO_PEDRA": {
+   "nome": "Passo na pedra",
+   "grupo": "passos",
+   "arquivos": [
+    "assets/audio/sfx/prg_passo_pedra_1.mp3",
+    "assets/audio/sfx/prg_passo_pedra_2.mp3",
+    "assets/audio/sfx/prg_passo_pedra_3.mp3",
+    "assets/audio/sfx/prg_passo_pedra_4.mp3"
+   ],
+   "volume": 0.35,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "andando na pedra",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_PASSO_AGUA": {
+   "nome": "Passo na água rasa",
+   "grupo": "passos",
+   "arquivos": [
+    "assets/audio/sfx/prg_passo_agua_1.mp3",
+    "assets/audio/sfx/prg_passo_agua_2.mp3",
+    "assets/audio/sfx/prg_passo_agua_3.mp3",
+    "assets/audio/sfx/prg_passo_agua_4.mp3"
+   ],
+   "volume": 0.35,
+   "tom": 0.06,
+   "sint": "footstep",
+   "onde": "andando na água rasa",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_SINO": {
+   "nome": "Sino da cidade",
+   "grupo": "mundo",
+   "arquivos": [
+    "assets/audio/sfx/prg_sino.mp3"
+   ],
+   "volume": 0.5,
+   "tom": 0,
+   "sint": "bell",
+   "onde": "chegando na cidade",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_FOGUEIRA": {
+   "nome": "Fogueira",
+   "grupo": "mundo",
+   "arquivos": [
+    "assets/audio/sfx/prg_fogueira.mp3"
+   ],
+   "volume": 0.4,
+   "tom": 0,
+   "sint": "ui_click",
+   "onde": "perto de fogueira",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_TOCHA": {
+   "nome": "Tocha",
+   "grupo": "mundo",
+   "arquivos": [
+    "assets/audio/sfx/prg_tocha.mp3"
+   ],
+   "volume": 0.5,
+   "tom": 0.04,
+   "sint": "ui_click",
+   "onde": "acender tocha",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_PORTAL": {
+   "nome": "Portal da masmorra",
+   "grupo": "mundo",
+   "arquivos": [
+    "assets/audio/sfx/prg_portal.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0,
+   "sint": "zone_enter",
+   "onde": "entrar/sair da masmorra",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_PESCA_MERGULHO": {
+   "nome": "Boia mergulhando",
+   "grupo": "pesca",
+   "arquivos": [
+    "assets/audio/sfx/prg_pesca_mergulho.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.04,
+   "sint": "agua",
+   "onde": "a boia afunda (peixe mordeu)",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "variacaoDe": "SFX_PESCA_AGUA"
+  },
+  "SFX_PEIXE_PULA": {
+   "nome": "Peixe pulando",
+   "grupo": "pesca",
+   "arquivos": [
+    "assets/audio/sfx/prg_peixe_pula.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "agua",
+   "onde": "peixe pulando na água",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_REGAR_PRG": {
+   "nome": "Regar (programa)",
+   "grupo": "fazenda",
+   "arquivos": [
+    "assets/audio/sfx/prg_regar_prg.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "agua",
+   "onde": "regador",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "variacaoDe": "SFX_REGAR"
+  },
+  "SFX_BALDE": {
+   "nome": "Encher balde",
+   "grupo": "fazenda",
+   "arquivos": [
+    "assets/audio/sfx/prg_balde.mp3"
+   ],
+   "volume": 0.55,
+   "tom": 0.04,
+   "sint": "agua",
+   "onde": "encher o balde de água",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_REMO": {
+   "nome": "Remo",
+   "grupo": "naval",
+   "arquivos": [
+    "assets/audio/sfx/prg_remo.mp3"
+   ],
+   "volume": 0.5,
+   "tom": 0.04,
+   "sint": "agua",
+   "onde": "remando/navegando",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "variacaoDe": "SFX_BARCO"
+  },
+  "SFX_VITORIA_CHEFE": {
+   "nome": "Vitória contra chefe",
+   "grupo": "avisos",
+   "arquivos": [
+    "assets/audio/sfx/prg_vitoria_chefe.mp3"
+   ],
+   "volume": 0.75,
+   "tom": 0,
+   "sint": "level_up",
+   "onde": "chefe derrubado",
+   "fonte": [
+    "PROGRAMA"
+   ]
+  },
+  "SFX_ACERTO_CRITICO": {
+   "nome": "Acerto crítico",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_acerto_critico_1.mp3",
+    "assets/audio/sfx/cmb_acerto_critico_2.mp3"
+   ],
+   "volume": 0.65,
+   "tom": 0.05,
+   "sint": "hit",
+   "onde": "golpe crítico (novo)",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [],
+   "volumeAntes2810": 0.65,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_GARRA": {
+   "nome": "Garra",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_garra_1.mp3",
+    "assets/audio/sfx/cmb_garra_2.mp3",
+    "assets/audio/sfx/cmb_garra_3.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.06,
+   "sint": "hit",
+   "onde": "ataque da Víbora (novo)",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [],
+   "volumeAntes2810": 0.7,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_MAGIA_NATUREZA": {
+   "nome": "Magia de natureza",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_magia_natureza_1.mp3",
+    "assets/audio/sfx/cmb_magia_natureza_2.mp3",
+    "assets/audio/sfx/cmb_magia_natureza_3.mp3"
+   ],
+   "volume": 0.6,
+   "tom": 0.05,
+   "sint": "hit",
+   "onde": "ataque e magias do Druida (novo)",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [],
+   "volumeAntes2810": 0.6,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  },
+  "SFX_VIROTE": {
+   "nome": "Disparo de besta",
+   "grupo": "combate",
+   "arquivos": [
+    "assets/audio/sfx/cmb_virote_1.mp3",
+    "assets/audio/sfx/cmb_virote_2.mp3",
+    "assets/audio/sfx/cmb_virote_3.mp3"
+   ],
+   "volume": 0.7,
+   "tom": 0.05,
+   "sint": "hit",
+   "onde": "ataque do Sobrevivente (novo)",
+   "fonte": [
+    "PROGRAMA"
+   ],
+   "arquivosAntes2810": [],
+   "volumeAntes2810": 0.7,
+   "_nota2810": "dono 28/10 (sons de ataque horríveis): som novo feito por tools/sons_combate.py (vento da arma + pancada + brilho, 3 variações). Os de antes estão em arquivosAntes2810."
+  }
+ },
+ "atalhos": {
+  "ui_click": "SFX_UI_CLIQUE",
+  "ui_open": "SFX_UI_ABRIR",
+  "ui_close": "SFX_UI_FECHAR",
+  "zone_enter": "SFX_ZONA_SEGURA",
+  "level_up": "SFX_SUCESSO",
+  "attack_melee": "SFX_ATAQUE_CORPO",
+  "attack_heavy": "SFX_ATAQUE_PESADO",
+  "attack_bow": "SFX_ARCO",
+  "attack_magic": "SFX_MAGIA",
+  "attack_ice": "SFX_MAGIA_GELO",
+  "attack_dark": "SFX_MAGIA_SOMBRA",
+  "hit": "SFX_ACERTO",
+  "heal": "SFX_CURA",
+  "death": "SFX_MONSTRO_MORRE",
+  "footstep": "SFX_PASSO",
+  "player_hurt": "SFX_DANO_JOGADOR"
+ },
+ "porClasse": {
+  "mage": {
+   "attack_melee": "SFX_MAGIA",
+   "attack_heavy": "SFX_MAGIA_GELO"
+  },
+  "warlock": {
+   "attack_melee": "SFX_MAGIA_SOMBRA",
+   "attack_heavy": "SFX_MAGIA_SOMBRA"
+  },
+  "healer": {
+   "attack_melee": "SFX_MAGIA",
+   "attack_heavy": "SFX_MAGIA"
+  },
+  "arqueiro": {
+   "attack_melee": "SFX_ARCO",
+   "attack_heavy": "SFX_ARCO"
+  },
+  "archer": {
+   "attack_melee": "SFX_ARCO",
+   "attack_heavy": "SFX_ARCO"
+  },
+  "vibora": {
+   "attack_melee": "SFX_GARRA"
+  },
+  "druida": {
+   "attack_magic": "SFX_MAGIA_NATUREZA",
+   "attack_melee": "SFX_MAGIA_NATUREZA"
+  },
+  "sobrevivente": {
+   "attack_melee": "SFX_VIROTE",
+   "attack_bow": "SFX_VIROTE"
+  },
+  "bruxo": {
+   "attack_magic": "SFX_MAGIA_SOMBRA",
+   "attack_melee": "SFX_MAGIA_SOMBRA"
+  },
+  "berserker": {
+   "attack_melee": "SFX_ATAQUE_PESADO"
+  }
+ },
+ "eventos": {
+  "npc:talk": "SFX_NPC_FALA",
+  "q:comprar": "SFX_MOEDAS",
+  "q:vender": "SFX_MOEDAS",
+  "q:troca": "SFX_MOEDAS",
+  "q:banco": "SFX_BAU",
+  "q:craft": "SFX_CRAFT",
+  "q:craft:ferreiro": "SFX_FORJA",
+  "q:craft:fundir": "SFX_FOGUEIRA",
+  "q:craft:joalheiro": "SFX_GEMA",
+  "q:gema": "SFX_GEMA",
+  "q:encantar": "SFX_ENCANTAR",
+  "q:pacote": "SFX_PACOTE",
+  "q:embarcar": "SFX_BARCO",
+  "q:morrer": "SFX_MORTE",
+  "q:animal": "SFX_ANIMAL",
+  "q:coletar:lumber": "SFX_COLETA_MADEIRA",
+  "q:coletar:mining": "SFX_COLETA_MINERIO",
+  "q:coletar:herbs": "SFX_COLETA_PLANTA",
+  "q:coletar": "SFX_ITEM_PEGAR",
+  "q:fazenda:plantar": "SFX_PLANTAR",
+  "q:fazenda:regar": "SFX_REGAR",
+  "q:fazenda:colher": "SFX_COLHER",
+  "q:fazenda:cortar": "SFX_CORTE",
+  "q:animal:ANI_OVELHA_v01": "SFX_ANIMAL_OVELHA",
+  "q:animal:ANI_CORDEIRO_v01": "SFX_ANIMAL_OVELHA",
+  "q:animal:ANI_PERU_v01": "SFX_ANIMAL_GALINHA",
+  "q:animal:ANI_GALO_v01": "SFX_ANIMAL_GALINHA",
+  "q:animal:ANI_PINTINHO_v01": "SFX_ANIMAL_GALINHA",
+  "q:animal:ANI_LEITAO_v01": "SFX_ANIMAL_PORCO",
+  "q:animal:ANI_BEZERRO_v01": "SFX_ANIMAL_VACA",
+  "q:animal:ANI_BURRO_v01": "SFX_ANIMAL_BURRO",
+  "q:animal:ANI_POTRO_BURRO_v01": "SFX_ANIMAL_BURRO",
+  "q:animal:ANI_PATO_v01": "SFX_ANIMAL_GALINHA",
+  "q:animal:ANI_CABRA_v01": "SFX_ANIMAL_OVELHA",
+  "q:animal:ANI_CAVALO_v01": "SFX_ANIMAL_BURRO",
+  "q:animal:ANI_GALINHA_v01": "SFX_ANIMAL_GALINHA",
+  "q:animal:ANI_PORCO_v01": "SFX_ANIMAL_PORCO",
+  "q:animal:ANI_VACA_v01": "SFX_ANIMAL_VACA",
+  "q:balde": "SFX_BALDE",
+  "q:esfolar": "SFX_CORTE",
+  "q:bolsa": "SFX_MOEDAS",
+  "q:pvp:ligar": "SFX_METAL",
+  "q:pvp:desligar": "SFX_UI_ALTERNAR",
+  "q:guardarVeiculo": "SFX_BARCO",
+  "q:resetTalentos": "SFX_ENCANTAR",
+  "q:tirou": "SFX_ITEM_SOLTAR",
+  "q:equipou": "SFX_EQUIPAR"
+ },
+ "musicas": {
+  "MUS_TITULO": {
+   "nome": "Tema do Elyndra",
+   "arquivo": "assets/audio/musica/mus_titulo.mp3",
+   "volume": 0.9,
+   "onde": "tela de entrada e escolha de personagem",
+   "original": "Heroic Adventure",
+   "autor": "",
+   "fonte": "FREEPD",
+   "sha1Original": "2e227f8586271bdc59592d4f0a294359ae70b420"
+  },
+  "MUS_VILA": {
+   "nome": "Vila",
+   "arquivo": "assets/audio/musica/mus_vila.mp3",
+   "volume": 0.75,
+   "onde": "reserva: vila sem música própria",
+   "original": "Village Tarantella",
+   "autor": "Kevin MacLeod",
+   "fonte": "FREEPD",
+   "sha1Original": "6054e1935a76d8a6a9ccde6c6ecdd4b52e151ddc",
+   "ondeAntes2510": "todas as vilas"
+  },
+  "MUS_CAPITAL_AERITH": {
+   "nome": "Capital de Aerith",
+   "arquivo": "assets/audio/musica/mus_capital_aerith.mp3",
+   "volume": 0.85,
+   "onde": "capital de Aerith",
+   "original": "Royal Coupling",
+   "autor": "Kevin MacLeod",
+   "fonte": "FREEPD",
+   "sha1Original": "872429297bfa46cad7af9064693808b337ffa65b"
+  },
+  "MUS_CAPITAL_KARUN": {
+   "nome": "Capital de Karun",
+   "arquivo": "assets/audio/musica/mus_capital_karun.mp3",
+   "volume": 0.85,
+   "onde": "capital de Karun",
+   "original": "Desert Fox",
+   "autor": "",
+   "fonte": "FREEPD",
+   "sha1Original": "fd5708a025d8aa4b654c6a999d6e7fe2d038fda6"
+  },
+  "MUS_CAPITAL_VYRTHEN": {
+   "nome": "Capital de Vyrthen",
+   "arquivo": "assets/audio/musica/mus_capital_vyrthen.mp3",
+   "volume": 0.85,
+   "onde": "capital de Vyrthen",
+   "original": "Nordic Wist",
+   "autor": "Kevin MacLeod",
+   "fonte": "FREEPD",
+   "sha1Original": "7ee000321dc23f1fe9b26e3c95aeaf2a2a978f00"
+  },
+  "MUS_CAMPO": {
+   "nome": "Campos",
+   "arquivo": "assets/audio/musica/mus_campo.mp3",
+   "volume": 0.8,
+   "onde": "campos abertos (e onde não houver outra música)",
+   "original": "Adventure",
+   "autor": "Rafael KruxWaves.com",
+   "fonte": "FREEPD",
+   "sha1Original": "ff58ea86d9d6dddba0ac7d9ebb760592b6a194a6"
+  },
+  "MUS_FLORESTA": {
+   "nome": "Floresta",
+   "arquivo": "assets/audio/musica/mus_floresta.mp3",
+   "volume": 0.9,
+   "onde": "florestas",
+   "original": "Magic in the Garden",
+   "autor": "Rafael Krux",
+   "fonte": "FREEPD",
+   "sha1Original": "1f06b1a298ed6306a24914a1dccdb23f617f8168"
+  },
+  "MUS_DESERTO": {
+   "nome": "Deserto",
+   "arquivo": "assets/audio/musica/mus_deserto.mp3",
+   "volume": 0.8,
+   "onde": "desertos de Karun",
+   "original": "The Desert",
+   "autor": "Alexander Nakarada",
+   "fonte": "FREEPD",
+   "sha1Original": "db06109e5bf5cb3f369f045e838891df1eee1cd5"
+  },
+  "MUS_NEVE": {
+   "nome": "Neve",
+   "arquivo": "assets/audio/musica/mus_neve.mp3",
+   "volume": 1.0,
+   "onde": "regiões de neve e gelo",
+   "original": "Ice and Snow",
+   "autor": "",
+   "fonte": "FREEPD",
+   "sha1Original": "1d582783fd82d09b27de60bfe746fec2e2f1a791"
+  },
+  "MUS_ROCHOSO": {
+   "nome": "Montanhas",
+   "arquivo": "assets/audio/musica/mus_rochoso.mp3",
+   "volume": 0.9,
+   "onde": "montanhas e terreno rochoso",
+   "original": "Lonely Mountain",
+   "autor": "",
+   "fonte": "FREEPD",
+   "sha1Original": "b07558e8dd767b65dfb507dc1399cae9a707a1f6"
+  },
+  "MUS_PANTANO": {
+   "nome": "Pântano",
+   "arquivo": "assets/audio/musica/mus_pantano.mp3",
+   "volume": 0.7,
+   "onde": "pântanos e brejos",
+   "original": "Murder On The Bayou",
+   "autor": "Bryan Teoh",
+   "fonte": "FREEPD",
+   "sha1Original": "203870074b52ae6687ac5e0700ba6c7fc8d8cdc0"
+  },
+  "MUS_SOMBRIO": {
+   "nome": "Terras sombrias",
+   "arquivo": "assets/audio/musica/mus_sombrio.mp3",
+   "volume": 0.8,
+   "onde": "terra dos mortos e terra amaldiçoada",
+   "original": "The Land of the Dead",
+   "autor": "Rafael Krux",
+   "fonte": "FREEPD",
+   "sha1Original": "c7a533289c7f2c2c30ea5cdffff1485d740bbaa0"
+  },
+  "MUS_VULCAO": {
+   "nome": "Vulcão",
+   "arquivo": "assets/audio/musica/mus_vulcao.mp3",
+   "volume": 0.75,
+   "onde": "regiões vulcânicas",
+   "original": "Beginning of Conflict",
+   "autor": "Rafael Krux",
+   "fonte": "FREEPD",
+   "sha1Original": "36ca2385d0d006021676f68ef3a0f7545d5e9a9e"
+  },
+  "MUS_MAR": {
+   "nome": "Mar",
+   "arquivo": "assets/audio/musica/mus_mar.mp3",
+   "volume": 0.8,
+   "onde": "navegando de barco e nas praias",
+   "original": "Land of Pirates",
+   "autor": "Alexander Nakarada",
+   "fonte": "FREEPD",
+   "sha1Original": "ecab68c52bdf46083475105457176e5529720224"
+  },
+  "MUS_SELVA": {
+   "nome": "Ilha Trucaí",
+   "arquivo": "assets/audio/musica/mus_selva.mp3",
+   "volume": 0.85,
+   "onde": "Ilha Trucaí",
+   "original": "Jungle Mission",
+   "autor": "",
+   "fonte": "FREEPD",
+   "sha1Original": "b55679f20b2bb069c86bc333e78974a2bb5f1ce1"
+  },
+  "MUS_INTERIOR": {
+   "nome": "Dentro de casa",
+   "arquivo": "assets/audio/musica/mus_interior.mp3",
+   "volume": 0.6,
+   "onde": "dentro de casas, lojas e tavernas",
+   "original": "Dancing at the Inn",
+   "autor": "Kevin MacLeod",
+   "fonte": "FREEPD",
+   "sha1Original": "55dd3e9c8552942b9c41ca0b6919506ff9a2da07"
+  },
+  "MUS_FAZENDA": {
+   "nome": "Fazenda",
+   "arquivo": "assets/audio/musica/mus_fazenda.mp3",
+   "volume": 0.75,
+   "onde": "no seu terreno/fazenda",
+   "original": "Barnville",
+   "autor": "Rafael Krux",
+   "fonte": "FREEPD",
+   "sha1Original": "7870c2e738ffbb97b5ed128d85af834e08710d5a"
+  },
+  "MUS_NOITE": {
+   "nome": "Noite",
+   "arquivo": "assets/audio/musica/mus_noite.mp3",
+   "volume": 0.9,
+   "onde": "à noite, fora das cidades",
+   "original": "Forest Night",
+   "autor": "Phase Shift",
+   "fonte": "FREEPD",
+   "sha1Original": "1a18f0918f4a5e8b69277d0b4ed347c92e7e8a5a"
+  },
+  "MUS_CHEFE": {
+   "nome": "Batalha de chefe",
+   "arquivo": "assets/audio/musica/mus_chefe.mp3",
+   "volume": 0.8,
+   "onde": "luta contra chefe (ligada quando os chefes entrarem)",
+   "original": "Epic Boss Battle",
+   "autor": "",
+   "fonte": "FREEPD",
+   "sha1Original": "96e7ea8a58700a8cbf76e7e2da744c3dc9cf8208"
+  },
+  "MUS_MASM_LUCIDA": {
+   "arquivo": "assets/audio/musica/mus_masm_lucida.mp3",
+   "volume": 0.7,
+   "onde": "masmorra Floresta Lúcida",
+   "original": "Elyndra — Floresta Lúcida",
+   "autor": "feita por programa (tools/gerar_sons_programa.py)",
+   "fonte": "PROGRAMA",
+   "nome": "Floresta Lúcida"
+  },
+  "MUS_MASM_CEU": {
+   "arquivo": "assets/audio/musica/mus_masm_ceu.mp3",
+   "volume": 0.7,
+   "onde": "masmorra Ilhas no Céu",
+   "original": "Elyndra — Ilhas no Céu",
+   "autor": "feita por programa (tools/gerar_sons_programa.py)",
+   "fonte": "PROGRAMA",
+   "nome": "Ilhas no Céu"
+  },
+  "MUS_MASM_PEDRA": {
+   "arquivo": "assets/audio/musica/mus_masm_pedra.mp3",
+   "volume": 0.7,
+   "onde": "masmorra Masmorra de Pedra",
+   "original": "Elyndra — Masmorra de Pedra",
+   "autor": "feita por programa (tools/gerar_sons_programa.py)",
+   "fonte": "PROGRAMA",
+   "nome": "Masmorra de Pedra"
+  },
+  "MUS_MASM_INFERNAL": {
+   "arquivo": "assets/audio/musica/mus_masm_infernal.mp3",
+   "volume": 0.7,
+   "onde": "masmorra Masmorra Infernal",
+   "original": "Elyndra — Masmorra Infernal",
+   "autor": "feita por programa (tools/gerar_sons_programa.py)",
+   "fonte": "PROGRAMA",
+   "nome": "Masmorra Infernal"
+  },
+  "MUS_MASM_OCEANO": {
+   "arquivo": "assets/audio/musica/mus_masm_oceano.mp3",
+   "volume": 0.7,
+   "onde": "masmorra Masmorra do Oceano",
+   "original": "Elyndra — Masmorra do Oceano",
+   "autor": "feita por programa (tools/gerar_sons_programa.py)",
+   "fonte": "PROGRAMA",
+   "nome": "Masmorra do Oceano"
+  },
+  "MUS_VILA_SOLIS": {
+   "nome": "Vila de Península Solis",
+   "arquivo": "assets/audio/musica/mus_vila_solis.mp3",
+   "volume": 0.7,
+   "onde": "Vila de Península Solis",
+   "original": "Elyndra — Vila de Península Solis",
+   "autor": "feita por programa (tools/gerar_musicas_vilas.py)",
+   "fonte": "PROGRAMA"
+  },
+  "MUS_VILA_AURIS": {
+   "nome": "Vila de Montanhas de Auris",
+   "arquivo": "assets/audio/musica/mus_vila_auris.mp3",
+   "volume": 0.7,
+   "onde": "Vila de Montanhas de Auris",
+   "original": "Elyndra — Vila de Montanhas de Auris",
+   "autor": "feita por programa (tools/gerar_musicas_vilas.py)",
+   "fonte": "PROGRAMA"
+  },
+  "MUS_VILA_BREJO_SAGRADO": {
+   "nome": "Vila do Brejo Sagrado",
+   "arquivo": "assets/audio/musica/mus_vila_brejo_sagrado.mp3",
+   "volume": 0.7,
+   "onde": "Vila do Brejo Sagrado",
+   "original": "Elyndra — Vila do Brejo Sagrado",
+   "autor": "feita por programa (tools/gerar_musicas_vilas.py)",
+   "fonte": "PROGRAMA"
+  },
+  "MUS_VILA_PLANICIES_ARDENTES": {
+   "nome": "Vila das Planícies Ardentes",
+   "arquivo": "assets/audio/musica/mus_vila_planicies_ardentes.mp3",
+   "volume": 0.7,
+   "onde": "Vila das Planícies Ardentes",
+   "original": "Elyndra — Vila das Planícies Ardentes",
+   "autor": "feita por programa (tools/gerar_musicas_vilas.py)",
+   "fonte": "PROGRAMA"
+  },
+  "MUS_VILA_TRUCAI": {
+   "nome": "Vila da Ilha Trucaí",
+   "arquivo": "assets/audio/musica/mus_vila_trucai.mp3",
+   "volume": 0.7,
+   "onde": "Vila da Ilha Trucaí",
+   "original": "Elyndra — Vila da Ilha Trucaí",
+   "autor": "feita por programa (tools/gerar_musicas_vilas.py)",
+   "fonte": "PROGRAMA"
+  }
+ },
+ "lugares": {
+  "titulo": "MUS_TITULO",
+  "chefe": "MUS_CHEFE",
+  "interior": "MUS_INTERIOR",
+  "fazenda": "MUS_FAZENDA",
+  "mar": "MUS_MAR",
+  "noite": "MUS_NOITE",
+  "vila": "MUS_VILA",
+  "cidades": {
+   "REG_AER_11": "MUS_CAPITAL_AERITH",
+   "REG_KAR_29": "MUS_CAPITAL_KARUN",
+   "REG_VYR_49": "MUS_CAPITAL_VYRTHEN",
+   "REG_AER_01": "MUS_VILA_SOLIS",
+   "REG_AER_17": "MUS_VILA_AURIS",
+   "REG_KAR_33": "MUS_VILA_BREJO_SAGRADO",
+   "REG_KAR_24": "MUS_VILA_PLANICIES_ARDENTES",
+   "REG_VYR_51": "MUS_VILA_TRUCAI"
+  },
+  "regioes": {
+   "REG_VYR_51": "MUS_SELVA"
+  },
+  "biomas": {
+   "campo": "MUS_CAMPO",
+   "floresta": "MUS_FLORESTA",
+   "deserto": "MUS_DESERTO",
+   "neve": "MUS_NEVE",
+   "rochoso": "MUS_ROCHOSO",
+   "pantano": "MUS_PANTANO",
+   "mortos": "MUS_SOMBRIO",
+   "amaldicoada": "MUS_SOMBRIO",
+   "vulcao": "MUS_VULCAO",
+   "praia": "MUS_MAR"
+  },
+  "padrao": "MUS_CAMPO",
+  "masmorras": {
+   "lucida": "MUS_MASM_LUCIDA",
+   "ceu": "MUS_MASM_CEU",
+   "pedra": "MUS_MASM_PEDRA",
+   "infernal": "MUS_MASM_INFERNAL",
+   "oceano": "MUS_MASM_OCEANO"
+  },
+  "_vilas": "Dono 25/10: cada vila com a sua música (cidades = id da região da vila → música). As capitais têm as delas; as 5 vilas foram feitas por tools/gerar_musicas_vilas.py. Vila sem música aqui usa \"vila\"."
+ },
+ "musica": {
+  "troca": 2.0,
+  "pausa": 6,
+  "minTroca": 4,
+  "noiteEscuro": 0.55,
+  "raioCidade": 7.5,
+  "_nota": "troca = segundos da passagem suave entre músicas; pausa = silêncio entre uma repetição e outra; minTroca = segundos mínimos antes de trocar de novo; noiteEscuro = quanto precisa estar escuro (0..1) para tocar a música da noite; raioCidade = distância (tiles) do centro da vila/capital"
+ },
+ "faltando": [
+  {
+   "oque": "Vozes dos monstros (rosnado, ataque, morte) — uma por família (17 famílias + marinhos)",
+   "hoje": "efeito digital curto igual para todos",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Água: mergulho da boia, peixe pulando, regar, encher balde, remo/barco navegando",
+   "hoje": "sintetizado",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Ambiente gravado de cada bioma (floresta com pássaros, vento do deserto, nevasca, pântano com sapos, caverna, lava, mar, cidade/mercado, noite com grilos)",
+   "hoje": "sintetizado (ruído + pios)",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Chuva, trovão e tempestade de areia",
+   "hoje": "sem som",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Animais da fazenda (galinha, vaca, ovelha, porco, burro)",
+   "hoje": "som de pegar item",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Magias por elemento gravadas (fogo, gelo, raio, sombra, cura)",
+   "hoje": "efeitos digitais retrô",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Espada/escudo de metal de verdade, flecha acertando",
+   "hoje": "faca saindo da bainha / efeito digital",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Canhão e explosão gravados, madeira quebrando (naufrágio)",
+   "hoje": "explosão digital retrô",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Martelo na bigorna, serrote e martelo de obra",
+   "hoje": "panela de metal / machado",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Passos por terreno (grama, areia, neve, madeira, pedra, água rasa)",
+   "hoje": "um só tipo de passo (10 variações)",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Sino da cidade, fogueira, tocha, portal/redemoinho das masmorras",
+   "hoje": "sem som",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  },
+  {
+   "oque": "Músicas das 5 masmorras e vinheta de vitória contra chefe",
+   "hoje": "entram junto com as masmorras (já há candidatas em domínio público)",
+   "feito": "feito por programa (CC0): tools/gerar_sons_programa.py"
+  }
+ ],
+ "feitoPorPrograma": "Vozes por família, água, chuva/trovão/areia, animais, magias por elemento, metal/flecha, canhão/explosão/madeira, bigorna/serrote/martelo, passos por terreno, sino/fogueira/tocha/portal, 5 músicas de masmorra e a vinheta de vitória: tools/gerar_sons_programa.py (CC0).",
+ "passos": {
+  "deserto": "areia",
+  "praia": "areia",
+  "neve": "neve",
+  "rochoso": "pedra",
+  "vulcao": "pedra",
+  "mortos": "pedra",
+  "amaldicoada": "pedra",
+  "masmorra": "pedra",
+  "interior": "madeira",
+  "pantano": "agua",
+  "padrao": "grama"
+ },
+ "climaSom": {
+  "chuva": "SFX_CHUVA",
+  "areia": "SFX_AREIA",
+  "trovao": "SFX_TROVAO",
+  "chanceTrovao": 0.08,
+  "cadaMs": 2300,
+  "laco": {
+   "_nota": "dono 25/10: chuva e tempestade de areia com som CONTÍNUO (laço de 12 s feito por tools/gerar_sons_clima_loop.py, CC0), no volume de Som ambiente. Sem laço, volta ao trecho curto repetido (chuva/areia acima).",
+   "chuva": {
+    "arquivo": "assets/audio/sfx/prg_chuva_laco.mp3",
+    "volume": 0.5
+   },
+   "areia": {
+    "arquivo": "assets/audio/sfx/prg_vento_laco.mp3",
+    "volume": 0.55
+   }
+  }
+ },
+ "vozChance": 0.35,
+ "_eventos2510": "Dono 25/10 (\"se tiver alguma coisa sem som, tem que ter\"): esfolar (faca cortando), abrir bolsinha (moedas), ligar PvP (espada) / desligar, guardar o barco, zerar talentos, tirar equipamento (largar item), equipar de qualquer jeito (arrastar também)."
+}

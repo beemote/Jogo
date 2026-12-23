@@ -1,0 +1,557 @@
+{
+ "_note": "BALANÇO DAS 10 CLASSES (dono 23/10). Configuração da ferramenta tools/balanco_classes.mjs (e do teste server/test/balanco_classes.test.js). NÃO muda o jogo: só diz à ferramenta como medir cada classe. A ferramenta usa as regras do jogo (data/classes.json, items.json, game.json, regions.json) e estas anotações para as habilidades que o jogo calcula em código (quantos golpes, quantos alvos, dano contínuo, invocações, cura e escudo). Papel = com quem a classe é comparada. Meta: dentro do papel, ±faixas.dentroPapel da mediana; as medianas dos papéis entre si, ±faixas.entrePapeis. Poder de combate = dano (peso pesoDpsUnico no alvo único, o resto contra o grupo de 'alvosArea') x segundos que a classe aguenta contra o grupo de 'pacoteMonstros' monstros de referência (vida + janelaSustentoS s de cura/escudo, até o dano que entra). Suporte soma ao dano valorCuraAliados x a cura/escudo por segundo que dá aos aliados.",
+ "niveis": [
+  10,
+  20,
+  30,
+  40,
+  50,
+  60
+ ],
+ "tiersItem": [
+  1,
+  7,
+  13,
+  20,
+  26,
+  33,
+  40,
+  46,
+  53,
+  60
+ ],
+ "janelaLutaS": 45,
+ "janelaSustentoS": 30,
+ "regenManaPctSeg": 0.02,
+ "alvosArea": 5,
+ "grupoAliados": 3,
+ "pacoteMonstros": 5,
+ "mixMagicoRecebido": 0.5,
+ "pesoDpsUnico": 0.5,
+ "valorCuraAliados": 1.0,
+ "faixas": {
+  "dentroPapel": 0.15,
+  "maximoPorNivel": 0.3,
+  "entrePapeis": 0.25
+ },
+ "checarNiveis": [
+  20,
+  30,
+  40,
+  50,
+  60
+ ],
+ "papeis": {
+  "mage": "distancia",
+  "arqueiro": "distancia",
+  "bruxo": "distancia",
+  "sobrevivente": "distancia",
+  "assassin": "corpo",
+  "berserker": "corpo",
+  "vibora": "corpo",
+  "warrior": "suporte",
+  "healer": "suporte",
+  "druida": "suporte"
+ },
+ "nomes": {
+  "mage": "Arcanista",
+  "warrior": "Cruzado",
+  "assassin": "Assassino",
+  "arqueiro": "Domador",
+  "healer": "Alquimista",
+  "bruxo": "Bruxo",
+  "berserker": "Berserker",
+  "druida": "Druida",
+  "vibora": "Víbora",
+  "sobrevivente": "Sobrevivente"
+ },
+ "classes": {
+  "mage": {
+   "_nota": "Bolha 1,5 s. Reflexo Gêmeo (nv 4) cria 2 ilusões com 50% do dano que também atacam com a bolha.",
+   "extras": [
+    {
+     "nivel": 4,
+     "tipo": "autoFrac",
+     "nome": "Ilusões (2 x 50%)",
+     "frac": "@sk:SKL_ICE_MAGE_04.ilusao.dano",
+     "uptime": 0.5,
+     "mult": "@sk:SKL_ICE_MAGE_04.ilusao.qtd"
+    }
+   ],
+   "kit": [],
+   "utilidade": "Controle forte e dano em área alto: Desaceleração e Zero Absoluto (Globo Glacial), empurrão (Sopro do Djinn), congelar (Queda Boreal), teletransporte, portais e ilusões que atacam junto. Pouca vida e nenhuma cura própria."
+  },
+  "warrior": {
+   "_nota": "Corpo a corpo comum (450 ms). Bloqueio 15%. Baluarte: 3 cargas médias x 5% da vida em Barreira; Couraça Vital: +30% de vida e 3%/s por 10 s; Espinhos de Aço reflete os golpes recebidos. Provocação protege o grupo.",
+   "extras": [
+    {
+     "nivel": 28,
+     "tipo": "reflexo",
+     "nome": "Espinhos de Aço",
+     "uptime": 0.4167
+    }
+   ],
+   "kit": [
+    {
+     "nivel": 3,
+     "tipo": "pctCada",
+     "nome": "Baluarte (Barreira)",
+     "pct": 0.15,
+     "cdMs": 39400
+    },
+    {
+     "nivel": 40,
+     "tipo": "pctCada",
+     "nome": "Couraça Vital",
+     "pct": 0.5,
+     "cdMs": 39400
+    }
+   ],
+   "protecaoAliados": {
+    "nivel": 4,
+    "nome": "Provocação: segura metade da atenção dos monstros do grupo",
+    "cobertura": 0.5
+   },
+   "utilidade": "Tanque: Grito de Desafio (provoca), atordoamento (Investida, Ricochete), puxão (Vórtice), Barreira (Baluarte), Couraça Vital, Espinhos de Aço e Guardiões Eternos (divide o dano do grupo). Menos dano que as outras classes de linha de frente."
+  },
+  "assassin": {
+   "_nota": "Corpo a corpo comum (450 ms). Sede da Sombra (nv 28): rouba 30% do dano por 10 s a cada 28 s.",
+   "extras": [],
+   "kit": [
+    {
+     "nivel": 28,
+     "tipo": "roubo",
+     "nome": "Sede da Sombra",
+     "frac": "@sk:SKL_ROGUE_07.saturacao.rouboVida",
+     "uptime": 0.357
+    }
+   ],
+   "utilidade": "Invisibilidade (Manto da Noite), Desaceleração, Veneno, roubo de vida (Sede da Sombra), mobilidade (Bote) e Ceifador. O ganho de dano da invisibilidade (Cilada) quase não existe nos números."
+  },
+  "arqueiro": {
+   "_nota": "Flecha 1,3 s. Olho de Águia (nv 5): Ultravelocidade (+100% de velocidade de ataque) 8 s a cada 28 s. Espírito feral fica ativo quase sempre: golpe de 50% do ataque a cada 1,2 s.",
+   "extras": [
+    {
+     "nivel": 5,
+     "tipo": "velAuto",
+     "nome": "Ultravelocidade (Olho de Águia)",
+     "mais": 1.0,
+     "uptime": 0.2857
+    },
+    {
+     "nivel": 1,
+     "tipo": "golpe",
+     "nome": "Espírito feral",
+     "stat": "atq",
+     "frac": "@sk:SKL_ARCHER_03.evocacao.danoFrac",
+     "cadMs": "@sk:SKL_ARCHER_03.evocacao.cadMs",
+     "uptime": 0.7,
+     "dano": "fisico"
+    }
+   ],
+   "kit": [],
+   "utilidade": "Espíritos ferais (enraizam, atordoam, provocam), Silenciamento (Garoa), empurrão (Dragão das Nuvens), Ultravelocidade, maior alcance (7 m)."
+  },
+  "healer": {
+   "_nota": "Alquimista: curandeiro. Bolha 1,5 s. Curas grandes (Poção Restauradora, Círculo Vital, Oferenda de Vida, Frascos de Campo) e Barreira (Redoma): estão nas anotações das habilidades.",
+   "extras": [],
+   "kit": [],
+   "utilidade": "Suporte: curas grandes em grupo (Poção Restauradora, Círculo Vital, Oferenda de Vida, Frascos de Campo), Barreiras (Redoma), Regeneração, congelar (Bomba Criogênica), Runa da Potência (+20% de dano). Dano próprio baixo por design."
+  },
+  "bruxo": {
+   "_nota": "Bolha 1,5 s. Agonia (dano mágico por segundo, 10% do Poder Mágico por acúmulo) mantida com ~4 acúmulos; Corrupção +6%. Colheita de Almas (nv 36) cura 4% por alma.",
+   "extras": [
+    {
+     "nivel": 1,
+     "tipo": "dot",
+     "nome": "Agonia (~4 acúmulos)",
+     "stat": "mag",
+     "porAcumulo": "@game.efeitos.agonia.danoPorAcumuloMag",
+     "acumulos": 4,
+     "dano": "magico",
+     "mult": 1.06
+    }
+   ],
+   "kit": [
+    {
+     "nivel": 36,
+     "tipo": "pctCada",
+     "nome": "Colheita de Almas (3 almas x 4%)",
+     "pct": "@sk:SKL_BRUXO_09.bx.curaPctVida",
+     "cdMs": 20000,
+     "mult": 3
+    }
+   ],
+   "utilidade": "Debuffs e dano contínuo: Agonia, Fraqueza, Mandinga, Medo, Enraizamento/Correntes, puxão (Eclipse), Cegueira, invocações (Diabrete, Esqueletos) e roubo de vida (Dreno, Círculo Profano)."
+  },
+  "berserker": {
+   "_nota": "Corpo a corpo comum, Cólera cheia = +30% de velocidade de ataque. Sangramento do Rasgo Sangrento (~2 acúmulos). Fúria Sanguinária (nv 24) e Sede de Batalha (nv 40) curam.",
+   "extras": [
+    {
+     "nivel": 1,
+     "tipo": "velAuto",
+     "nome": "Cólera (10 x 3%)",
+     "mais": "@spec.berserker.colera.velPorAcumulo",
+     "uptime": 1.0,
+     "mult": "@spec.berserker.colera.max"
+    },
+    {
+     "nivel": 2,
+     "tipo": "dot",
+     "nome": "Sangramento (~2 acúmulos)",
+     "stat": "atq",
+     "porAcumulo": "@game.efeitos.sangramento.danoPorAcumuloAtq",
+     "acumulos": 2,
+     "dano": "fisico",
+     "mult": 1
+    }
+   ],
+   "kit": [
+    {
+     "nivel": 24,
+     "tipo": "roubo",
+     "nome": "Fúria Sanguinária (3% do dano automático)",
+     "frac": 0.03,
+     "uptime": 0.25,
+     "base": "auto"
+    },
+    {
+     "nivel": 40,
+     "tipo": "porGolpePct",
+     "nome": "Sede de Batalha (1% da vida por golpe)",
+     "pct": 0.01,
+     "uptime": 0.2286
+    }
+   ],
+   "utilidade": "Linha de frente: Cólera (velocidade de ataque), Sangramento, atordoamentos curtos (Machado Arremessado, Fenda, Investida), Fraqueza em área (Brado), cura por golpe (Sede de Batalha)."
+  },
+  "druida": {
+   "_nota": "Semente mágica 55% do Poder Mágico x estágio, 1,5 s. Curas em área (Rejuvenescer, Chuva Curativa, Florescer) e Pele de Casca (Barreira): estão nas anotações das habilidades.",
+   "extras": [],
+   "kit": [],
+   "utilidade": "Suporte híbrido: curas em área (Rejuvenescer, Chuva Curativa, Florescer), Barreira (Pele de Casca), enraizar (Raízes), urso que provoca, buffs de grupo (Bênção do Bosque, Fúria da Natureza), Ciclo da Vida."
+  },
+  "vibora": {
+   "_nota": "Garras, corpo a corpo comum (450 ms; a cadência 900 do ataquePadrao não é usada pelo jogo). Toxina ~4 acúmulos (9% do ataque por acúmulo por segundo). Esquiva da Cobra (nv 32): imune 1 s a cada 12 s. Sangue Negro (nv 40) cura 40% do dano da Toxina por 10 s a cada 30 s.",
+   "extras": [
+    {
+     "nivel": 1,
+     "tipo": "dot",
+     "nome": "Toxina (~4 acúmulos)",
+     "stat": "atq",
+     "porAcumulo": "@spec.vibora.toxina.porCargaAtq",
+     "acumulos": 4,
+     "dano": "fisico",
+     "mult": 1
+    }
+   ],
+   "kit": [
+    {
+     "nivel": 40,
+     "tipo": "curaDot",
+     "nome": "Sangue Negro",
+     "frac": 0.4,
+     "uptime": 0.3333
+    }
+   ],
+   "mitigacaoExtra": {
+    "nivel": 32,
+    "valor": 0.0833
+   },
+   "utilidade": "Veneno e controle de perto: Toxina acumulada, atordoar/prender (Bote, Paralisia, Abraço), Desaceleração em área, Corrosão, imunidade de 1 s (Esquiva da Cobra), cura pela Toxina (Sangue Negro)."
+  },
+  "sobrevivente": {
+   "_nota": "Virote 1,25 s. Tocaia (nv 3, Rolamento a cada 12 s): o próximo virote causa +50%. Esconderijo (nv 36) cura 4%/s por 4 s.",
+   "extras": [
+    {
+     "nivel": 3,
+     "tipo": "autoCada",
+     "nome": "Tocaia (+50% a cada 12 s)",
+     "frac": "@spec.sobrevivente.tocaia.mult",
+     "cadMs": 12000
+    }
+   ],
+   "kit": [
+    {
+     "nivel": 36,
+     "tipo": "pctCada",
+     "nome": "Esconderijo",
+     "pct": 0.16,
+     "cdMs": 30000
+    }
+   ],
+   "utilidade": "Armadilhas e fuga: Enraizamento (Dentes, Rede), atordoar (Disparo Atordoante), minas com Queimadura, Rolamento/Esconderijo (invisibilidade), Isca. Alcance 7 m."
+  }
+ },
+ "skills": {
+  "SKL_ICE_MAGE_05": {
+   "golpes": 6
+  },
+  "SKL_ICE_MAGE_12": {
+   "alvos": 4
+  },
+  "SKL_ICE_MAGE_03": {
+   "fator": 1.3
+  },
+  "SKL_TANK_05": {
+   "fator": 1.1
+  },
+  "SKL_TANK_06": {
+   "alvos": 4
+  },
+  "SKL_TANK_07": {
+   "semDano": true
+  },
+  "SKL_TANK_09": {
+   "semDano": true
+  },
+  "SKL_TANK_10": {
+   "semDano": true
+  },
+  "SKL_TANK_11": {
+   "semDano": true
+  },
+  "SKL_TANK_12": {
+   "golpes": 7,
+   "fator": 1.1
+  },
+  "SKL_ROGUE_05": {
+   "alvos": 3
+  },
+  "SKL_ROGUE_08": {
+   "golpes": 6
+  },
+  "SKL_ROGUE_09": {
+   "fator": 1.35
+  },
+  "SKL_ARCHER_02": {
+   "alvos": 5
+  },
+  "SKL_ARCHER_03": {
+   "semDano": true
+  },
+  "SKL_ARCHER_05": {
+   "semDano": true
+  },
+  "SKL_ARCHER_08": {
+   "golpes": 7
+  },
+  "SKL_ARCHER_09": {
+   "golpes": 4,
+   "alvos": 5
+  },
+  "SKL_ALQ_01": {
+   "curaSi": {
+    "fonte": "cfg",
+    "cfg": "transformacao"
+   }
+  },
+  "SKL_ALQ_02": {
+   "curaSi": {
+    "fonte": "cfg",
+    "cfg": "circulo"
+   },
+   "curaAliados": {
+    "fonte": "cfg",
+    "cfg": "circulo",
+    "n": 3
+   }
+  },
+  "SKL_ALQ_05": {
+   "semDano": true,
+   "curaSi": {
+    "fonte": "cfg",
+    "cfg": "elixirCura"
+   },
+   "curaAliados": {
+    "fonte": "cfg",
+    "cfg": "elixirCura",
+    "n": 1
+   }
+  },
+  "SKL_ALQ_06": {
+   "golpes": 5
+  },
+  "SKL_ALQ_07": {
+   "escudoSi": {
+    "fonte": "pct",
+    "pct": 0.25
+   },
+   "escudoAliados": {
+    "fonte": "pct",
+    "pct": 0.25,
+    "n": 1
+   }
+  },
+  "SKL_ALQ_10": {
+   "semDano": true,
+   "curaAliados": {
+    "fonte": "cfg",
+    "cfg": "transfCura",
+    "n": 3
+   }
+  },
+  "SKL_ALQ_11": {
+   "curaSi": {
+    "fonte": "pct",
+    "pct": 0.2
+   },
+   "curaAliados": {
+    "fonte": "pct",
+    "pct": 0.2,
+    "n": 2
+   }
+  },
+  "SKL_ALQ_12": {
+   "golpes": 7
+  },
+  "SKL_BRUXO_02": {
+   "semDano": true
+  },
+  "SKL_BRUXO_03": {
+   "semDano": true
+  },
+  "SKL_BRUXO_05": {
+   "golpes": 3,
+   "curaSi": {
+    "fonte": "dano",
+    "frac": "@.bx.curaFrac"
+   }
+  },
+  "SKL_BRUXO_06": {
+   "semDano": true
+  },
+  "SKL_BRUXO_08": {
+   "golpes": 6,
+   "curaSi": {
+    "fonte": "dano",
+    "frac": "@.bx.rouboVida"
+   }
+  },
+  "SKL_BRUXO_09": {
+   "golpes": 3
+  },
+  "SKL_BRUXO_10": {
+   "golpes": 14
+  },
+  "SKL_BRUXO_11": {
+   "semDano": true
+  },
+  "SKL_BRUXO_12": {
+   "fator": 1.2
+  },
+  "SKL_VIBORA_03": {
+   "golpes": 6
+  },
+  "SKL_VIBORA_04": {
+   "golpes": 2,
+   "fator": 2
+  },
+  "SKL_VIBORA_06": {
+   "golpes": 18
+  },
+  "SKL_VIBORA_08": {
+   "semDano": true
+  },
+  "SKL_VIBORA_10": {
+   "semDano": true
+  },
+  "SKL_VIBORA_12": {
+   "golpes": 3,
+   "fator": 1.25
+  },
+  "SKL_SOBREV_03": {
+   "semDano": true
+  },
+  "SKL_SOBREV_08": {
+   "golpes": 2
+  },
+  "SKL_SOBREV_09": {
+   "semDano": true
+  },
+  "SKL_SOBREV_10": {
+   "alvos": 5,
+   "decaiPorAlvo": 0.1
+  },
+  "SKL_SOBREV_12": {
+   "golpes": 6
+  },
+  "SKL_DRUIDA_01": {
+   "fator": 1.35
+  },
+  "SKL_DRUIDA_02": {
+   "semDano": true,
+   "curaSi": {
+    "fonte": "skill",
+    "golpes": 8
+   },
+   "curaAliados": {
+    "fonte": "skill",
+    "golpes": 8,
+    "n": 3
+   }
+  },
+  "SKL_DRUIDA_05": {
+   "golpes": 4,
+   "fator": "@.dr.danoFator",
+   "curaSi": {
+    "fonte": "skill",
+    "golpes": 4,
+    "fator": 1.24
+   },
+   "curaAliados": {
+    "fonte": "skill",
+    "golpes": 4,
+    "fator": 1.24,
+    "n": 3
+   }
+  },
+  "SKL_DRUIDA_06": {
+   "golpes": 10
+  },
+  "SKL_DRUIDA_07": {
+   "semDano": true,
+   "escudoSi": {
+    "fonte": "skill"
+   }
+  },
+  "SKL_DRUIDA_08": {
+   "golpes": 12
+  },
+  "SKL_DRUIDA_10": {
+   "fator": "@.dr.danoFator",
+   "curaSi": {
+    "fonte": "skill",
+    "fator": 1.6
+   },
+   "curaAliados": {
+    "fonte": "skill",
+    "fator": 1.6,
+    "n": 3
+   }
+  },
+  "SKL_DRUIDA_12": {
+   "golpes": 6,
+   "fator": 1.18
+  },
+  "SKL_BERSERK_05": {
+   "golpes": 6
+  },
+  "SKL_BERSERK_07": {
+   "fator": 1.5
+  },
+  "SKL_BERSERK_08": {
+   "golpes": 2.25
+  },
+  "SKL_BERSERK_12": {
+   "golpes": 5,
+   "fator": 1.3
+  }
+ },
+ "distancia": {
+  "_nota": "Quem ataca de longe (papel 'distancia') leva só esta fração do dano dos monstros: o monstro precisa andar até a classe, a classe recua, desacelera, enraíza ou empurra (alcance do ataque 5 a 7 m contra 5 tiles de aggro). Corpo a corpo e suporte levam 100%. Ajuste honesto, não medido em jogo.",
+  "fracaoRecebida": 0.7
+ },
+ "curaMaxFracEntra": 0.6,
+ "curaMeiaSaturacao": 0.5
+}

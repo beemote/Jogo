@@ -1,0 +1,31 @@
+; Elyndra (Godot 4.3) — ver AGENTS.md e docs/PLANO_GODOT.md
+config_version=5
+
+[application]
+config/name="Elyndra"
+config/description="MMORPG 2D em pixel art — recriação do jogo HTML no Godot."
+run/main_scene="res://inicio.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+Dados="*res://comum/dados.gd"
+Rede="*res://comum/rede.gd"
+Som="*res://cliente/som.gd"
+
+[display]
+; tela de referência 1280×720; o jogo é jogado deitado no celular (~844×390) e cabe nos dois
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[rendering]
+; Compatibility = roda em celular fraco e na versão de navegador
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+; pixel art nítido (teste de 29/10 em docs/prototipo_comparacao/)
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.027, 0.063, 0.11, 1)

@@ -1,0 +1,1126 @@
+{
+ "_nota": "CHEFES DE MASMORRA. Gerado por tools/inserir_chefes.py (edite lá, ou no editor F2 → Dados → bosses). Mecânicas do protótipo do usuário, em dados: tipo da habilidade = peça do motor (src/scenes/Chefes.js): marcas, empurrao, ajudantes, leque, investida, nova, cruz, cone, projetilLento, terremoto, avalanche, onda, tinta, redemoinho, ilusoes, inverter, pesadelo, cortes. Distâncias em casas (32 px), tempos em ms. Comando de teste no navegador: __elyChefe(\"morpheia\" | \"aeolus\" | \"grumbak\" | \"malgrath\" | \"thalassa\").",
+ "versao": 1,
+ "geral": {
+  "_nota": "Regras gerais dos chefes. casa = 1 tile (32 px). escala = multiplicadores sobre o monstro COMUM do mesmo nível. danoBase: \"dano\" de habilidade ÷ danoBase = quantos golpes comuns vale. fase2 = fração da vida em que o chefe muda de fase. perceber/desistir = distâncias em casas. arena = tamanho padrão (casas) quando a sala não informa o seu. saque: quem deu dano OU curou durante a luta recebe (no jogo de 1 jogador é sempre você; no multiplayer o servidor usa a mesma lista de participantes).",
+  "escala": {
+   "vida": 30,
+   "ataque": 1.0,
+   "defesa": 1.4,
+   "xp": 25,
+   "moedas": 20
+  },
+  "vidaMult": 3, "_vidaMultNote": "Dono 16/10: as lutas de chefe acabavam em ~1 min (grupo de 5 Nv 60 com equipamento Heroico). vidaMult multiplica a vida de todos os chefes (servidor e jogo).", "danoBase": 4.5,
+  "fase2": 0.5,
+  "esperaEntreHabilidades": 1600,
+  "perceber": 9,
+  "desistir": 22,
+  "desistirArenaMargem": 2,
+  "desistirArenaNote": "Dono 17/10: na arena da masmorra o chefe só desiste (volta com a vida cheia) se não houver ninguém vivo dentro da arena (+ margem em casas); antes as Ilusões da Morpheia a levavam para longe e ela recomeçava com o grupo todo vivo.",
+  "arena": [
+   24,
+   16
+  ],
+  "tamanhoNaTela": 0.6,
+  "raridadeEquip": {"Comum": 68.5, "Incomum": 25, "Raro": 5, "Épico": 1, "Heroico": 0.5},
+  "visaoLucida": {
+   "recarga": 8000,
+   "dura": 2500,
+   "tecla": "V"
+  },
+  "renascer": 0
+ },
+ "efeitos": {
+  "raio": [
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_1_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_2_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_3_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_4_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_5_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_6_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_7_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_8_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_9_v01",
+   "FX_MSF_PNG_LIGHTNING2_LIGHTNING2_10_v01"
+  ],
+  "faisca": [
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_1_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_2_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_3_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_4_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_5_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_6_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_7_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_8_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_9_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_10_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_11_v01",
+   "FX_MSF_PNG_LIGHTNING1_LIGHTNING1_12_v01"
+  ],
+  "tornado": [
+   "FX_PAC_TORNADO_01_v01",
+   "FX_PAC_TORNADO_02_v01",
+   "FX_PAC_TORNADO_03_v01",
+   "FX_PAC_TORNADO_04_v01",
+   "FX_PAC_TORNADO_05_v01",
+   "FX_PAC_TORNADO_06_v01",
+   "FX_PAC_TORNADO_07_v01",
+   "FX_PAC_TORNADO_08_v01"
+  ],
+  "lava": [
+   "FX_FMG_PNG_LAVA_PADDLE_LAVA_PADLLE_5_v01",
+   "FX_FMG_PNG_LAVA_PADDLE_LAVA_PADLLE_6_v01",
+   "FX_FMG_PNG_LAVA_PADDLE_LAVA_PADLLE_7_v01",
+   "FX_FMG_PNG_LAVA_PADDLE_LAVA_PADLLE_8_v01",
+   "FX_FMG_PNG_LAVA_PADDLE_LAVA_PADLLE_9_v01",
+   "FX_FMG_PNG_LAVA_PADDLE_LAVA_PADLLE_10_v01"
+  ],
+  "explosao": [
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION1_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION2_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION3_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION4_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION5_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION6_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION7_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION8_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION9_v01",
+   "FX_EXP_PNG_CIRCLE_EXPLOSION_CIRCLE_EXPLOSION10_v01"
+  ],
+  "pilarFogo": [
+   "FX_FMG_PNG_FIRE_PILLAR_FIRE_PILLAR_1_v01",
+   "FX_FMG_PNG_FIRE_PILLAR_FIRE_PILLAR_2_v01",
+   "FX_FMG_PNG_FIRE_PILLAR_FIRE_PILLAR_3_v01",
+   "FX_FMG_PNG_FIRE_PILLAR_FIRE_PILLAR_4_v01",
+   "FX_FMG_PNG_FIRE_PILLAR_FIRE_PILLAR_5_v01",
+   "FX_FMG_PNG_FIRE_PILLAR_FIRE_PILLAR_6_v01",
+   "FX_FMG_PNG_FIRE_PILLAR_FIRE_PILLAR_7_v01",
+   "FX_FMG_PNG_FIRE_PILLAR_FIRE_PILLAR_8_v01"
+  ],
+  "geiserMagma": [
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_1_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_2_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_3_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_4_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_5_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_6_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_7_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_8_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_9_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_10_v01",
+   "FX_FMG_PNG_MAGMA_GEYSER_MAGMA_GEYSER_11_v01"
+  ],
+  "furacaoFogo": [
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE1_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE2_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE3_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE4_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE5_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE6_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE7_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE8_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE9_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE10_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE11_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE12_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE13_v01",
+   "FX_FMG_PNG_FIRE_HURRACANE_FIRE_HURRACANE14_v01"
+  ],
+  "pedra": [
+   "FX_PAC_ROCK_HIT_01_v01",
+   "FX_PAC_ROCK_HIT_02_v01",
+   "FX_PAC_ROCK_HIT_03_v01",
+   "FX_PAC_ROCK_HIT_04_v01",
+   "FX_PAC_ROCK_HIT_05_v01",
+   "FX_PAC_ROCK_HIT_06_v01",
+   "FX_PAC_ROCK_HIT_07_v01"
+  ],
+  "rocha": [
+   "FX_PAC_P_BOULDER_01_v01",
+   "FX_PAC_P_BOULDER_02_v01",
+   "FX_PAC_P_BOULDER_03_v01",
+   "FX_PAC_P_BOULDER_04_v01",
+   "FX_PAC_P_BOULDER_05_v01",
+   "FX_PAC_P_BOULDER_06_v01",
+   "FX_PAC_P_BOULDER_07_v01",
+   "FX_PAC_P_BOULDER_08_v01"
+  ],
+  "tonto": [
+   "FX_PAC_STUN_01_v01",
+   "FX_PAC_STUN_02_v01",
+   "FX_PAC_STUN_03_v01",
+   "FX_PAC_STUN_04_v01",
+   "FX_PAC_STUN_05_v01",
+   "FX_PAC_STUN_06_v01"
+  ],
+  "tentaculo": [
+   "FX_WAT_PNG_KRAKEN_1_v01",
+   "FX_WAT_PNG_KRAKEN_2_v01",
+   "FX_WAT_PNG_KRAKEN_3_v01",
+   "FX_WAT_PNG_KRAKEN_4_v01",
+   "FX_WAT_PNG_KRAKEN_5_v01",
+   "FX_WAT_PNG_KRAKEN_6_v01",
+   "FX_WAT_PNG_KRAKEN_7_v01",
+   "FX_WAT_PNG_KRAKEN_8_v01",
+   "FX_WAT_PNG_KRAKEN_9_v01",
+   "FX_WAT_PNG_KRAKEN_10_v01",
+   "FX_WAT_PNG_KRAKEN_11_v01",
+   "FX_WAT_PNG_KRAKEN_12_v01",
+   "FX_WAT_PNG_KRAKEN_13_v01",
+   "FX_WAT_PNG_KRAKEN_14_v01",
+   "FX_WAT_PNG_KRAKEN_15_v01",
+   "FX_WAT_PNG_KRAKEN_16_v01",
+   "FX_WAT_PNG_KRAKEN_17_v01",
+   "FX_WAT_PNG_KRAKEN_18_v01",
+   "FX_WAT_PNG_KRAKEN_19_v01"
+  ],
+  "redemoinho": [
+   "FX_WAT_PNG_WATER_HURRICANE_1_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_2_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_3_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_4_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_5_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_6_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_7_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_8_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_9_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_10_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_11_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_12_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_13_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_14_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_15_v01",
+   "FX_WAT_PNG_WATER_HURRICANE_16_v01"
+  ],
+  "geiser": [
+   "FX_WAT_PNG_GEYSER_1_v01",
+   "FX_WAT_PNG_GEYSER_2_v01",
+   "FX_WAT_PNG_GEYSER_3_v01",
+   "FX_WAT_PNG_GEYSER_4_v01",
+   "FX_WAT_PNG_GEYSER_5_v01",
+   "FX_WAT_PNG_GEYSER_6_v01",
+   "FX_WAT_PNG_GEYSER_7_v01"
+  ],
+  "respingo": [
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_1_v01",
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_2_v01",
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_3_v01",
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_4_v01",
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_5_v01",
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_6_v01",
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_7_v01",
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_8_v01",
+   "FX_WAT_PNG_WATER_AND_SPLASH_SPLASH_9_v01"
+  ],
+  "tinta": [
+   "FX_SPE_BURST_SPLATTER_001_01_v01",
+   "FX_SPE_BURST_SPLATTER_001_02_v01",
+   "FX_SPE_BURST_SPLATTER_001_03_v01",
+   "FX_SPE_BURST_SPLATTER_001_04_v01",
+   "FX_SPE_BURST_SPLATTER_001_05_v01",
+   "FX_SPE_BURST_SPLATTER_001_06_v01",
+   "FX_SPE_BURST_SPLATTER_001_07_v01",
+   "FX_SPE_BURST_SPLATTER_001_08_v01",
+   "FX_SPE_BURST_SPLATTER_001_09_v01",
+   "FX_SPE_BURST_SPLATTER_001_10_v01"
+  ],
+  "espiral": [
+   "FX_MEF_PNG_GYPNO_SPIRAL1_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL2_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL3_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL4_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL5_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL6_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL7_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL8_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL9_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL10_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL11_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL12_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL13_v01",
+   "FX_MEF_PNG_GYPNO_SPIRAL14_v01"
+  ],
+  "sumico": [
+   "FX_SPE_SCIFI_WARP_001_01_v01",
+   "FX_SPE_SCIFI_WARP_001_02_v01",
+   "FX_SPE_SCIFI_WARP_001_03_v01",
+   "FX_SPE_SCIFI_WARP_001_04_v01",
+   "FX_SPE_SCIFI_WARP_001_05_v01",
+   "FX_SPE_SCIFI_WARP_001_06_v01",
+   "FX_SPE_SCIFI_WARP_001_07_v01",
+   "FX_SPE_SCIFI_WARP_001_08_v01",
+   "FX_SPE_SCIFI_WARP_001_09_v01",
+   "FX_SPE_SCIFI_WARP_001_10_v01"
+  ],
+  "brilho": [
+   "FX_SPE_ROUND_SPARKLE_BURST_001_01_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_02_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_03_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_04_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_05_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_06_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_07_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_08_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_09_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_10_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_11_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_12_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_13_v01",
+   "FX_SPE_ROUND_SPARKLE_BURST_001_14_v01"
+  ],
+  "cometa": [
+   "FX_MEF_PNG_COMET_COMET1_v01",
+   "FX_MEF_PNG_COMET_COMET2_v01",
+   "FX_MEF_PNG_COMET_COMET3_v01",
+   "FX_MEF_PNG_COMET_COMET4_v01",
+   "FX_MEF_PNG_COMET_COMET5_v01",
+   "FX_MEF_PNG_COMET_COMET6_v01",
+   "FX_MEF_PNG_COMET_COMET7_v01",
+   "FX_MEF_PNG_COMET_COMET8_v01",
+   "FX_MEF_PNG_COMET_COMET9_v01",
+   "FX_MEF_PNG_COMET_COMET10_v01",
+   "FX_MEF_PNG_COMET_COMET11_v01",
+   "FX_MEF_PNG_COMET_COMET12_v01",
+   "FX_MEF_PNG_COMET_COMET13_v01",
+   "FX_MEF_PNG_COMET_COMET14_v01"
+  ],
+  "impacto": [
+   "FX_SPE_SYMMETRICAL_IMPACT_002_01_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_02_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_03_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_04_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_05_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_06_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_07_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_08_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_09_v01",
+   "FX_SPE_SYMMETRICAL_IMPACT_002_10_v01"
+  ]
+ },
+ "ajudantes": {
+  "nuvem": {
+   "sprite": "BOSS_NUVEM_v01",
+   "nome": "Nuvem de Tempestade",
+   "escala": 1.4
+  },
+  "bolha": {
+   "sprite": "BOSS_BOLHA_v01",
+   "nome": "Bolha Explosiva",
+   "escala": 0.7,
+   "atacavel": true
+  },
+  "diabrete": {
+   "sprite": "MOB_DIABRETE_01_v01",
+   "nome": "Diabrete do Pacto",
+   "escala": 0.9
+  }
+ },
+ "chefes": {
+  "BOSS_MORPHEIA": {
+   "nome": "Morpheia",
+   "titulo": "Tecelã de Sonhos",
+   "nivel": 70,
+   "masmorra": "MLUC",
+   "masmorraNome": "Floresta Lúcida",
+   "continente": "Aerith",
+   "sprite": "BOSS_MORPHEIA_ENT_v01",
+   "cor": "#c084fc",
+   "historia": "Dona de uma masmorra onde nada é o que parece. Só quem desperta dentro do sonho a vence.",
+   "estilo": "distancia",
+   "papel": "Ilusionista que mantém distância",
+   "velocidade": 2.0,
+   "manterDe": 4.5,
+   "manterAte": 7.5,
+   "visaoLucida": true,
+   "basico": {
+    "tipo": "projetil",
+    "recarga": 1700,
+    "dano": 9,
+    "velocidade": 8,
+    "cor": "#c084fc",
+    "magico": true
+   },
+   "fase2": {
+    "texto": "O sonho vira Pesadelo."
+   },
+   "habilidades": [
+    {
+     "id": "ilusoes",
+     "nome": "Ilusões",
+     "tipo": "ilusoes",
+     "recarga": 12000,
+     "fase": 1,
+     "texto": "Cria 3 cópias e troca de lugar. A verdadeira é firme; as ilusões piscam e são meio transparentes. Estourar uma ilusão machuca e deixa você confuso por 3 s.",
+     "dica": "Procure a que não pisca, ou use a Visão Lúcida.",
+     "n": 3,
+     "dura": 12000,
+     "dano": 12,
+     "confusao": 3000,
+     "tiro": {
+      "cada": 3000,
+      "dano": 4,
+      "velocidade": 7
+     },
+     "cor": "#e879f9",
+     "efeito": "sumico"
+    },
+    {
+     "id": "inverter",
+     "nome": "Controles Invertidos",
+     "tipo": "inverter",
+     "recarga": 15000,
+     "fase": 1,
+     "texto": "Por 4 s o personagem anda para o lado oposto ao que você manda.",
+     "dica": "Aponte para o lado contrário do que quer ir.",
+     "atraso": 700,
+     "dura": 4000,
+     "cor": "#e879f9"
+    },
+    {
+     "id": "zona",
+     "nome": "Zona Temporal",
+     "tipo": "marcas",
+     "recarga": 10000,
+     "fase": 1,
+     "texto": "Marca uma área onde você está; depois ela dura 5 s e deixa você 60% mais lento.",
+     "dica": "Saia dela rápido.",
+     "n": 1,
+     "raio": 2.5,
+     "aviso": 1000,
+     "espalha": 0,
+     "depois": {
+      "tipo": "lentidao",
+      "dura": 5000,
+      "lento": 0.6
+     },
+     "cor": "#a78bfa",
+     "efeito": "espiral"
+    },
+    {
+     "id": "pesadelo",
+     "nome": "Pesadelo",
+     "tipo": "pesadelo",
+     "recarga": 16000,
+     "fase": 2,
+     "texto": "5 s de espiral de estrelas com a arena escurecida.",
+     "dica": "Fique girando junto da espiral.",
+     "dura": 5000,
+     "cada": 130,
+     "velocidade": 5,
+     "dano": 6,
+     "canaliza": 5000,
+     "visao": 8,
+     "cor": "#e9d5ff"
+    },
+    {
+     "id": "corte",
+     "nome": "Corte Lunar",
+     "tipo": "cortes",
+     "recarga": 9000,
+     "fase": 2,
+     "texto": "3 cortes em leque, um depois do outro, cada um com 0,7 s de aviso.",
+     "dica": "Fique fora do leque e mude de lado a cada corte.",
+     "n": 3,
+     "intervalo": 600,
+     "meia": 0.4,
+     "comprimento": 7,
+     "aviso": 700,
+     "abertura": 0.95,
+     "dano": 18,
+     "canaliza": 1800,
+     "cor": "#e879f9",
+     "efeito": "impacto"
+    }
+   ],
+   "saque": [
+    {
+     "item": "ITM_CHEFE_POEIRA_LUCIDA_v01",
+     "chance": 1.0,
+     "qtd": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "ITM_DROPM_CASCA_MILENAR_v01",
+     "chance": 1.0,
+     "qtd": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_MASCARA_SONHO_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_MANTO_ESTRELADO_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    }
+   ],
+   "base": {
+    "nivelDoComum": 70,
+    "vida": 67233,
+    "ataque": 5251,
+    "defesa": 2602,
+    "xp": 70714,
+    "_nota": "monstro comum de referência (data/regions.json); o jogo aplica a curva de balanço por nível como em qualquer monstro"
+   },
+   "vida": 2016990,
+   "ataque": 5251,
+   "defesa": 3643,
+   "xp": 1767850,
+   "bolsa": "ITM_BOLSA_N60_v01",
+   "bolsas": 5,
+   "conquista": "Derrotou Morpheia"
+  },
+  "BOSS_GRUMBAK": {
+   "nome": "Grumbak",
+   "titulo": "Guardião de Pedra",
+   "nivel": 70,
+   "masmorra": "MPED",
+   "masmorraNome": "Masmorra de Pedra",
+   "continente": "Karun",
+   "sprite": "BOSS_GRUMBAK_LICH_v01",
+   "cor": "#a8a29e",
+   "historia": "Golem ancestral animado por uma runa no peito. Lento, mas cada golpe dele pesa uma montanha.",
+   "estilo": "corpo",
+   "papel": "Tanque lento e pesado",
+   "velocidade": 1.3,
+   "alcance": 2.4,
+   "basico": {
+    "tipo": "corpo",
+    "recarga": 2000,
+    "dano": 18,
+    "cor": "#d6d3d1"
+   },
+   "passivo": {
+    "nome": "Carapaça de Pedra",
+    "danoRecebido": 0.5,
+    "atordoado": 2.0,
+    "texto": "Recebe só metade do dano. Atordoado, recebe o dobro."
+   },
+   "fase2": {
+    "texto": "Fúria de Pedra: mais rápido e pedras em dobro.",
+    "velocidade": 2.0,
+    "recarga": 0.7
+   },
+   "habilidades": [
+    {
+     "id": "chuva",
+     "nome": "Chuva de Pedras",
+     "tipo": "marcas",
+     "recarga": 6000,
+     "fase": 1,
+     "texto": "6 marcas cinza no chão (10 na fase 2); 1 s depois caem pedras.",
+     "dica": "Ande para fora das marcas.",
+     "n": 6,
+     "nFase2": 10,
+     "raio": 1.0,
+     "aviso": 1000,
+     "espalha": 5,
+     "dano": 15,
+     "cor": "#a8a29e",
+     "efeito": "pedra"
+    },
+    {
+     "id": "pancada",
+     "nome": "Pancada no Chão",
+     "tipo": "cone",
+     "recarga": 9500,
+     "fase": 1,
+     "texto": "Cone à frente dele, 6 casas, com 1,1 s de aviso. Depois o punho fica preso: ele fica atordoado 2,5 s.",
+     "dica": "Desvie para o lado e ataque durante o atordoamento: dano em dobro.",
+     "meia": 0.7,
+     "comprimento": 6,
+     "aviso": 1100,
+     "dano": 22,
+     "canaliza": 1100,
+     "atordoaSi": 2500,
+     "cor": "#ef4444",
+     "efeito": "pedra"
+    },
+    {
+     "id": "rochedo",
+     "nome": "Arremesso de Rochedo",
+     "tipo": "projetilLento",
+     "recarga": 8000,
+     "fase": 1,
+     "texto": "Joga uma pedra enorme e lenta.",
+     "dica": "Ande de lado: ela é lenta.",
+     "velocidade": 5,
+     "dano": 20,
+     "canaliza": 500,
+     "tamanho": 12,
+     "cor": "#a8a29e",
+     "quadros": "rocha"
+    },
+    {
+     "id": "terremoto",
+     "nome": "Terremoto",
+     "tipo": "terremoto",
+     "recarga": 12000,
+     "fase": 2,
+     "texto": "Aviso na tela: MOVA-SE! Quem estiver PARADO quando acabar leva dano.",
+     "dica": "Mantenha o personagem andando.",
+     "aviso": 1500,
+     "dano": 22,
+     "canaliza": 1500,
+     "cor": "#a16207",
+     "efeito": "pedra"
+    },
+    {
+     "id": "avalanche",
+     "nome": "Avalanche",
+     "tipo": "avalanche",
+     "recarga": 12000,
+     "fase": 2,
+     "texto": "Uma fila de pedras varre a arena de um lado ao outro, na sua altura.",
+     "dica": "Corra na mesma direção da avalanche, ou volte para trás dela.",
+     "n": 9,
+     "intervalo": 260,
+     "passo": 2.5,
+     "raio": 1.2,
+     "aviso": 900,
+     "dano": 15,
+     "cor": "#a8a29e",
+     "efeito": "pedra"
+    }
+   ],
+   "saque": [
+    {
+     "item": "ITM_CHEFE_NUCLEO_RUNICO_v01",
+     "chance": 1.0,
+     "qtd": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "ITM_DROPM_COROA_DO_LICH_v01",
+     "chance": 1.0,
+     "qtd": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_PUNHO_GRANITO_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_ESCUDO_ROCHA_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    }
+   ],
+   "base": {
+    "nivelDoComum": 70,
+    "vida": 67233,
+    "ataque": 5251,
+    "defesa": 2602,
+    "xp": 70714,
+    "_nota": "monstro comum de referência (data/regions.json); o jogo aplica a curva de balanço por nível como em qualquer monstro"
+   },
+   "vida": 2016990,
+   "ataque": 5251,
+   "defesa": 3643,
+   "xp": 1767850,
+   "bolsa": "ITM_BOLSA_N60_v01",
+   "bolsas": 5,
+   "conquista": "Derrotou Grumbak"
+  },
+  "BOSS_AEOLUS": {
+   "nome": "Aeolus",
+   "titulo": "Senhor das Tempestades",
+   "nivel": 70,
+   "masmorra": "MCEU",
+   "masmorraNome": "Ilhas no Céu",
+   "continente": "Vyrthen",
+   "sprite": "BOSS_AEOLUS_BEHOLDER_v01",
+   "cor": "#fde047",
+   "historia": "Uma águia de nuvem e trovão que guarda os portões do céu. Nunca chega perto: caça de cima.",
+   "estilo": "distancia",
+   "papel": "Voa e atira de longe",
+   "velocidade": 2.6,
+   "manterDe": 4.5,
+   "manterAte": 7.5,
+   "basico": {
+    "tipo": "projetil",
+    "recarga": 1800,
+    "dano": 8,
+    "velocidade": 9,
+    "cor": "#fde047",
+    "magico": true
+   },
+   "fase2": {
+    "texto": "Tempestade total: raios mais rápidos e nuvens.",
+    "recarga": 0.85
+   },
+   "habilidades": [
+    {
+     "id": "raio",
+     "nome": "Raio Marcado",
+     "tipo": "marcas",
+     "recarga": 6000,
+     "fase": 1,
+     "texto": "Círculos amarelos surgem no chão; 1,2 s depois cai um raio. Fase 2: 5 raios em 0,9 s.",
+     "dica": "Saia do círculo antes de acender.",
+     "n": 3,
+     "nFase2": 5,
+     "raio": 1.3,
+     "aviso": 1200,
+     "avisoFase2": 900,
+     "espalha": 3.5,
+     "dano": 25,
+     "cor": "#facc15",
+     "efeito": "raio",
+     "magico": true
+    },
+    {
+     "id": "rajada",
+     "nome": "Rajada de Vento",
+     "tipo": "empurrao",
+     "recarga": 9000,
+     "fase": 1,
+     "texto": "Empurra você ~6 casas para longe. Bater na borda da arena ou numa parede machuca.",
+     "dica": "Não fique encostado na parede.",
+     "velocidade": 14,
+     "dura": 450,
+     "danoParede": 10,
+     "cor": "#bae6fd",
+     "efeito": "tornado"
+    },
+    {
+     "id": "nuvens",
+     "nome": "Nuvens de Tempestade",
+     "tipo": "ajudantes",
+     "recarga": 12000,
+     "fase": 2,
+     "texto": "3 nuvens perseguem você e dão choque a cada 1,5 s, por 8 s.",
+     "dica": "Mantenha-se em movimento.",
+     "qual": "nuvem",
+     "n": 3,
+     "velocidade": 1.2,
+     "raio": 2.4,
+     "dano": 5,
+     "cada": 1500,
+     "dura": 8000,
+     "cor": "#fde047",
+     "efeito": "faisca"
+    },
+    {
+     "id": "penas",
+     "nome": "Chuva de Penas",
+     "tipo": "leque",
+     "recarga": 8000,
+     "fase": 1,
+     "texto": "Leque de 7 penas afiadas na sua direção (11 na fase 2).",
+     "dica": "Ande de lado: sempre há vãos entre as penas.",
+     "n": 7,
+     "nFase2": 11,
+     "abertura": 0.2,
+     "aberturaFase2": 0.16,
+     "velocidade": 8,
+     "dano": 6,
+     "cor": "#e0f2fe"
+    },
+    {
+     "id": "mergulho",
+     "nome": "Mergulho Predador",
+     "tipo": "investida",
+     "recarga": 10000,
+     "fase": 2,
+     "texto": "Marca uma linha longa; 1 s depois mergulha por ela e para no fim.",
+     "dica": "Saia da linha e ataque quando ele pousar perto de você.",
+     "comprimento": 14,
+     "largura": 1.0,
+     "aviso": 1000,
+     "dano": 20,
+     "cor": "#fde047",
+     "efeito": "impacto"
+    }
+   ],
+   "saque": [
+    {
+     "item": "ITM_CHEFE_PENA_TEMPESTUOSA_v01",
+     "chance": 1.0,
+     "qtd": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "ITM_DROPM_OLHO_SUPREMO_v01",
+     "chance": 1.0,
+     "qtd": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_BOTAS_VENTO_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_CAJADO_TROVAO_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    }
+   ],
+   "base": {
+    "nivelDoComum": 70,
+    "vida": 67233,
+    "ataque": 5251,
+    "defesa": 2602,
+    "xp": 70714,
+    "_nota": "monstro comum de referência (data/regions.json); o jogo aplica a curva de balanço por nível como em qualquer monstro"
+   },
+   "vida": 2016990,
+   "ataque": 5251,
+   "defesa": 3643,
+   "xp": 1767850,
+   "bolsa": "ITM_BOLSA_N60_v01",
+   "bolsas": 5,
+   "conquista": "Derrotou Aeolus"
+  },
+  "BOSS_THALASSA": {
+   "nome": "Thalassa",
+   "titulo": "Abissal das Marés",
+   "nivel": 70,
+   "masmorra": "MOCE",
+   "masmorraNome": "Masmorra do Oceano",
+   "continente": "Mar",
+   "sprite": "BOSS_THALASSA_LAGARTO_v01",
+   "cor": "#7dd3fc",
+   "historia": "Criatura das fossas abissais, coberta de luzes que atraem presas. Domina a água da arena inteira.",
+   "estilo": "centro",
+   "papel": "Fica no centro e controla o espaço",
+   "velocidade": 2.0,
+   "basico": {
+    "tipo": "projetil",
+    "recarga": 1600,
+    "dano": 7,
+    "velocidade": 7,
+    "cor": "#7dd3fc",
+    "magico": true
+   },
+   "fase2": {
+    "texto": "Maré negra: mais tentáculos e redemoinho."
+   },
+   "habilidades": [
+    {
+     "id": "tentaculos",
+     "nome": "Tentáculos",
+     "tipo": "marcas",
+     "recarga": 7000,
+     "fase": 1,
+     "texto": "4 marcas roxas (6 na fase 2); 1 s depois os tentáculos sobem: dano e você fica preso por 2 s.",
+     "dica": "Saia das marcas.",
+     "n": 4,
+     "nFase2": 6,
+     "raio": 1.0,
+     "aviso": 1000,
+     "espalha": 4,
+     "dano": 12,
+     "prende": 2000,
+     "cor": "#a78bfa",
+     "efeito": "tentaculo"
+    },
+    {
+     "id": "onda",
+     "nome": "Onda de Maré",
+     "tipo": "onda",
+     "recarga": 11000,
+     "fase": 1,
+     "texto": "Uma parede de água cruza a arena com uma brecha de ~3 casas.",
+     "dica": "Procure a brecha mostrada no aviso.",
+     "aviso": 1300,
+     "velocidade": 10,
+     "brecha": 1.6,
+     "dano": 28,
+     "cor": "#38bdf8",
+     "efeito": "geiser"
+    },
+    {
+     "id": "tinta",
+     "nome": "Nuvem de Tinta",
+     "tipo": "tinta",
+     "recarga": 13000,
+     "fase": 1,
+     "texto": "Sua visão fica reduzida por 5 s: você só enxerga ~4 casas ao redor.",
+     "dica": "Memorize onde estão as marcas antes.",
+     "dura": 5000,
+     "visao": 4,
+     "cor": "#020617",
+     "efeito": "tinta"
+    },
+    {
+     "id": "redemoinho",
+     "nome": "Redemoinho",
+     "tipo": "redemoinho",
+     "recarga": 15000,
+     "fase": 2,
+     "texto": "Puxa você para o centro por 4 s.",
+     "dica": "Corra contra a corrente.",
+     "dura": 4000,
+     "velocidade": 2.2,
+     "cor": "#bae6fd",
+     "efeito": "redemoinho"
+    },
+    {
+     "id": "bolhas",
+     "nome": "Bolhas Explosivas",
+     "tipo": "ajudantes",
+     "recarga": 9000,
+     "fase": 2,
+     "texto": "3 bolhas flutuam até você e explodem ao tocar ou depois de 7 s. Ataque-as de longe para estourar com segurança.",
+     "dica": "Estoure antes que cheguem.",
+     "qual": "bolha",
+     "n": 3,
+     "velocidade": 1.6,
+     "raio": 1.6,
+     "dano": 14,
+     "dura": 7000,
+     "cor": "#7dd3fc",
+     "efeito": "respingo"
+    }
+   ],
+   "saque": [
+    {
+     "item": "ITM_CHEFE_TENTACULO_ABISSAL_v01",
+     "chance": 1.0,
+     "qtd": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "ITM_DROPM_PELE_DE_LAGARTO_ANCIAO_v01",
+     "chance": 1.0,
+     "qtd": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_PEROLA_BIOLUMINESCENTE_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_TRIDENTE_MARES_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    }
+   ],
+   "base": {
+    "nivelDoComum": 70,
+    "vida": 67233,
+    "ataque": 5251,
+    "defesa": 2602,
+    "xp": 70714,
+    "_nota": "monstro comum de referência (data/regions.json); o jogo aplica a curva de balanço por nível como em qualquer monstro"
+   },
+   "vida": 2016990,
+   "ataque": 5251,
+   "defesa": 3643,
+   "xp": 1767850,
+   "bolsa": "ITM_BOLSA_N60_v01",
+   "bolsas": 5,
+   "conquista": "Derrotou Thalassa"
+  },
+  "BOSS_MALGRATH": {
+   "nome": "Malgrath",
+   "titulo": "Forjador de Cinzas",
+   "nivel": 70,
+   "masmorra": "MINF",
+   "masmorraNome": "Masmorra Infernal",
+   "continente": "Trucaí",
+   "sprite": "BOSS_MALGRATH_DEMONIO_v01",
+   "cor": "#fb923c",
+   "historia": "Demônio de forja viva, com rachaduras de magma. Quanto mais ferido, mais furioso.",
+   "estilo": "corpo",
+   "papel": "Persegue corpo a corpo",
+   "velocidade": 2.4,
+   "alcance": 1.9,
+   "basico": {
+    "tipo": "corpo",
+    "recarga": 1400,
+    "dano": 15,
+    "cor": "#ffffff"
+   },
+   "fase2": {
+    "texto": "Fúria infernal: ataques mais rápidos e diabretes.",
+    "velocidade": 3.0,
+    "recarga": 0.7,
+    "basico": 0.7
+   },
+   "habilidades": [
+    {
+     "id": "pocas",
+     "nome": "Poças de Lava",
+     "tipo": "marcas",
+     "recarga": 7000,
+     "fase": 1,
+     "texto": "4 marcas laranja; 1 s depois viram lava por 6 s e queimam quem ficar dentro.",
+     "dica": "Não fique parado dentro das poças.",
+     "n": 4,
+     "raio": 1.3,
+     "aviso": 1000,
+     "espalha": 4,
+     "depois": {
+      "tipo": "poca",
+      "dura": 6000,
+      "danoPorSegundo": 6
+     },
+     "cor": "#f97316",
+     "efeito": "lava"
+    },
+    {
+     "id": "nova",
+     "nome": "Nova Infernal",
+     "tipo": "nova",
+     "recarga": 10000,
+     "fase": 1,
+     "texto": "Canaliza 1,5 s e explode num anel de 5 casas. Há uma zona segura colada nele.",
+     "dica": "Cole nele ou fuja para longe.",
+     "raio": 5,
+     "interno": 1.6,
+     "aviso": 1500,
+     "dano": 30,
+     "canaliza": 1500,
+     "cor": "#ef4444",
+     "efeito": "explosao"
+    },
+    {
+     "id": "pacto",
+     "nome": "Pacto de Sangue",
+     "tipo": "ajudantes",
+     "recarga": 14000,
+     "fase": 2,
+     "texto": "Invoca 2 diabretes que explodem ao tocar você.",
+     "dica": "Corra em círculos e não deixe que encostem.",
+     "qual": "diabrete",
+     "n": 2,
+     "velocidade": 3,
+     "raio": 0.9,
+     "dano": 12,
+     "dura": 10000,
+     "cor": "#fb923c",
+     "efeito": "explosao"
+    },
+    {
+     "id": "investida",
+     "nome": "Investida Flamejante",
+     "tipo": "investida",
+     "recarga": 9000,
+     "fase": 1,
+     "texto": "Marca uma linha; 0,9 s depois avança sobre você e para no fim.",
+     "dica": "Saia da linha: ele atravessa e fica parado por um instante.",
+     "comprimento": 12,
+     "largura": 1.0,
+     "aviso": 900,
+     "dano": 22,
+     "canaliza": 1000,
+     "cor": "#fb923c",
+     "efeito": "pilarFogo"
+    },
+    {
+     "id": "cruz",
+     "nome": "Chamas Cruzadas",
+     "tipo": "cruz",
+     "recarga": 12000,
+     "fase": 2,
+     "texto": "4 jatos em cruz (ou em X) saindo dele, com 1,2 s de aviso.",
+     "dica": "Fique nos vãos entre os braços da cruz.",
+     "bracos": 4,
+     "meia": 0.17,
+     "comprimento": 11,
+     "aviso": 1200,
+     "dano": 24,
+     "canaliza": 1300,
+     "cor": "#ef4444",
+     "efeito": "pilarFogo"
+    }
+   ],
+   "saque": [
+    {
+     "item": "ITM_CHEFE_CHIFRE_MAGMA_v01",
+     "chance": 1.0,
+     "qtd": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "ITM_DROPM_CORACAO_ABISSAL_v01",
+     "chance": 1.0,
+     "qtd": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_CORACAO_BRASA_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "ITM_CHEFE_LAMINA_INFERNAL_v01",
+     "chance": 0.35,
+     "qtd": [
+      1,
+      1
+     ]
+    }
+   ],
+   "base": {
+    "nivelDoComum": 70,
+    "vida": 67233,
+    "ataque": 5251,
+    "defesa": 2602,
+    "xp": 70714,
+    "_nota": "monstro comum de referência (data/regions.json); o jogo aplica a curva de balanço por nível como em qualquer monstro"
+   },
+   "vida": 2016990,
+   "ataque": 5251,
+   "defesa": 3643,
+   "xp": 1767850,
+   "bolsa": "ITM_BOLSA_N60_v01",
+   "bolsas": 5,
+   "conquista": "Derrotou Malgrath"
+  }
+ }
+}

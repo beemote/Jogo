@@ -1,0 +1,695 @@
+{
+ "_economiaDiv100": "dono 21/10: dinheiro ÷100 (tools/economia_div100.py)",
+ "_note": "Animais de fazenda (comprar com o Mestre de Obras, soltar no seu terreno, coletar produto com F) e fauna selvagem (caça).",
+ "farm": {
+  "ANI_OVELHA_v01": {
+   "name": "Ovelha",
+   "price": 9,
+   "product": "ITM_LA_v01",
+   "minutes": 16,
+   "item": "ITM_OVELHA_ANIMAL_v01",
+   "nivel": 40,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": null,
+   "penaChance": 0,
+   "carne": "ITM_CARNE_OVELHA_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_PEPINO_v01"
+  },
+  "ANI_CORDEIRO_v01": {
+   "name": "Cordeiro",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_CORDEIRO_ANIMAL_v01",
+   "growsInto": "ANI_OVELHA_v01",
+   "growMinutes": 20,
+   "nivel": 40
+  },
+  "ANI_PERU_v01": {
+   "name": "Peru",
+   "price": 5,
+   "product": "ITM_OVO_PERU_v01",
+   "minutes": 10,
+   "item": "ITM_PERU_ANIMAL_v01",
+   "nivel": 20,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": "ITM_PENA_PERU_v01",
+   "penaChance": 0.3,
+   "carne": "ITM_CARNE_PERU_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_MILHO_v01"
+  },
+  "ANI_GALO_v01": {
+   "name": "Galo",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_GALO_ANIMAL_v01",
+   "nivel": 1,
+   "carne": "ITM_CARNE_GALINHA_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_TRIGO_v01"
+  },
+  "ANI_PINTINHO_v01": {
+   "name": "Pintinho",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_PINTINHO_ANIMAL_v01",
+   "growsInto": "ANI_GALINHA_v01",
+   "growMinutes": 20,
+   "nivel": 1
+  },
+  "ANI_LEITAO_v01": {
+   "name": "Leitão",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_LEITAO_ANIMAL_v01",
+   "growsInto": "ANI_PORCO_v01",
+   "growMinutes": 20,
+   "nivel": 46
+  },
+  "ANI_TOURO_v01": {
+   "name": "Touro",
+   "price": 6,
+   "product": "ITM_COURO_v01",
+   "minutes": 15,
+   "item": "ITM_TOURO_ANIMAL_v01",
+   "guardado": true
+  },
+  "ANI_BEZERRO_v01": {
+   "name": "Bezerro",
+   "price": 6,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_BEZERRO_ANIMAL_v01",
+   "growsInto": "ANI_VACA_v01",
+   "growMinutes": 20,
+   "nivel": 53
+  },
+  "ANI_BUFALO_v01": {
+   "name": "Búfalo",
+   "price": 14,
+   "product": "ITM_LEITE_BUFALA_v01",
+   "minutes": 24,
+   "item": "ITM_BUFALO_ANIMAL_v01",
+   "nivel": 60,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": null,
+   "penaChance": 0,
+   "carne": "ITM_CARNE_BUFALO_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_UVA_v01"
+  },
+  "ANI_BUFALO_FILHOTE_v01": {
+   "name": "Filhote de búfalo",
+   "price": 6,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_BUFALO_FILHOTE_ANIMAL_v01",
+   "growsInto": "ANI_BUFALO_v01",
+   "growMinutes": 20,
+   "nivel": 60
+  },
+  "ANI_BURRO_v01": {
+   "name": "Burro",
+   "price": 6,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_BURRO_ANIMAL_v01",
+   "guardado": true
+  },
+  "ANI_POTRO_BURRO_v01": {
+   "name": "Potro de burro",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_POTRO_BURRO_ANIMAL_v01",
+   "growsInto": "ANI_BURRO_v01",
+   "growMinutes": 20,
+   "guardado": true
+  },
+  "ANI_PATA_v01": {
+   "name": "Pata",
+   "price": 2,
+   "product": "ITM_OVO_PATO_v01",
+   "minutes": 4,
+   "item": "ITM_PATA_ANIMAL_v01",
+   "nivel": 7,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": "ITM_PENA_PATO_v01",
+   "penaChance": 0.3,
+   "carne": "ITM_CARNE_PATO_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_CENOURA_v01"
+  },
+  "ANI_PATO_v01": {
+   "name": "Pato",
+   "price": 3,
+   "product": "ITM_OVO_PATO_v01",
+   "minutes": 6,
+   "item": "ITM_PATO_ANIMAL_v01",
+   "nivel": 7,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": "ITM_PENA_PATO_v01",
+   "penaChance": 0.3,
+   "carne": "ITM_CARNE_PATO_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_CENOURA_v01"
+  },
+  "ANI_PATINHO_v01": {
+   "name": "Patinho",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_PATINHO_ANIMAL_v01",
+   "growsInto": "ANI_PATA_v01",
+   "growMinutes": 20,
+   "nivel": 7
+  },
+  "ANI_CACHORRO_v01": {
+   "name": "Cachorro",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_CACHORRO_ANIMAL_v01",
+   "guardado": true
+  },
+  "ANI_GATO_v01": {
+   "name": "Gato",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_GATO_ANIMAL_v01",
+   "guardado": true
+  },
+  "ANI_CABRA_v01": {
+   "name": "Cabra",
+   "price": 8,
+   "product": "ITM_LEITE_CABRA_v01",
+   "minutes": 14,
+   "item": "ITM_CABRA_ANIMAL_v01",
+   "nivel": 33,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": null,
+   "penaChance": 0,
+   "carne": "ITM_CARNE_CABRA_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_TOMATE_v01"
+  },
+  "ANI_CABRITO_v01": {
+   "name": "Cabrito",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_CABRITO_ANIMAL_v01",
+   "growsInto": "ANI_CABRA_v01",
+   "growMinutes": 20,
+   "nivel": 33
+  },
+  "ANI_GANSO_v01": {
+   "name": "Ganso",
+   "price": 6,
+   "product": "ITM_OVO_GANSO_v01",
+   "minutes": 12,
+   "item": "ITM_GANSO_ANIMAL_v01",
+   "nivel": 26,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": "ITM_PENA_GANSO_v01",
+   "penaChance": 0.3,
+   "carne": "ITM_CARNE_GANSO_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_FEIJAO_v01"
+  },
+  "ANI_GANSINHO_v01": {
+   "name": "Gansinho",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_GANSINHO_ANIMAL_v01",
+   "growsInto": "ANI_GANSO_v01",
+   "growMinutes": 20,
+   "nivel": 26
+  },
+  "ANI_CAVALO_v01": {
+   "name": "Cavalo",
+   "price": 6,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_CAVALO_ANIMAL_v01",
+   "guardado": true
+  },
+  "ANI_POTRO_v01": {
+   "name": "Potro",
+   "price": 6,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_POTRO_ANIMAL_v01",
+   "growsInto": "ANI_CAVALO_v01",
+   "growMinutes": 20,
+   "guardado": true
+  },
+  "ANI_COELHO_v01": {
+   "name": "Coelho",
+   "price": 2,
+   "product": "ITM_LA_v01",
+   "minutes": 8,
+   "item": "ITM_COELHO_ANIMAL_v01",
+   "guardado": true
+  },
+  "ANI_COELHINHO_v01": {
+   "name": "Coelhinho",
+   "price": 1,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_COELHINHO_ANIMAL_v01",
+   "growsInto": "ANI_COELHO_v01",
+   "growMinutes": 20,
+   "guardado": true
+  },
+  "ANI_GALINHA_v01": {
+   "name": "Galinha",
+   "price": 2,
+   "product": "ITM_OVO_GALINHA_v01",
+   "minutes": 4,
+   "item": "ITM_GALINHA_ANIMAL_v01",
+   "nivel": 1,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": null,
+   "penaChance": 0,
+   "carne": "ITM_CARNE_GALINHA_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_TRIGO_v01"
+  },
+  "ANI_PORCO_v01": {
+   "name": "Porco",
+   "price": 10,
+   "product": null,
+   "minutes": 0,
+   "item": "ITM_PORCO_ANIMAL_v01",
+   "nivel": 46,
+   "qtd": null,
+   "pena": null,
+   "penaChance": 0,
+   "carne": "ITM_CARNE_PORCO_v01",
+   "carneQtd": [
+    2,
+    4
+   ],
+   "favorita": "ITM_ABOBORA_v01"
+  },
+  "ANI_VACA_v01": {
+   "name": "Vaca",
+   "price": 12,
+   "product": "ITM_LEITE_VACA_v01",
+   "minutes": 20,
+   "item": "ITM_VACA_ANIMAL_v01",
+   "nivel": 53,
+   "qtd": [
+    1,
+    3
+   ],
+   "pena": null,
+   "penaChance": 0,
+   "carne": "ITM_CARNE_VACA_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_COGUMELO_BRANCO_v01"
+  },
+  "ANI_CODORNA_v01": {
+   "name": "Codorna",
+   "item": "ITM_CODORNA_ANIMAL_v01",
+   "nivel": 13,
+   "product": "ITM_OVO_CODORNA_v01",
+   "qtd": [
+    2,
+    4
+   ],
+   "minutes": 8,
+   "pena": "ITM_PENA_CODORNA_v01",
+   "penaChance": 0.3,
+   "carne": "ITM_CARNE_CODORNA_v01",
+   "carneQtd": [
+    1,
+    2
+   ],
+   "favorita": "ITM_BETERRABA_v01",
+   "price": 4
+  }
+ },
+ "wild": {
+  "FAU_CERVO_v01": {
+   "name": "Cervo",
+   "aggressive": false,
+   "nivel": 20,
+   "faixa": [
+    14,
+    24
+   ],
+   "couro": "ITM_COURO_T04",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia"
+   ],
+   "visualLugar": [
+    {
+     "biomas": [
+      "deserto"
+     ],
+     "sprite": "FAU_CERVO_DESERTO_v01",
+     "nome": "Cervo do Deserto"
+    }
+   ]
+  },
+  "FAU_JAVALI_v01": {
+   "name": "Javali",
+   "aggressive": false,
+   "nivel": 26,
+   "faixa": [
+    21,
+    30
+   ],
+   "couro": "ITM_COURO_T05",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia"
+   ]
+  },
+  "FAU_LEBRE_v01": {
+   "name": "Lebre",
+   "aggressive": false,
+   "nivel": 7,
+   "faixa": [
+    3,
+    11
+   ],
+   "couro": "ITM_COURO_T02",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia"
+   ]
+  },
+  "FAU_RAPOSA_v01": {
+   "name": "Raposa",
+   "aggressive": false,
+   "nivel": 13,
+   "faixa": [
+    9,
+    17
+   ],
+   "couro": "ITM_COURO_T03",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia"
+   ]
+  },
+  "FAU_GALO_SILVESTRE_v01": {
+   "name": "Galo-silvestre",
+   "aggressive": false,
+   "drops": [
+    "ITM_PENA_v01",
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia"
+   ],
+   "guardado": true,
+   "_guardado": "Dono 24/10: o galo-silvestre vira a Codorna da fazenda (etapa 4); fora do mato."
+  },
+  "FAU_COELHO_v01": {
+   "name": "Coelho",
+   "aggressive": false,
+   "nivel": 1,
+   "faixa": [
+    1,
+    5
+   ],
+   "couro": "ITM_COURO_T01",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia",
+    "deserto",
+    "vulcao"
+   ],
+   "sprite": "ANI_COELHO_v01"
+  },
+  "FAU_GATO_MATO_v01": {
+   "name": "Gato-do-mato",
+   "aggressive": false,
+   "nivel": 33,
+   "faixa": [
+    27,
+    35
+   ],
+   "couro": "ITM_COURO_T06",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia",
+    "deserto",
+    "vulcao"
+   ],
+   "sprite": "ANI_GATO_v01"
+  },
+  "FAU_CAVALO_SELVAGEM_v01": {
+   "name": "Cavalo Selvagem",
+   "aggressive": false,
+   "nivel": 40,
+   "faixa": [
+    35,
+    44
+   ],
+   "couro": "ITM_COURO_T07",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia",
+    "deserto",
+    "vulcao"
+   ]
+  },
+  "FAU_BUFALO_NEVES_v01": {
+   "name": "Búfalo-das-Neves",
+   "aggressive": false,
+   "nivel": 46,
+   "faixa": [
+    40,
+    48
+   ],
+   "couro": "ITM_COURO_T08",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia",
+    "deserto",
+    "vulcao"
+   ],
+   "visualLugar": [
+    {
+     "regioes": [
+      "REG_ILH_53"
+     ],
+     "sprite": "FAU_BUFALO_ESPECTRAL_v01",
+     "nome": "Búfalo Espectral"
+    }
+   ]
+  },
+  "FAU_TOURO_SELVAGEM_v01": {
+   "name": "Touro Selvagem",
+   "aggressive": false,
+   "nivel": 53,
+   "faixa": [
+    44,
+    49
+   ],
+   "couro": "ITM_COURO_T09",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia",
+    "deserto",
+    "vulcao"
+   ],
+   "sprite": "ANI_TOURO_v01",
+   "visualLugar": [
+    {
+     "regioes": [
+      "REG_ILH_53"
+     ],
+     "sprite": "FAU_TOURO_ESPECTRAL_v01",
+     "nome": "Touro Espectral"
+    }
+   ]
+  },
+  "FAU_CERVO_DOURADO_v01": {
+   "name": "Cervo Amaldiçoado",
+   "aggressive": false,
+   "nivel": 60,
+   "faixa": [
+    50,
+    60
+   ],
+   "couro": "ITM_COURO_T10",
+   "carne": "ITM_CARNE_v01",
+   "drops": [
+    "ITM_CARNE_v01"
+   ],
+   "biomes": [
+    "campo",
+    "floresta",
+    "pantano",
+    "neve",
+    "praia",
+    "deserto",
+    "vulcao"
+   ],
+   "scale": 1.35,
+   "nameAntes2410": "Cervo Dourado Ancestral",
+   "sprite": "FAU_CERVO_AMALDICOADO_v01"
+  }
+ },
+ "products": {},
+ "feeding": {
+  "_note": "Animal só produz alimentado. 1 alimento (ração ou qualquer colheita da fazenda) vale por \"cycles\" produções.",
+  "cycles": 3,
+  "items": [
+   "ITM_RACAO_v01"
+  ],
+  "anyCrop": true,
+  "favoritaMult": 2
+ },
+ "growth": {
+  "_note": "V5: filhote cresce e vira adulto — só alimentado (sem alimento, o crescimento pausa)."
+ },
+ "_wildNote2410": "Dono 24/10 (PDF do Albion): 10 animais selvagens, um por nível (nivel) e por faixa de nível da região (faixa = levelMin da região dentro dela). Nunca atacam e fogem de quem chega perto; barra de vida amarela. Morto, esfola com a faca do Coureiro (couro com o nome do animal, nível do animal) e pode dar carne e esterco. sprite = desenho de outro personagem (coelho, gato e touro da fazenda); FAU_CAVALO_SELVAGEM/BUFALO_NEVES/CERVO_DOURADO = cores novas (tools/variantes_fauna.py). guardado = não nasce.",
+ "faunaEsterco": {
+  "_note": "Dono 24/10: chance de vir Esterco (combustível dos veículos) ao esfolar o animal selvagem.",
+  "chance": 0.25,
+  "item": "ITM_ESTERCO_v01"
+ },
+ "farmEsterco": {
+  "_note": "Dono 24/10: chance de Esterco ao pegar o produto ou abater um animal da fazenda.",
+  "chance": 0.15,
+  "item": "ITM_ESTERCO_v01"
+ },
+ "_farmNote2410": "Dono 24/10: 10 animais da fazenda, um por nível da Criação (nivel): Galinha 1, Pato 7, Codorna 13, Peru 20, Ganso 26, Cabra 33, Ovelha 40, Porco 46, Vaca 53, Búfalo 60. qtd = unidades por ciclo; pena/penaChance = aves; carne/carneQtd = abate do adulto (só comida); favorita = verdura do nível (vale o dobro de ciclos). guardado = fora da loja (quem já tem continua).",
+ "_visualLugar": "Dono 25/10: visualLugar = desenho e nome do animal de couro conforme o lugar onde nasce (regioes = ids de regions.json; biomas = bioma do chão). Só a aparência: o couro, o nível, o bestiário e as missões continuam do animal original. O Cervo Dourado virou o Cervo Amaldiçoado (só nasce na Ilha Trucaí, nível 50+). tools/fauna_bioma.py."
+}

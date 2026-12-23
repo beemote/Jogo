@@ -1,0 +1,1220 @@
+{
+ "_balanco2110": "dono 21/10: balanceamento (tools/balanco_2110.py)",
+ "_economiaDiv100": "dono 21/10: dinheiro ÷100 (tools/economia_div100.py)",
+ "_note": "SERVIDOR DO MULTIPLAYER (FASE 3, dono 11/10). Tudo que o servidor usa de número fica aqui (editável no F2). Variáveis de ambiente (Railway/VPS) têm prioridade: PORT, ELY_DB (arquivo do banco), ELY_ADMINS (e-mails separados por vírgula).",
+ "versaoProtocolo": 1,
+ "porta": 8080,
+ "banco": "server/dados/elyndra.db",
+ "backup": {
+  "_note": "Dono 29/10: BACKUP DOS JOGADORES (server/src/backup.js; painel /admin → Banco de dados). Cópia do banco inteiro a cada intervaloMin minutos (0 = desligado). Guarda os de manterHoras horas + 1 por dia durante manterDias dias; os feitos na hora pelo painel e os de antes de um reset/restauração ficam até manterManuais. pasta vazia = 'backups' ao lado do banco (no Railway: o mesmo volume /dados). esperaSairMs = quanto espera os jogadores saírem antes do reset/restauração.",
+  "pasta": "",
+  "intervaloMin": 60,
+  "manterHoras": 48,
+  "manterDias": 30,
+  "manterManuais": 30,
+  "esperaSairMs": 1500
+ },
+ "admins": [],
+ "conta": {
+  "_note": "senhaMin/Max em caracteres; sessaoDias = quanto tempo o login fica lembrado; convidadoDias = conta de convidado sem uso some depois desse tempo",
+  "senhaMin": 8,
+  "senhaMax": 128,
+  "emailMax": 120,
+  "sessaoDias": 30,
+  "convidadoDias": 30,
+  "scrypt": {
+   "N": 16384,
+   "r": 8,
+   "p": 1,
+   "keylen": 64
+  }
+ },
+ "personagem": {
+  "porConta": 10,
+  "nomeMin": 3,
+  "nomeMax": 16,
+  "nomeRegex": "^[A-Za-zÀ-ÖØ-öø-ÿ0-9_]+( [A-Za-zÀ-ÖØ-öø-ÿ0-9_]+)?$",
+  "salvarMaxBytes": 2000000,
+  "salvarMinSegundos": 5
+ },
+ "site": {
+  "_note": "Dono 17/10: o endereço principal (/) abre o site (cadastro, login, wiki) e o jogo fica em /jogar. paginaInicial: false volta o jogo para /.",
+  "paginaInicial": true
+ },
+ "rede": {
+  "_note": "mensagemMaxBytes = tamanho máximo de uma mensagem; mensagensPorSegundo/rajada = limite por conexão (balde de fichas); posHz = quantas vezes por segundo o servidor manda a posição dos outros; raioVisaoPx = até onde você vê outros jogadores",
+  "mensagemMaxBytes": 32768,
+  "mensagensPorSegundo": 40,
+  "rajada": 80,
+  "loginPorMinutoIp": 12,
+  "contasPorHoraIp": 6,
+  "posHz": 10,
+  "raioVisaoPx": 1800,
+  "pingSegundos": 20,
+  "chatMax": 200,
+  "chatPorSegundo": 2,
+  "balaoMs": 5000,
+  "tituloMax": 32,
+  "guildaMax": 20,
+  "reconectarTentativas": 20,
+  "conexoesPorIp": 12,
+  "confiarProxy": true,
+  "repasseMaxBytes": 4096,
+  "repassePorSegundo": 15,
+  "_noteProxy": "confiarProxy = o servidor está atrás de um proxy (Railway, Caddy) que põe o IP real no fim do X-Forwarded-For; false = usa o IP da conexão (VPS sem proxy)."
+ },
+ "repassar": {
+  "_note": "Mensagens do jogo (Net.send) que o servidor repassa aos outros jogadores perto (mesmo mapa). Qualquer outro tipo é recusado. (S6: drop:add/drop:take saíram — os pacotes no chão agora são do servidor, chao:*) Fazendas (farm:add/auth/quadra/remove) e leilão de fazendas (lot:*) também saíram: agora são do servidor (fazenda:*, obra:*). farm:cell continua (desenho das plantas, conferidas na S4). spot:set também saiu (spots de pesca: server/src/spots.js).",
+  "tipos": [
+   "boat:spawn",
+   "boat:move",
+   "boat:board",
+   "boat:leave",
+   "boat:remove",
+   "node:cut",
+   "node:raio",
+   "node:raioTake",
+   "farm:cell",
+   "buff:barreira",
+   "buff:forca",
+   "buff:regeneracao",
+   "buff:adrenalina",
+   "buff:grito",
+   "buff:defesa",
+   "buff:invisMassa",
+   "buff:pressa",
+   "buff:inspiracaoTrovao",
+   "buff:inspiracaoEgide",
+   "protetor",
+   "redirect",
+   "cura",
+   "fx"
+  ]
+ },
+ "seguranca": {
+  "npcPerto": {
+   "_note": "Dono 16/10 (teste geral): lojas, craft e serviços dos NPCs só funcionam perto deles (cidade, vila de pescadores ou área de fazenda; dentro de casa vale a porta) e a entrega de pacote só na cidade de destino. margemTiles = folga em volta da cidade.",
+   "ativo": true,
+   "margemTiles": 6
+  },
+  "_note": "SEGURANÇA (FASE 3.4). O servidor confere cada save contra o anterior e recusa o impossível (o personagem volta ao último save bom e a pessoa volta ao login). Administrador não passa por essas contas (testes). acao: 'recusar' (recusa e desconecta) ou 'registrar' (só anota). Tudo fica na tabela registros.",
+  "save": {
+   "acao": "recusar",
+   "niveisPorHora": 12,
+   "niveisFolga": 2,
+   "bronzePorMinuto": 200,
+   "bronzeFolga": 500,
+   "bronzeMax": 20000000,
+   "itensPorMinuto": 400,
+   "itensFolga": 300,
+   "slotsMax": 400,
+   "minutosMin": 1,
+   "_note": "limites por tempo desde o último save aceito: nível (por hora), bronze (dinheiro + banco, por minuto) e quantidade de itens (por minuto); folga = quanto pode passar disso numa vez. bronzeMax = teto absoluto."
+  },
+  "movimento": {
+   "acao": "expulsar",
+   "velocidadeMaxPx": 420,
+   "janelaMs": 3000,
+   "saltoPx": 900,
+   "violacoesParaAgir": 3,
+   "corrida": {
+    "velPx": 190,
+    "duracaoMs": 3000,
+    "recuperaMs": 4000,
+    "folgaMs": 2500,
+    "_nota": "dono 23/10: mesma regra do fôlego do jogo (game.json → player.corrida). Andando a 140 px/s (até ~1,3× com Pressa/comida) fica abaixo de velPx; correndo 1,6× = 224 px/s. Passar do fôlego + folgaMs é só anotado (seguranca:corrida), não expulsa."
+   },
+   "_note": "velocidadeMaxPx = px/s mais rápido que algo legítimo (barco mais rápido 235, cavalo 1,4×140, Pressa...) com folga. Pulo maior que saltoPx no mesmo mapa = teleporte (viagem, morte, masmorra são legítimos: só anota). acao 'expulsar' desconecta depois de violacoesParaAgir janelas seguidas rápidas demais. Segurança final (12/10): acao 'expulsar' ligada — 3 janelas seguidas acima de velocidadeMaxPx derrubam a conexão. Saltos legítimos (viagem rápida paga, morte/renascer) o servidor libera; os outros só ficam anotados."
+  },
+  "adminRegistrosMax": 500,
+  "novo": {
+   "_note": "personagem novo (primeiro estado): o kit inicial não pode passar disso",
+   "bronzeMax": 10,
+   "itensMax": 40,
+   "nivelMax": 1
+  }
+ },
+ "dadosDoJogo": {
+  "_note": "TODO O JOGO NO BANCO (dono 11/10): estes arquivos de data/ ficam na tabela dados_jogo do servidor. O servidor usa só o banco; ao entrar, o jogo do aparelho troca pelo do banco tudo que estiver diferente. Edição: só o administrador (F2 → Publicar no servidor). O arquivo em data/ é a semente: se ele mudar (atualização do jogo) e o banco não tiver edição do admin por cima, o banco é atualizado. Mesma lista de src/core/DataStore.js (FILES).",
+  "arquivos": [
+   "game",
+   "regions",
+   "biomes",
+   "classes",
+   "assets_catalog",
+   "world",
+   "map_edits",
+   "characters",
+   "items",
+   "farm",
+   "animals",
+   "farm_areas",
+   "resources",
+   "icons",
+   "cities",
+   "fishing",
+   "packages",
+   "weapon_progression",
+   "materials",
+   "crafting",
+   "interiors",
+   "dialogues",
+   "drop_tables",
+   "quests",
+   "alchemist",
+   "achievements",
+   "audio",
+   "bosses",
+   "masmorras",
+   "servidor",
+   "eventos"
+  ]
+ },
+ "combate": {
+  "_noteSair": "DESLOGAR EM COMBATE (dono 16/10): quem levou dano nos últimos emCombateS segundos e fecha o jogo fica no mundo por ficarAoSairS segundos (monstros e jogadores ainda podem bater; a morte vale e aparece quando ele entrar de novo). Se continuar apanhando, o tempo se estende até ficarAoSairMaxS. 0 em ficarAoSairS desliga.",
+  "ficarAoSairS": 30,
+  "emCombateS": 15,
+  "ficarAoSairMaxS": 120,
+  "_note": "S3 — COMBATE NO SERVIDOR (dono 12/10: nada fica no aparelho). O servidor guarda a vida dos monstros que o jogador ataca, confere cada golpe e decide a morte, o saque, as moedas e o XP. folgaDano = quantas vezes o maior golpe calculado (maior skill × dano crítico) ainda é aceito (cobre talentos, estágio, Força, Frenesi, Compostura, Vulnerabilidade...). golpesPorSegundo/rajadaGolpes = no total; golpesPorSegundoMob/rajadaGolpesMob = num monstro só; danoPorSegundoGolpes/rajadaDanoGolpes = dano por segundo em 'maiores golpes'; distanciaMaxPx = monstro longe demais da posição que o servidor conhece; mortesPorMinuto/mortesFolga = monstros mortos por minuto; esqueceMs = monstro sem golpe some da memória do servidor; mobsMax = quantos guarda por jogador; loteMax/golpesPorEntradaMax = tamanho do lote. xpEstado = XP que ainda vem do aparelho (missões e coleta, até a S4): níveis por minuto e folga (folgaMin em XP). pocaoRecargaMs = recarga da poção. fauna = números da fauna de caça (vida, ataque, defesa e XP pelo nível da região). servicos = efeito dos serviços pagos (curar: fração da vida/mana máximas; encantar: buffs e segundos).",
+  "folgaDano": 10,
+  "maxGolpeCacheMs": 2000,
+  "golpesPorSegundo": 60,
+  "rajadaGolpes": 150,
+  "golpesPorSegundoMob": 12,
+  "rajadaGolpesMob": 30,
+  "danoPorSegundoGolpes": 20,
+  "rajadaDanoGolpes": 40,
+  "distanciaMaxPx": 1400,
+  "mortesPorMinuto": 60,
+  "mortesFolga": 60,
+  "esqueceMs": 300000,
+  "mobsMax": 400,
+  "loteMax": 80,
+  "golpesPorEntradaMax": 60,
+  "loteMs": 100,
+  "xpEstado": {
+   "niveisPorMinuto": 1,
+   "niveisFolga": 2,
+   "folgaMin": 1500
+  },
+  "pocaoRecargaMs": 30000,
+  "pocaoRecargaMsAntes3110": 3000,
+  "_pocaoRecargaNota3110": "dono 31/10: recarga de 30 s para usar as poções; cura P 10%, M 20%, G 30% (items.json → heal); a loja só vende as P (o resto só no craft)",
+  "fauna": {
+   "vidaBase": 40,
+   "vidaPorNivel": 12,
+   "ataqueBase": 6,
+   "ataquePorNivel": 3,
+   "defesaBase": 2,
+   "defesaPorNivel": 1,
+   "xpBase": 6,
+   "xpPorNivel": 2
+  },
+  "servicos": {
+   "curar": {
+    "cura": {
+     "vida": 1,
+     "mana": 1
+    }
+   },
+   "encantar": {
+    "id": "encantamento",
+    "segundos": 30,
+    "buffs": [
+     {
+      "stat": "atq",
+      "valor": 0.15
+     },
+     {
+      "stat": "mag",
+      "valor": 0.15
+     }
+    ]
+   }
+  }
+ },
+ "leilao": {
+  "_note": "Leilão (NPC Leiloeiro): o vendedor escolhe a duração entre duracoesHoras (padrão duracaoHoras); icones = botões da coluna da esquerda da janela; taxaPct sai do valor da venda (0 = sem taxa); maxAnuncios por personagem; o dinheiro e os itens que voltam ficam na caixa do Leiloeiro até receber. categorias: a primeira regra que bate (slots, uses ou campos do item); proibidos: o que não pode ir a leilão.",
+  "duracaoHoras": 48,
+  "duracoesHoras": [
+   12,
+   24,
+   48
+  ],
+  "icones": {
+   "comprar": "assets/items/drops/ICO_BOLSA_N20_v01.png",
+   "vender": "assets/ui/UI_ICONE_MOEDA_v01.png",
+   "meus": "assets/ui/UI_ICONE_PERGAMINHO_v01.png",
+   "caixa": "assets/ui/UI_ICONE_INVENTARIO_v01.png",
+   "lotes": "assets/items/drops/ICO_BOLSA_N60_v01.png",
+   "fazendas": "assets/ui/UI_ICONE_MAPA_v01.png",
+   "moeda": "assets/ui/UI_ICONE_MOEDA_v01.png"
+  },
+  "taxaPct": 5,
+  "maxAnuncios": 20,
+  "precoMin": 1,
+  "precoMax": 10000000,
+  "qtdMax": 9999,
+  "porPagina": 40,
+  "raridades": [
+   "Comum",
+   "Incomum",
+   "Raro",
+   "Épico",
+   "Heroico",
+   "Lendário",
+   "Ancestral"
+  ],
+  "categorias": [
+   {
+    "id": "armas",
+    "nome": "Armas",
+    "slots": [
+     "arma",
+     "offhand"
+    ]
+   },
+   {
+    "id": "armaduras",
+    "nome": "Armaduras",
+    "slots": [
+     "cabeca",
+     "peito",
+     "pernas",
+     "luvas",
+     "botas",
+     "capa"
+    ]
+   },
+   {
+    "id": "joias",
+    "nome": "Joias",
+    "slots": [
+     "colar",
+     "brinco1",
+     "anel1"
+    ]
+   },
+   {
+    "id": "ferramentas",
+    "nome": "Ferramentas",
+    "slots": [
+     "picareta",
+     "machado",
+     "foice",
+     "vara"
+    ],
+    "campos": [
+     "ferramenta"
+    ]
+   },
+   {
+    "id": "gemas",
+    "nome": "Gemas e encantamentos",
+    "uses": [
+     "gema",
+     "encantamento"
+    ]
+   },
+   {
+    "id": "pocoes",
+    "nome": "Poções e comida",
+    "uses": [
+     "potion",
+     "pergBuff"
+    ],
+    "campos": [
+     "heal"
+    ]
+   },
+   {
+    "id": "pesca",
+    "nome": "Peixes",
+    "uses": [
+     "fish"
+    ],
+    "campos": [
+     "fish"
+    ]
+   },
+   {
+    "id": "fazenda",
+    "nome": "Fazenda (sementes e animais)",
+    "uses": [
+     "plant",
+     "placeAnimal",
+     "racao",
+     "feed"
+    ],
+    "campos": [
+     "crop",
+     "animal"
+    ]
+   },
+   {
+    "id": "materiais",
+    "nome": "Materiais",
+    "campos": [
+     "material",
+     "coletaV2",
+     "monstro",
+     "plano"
+    ]
+   }
+  ],
+  "categoriaPadrao": "outros",
+  "nomePadrao": "Outros",
+  "proibidos": {
+   "uses": [
+    "claimPlot",
+    "summonBoat",
+    "vehicle",
+    "redencao"
+   ],
+   "ids": [
+    "ITM_PACOTE_v01"
+   ],
+   "campos": [
+    "fish"
+   ]
+  }
+ },
+ "social": {
+  "_note": "S5 ENTRE JOGADORES (server/src/social.js): trade, amigos, chats, menu do jogador, grupo (party), guilda e baú da guilda, denúncia. Tudo decidido e guardado no servidor. Chats: max = letras por mensagem; intervaloMs = espera mínima entre duas mensagens; porMinuto = máximo por minuto. filtro = palavras trocadas por ***. Quem está silenciado (painel /admin) não fala em nenhum canal; quem está preso só fala no júri.",
+  "conviteSegundos": 60,
+  "troca": {
+   "_note": "distanciaPx = até onde os dois podem estar (mesmo mapa); itensMax = espaços de cada lado; proibidos = o que não pode ser trocado (mesmas regras do leilão: pergaminho de fazenda, barco, veículo...).",
+   "distanciaPx": 320,
+   "itensMax": 12,
+   "proibidos": {
+    "uses": [
+     "claimPlot",
+     "summonBoat",
+     "vehicle",
+     "redencao"
+    ],
+    "ids": [
+     "ITM_PACOTE_v01"
+    ],
+    "campos": [
+     "fish"
+    ]
+   }
+  },
+  "amigos": {
+   "max": 100,
+   "pedidosMax": 50
+  },
+  "grupo": {
+   "_note": "max = pessoas no grupo; offlineMinutos = quem caiu continua no grupo por esse tempo; vidaMs = de quanto em quanto tempo a vida dos membros é atualizada na lista.",
+   "max": 6,
+   "offlineMinutos": 10,
+   "vidaMs": 1000
+  },
+  "guilda": {
+   "_note": "custoBronze = preço para criar (cobrado pelo servidor). Cargos: lider, oficial, membro. permissoes = quais cargos podem cada coisa. bauEspacos = espaços do baú da guilda.",
+   "custoBronze": 100,
+   "nomeMin": 3,
+   "nomeMax": 20,
+   "nomeRegex": "^[A-Za-zÀ-ÖØ-öø-ÿ0-9]+( [A-Za-zÀ-ÖØ-öø-ÿ0-9]+)*$",
+   "tagMin": 2,
+   "tagMax": 5,
+   "tagRegex": "^[A-Za-z0-9]+$",
+   "membrosMax": 50,
+   "bauEspacos": 40,
+   "bauLog": 30,
+   "cargos": {
+    "lider": "Líder",
+    "oficial": "Oficial",
+    "veterano": "Veterano",
+    "membro": "Membro"
+   },
+   "permissoes": {
+    "convidar": [
+     "lider",
+     "oficial",
+     "veterano"
+    ],
+    "expulsar": [
+     "lider",
+     "oficial"
+    ],
+    "guardar": [
+     "lider",
+     "oficial",
+     "membro",
+     "veterano"
+    ],
+    "retirar": [
+     "lider"
+    ],
+    "cargos": [
+     "lider"
+    ],
+    "talentos": [
+     "lider"
+    ],
+    "estandarte": [
+     "lider",
+     "oficial"
+    ],
+    "pedidos": [
+     "lider",
+     "oficial",
+     "veterano",
+     "membro"
+    ],
+    "retirarAntes2410": [
+     "lider",
+     "oficial"
+    ]
+   },
+   "_noteEvolucao": "Dono 24/10: nível da guilda (XP = contribuição dos membros), talentos (o líder distribui 1 ponto por nível), Tesouro (Fundos: doações e Pedidos da Semana → Estandartes e trocar talentos), Moedas da Guilda (pessoais, Loja da Guilda no Mestre da Guilda), Renome depois do nível máximo (ranking da temporada = mês) e Maestria sem fim. Tudo decidido no servidor (social.js).",
+   "membrosMaxAntes2410": 50,
+   "niveis": {
+    "max": 20,
+    "xpBase": 2000,
+    "cresce": 1.4,
+    "vagasBase": 20,
+    "vagasPorNivel": 2,
+    "bauBase": 40,
+    "bauPor5Niveis": 10,
+    "cores": [
+     [
+      1,
+      "#b9c2cc"
+     ],
+     [
+      5,
+      "#7fdc7f"
+     ],
+     [
+      10,
+      "#6fb8ff"
+     ],
+     [
+      15,
+      "#c58cff"
+     ],
+     [
+      20,
+      "#ffd35a"
+     ]
+    ],
+    "_note": "XP do nível N → N+1 = xpBase × cresce^(N−1). Vagas = vagasBase + vagasPorNivel × (nível−1) + talento Recrutamento. cores = [a partir do nível, cor do nome da guilda sobre o personagem]."
+   },
+   "contrib": {
+    "limiteDia": 400,
+    "ouroPorPonto": 2,
+    "liderInativoDias": 14,
+    "pontos": {
+     "matar": 1,
+     "matarElite": 3,
+     "chefe": 30,
+     "missao": 10,
+     "coletar": 0.5,
+     "pescar": 1,
+     "fazenda": 0.5,
+     "animal": 1,
+     "craft": 2,
+     "craftPorNivel": 0.1
+    },
+    "_note": "Pontos por ação vista no servidor (progresso.evento). Os automáticos têm limite por dia (limiteDia); doar ouro (1 ponto a cada ouroPorPonto) e os Pedidos da Semana não têm limite. Cada ponto = 1 XP da guilda + 1 Moeda da Guilda para o jogador."
+   },
+   "talentos": [
+    {
+     "id": "sabedoria",
+     "nome": "Sabedoria",
+     "linha": "Progresso",
+     "nivel": 1,
+     "max": 5,
+     "bonus": "xp",
+     "v": 0.01,
+     "desc": "+1% de XP por grau",
+     "icone": "assets/icones_v3/pergaminhos/ICO_PERG_23_v01.png"
+    },
+    {
+     "id": "fortuna",
+     "nome": "Fortuna",
+     "linha": "Progresso",
+     "nivel": 1,
+     "max": 5,
+     "bonus": "drop",
+     "v": 0.01,
+     "desc": "+1% de saque por grau",
+     "icone": "assets/icones_v3/pergaminhos/ICO_PERG_22_v01.png"
+    },
+    {
+     "id": "maos",
+     "nome": "Mãos Hábeis",
+     "linha": "Progresso",
+     "nivel": 1,
+     "max": 5,
+     "bonus": "coleta",
+     "v": 0.01,
+     "desc": "+1% de chance de vir 2 na coleta por grau",
+     "icone": "assets/items/ferramentas/ICO_FERR_PICARETA_N01_v01.png"
+    },
+    {
+     "id": "artesao",
+     "nome": "Artesão",
+     "linha": "Progresso",
+     "nivel": 1,
+     "max": 5,
+     "bonus": "xpProf",
+     "v": 0.02,
+     "desc": "+2% de XP de profissão por grau",
+     "icone": "assets/items/guilda/ICO_GUILDA_ARTESAO_v01.png"
+    },
+    {
+     "id": "vigor",
+     "nome": "Vigor",
+     "linha": "Força",
+     "nivel": 5,
+     "max": 5,
+     "stats": [
+      "maxHp"
+     ],
+     "v": 0.01,
+     "desc": "+1% de vida máxima por grau",
+     "icone": "assets/items/pocoes/status/ICO_POCAO_VIDAMAX_ALTA_v01.png"
+    },
+    {
+     "id": "furia",
+     "nome": "Fúria",
+     "linha": "Força",
+     "nivel": 5,
+     "max": 5,
+     "stats": [
+      "atq",
+      "mag"
+     ],
+     "v": 0.01,
+     "desc": "+1% de ataque e ataque mágico por grau",
+     "icone": "assets/icones_v3/pergaminhos/ICO_PERG_21_v01.png"
+    },
+    {
+     "id": "protecao",
+     "nome": "Proteção",
+     "linha": "Força",
+     "nivel": 5,
+     "max": 5,
+     "stats": [
+      "def",
+      "mdef"
+     ],
+     "v": 0.01,
+     "desc": "+1% de defesa por grau",
+     "icone": "assets/icones_v3/pergaminhos/ICO_PERG_09_v01.png"
+    },
+    {
+     "id": "reflexo",
+     "nome": "Reflexo",
+     "linha": "Força",
+     "nivel": 5,
+     "max": 5,
+     "soma": {
+      "evasao": 1
+     },
+     "v": 0.005,
+     "desc": "+0,5 de esquiva por grau",
+     "icone": "assets/icones_v3/pergaminhos/ICO_PERG_40_v01.png"
+    },
+    {
+     "id": "estradas",
+     "nome": "Estradas",
+     "linha": "Estrada",
+     "nivel": 10,
+     "max": 5,
+     "bonus": "velVeiculo",
+     "v": 0.02,
+     "desc": "+2% de velocidade de montaria e veículo por grau",
+     "icone": "assets/icons/pacotes/pirata_159039/ICO_PIRATA3_12_v01.png"
+    },
+    {
+     "id": "portais",
+     "nome": "Portais",
+     "linha": "Estrada",
+     "nivel": 10,
+     "max": 5,
+     "bonus": "teleporte",
+     "v": 0.08,
+     "desc": "−8% na recarga do Teleporte por grau",
+     "icone": "assets/icons/pacotes/pirata_159039/ICO_PIRATA3_04_v01.png"
+    },
+    {
+     "id": "mercador",
+     "nome": "Mercador",
+     "linha": "Estrada",
+     "nivel": 10,
+     "max": 5,
+     "bonus": "taxa",
+     "v": 0.02,
+     "desc": "−2% na taxa de craft por grau",
+     "icone": "assets/items/guilda/ICO_GUILDA_MERCADOR_v01.png"
+    },
+    {
+     "id": "recrutamento",
+     "nome": "Recrutamento",
+     "linha": "Sede",
+     "nivel": 15,
+     "max": 5,
+     "guilda": "vagas",
+     "v": 2,
+     "desc": "+2 vagas na guilda por grau",
+     "icone": "assets/icons/pacotes/pirata_159039/ICO_PIRATA3_35_v01.png"
+    },
+    {
+     "id": "cofre",
+     "nome": "Cofre",
+     "linha": "Sede",
+     "nivel": 15,
+     "max": 5,
+     "guilda": "bau",
+     "v": 10,
+     "desc": "+10 espaços no baú da guilda por grau",
+     "icone": "assets/icons/pacotes/pirata_159039/ICO_PIRATA3_10_v01.png"
+    },
+    {
+     "id": "tesoureiro",
+     "nome": "Tesoureiro",
+     "linha": "Sede",
+     "nivel": 15,
+     "max": 5,
+     "guilda": "fundos",
+     "v": 0.05,
+     "desc": "+5% de Fundos nas doações por grau",
+     "icone": "assets/icons/pacotes/pirata_159039/ICO_PIRATA3_32_v01.png"
+    }
+   ],
+   "trocarTalentosFundos": 1000,
+   "estandartes": [
+    {
+     "id": "sabedoria",
+     "nome": "Estandarte da Sabedoria",
+     "fundos": 500,
+     "min": 60,
+     "bonus": "xp",
+     "v": 0.1,
+     "desc": "+10% de XP para todos da guilda por 1 h",
+     "icone": "assets/items/guilda/ICO_ESTANDARTE_SABEDORIA_v01.png"
+    },
+    {
+     "id": "fortuna",
+     "nome": "Estandarte da Fortuna",
+     "fundos": 500,
+     "min": 60,
+     "bonus": "drop",
+     "v": 0.1,
+     "desc": "+10% de saque por 1 h",
+     "icone": "assets/items/guilda/ICO_ESTANDARTE_FORTUNA_v01.png"
+    },
+    {
+     "id": "colheita",
+     "nome": "Estandarte da Colheita",
+     "fundos": 400,
+     "min": 60,
+     "bonus": "coleta",
+     "v": 0.1,
+     "desc": "+10% de chance de vir 2 na coleta por 1 h",
+     "icone": "assets/items/guilda/ICO_ESTANDARTE_COLHEITA_v01.png"
+    },
+    {
+     "id": "guerra",
+     "nome": "Estandarte da Guerra",
+     "fundos": 800,
+     "min": 60,
+     "stats": [
+      "atq",
+      "mag",
+      "def",
+      "mdef"
+     ],
+     "v": 0.05,
+     "desc": "+5% de ataque e defesa por 1 h",
+     "icone": "assets/items/guilda/ICO_ESTANDARTE_GUERRA_v01.png"
+    }
+   ],
+   "pedidos": {
+    "porSemana": 4,
+    "fundosPorPonto": 1,
+    "_note": "Pedidos da Semana: o servidor sorteia porSemana da lista (pelo nível da guilda: nivelMin). Cada unidade entregue dá pontos (sem limite) e Fundos.",
+    "lista": [
+     {
+      "item": "ITM_TABUA_CARVALHO_v01",
+      "qtd": 200,
+      "pontos": 0.5,
+      "nivelMin": 1
+     },
+     {
+      "item": "ITM_BARRA_PEDRA_v01",
+      "qtd": 200,
+      "pontos": 0.5,
+      "nivelMin": 1
+     },
+     {
+      "item": "ITM_TRIGO_v01",
+      "qtd": 300,
+      "pontos": 0.3,
+      "nivelMin": 1
+     },
+     {
+      "item": "ITM_OVO_GALINHA_v01",
+      "qtd": 150,
+      "pontos": 0.5,
+      "nivelMin": 1
+     },
+     {
+      "item": "ITM_COURO_T01",
+      "qtd": 100,
+      "pontos": 0.8,
+      "nivelMin": 1
+     },
+     {
+      "item": "ITM_PO_ERVA_DOURADA_v01",
+      "qtd": 150,
+      "pontos": 0.6,
+      "nivelMin": 1
+     },
+     {
+      "item": "ITM_TABUA_BORDO_v01",
+      "qtd": 150,
+      "pontos": 1.5,
+      "nivelMin": 5
+     },
+     {
+      "item": "ITM_BARRA_FERRO_v01",
+      "qtd": 150,
+      "pontos": 1.5,
+      "nivelMin": 5
+     },
+     {
+      "item": "ITM_OVO_PERU_v01",
+      "qtd": 120,
+      "pontos": 1.5,
+      "nivelMin": 5
+     },
+     {
+      "item": "ITM_MILHO_v01",
+      "qtd": 200,
+      "pontos": 1,
+      "nivelMin": 5
+     },
+     {
+      "item": "ITM_TABUA_CEREJEIRA_v01",
+      "qtd": 100,
+      "pontos": 4,
+      "nivelMin": 10
+     },
+     {
+      "item": "ITM_BARRA_JADE_v01",
+      "qtd": 100,
+      "pontos": 4,
+      "nivelMin": 10
+     },
+     {
+      "item": "ITM_LEITE_CABRA_v01",
+      "qtd": 100,
+      "pontos": 3,
+      "nivelMin": 10
+     },
+     {
+      "item": "ITM_PEPINO_v01",
+      "qtd": 150,
+      "pontos": 2.5,
+      "nivelMin": 10
+     },
+     {
+      "item": "ITM_TABUA_ANCESTRAL_v01",
+      "qtd": 60,
+      "pontos": 10,
+      "nivelMin": 15
+     },
+     {
+      "item": "ITM_BARRA_ADAMANTITA_v01",
+      "qtd": 60,
+      "pontos": 10,
+      "nivelMin": 15
+     },
+     {
+      "item": "ITM_LEITE_BUFALA_v01",
+      "qtd": 60,
+      "pontos": 8,
+      "nivelMin": 15
+     },
+     {
+      "item": "ITM_UVA_v01",
+      "qtd": 100,
+      "pontos": 6,
+      "nivelMin": 15
+     }
+    ]
+   },
+   "loja": {
+    "_note": "Loja da Guilda (Mestre da Guilda): compra com as Moedas da Guilda do jogador (1 por ponto de contribuição). nivel = nível mínimo da guilda.",
+    "itens": [
+     {
+      "item": "ITM_POCAO_VIDA_P_v01",
+      "moedas": 15,
+      "nivel": 1
+     },
+     {
+      "item": "ITM_POCAO_MANA_P_v01",
+      "moedas": 15,
+      "nivel": 1
+     },
+     {
+      "item": "ITM_COMBUSTIVEL_v01",
+      "moedas": 20,
+      "nivel": 1
+     },
+     {
+      "item": "ITM_PERGAMINHO_XP_v01",
+      "moedas": 250,
+      "nivel": 3
+     },
+     {
+      "item": "ITM_PERGAMINHO_DROP_v01",
+      "moedas": 250,
+      "nivel": 3
+     },
+     {
+      "item": "ITM_POCAO_VIDA_M_v01",
+      "moedas": 40,
+      "nivel": 5
+     },
+     {
+      "item": "ITM_POCAO_MANA_M_v01",
+      "moedas": 40,
+      "nivel": 5
+     },
+     {
+      "item": "ITM_PERGAMINHO_ATAQUE_v01",
+      "moedas": 300,
+      "nivel": 7
+     },
+     {
+      "item": "ITM_PERGAMINHO_DEFESA_v01",
+      "moedas": 300,
+      "nivel": 7
+     },
+     {
+      "item": "ITM_PERGAMINHO_VIDA_v01",
+      "moedas": 300,
+      "nivel": 7
+     },
+     {
+      "item": "ITM_POCAO_VIDA_G_v01",
+      "moedas": 80,
+      "nivel": 10
+     },
+     {
+      "item": "ITM_POCAO_MANA_G_v01",
+      "moedas": 80,
+      "nivel": 10
+     },
+     {
+      "item": "ITM_PERGAMINHO_ESQUIVA_v01",
+      "moedas": 350,
+      "nivel": 12
+     },
+     {
+      "item": "ITM_PERGAMINHO_CRITICO_v01",
+      "moedas": 350,
+      "nivel": 12
+     },
+     {
+      "item": "ITM_PERGAMINHO_FAZENDA_GUILDA_v01",
+      "moedas": 5000,
+      "nivel": 15
+     },
+     {
+      "item": "ITM_PET_SLIME_01_v01",
+      "moedas": 2500,
+      "nivel": 1,
+      "contribNivel": 2,
+      "moedasAntes2410": 600,
+      "nivelAntes2410": 1
+     },
+     {
+      "item": "ITM_PET_SLIME_02_v01",
+      "moedas": 2500,
+      "nivel": 1,
+      "contribNivel": 2,
+      "moedasAntes2410": 600,
+      "nivelAntes2410": 1
+     },
+     {
+      "item": "ITM_PET_SLIME_03_v01",
+      "moedas": 4000,
+      "nivel": 1,
+      "contribNivel": 3,
+      "moedasAntes2410": 800,
+      "nivelAntes2410": 3
+     },
+     {
+      "item": "ITM_PET_SLIME_04_v01",
+      "moedas": 4000,
+      "nivel": 1,
+      "contribNivel": 3,
+      "moedasAntes2410": 800,
+      "nivelAntes2410": 3
+     },
+     {
+      "item": "ITM_PET_SLIME_05_v01",
+      "moedas": 6000,
+      "nivel": 1,
+      "contribNivel": 4,
+      "moedasAntes2410": 1000,
+      "nivelAntes2410": 5
+     },
+     {
+      "item": "ITM_PET_SLIME_06_v01",
+      "moedas": 6000,
+      "nivel": 1,
+      "contribNivel": 4,
+      "moedasAntes2410": 1000,
+      "nivelAntes2410": 5
+     },
+     {
+      "item": "ITM_PET_SLIME_07_v01",
+      "moedas": 8000,
+      "nivel": 1,
+      "contribNivel": 5,
+      "moedasAntes2410": 1200,
+      "nivelAntes2410": 7
+     },
+     {
+      "item": "ITM_PET_SLIME_08_v01",
+      "moedas": 8000,
+      "nivel": 1,
+      "contribNivel": 5,
+      "moedasAntes2410": 1200,
+      "nivelAntes2410": 7
+     },
+     {
+      "item": "ITM_PET_SLIME_09_v01",
+      "moedas": 10000,
+      "nivel": 1,
+      "contribNivel": 6,
+      "moedasAntes2410": 1500,
+      "nivelAntes2410": 10
+     },
+     {
+      "item": "ITM_PET_SLIME_10_v01",
+      "moedas": 10000,
+      "nivel": 1,
+      "contribNivel": 6,
+      "moedasAntes2410": 1500,
+      "nivelAntes2410": 10
+     },
+     {
+      "item": "ITM_PET_SLIME_11_v01",
+      "moedas": 15000,
+      "nivel": 1,
+      "contribNivel": 8,
+      "moedasAntes2410": 2000,
+      "nivelAntes2410": 12
+     },
+     {
+      "item": "ITM_PET_SLIME_12_v01",
+      "moedas": 25000,
+      "nivel": 1,
+      "contribNivel": 10,
+      "moedasAntes2410": 3000,
+      "nivelAntes2410": 15
+     }
+    ]
+   },
+   "renome": {
+    "maestriaCada": 20000,
+    "maestriaV": 0.001,
+    "maestriaMax": 0.1,
+    "_note": "Depois do nível máximo a XP vira Renome (ranking da temporada = mês; a temporada recomeça do zero) e Renome total dá Maestria: +0,1% de XP, saque e coleta a cada maestriaCada, até maestriaMax."
+   },
+   "nomeAcima": true,
+   "_nomeAcimaNote": "Dono 24/10: o NOME da guilda aparece em cima do nome do jogador (cor pelo nível da guilda); a tag fica no chat e nas listas. false = volta o [TAG] na frente do nome.",
+   "moedaIcone": "assets/items/guilda/ICO_MOEDA_GUILDA_v01.png",
+   "bauRetirarEscolhido": true,
+   "_notaBau": "Dono 24/10: todos guardam no baú da guilda (permissoes.guardar); retira o líder (permissoes.retirar) e quem o líder escolher na aba Membros do Mestre da Guilda (bauRetirarEscolhido). O baú fica na sala da Guilda (interiors.json → rooms.guilda.uses).",
+   "contribNiveis": {
+    "_nota": "Dono 24/10: nível de contribuição do jogador na guilda (1–10) pelo total que ele já contribuiu nela (gastar os pontos não baixa; trocar de guilda recomeça). Os pets da Loja da Guilda pedem um nível (loja.itens[].contribNivel).",
+    "totais": [
+     0,
+     300,
+     1000,
+     2500,
+     5000,
+     9000,
+     15000,
+     24000,
+     36000,
+     50000
+    ]
+   },
+   "petsPorDia": 1,
+   "moedaNome": "Pontos de Contribuição"
+  },
+  "chat": {
+   "_note": "canais: local (já existia: rede.chatMax e rede.chatPorSegundo), global, guilda, grupo, privado (sussurro pelo nome) e juri (sala do julgamento).",
+   "global": {
+    "max": 200,
+    "intervaloMs": 3000,
+    "porMinuto": 10
+   },
+   "guilda": {
+    "max": 200,
+    "intervaloMs": 400,
+    "porMinuto": 40
+   },
+   "grupo": {
+    "max": 200,
+    "intervaloMs": 400,
+    "porMinuto": 40
+   },
+   "privado": {
+    "max": 200,
+    "intervaloMs": 400,
+    "porMinuto": 40
+   },
+   "juri": {
+    "max": 200,
+    "intervaloMs": 400,
+    "porMinuto": 40
+   },
+   "filtro": [],
+   "historico": 20
+  },
+  "reporte": {
+   "_note": "Dono 17/10: botão Reportar do jogo (bug ou melhoria) → painel /admin → Reportes. textoMin/textoMax = letras; porHora = reportes por conta por hora.",
+   "textoMin": 10,
+   "textoMax": 1000,
+   "porHora": 10
+  },
+  "denuncia": {
+   "_note": "motivos que o jogador escolhe; porHora = denúncias por personagem por hora; repetirMinutos = não denunciar o mesmo jogador de novo antes disso. Aparecem no painel /admin → Denúncias.",
+   "motivos": [
+    "Trapaça / hack",
+    "Ofensa ou assédio",
+    "Spam no chat",
+    "Golpe na troca",
+    "Nome impróprio",
+    "Outro"
+   ],
+   "textoMax": 300,
+   "porHora": 6,
+   "repetirMinutos": 10
+  }
+ },
+ "coleta": {
+  "_note": "S4 — COLETA, PESCA, FAZENDA, MISSÕES E CONQUISTAS NO SERVIDOR (server/src/coleta.js e progresso.js). O aparelho só pede; o servidor confere e sorteia com as regras de src/regras/coleta.js. distanciaMaxPx = quão longe (px) da posição que o servidor conhece o ponto pode estar; fatorTempoMin = fração do tempo de coleta que precisa passar entre duas coletas; porMinuto = máximo de coletas por minuto; raioPorHora = troncos energizados por hora (o raio é raríssimo). profsDoAparelho = profissões cujo XP ainda vem do aparelho (vazio desde 12/10: caça e saqueador também são do servidor).",
+  "distanciaMaxPx": 192,
+  "fatorTempoMin": 0.6,
+  "porMinuto": 40,
+  "raioPorHora": 6,
+  "profsDoAparelho": [],
+  "pesca": {
+   "_note": "tempoMinMs = tempo mínimo entre lançar a linha e fisgar; validadeMs = o peixe sorteado ao lançar vale até esse tempo; folgaTiles = tiles a mais em volta do raio do ponto.",
+   "tempoMinMs": 2000,
+   "validadeMs": 120000,
+   "folgaTiles": 6
+  },
+  "fazenda": {
+   "_note": "distanciaMaxPx = quão longe o canteiro/animal pode estar da posição do jogador; folgaMs = folga no tempo de crescer/produzir; acoesPorMinuto = plantar/regar/colher/animais por minuto.",
+   "distanciaMaxPx": 224,
+   "folgaMs": 3000,
+   "acoesPorMinuto": 90
+  },
+  "missoes": {
+   "_note": "pedidos de missão/conquista por minuto; esperaRecusaS = o jogo espera isso antes de pedir de novo uma conquista recusada.",
+   "porMinuto": 60,
+   "esperaRecusaS": 3
+  }
+ },
+ "chefes": {
+  "_note": "S6 — CHEFES COMPARTILHADOS (server/src/chefes.js): uma vida por chefe em cada mapa, para todos. vidaHz = quantas vezes por segundo a vida é avisada a quem está no mapa; golpesPorSegundo/rajada = limite de golpes de cada jogador no chefe; renascerMinS = depois de derrotado, quanto tempo até poder lutar de novo naquele mapa; esqueceMs = luta parada esquecida.",
+  "vidaHz": 4,
+  "golpesPorSegundo": 30,
+  "rajada": 80,
+  "golpesPorSegundoAntes3010": 15,
+  "rajadaAntes3010": 40,
+  "_golpes3010": "Dono 30/10 (robôs, ponto 16: o servidor recusou 20–38 golpes do grupo em cada chefe; \"não pode recusar nenhum golpe\"): habilidade em área, dano contínuo e bicho do Domador passavam de 15 golpes/s. O tamanho de cada golpe continua conferido (combate.folgaDano).",
+  "renascerMinS": 3,
+  "esqueceMs": 600000
+ },
+ "pvp": {
+  "_note": "S6 — PvP/PK E JULGAMENTO (server/src/pvp.js; regras em docs/SISTEMAS_JULGAMENTO_BARCOS_FAZENDAS.md). flag (30 s) e pecado: data/game.json → pvp. distanciaPx = alcance máximo de um golpe em jogador; lembraGolpeSeg = quanto tempo depois do golpe a morte conta como PvP; pocaMin = quanto dura a poça de sangue; denunciasParaMarcar = denúncias para ir a julgamento; mapas = onde existe PvP.",
+  "distanciaPx": 192,
+  "lembraGolpeSeg": 20,
+  "pocaMin": 30,
+  "pocaDistanciaPx": 96,
+  "denunciasParaMarcar": 10,
+  "mapas": [
+   "mundo"
+  ],
+  "juri": {
+   "_note": "jurados (+1 juiz sorteado entre os que aceitaram); tempos em segundos: aceitar a convocação, conversa, votação, o réu oferecer suborno, o juiz responder ao suborno, o juiz decidir; penasMin = penas que o juiz pode escolher; semJuriPenaMin = pena quando ninguém aceita ser jurado; recompensas em bronze.",
+   "jurados": 10,
+   "aceitarSeg": 60,
+   "conversaSeg": 240,
+   "votoSeg": 60,
+   "ofertaSeg": 30,
+   "subornoSeg": 60,
+   "decidirSeg": 60,
+   "penasMin": [
+    30,
+    60,
+    120
+   ],
+   "semJuriPenaMin": 30,
+   "recompensaJurado": 10,
+   "recompensaJuiz": 20
+  }
+ },
+ "chao": {
+  "_note": "S6 — PACOTES E PEIXES NO CHÃO / BOIANDO (server/src/chao.js; ficam no banco). soltarDistanciaPx = quão longe da posição do jogador pode cair; pegarDistanciaPx = encostar para pegar (de barco vale o dobro); porSoltar = máximo de itens de uma vez. Quanto tempo ficam: data/game.json → barcos3.pacoteMinutos.",
+  "soltarDistanciaPx": 400,
+  "pegarDistanciaPx": 72,
+  "porSoltar": 40,
+  "espalharAgua": { "raio": 80, "espaco": 36, "anel": 38, "achatar": 0.7, "_note": "Dono 29/10: na água (navio afundado) a carga boia em anéis em volta dos destroços, sem ficar em cima deles: raio = distância do 1º anel até o centro (px), espaco = entre um item e outro, anel = quanto o próximo anel fica mais longe, achatar = altura do anel (vista de cima)." }
+ },
+ "fazendas": {
+  "_note": "S6 — FAZENDAS NO SERVIDOR (server/src/fazendas.js). distanciaObraPx = quão longe da construção dá para começar. Taxa, leilão e pergaminhos: data/farm.json; materiais das fases: data/game.json → construcao.",
+  "distanciaObraPx": 2600
+ },
+ "naval": {
+  "_note": "Galeão (naval.js): folgas das conferências do servidor. alcanceFolga = multiplica o alcance do canhão (data/game.json → naval.cannon.rangeTiles); recargaFolgaMs = atraso de rede aceito na recarga; embarcarFolga = multiplica a distância para embarcar (naval.embarcarTiles).",
+  "alcanceFolga": 1.3,
+  "recargaFolgaMs": 400,
+  "embarcarFolga": 1.5
+ },
+ "correio": {
+  "_note": "CORREIO (dono 15/10, server/src/correio.js): caixa de correio em cada capital e vilarejo (data/cities.json → correio). A carta vai pelo NOME do personagem (os amigos aparecem para escolher), com texto, até anexosMax itens da mochila (com raridade e atributos) e ouro. taxa = selo em ouro por carta (+ taxaPorAnexo por item). Os anexos ficam guardados no servidor até quem recebe retirar; carta com anexos que vence (validadeDias) volta para quem mandou; só texto some. soAmigos = só para amigos; mesmaFaccao = só para o mesmo lado (Aerith/Karun). porMinuto = cartas por minuto (anti-spam). proibidos = itens que não vão pelo correio (como no leilão).",
+  "ativo": true,
+  "soAmigos": false,
+  "mesmaFaccao": false,
+  "taxa": 1,
+  "taxaPorAnexo": 1,
+  "assuntoMax": 40,
+  "textoMax": 400,
+  "anexosMax": 4,
+  "ouroMax": 10000000,
+  "validadeDias": 30,
+  "caixaMax": 100,
+  "enviadasMostrar": 30,
+  "porMinuto": 6,
+  "proibidos": {
+   "uses": [
+    "claimPlot",
+    "summonBoat",
+    "vehicle"
+   ],
+   "ids": [
+    "ITM_PACOTE_v01"
+   ],
+   "campos": [
+    "fish"
+   ]
+  }
+ }
+}

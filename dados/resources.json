@@ -1,0 +1,624 @@
+{
+ "_note": "Recursos de coleta v2. level–levelMax = faixa de nível (profissão exigida = level; a região tem os recursos cuja faixa cruza o nível dela). nodes = peças do ponto de coleta (neve/seca = arte nas regiões geladas/queimadas; biomas = onde a árvore prefere nascer). Coletado some regrowMin minutos e volta no mesmo lugar. escala = tamanho no mapa. raio = árvore derrubada por raio (chance quando a árvore cresce, no mapa e na fazenda).",
+ "minerarEnfeites": false,
+ "_minerarEnfeitesNota": "dono 26/10 (\"dois tipos de minério dando pedra, um parece pedra e o outro parece minério\"): só o ponto de coleta com a arte própria do minério (mining.*.nodes) dá minério; as rochas de enfeite do mapa (categoria pedra, ROCHA/STONE no nome) são só enfeite. true = como antes (a rocha dá o minério mais fraco da região).",
+ "colherEnfeites": false,
+ "_colherEnfeitesNota": "dono 31/10 (\"tem objetos que está falando que é erva mas não são, é só objeto do jogo; deve ser resquício antigo igual o da pedra\"): só o ponto de coleta com a arte própria da erva (herbs.*.nodes) dá erva; flor, grama, arbusto, cogumelo e junco de enfeite são só enfeite. true = como antes.",
+ "mining": {
+  "Pedra": {
+   "id": "ITM_MIN2_PEDRA_v01",
+   "level": 1,
+   "levelMax": 6,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_PEDRA_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_PEDRA_v01"
+  },
+  "Minério de Cobre": {
+   "id": "ITM_MIN2_COBRE_v01",
+   "level": 7,
+   "levelMax": 12,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_COBRE_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_COBRE_v01"
+  },
+  "Carvão": {
+   "id": "ITM_MIN2_CARVAO_v01",
+   "level": 13,
+   "levelMax": 19,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_CARVAO_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_CARVAO_v01"
+  },
+  "Minério de Ferro": {
+   "id": "ITM_MIN2_FERRO_v01",
+   "level": 20,
+   "levelMax": 25,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_FERRO_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_FERRO_v01"
+  },
+  "Minério de Cobalto": {
+   "id": "ITM_MIN2_COBALTO_v01",
+   "level": 26,
+   "levelMax": 32,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_COBALTO_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_COBALTO_v01"
+  },
+  "Minério de Ouro": {
+   "id": "ITM_MIN2_OURO_v01",
+   "level": 33,
+   "levelMax": 39,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_OURO_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_OURO_v01"
+  },
+  "Jade bruto": {
+   "id": "ITM_MIN2_JADE_v01",
+   "level": 40,
+   "levelMax": 45,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_JADE_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_JADE_v01"
+  },
+  "Rubi bruto": {
+   "id": "ITM_MIN2_RUBI_v01",
+   "level": 46,
+   "levelMax": 52,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_RUBI_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_RUBI_v01"
+  },
+  "Diamante bruto": {
+   "id": "ITM_MIN2_DIAMANTE_v01",
+   "level": 53,
+   "levelMax": 59,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_DIAMANTE_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_DIAMANTE_v01"
+  },
+  "Adamantita": {
+   "id": "ITM_MIN2_ADAMANTITA_v01",
+   "level": 60,
+   "levelMax": 60,
+   "profession": "mineracao",
+   "nodes": [
+    "OBJ_COL_MIN_ADAMANTITA_v01"
+   ],
+   "escala": 1.6,
+   "out": "ITM_BARRA_ADAMANTITA_v01"
+  }
+ },
+ "lumber": {
+  "Carvalho": {
+   "id": "ITM_MAD2_CARVALHO_v01",
+   "level": 1,
+   "levelMax": 6,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_CARVALHO_1_v01",
+    "OBJ_COL_ARV_CARVALHO_2_v01",
+    "OBJ_COL_ARV_CARVALHO_3_v01",
+    "OBJ_COL_ARV_CARVALHO_NEVE_1_v01",
+    "OBJ_COL_ARV_CARVALHO_NEVE_2_v01",
+    "OBJ_COL_ARV_CARVALHO_NEVE_3_v01",
+    "OBJ_COL_ARV_CARVALHO_SECA_1_v01",
+    "OBJ_COL_ARV_CARVALHO_SECA_2_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_CARVALHO_1_v01",
+    "OBJ_COL_ARV_CARVALHO_2_v01",
+    "OBJ_COL_ARV_CARVALHO_3_v01"
+   ],
+   "neve": [
+    "OBJ_COL_ARV_CARVALHO_NEVE_1_v01",
+    "OBJ_COL_ARV_CARVALHO_NEVE_2_v01",
+    "OBJ_COL_ARV_CARVALHO_NEVE_3_v01"
+   ],
+   "seca": [
+    "OBJ_COL_ARV_CARVALHO_SECA_1_v01",
+    "OBJ_COL_ARV_CARVALHO_SECA_2_v01"
+   ],
+   "biomas": [],
+   "out": "ITM_TABUA_CARVALHO_v01"
+  },
+  "Pinheiro": {
+   "id": "ITM_MAD2_PINHEIRO_v01",
+   "level": 7,
+   "levelMax": 12,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_PINHEIRO_1_v01",
+    "OBJ_COL_ARV_PINHEIRO_2_v01",
+    "OBJ_COL_ARV_PINHEIRO_NEVE_1_v01",
+    "OBJ_COL_ARV_PINHEIRO_NEVE_2_v01",
+    "OBJ_COL_ARV_PINHEIRO_SECA_1_v01",
+    "OBJ_COL_ARV_PINHEIRO_SECA_2_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_PINHEIRO_1_v01",
+    "OBJ_COL_ARV_PINHEIRO_2_v01"
+   ],
+   "neve": [
+    "OBJ_COL_ARV_PINHEIRO_NEVE_1_v01",
+    "OBJ_COL_ARV_PINHEIRO_NEVE_2_v01"
+   ],
+   "seca": [
+    "OBJ_COL_ARV_PINHEIRO_SECA_1_v01",
+    "OBJ_COL_ARV_PINHEIRO_SECA_2_v01"
+   ],
+   "biomas": [],
+   "out": "ITM_TABUA_PINHEIRO_v01"
+  },
+  "Coqueiro": {
+   "id": "ITM_MAD2_COQUEIRO_v01",
+   "level": 13,
+   "levelMax": 19,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_COQUEIRO_1_v01",
+    "OBJ_COL_ARV_COQUEIRO_2_v01",
+    "OBJ_COL_ARV_COQUEIRO_3_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_COQUEIRO_1_v01",
+    "OBJ_COL_ARV_COQUEIRO_2_v01",
+    "OBJ_COL_ARV_COQUEIRO_3_v01"
+   ],
+   "neve": [],
+   "seca": [],
+   "biomas": [
+    "praia",
+    "deserto"
+   ],
+   "out": "ITM_TABUA_COQUEIRO_v01"
+  },
+  "Bordo": {
+   "id": "ITM_MAD2_BORDO_v01",
+   "level": 20,
+   "levelMax": 25,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_BORDO_1_v01",
+    "OBJ_COL_ARV_BORDO_2_v01",
+    "OBJ_COL_ARV_BORDO_3_v01",
+    "OBJ_COL_ARV_BORDO_NEVE_1_v01",
+    "OBJ_COL_ARV_BORDO_NEVE_2_v01",
+    "OBJ_COL_ARV_BORDO_SECA_1_v01",
+    "OBJ_COL_ARV_BORDO_SECA_2_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_BORDO_1_v01",
+    "OBJ_COL_ARV_BORDO_2_v01",
+    "OBJ_COL_ARV_BORDO_3_v01"
+   ],
+   "neve": [
+    "OBJ_COL_ARV_BORDO_NEVE_1_v01",
+    "OBJ_COL_ARV_BORDO_NEVE_2_v01"
+   ],
+   "seca": [
+    "OBJ_COL_ARV_BORDO_SECA_1_v01",
+    "OBJ_COL_ARV_BORDO_SECA_2_v01"
+   ],
+   "biomas": [],
+   "out": "ITM_TABUA_BORDO_v01"
+  },
+  "Árvore Musgosa": {
+   "id": "ITM_MAD2_MUSGOSA_v01",
+   "level": 26,
+   "levelMax": 32,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_MUSGOSA_1_v01",
+    "OBJ_COL_ARV_MUSGOSA_2_v01",
+    "OBJ_COL_ARV_MUSGOSA_3_v01",
+    "OBJ_COL_ARV_MUSGOSA_NEVE_1_v01",
+    "OBJ_COL_ARV_MUSGOSA_NEVE_2_v01",
+    "OBJ_COL_ARV_MUSGOSA_SECA_1_v01",
+    "OBJ_COL_ARV_MUSGOSA_SECA_2_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_MUSGOSA_1_v01",
+    "OBJ_COL_ARV_MUSGOSA_2_v01",
+    "OBJ_COL_ARV_MUSGOSA_3_v01"
+   ],
+   "neve": [
+    "OBJ_COL_ARV_MUSGOSA_NEVE_1_v01",
+    "OBJ_COL_ARV_MUSGOSA_NEVE_2_v01"
+   ],
+   "seca": [
+    "OBJ_COL_ARV_MUSGOSA_SECA_1_v01",
+    "OBJ_COL_ARV_MUSGOSA_SECA_2_v01"
+   ],
+   "biomas": [
+    "pantano",
+    "floresta"
+   ],
+   "out": "ITM_TABUA_MUSGOSA_v01"
+  },
+  "Palmeira Real": {
+   "id": "ITM_MAD2_PALMEIRA_v01",
+   "level": 33,
+   "levelMax": 39,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_PALMEIRA_1_v01",
+    "OBJ_COL_ARV_PALMEIRA_2_v01",
+    "OBJ_COL_ARV_PALMEIRA_3_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_PALMEIRA_1_v01",
+    "OBJ_COL_ARV_PALMEIRA_2_v01",
+    "OBJ_COL_ARV_PALMEIRA_3_v01"
+   ],
+   "neve": [],
+   "seca": [],
+   "biomas": [
+    "praia",
+    "deserto"
+   ],
+   "out": "ITM_TABUA_PALMEIRA_v01"
+  },
+  "Cerejeira Florida": {
+   "id": "ITM_MAD2_CEREJEIRA_v01",
+   "level": 40,
+   "levelMax": 45,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_CEREJEIRA_1_v01",
+    "OBJ_COL_ARV_CEREJEIRA_2_v01",
+    "OBJ_COL_ARV_CEREJEIRA_3_v01",
+    "OBJ_COL_ARV_CEREJEIRA_NEVE_1_v01",
+    "OBJ_COL_ARV_CEREJEIRA_NEVE_2_v01",
+    "OBJ_COL_ARV_CEREJEIRA_SECA_1_v01",
+    "OBJ_COL_ARV_CEREJEIRA_SECA_2_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_CEREJEIRA_1_v01",
+    "OBJ_COL_ARV_CEREJEIRA_2_v01",
+    "OBJ_COL_ARV_CEREJEIRA_3_v01"
+   ],
+   "neve": [
+    "OBJ_COL_ARV_CEREJEIRA_NEVE_1_v01",
+    "OBJ_COL_ARV_CEREJEIRA_NEVE_2_v01"
+   ],
+   "seca": [
+    "OBJ_COL_ARV_CEREJEIRA_SECA_1_v01",
+    "OBJ_COL_ARV_CEREJEIRA_SECA_2_v01"
+   ],
+   "biomas": [],
+   "out": "ITM_TABUA_CEREJEIRA_v01"
+  },
+  "Salgueiro": {
+   "id": "ITM_MAD2_SALGUEIRO_v01",
+   "level": 46,
+   "levelMax": 52,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_SALGUEIRO_1_v01",
+    "OBJ_COL_ARV_SALGUEIRO_2_v01",
+    "OBJ_COL_ARV_SALGUEIRO_NEVE_1_v01",
+    "OBJ_COL_ARV_SALGUEIRO_NEVE_2_v01",
+    "OBJ_COL_ARV_SALGUEIRO_SECA_1_v01",
+    "OBJ_COL_ARV_SALGUEIRO_SECA_2_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_SALGUEIRO_1_v01",
+    "OBJ_COL_ARV_SALGUEIRO_2_v01"
+   ],
+   "neve": [
+    "OBJ_COL_ARV_SALGUEIRO_NEVE_1_v01",
+    "OBJ_COL_ARV_SALGUEIRO_NEVE_2_v01"
+   ],
+   "seca": [
+    "OBJ_COL_ARV_SALGUEIRO_SECA_1_v01",
+    "OBJ_COL_ARV_SALGUEIRO_SECA_2_v01"
+   ],
+   "biomas": [],
+   "out": "ITM_TABUA_SALGUEIRO_v01"
+  },
+  "Fruteira Antiga": {
+   "id": "ITM_MAD2_FRUTEIRA_v01",
+   "level": 53,
+   "levelMax": 59,
+   "profession": "lenhador",
+   "nodes": ["OBJ_COL_ARV_FRUTEIRA_1_v01", "OBJ_COL_ARV_FRUTEIRA_2_v01", "OBJ_COL_ARV_FRUTEIRA_3_v01", "OBJ_COL_ARV_FRUTEIRA_NEVE_1_v01", "OBJ_COL_ARV_FRUTEIRA_NEVE_2_v01", "OBJ_COL_ARV_FRUTEIRA_SECA_1_v01", "OBJ_COL_ARV_FRUTEIRA_SECA_2_v01", "OBJ_COL_ARV_FRUTEIRA_1_SEMFRUTA_v01", "OBJ_COL_ARV_FRUTEIRA_2_SEMFRUTA_v01", "OBJ_COL_ARV_FRUTEIRA_3_SEMFRUTA_v01"],
+   "normal": ["OBJ_COL_ARV_FRUTEIRA_1_SEMFRUTA_v01", "OBJ_COL_ARV_FRUTEIRA_2_SEMFRUTA_v01", "OBJ_COL_ARV_FRUTEIRA_3_SEMFRUTA_v01"], "normalAntes3110": ["OBJ_COL_ARV_FRUTEIRA_1_v01", "OBJ_COL_ARV_FRUTEIRA_2_v01", "OBJ_COL_ARV_FRUTEIRA_3_v01"],
+   "neve": [
+    "OBJ_COL_ARV_FRUTEIRA_NEVE_1_v01",
+    "OBJ_COL_ARV_FRUTEIRA_NEVE_2_v01"
+   ],
+   "seca": [
+    "OBJ_COL_ARV_FRUTEIRA_SECA_1_v01",
+    "OBJ_COL_ARV_FRUTEIRA_SECA_2_v01"
+   ],
+   "biomas": [],
+   "out": "ITM_TABUA_FRUTEIRA_v01"
+  },
+  "Pinheiro Ancestral": {
+   "id": "ITM_MAD2_ANCESTRAL_v01",
+   "level": 60,
+   "levelMax": 60,
+   "profession": "lenhador",
+   "nodes": [
+    "OBJ_COL_ARV_ANCESTRAL_1_v01",
+    "OBJ_COL_ARV_ANCESTRAL_NEVE_1_v01",
+    "OBJ_COL_ARV_ANCESTRAL_SECA_1_v01",
+    "OBJ_COL_ARV_ANCESTRAL_SECA_2_v01"
+   ],
+   "normal": [
+    "OBJ_COL_ARV_ANCESTRAL_1_v01"
+   ],
+   "neve": [
+    "OBJ_COL_ARV_ANCESTRAL_NEVE_1_v01"
+   ],
+   "seca": [
+    "OBJ_COL_ARV_ANCESTRAL_SECA_1_v01",
+    "OBJ_COL_ARV_ANCESTRAL_SECA_2_v01"
+   ],
+   "biomas": [],
+   "out": "ITM_TABUA_ANCESTRAL_v01"
+  }
+ },
+ "herbs": {
+  "Erva Dourada": {
+   "id": "ITM_ERV2_ERVA_DOURADA_v01",
+   "level": 1,
+   "levelMax": 6,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_ERVA_DOURADA_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_ERVA_DOURADA_v01"
+  },
+  "Ginseng": {
+   "id": "ITM_ERV2_GINSENG_v01",
+   "level": 7,
+   "levelMax": 12,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_GINSENG_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_GINSENG_v01"
+  },
+  "Miosótis": {
+   "id": "ITM_ERV2_MIOSOTIS_v01",
+   "level": 13,
+   "levelMax": 19,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_MIOSOTIS_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_MIOSOTIS_v01"
+  },
+  "Cogumelo Rubro": {
+   "id": "ITM_ERV2_COGUMELO_RUBRO_v01",
+   "level": 20,
+   "levelMax": 25,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_COGUMELO_RUBRO_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_COGUMELO_RUBRO_v01"
+  },
+  "Algodão-de-seda": {
+   "id": "ITM_ERV2_ALGODAO_SEDA_v01",
+   "level": 26,
+   "levelMax": 32,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_ALGODAO_SEDA_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_ALGODAO_SEDA_v01"
+  },
+  "Raiz Sombria": {
+   "id": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+   "level": 33,
+   "levelMax": 39,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_RAIZ_SOMBRIA_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_RAIZ_SOMBRIA_v01"
+  },
+  "Lírio Glacial": {
+   "id": "ITM_ERV2_LIRIO_GLACIAL_v01",
+   "level": 40,
+   "levelMax": 45,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_LIRIO_GLACIAL_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_LIRIO_GLACIAL_v01"
+  },
+  "Cogumelo Lunar": {
+   "id": "ITM_ERV2_COGUMELO_LUNAR_v01",
+   "level": 46,
+   "levelMax": 52,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_COGUMELO_LUNAR_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_COGUMELO_LUNAR_v01"
+  },
+  "Flor Arcana": {
+   "id": "ITM_ERV2_FLOR_ARCANA_v01",
+   "level": 53,
+   "levelMax": 59,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_FLOR_ARCANA_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_FLOR_ARCANA_v01"
+  },
+  "Cogumelo Etéreo": {
+   "id": "ITM_ERV2_COGUMELO_ETEREO_v01",
+   "level": 60,
+   "levelMax": 60,
+   "profession": "herbalismo",
+   "nodes": [
+    "OBJ_COL_ERV_COGUMELO_ETEREO_v01"
+   ],
+   "escala": 1.5,
+   "out": "ITM_PO_COGUMELO_ETEREO_v01"
+  }
+ },
+ "regrowMin": 30,
+ "coletasPorPonto": 3,
+ "_coletasPorPontoNote": "Dono 17/10: quantas vezes cada árvore/minério/erva pode ser coletado (por qualquer jogador) antes de sumir por regrowMin minutos. 1 = some na primeira coleta (como era antes).",
+ "quantidade": {
+  "_note": "Cada coleta (minério, erva, árvore) dá 1, 2 ou 3 itens. Chance em % de [1, 2, 3] no nível 1 e no nível 60 da profissão; entre os dois, vai subindo aos poucos.",
+  "nv1": [
+   70,
+   25,
+   5
+  ],
+  "nv60": [
+   30,
+   40,
+   30
+  ]
+ },
+ "tempo": {
+  "_note": "Tempo para coletar (ms) = (base + porNivel × nível do recurso) × tipo; cada nível da profissão ACIMA do nível do recurso tira reducao (até sobrar minimo). Ex.: Carvalho nível 1 com Lenhador 1 ≈ 2,6 s; com Lenhador 30 ≈ 0,9 s.",
+  "base": 1800,
+  "porNivel": 45,
+  "reducao": 0.025,
+  "minimo": 0.35,
+  "tipo": {
+   "mining": 1.15,
+   "lumber": 1.35,
+   "herbs": 0.8,
+   "fazenda": 0.6
+  }
+ },
+ "raio": {
+  "_note": "Quando uma árvore cresce (volta no mapa ou fica pronta na fazenda), chance de virar árvore atingida por raio (prop). Coletar dá item, uma vez só, e ela some. Dono 21/10: mapa 0,10% (chance, sorteada pelo servidor quando a árvore é derrubada, vale para quando ela voltar); fazenda 1% no fim de cada ciclo da árvore (chanceFazenda, sorteada pelo servidor uma vez por ciclo) — na fazenda tem que plantar de novo. consultaSeg = de quanto em quanto tempo o jogo pergunta ao servidor quais árvores estão queimadas. prop v02 = árvore carbonizada (tools/gerar_arvore_raio.py); o v01 (tronco caído) fica guardado.",
+  "chance": 0.001,
+  "chanceFazenda": 0.01,
+  "consultaSeg": 20,
+  "prop": "OBJ_COL_ARV_RAIO_v02",
+  "item": "ITM_TRONCO_ENERGIZADO_v01",
+  "qtd": 1
+ },
+ "faixasFerramenta": [
+  1,
+  7,
+  13,
+  20,
+  26,
+  33,
+  40,
+  46,
+  53,
+  60
+ ],
+ "_noteFaixasFerramenta": "Faixas de nível das ferramentas (picareta, machado, foice, vara): a ferramenta coleta/pesca o nível dela e os de baixo; profissão acima dela = +10% de tempo por faixa atrasada. Usado pelo jogo e pelo servidor (src/regras/coleta.js).",
+ "cargas": {
+  "_note": "Dono 24/10 (PDF do Albion): cada ponto de coleta (minério, árvore, erva) tem um máximo de cargas pelo nível do recurso; cada golpe gasta 1 carga e dá 1 material (chance de 2: dobro). Volta 1 carga a cada min–max minutos (sorteado a cada carga) até encher; sem carga o ponto some e volta com a 1ª carga. O servidor guarda as cargas (o ponto é o mesmo para todos).",
+  "niveis": [
+   {
+    "nivel": 1,
+    "max": 9,
+    "min": 5,
+    "maxMin": 15
+   },
+   {
+    "nivel": 7,
+    "max": 9,
+    "min": 6,
+    "maxMin": 17
+   },
+   {
+    "nivel": 13,
+    "max": 8,
+    "min": 7,
+    "maxMin": 24
+   },
+   {
+    "nivel": 20,
+    "max": 7,
+    "min": 10,
+    "maxMin": 30
+   },
+   {
+    "nivel": 26,
+    "max": 6,
+    "min": 12,
+    "maxMin": 38
+   },
+   {
+    "nivel": 33,
+    "max": 5,
+    "min": 20,
+    "maxMin": 60
+   },
+   {
+    "nivel": 40,
+    "max": 4,
+    "min": 30,
+    "maxMin": 90
+   },
+   {
+    "nivel": 46,
+    "max": 3,
+    "min": 45,
+    "maxMin": 120
+   },
+   {
+    "nivel": 53,
+    "max": 3,
+    "min": 60,
+    "maxMin": 180
+   },
+   {
+    "nivel": 60,
+    "max": 2,
+    "min": 90,
+    "maxMin": 240
+   }
+  ]
+ },
+ "dobro": {
+  "_note": "Dono 24/10: chance de vir 2 no golpe = profissão (porNivelProf × nível, até maxProf) + ferramenta acima da faixa do recurso (ferrPorFaixa por faixa) + comida de coleta. Sem bônus = sempre 1. Acima de 100% pode vir 3.",
+  "porNivelProf": 0.005,
+  "maxProf": 0.3,
+  "ferrPorFaixa": 0.05
+ }
+}

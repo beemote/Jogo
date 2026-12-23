@@ -1,0 +1,218 @@
+{
+ "ice_mage|Orbe Incandescente": [
+  "Estouro Solar",
+  "Onda Explosiva"
+ ],
+ "ice_mage|Globo Glacial": [
+  "Hálito Polar",
+  "Aura Gélida"
+ ],
+ "ice_mage|Colapso das Ilusões": [
+  "Estilhaço Gélido",
+  "Destruição por Gelo"
+ ],
+ "ice_mage|Reflexo Gêmeo": [
+  "Isca Viva",
+  "Desorientar"
+ ],
+ "ice_mage|Poço Gravitacional": [
+  "Núcleo Gélido",
+  "Inferno Congelado"
+ ],
+ "ice_mage|Sopro do Djinn": [
+  "Ira do Djinn",
+  "Fúria de Djinn"
+ ],
+ "ice_mage|Pulso Arcano": [
+  "Pulso Maldito",
+  "Energia do Fogo"
+ ],
+ "ice_mage|Salto Etéreo": [
+  "Duplo Salto",
+  "Lampejo"
+ ],
+ "ice_mage|Queda Boreal": [
+  "Ponta de Gelo",
+  "Foco Gélido"
+ ],
+ "ice_mage|Sacrifício Espelhado": [
+  "Vigor Imediato",
+  "Potencial Latente"
+ ],
+ "ice_mage|Portais Gêmeos": [
+  "Portais Vivos",
+  "Pulsante"
+ ],
+ "ice_mage|Raio Saltitante": [
+  "Tensão Máxima",
+  "Alta Tensão"
+ ],
+ "tank|Golpe Esmagador": [
+  "Eco Tempestuoso",
+  "Calamidade"
+ ],
+ "tank|Investida Trovejante": [
+  "Livre de Amarras",
+  "Quebrando Correntes"
+ ],
+ "tank|Baluarte": [
+  "Muralha Pronta",
+  "Vigilância"
+ ],
+ "tank|Grito de Desafio": [
+  "Postura de Rocha",
+  "Muro de Pedra"
+ ],
+ "tank|Punho da Tempestade": [
+  "Pacto de Sangue",
+  "Oferenda de Sangue"
+ ],
+ "tank|Escudo Ricochete": [
+  "Borda Serrilhada",
+  "Escudo Cravado"
+ ],
+ "tank|Espinhos de Aço": [
+  "Rajada de Farpas",
+  "Chuva de Canivetes"
+ ],
+ "tank|Vórtice do Titã": [
+  "Banquete do Titã",
+  "Dessecação"
+ ],
+ "tank|Fúria da Arena": [
+  "Brado dos Campeões",
+  "Grito de Fúria"
+ ],
+ "tank|Couraça Vital": [
+  "Força do Bando",
+  "Coesão"
+ ],
+ "tank|Guardiões Eternos": [
+  "Pele de Bronze",
+  "Limiar da Dor"
+ ],
+ "tank|Chuva de Espadas": [
+  "Guarda de Lâminas",
+  "Dança da Espada"
+ ],
+ "rogue|Punhalada Sombria": [
+  "Retorno à Noite",
+  "Sudário das Trevas"
+ ],
+ "rogue|Faca do Entardecer": [
+  "Nuvem Tóxica",
+  "Névoa Venenosa"
+ ],
+ "rogue|Manto da Noite": [
+  "Neblina Venenosa",
+  "Bruma Peçonhenta"
+ ],
+ "rogue|Bote Sombrio": [
+  "Golpe de Graça",
+  "Neutralização"
+ ],
+ "rogue|Dança das Facas": [
+  "Chamado da Noite",
+  "Afinidade das Sombras"
+ ],
+ "rogue|Leque Venenoso": [
+  "Sumiço",
+  "Rastro das Sombras"
+ ],
+ "rogue|Sede da Sombra": [
+  "Sede Prolongada",
+  "Forças das Trevas"
+ ],
+ "rogue|Ceifador Errante": [
+  "Grito do Ceifador",
+  "Uivo Medonho"
+ ],
+ "rogue|Matilha das Trevas": [
+  "Cerco da Matilha",
+  "Estupor"
+ ],
+ "arqueiro|Flecha do Lobo": [
+  "Flecha Pesada",
+  "Tiro Conectado"
+ ],
+ "arqueiro|Leque de Flechas": [
+  "Rajada Repulsora",
+  "Casco Explosivo"
+ ],
+ "arqueiro|Chamado Selvagem": [
+  "Fúria Ampliada",
+  "Ataques Extensos"
+ ],
+ "arqueiro|Salto do Javali": [
+  "Laço de Gelo",
+  "Armadilha Congelante"
+ ],
+ "arqueiro|Olho de Águia": [
+  "Manto do Caçador",
+  "Capa Encantada"
+ ],
+ "arqueiro|Garoa Corrosiva": [
+  "Orvalho Revigorante",
+  "Potencial Oculto"
+ ],
+ "arqueiro|Fúria Bestial": [
+  "Ataque da Matilha",
+  "Chamado da Matilha"
+ ],
+ "arqueiro|Dragão das Nuvens": [
+  "Presença Dracônica",
+  "Ferocidade"
+ ],
+ "arqueiro|Revoada de Falcões": [
+  "Banquete do Falcão",
+  "Furto de Alma"
+ ],
+ "alquimista|Raio Alquímico": [
+  "Cura Ramificada",
+  "Cura Vinculada"
+ ],
+ "alquimista|Círculo Vital": [
+  "Película Protetora",
+  "Redoma Protetora"
+ ],
+ "alquimista|Tônico da Longevidade": [
+  "Vapor Curativo",
+  "Fortalecimento"
+ ],
+ "alquimista|Poção Restauradora": [
+  "Retorno Vital",
+  "Regeneração Acelerada"
+ ],
+ "alquimista|Runa da Potência": [
+  "Runa Ancestral",
+  "Energia Ancestral"
+ ],
+ "alquimista|Poça Corrosiva": [
+  "Poça Sufocante",
+  "Estrangular"
+ ],
+ "alquimista|Redoma Protetora": [
+  "Redoma Gélida",
+  "Barreira de Gelo"
+ ],
+ "alquimista|Frasco Saltitante": [
+  "Frasco Inflamável",
+  "Mistura Inflamável"
+ ],
+ "alquimista|Bomba Criogênica": [
+  "Frio Profundo",
+  "Criogênese"
+ ],
+ "alquimista|Oferenda de Vida": [
+  "Calma Plena",
+  "Tranquilidade"
+ ],
+ "alquimista|Frascos de Campo": [
+  "Frasco Explosivo",
+  "Garrafa Surpresa"
+ ],
+ "alquimista|Selo do Turbilhão": [
+  "Selo Inspirador",
+  "Foco de Energia"
+ ]
+}

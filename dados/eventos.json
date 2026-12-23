@@ -1,0 +1,122 @@
+{
+ "_economiaDiv100": "dono 21/10: dinheiro ÷100 (tools/economia_div100.py)",
+ "_note": "EVENTOS DIÁRIOS (dono 14/10: \"faça o evento baseado no que tem no Kaetram; dois horários distintos, todo dia, com premiações\"). Inspirados nos minijogos do Kaetram (caçada e guerra de times), com regras e textos próprios do Elyndra. Inscrição no Mestre da Arena (capitais) a partir de inscricaoMin minutos antes do horário; no horário, com o mínimo de inscritos online, todos vão para o campo do evento (o servidor teleporta). Lá dentro o PvP vale só entre adversários, sem PK, sem flag, sem perder nada ao cair. Horários no fuso abaixo. Tudo decidido no servidor (server/src/eventos.js).",
+ "fuso": "America/Sao_Paulo",
+ "inscricaoMin": 15,
+ "campo": {
+  "_note": "Campo dos eventos: tile central (perto da capital de Aerith) e as áreas de nascer (em tiles a partir do centro). O aparelho ajusta para o chão livre mais perto.",
+  "regiao": "REG_AER_11",
+  "centro": [
+   350,
+   770
+  ],
+  "raioTiles": 16,
+  "raioFolgaTiles": 6
+ },
+ "eventos": {
+  "cacada": {
+   "nome": "Caçada",
+   "horario": "15:00",
+   "contagemSeg": 30,
+   "duracaoSeg": 300,
+   "min": 2,
+   "max": 16,
+   "pontosSeg": 4,
+   "pontosDivisor": 10,
+   "pontosMorto": -10,
+   "renascerSeg": 5,
+   "texto": "Metade vira caçador e metade vira presa; cada caçador recebe uma presa. A cada 4 s a presa ganha pontos pela distância do centro do campo (e perde enquanto está caída); o caçador ganha 100 pontos cada vez que derruba a sua presa. Quem fizer mais pontos no seu par vence.",
+   "nascer": {
+    "cacador": [
+     [
+      0,
+      0
+     ]
+    ],
+    "presa": [
+     [
+      -12,
+      -10
+     ],
+     [
+      12,
+      -10
+     ],
+     [
+      -12,
+      10
+     ],
+     [
+      12,
+      10
+     ]
+    ]
+   },
+   "pontosAbate": 100,
+   "premios": {
+    "vencedor": {
+     "ouro": 60,
+     "xp": 4000
+    },
+    "perdedor": {
+     "ouro": 15,
+     "xp": 1000
+    }
+   }
+  },
+  "guerra": {
+   "nome": "Guerra de Times",
+   "horario": "21:00",
+   "contagemSeg": 30,
+   "duracaoSeg": 480,
+   "min": 2,
+   "max": 30,
+   "renascerSeg": 5,
+   "texto": "Os inscritos são divididos em dois times, Vermelho e Azul. Cada adversário derrubado vale 1 ponto para o seu time. Quem cai volta no lado do próprio time depois de 5 s. Vence o time com mais pontos quando o tempo acaba.",
+   "nascer": {
+    "vermelho": [
+     [
+      -14,
+      0
+     ],
+     [
+      -14,
+      -4
+     ],
+     [
+      -14,
+      4
+     ]
+    ],
+    "azul": [
+     [
+      14,
+      0
+     ],
+     [
+      14,
+      -4
+     ],
+     [
+      14,
+      4
+     ]
+    ]
+   },
+   "premios": {
+    "vencedor": {
+     "ouro": 80,
+     "xp": 5000
+    },
+    "perdedor": {
+     "ouro": 20,
+     "xp": 1500
+    },
+    "empate": {
+     "ouro": 40,
+     "xp": 2500
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,5703 @@
+{
+ "_note": "Atlas Econômico de Pacotes V2 (PDF do usuário). Valores em OURO, a moeda única do jogo (14/10: os números antigos ×10.000, que era a conversão para bronze). Veículos: burro 1, carroça leve 2, mercante 4, caravana 6, trator 2, caminhão 4 (dono 14/10). Teleporte bloqueado com pacote.",
+ "difficulty": {
+  "2": {
+   "inputs": 16,
+   "prodMin": 15,
+   "cost": 1,
+   "base": 6
+  },
+  "3": {
+   "inputs": 24,
+   "prodMin": 25,
+   "cost": 3,
+   "base": 9
+  },
+  "4": {
+   "inputs": 34,
+   "prodMin": 40,
+   "cost": 5,
+   "base": 15
+  },
+  "5": {
+   "inputs": 48,
+   "prodMin": 70,
+   "cost": 8,
+   "base": 25
+  }
+ },
+ "routes": {
+  "Curta": 1.0,
+  "Média": 1.5,
+  "Longa": 2.0,
+  "Muito longa": 3.0
+ },
+ "packages": [
+  {
+   "id": "PKG-01-1",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Peixe Salgado",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_COBRE_v01",
+     "qtd": 6
+    },
+    {
+     "item": "ITM_ERV2_GINSENG_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-01-2",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Sal Mineral",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_MIN2_COBRE_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-01-3",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Ervas Secas",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ERV2_GINSENG_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_GINSENG_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-02-1",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Sal Refinado",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_MIN2_COBRE_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-02-3",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Mariscos",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_COBRE_v01",
+     "qtd": 9
+    },
+    {
+     "item": "ITM_PO_GINSENG_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-03-1",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Trigo Ensacado",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 4
+    }
+   ]
+  },
+  {
+   "id": "PKG-03-2",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Farinha",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-03-3",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Cereais",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 16
+    }
+   ]
+  },
+  {
+   "id": "PKG-04-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Madeira Serrada",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_TABUA_BORDO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-04-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Tábuas Finas",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_TABUA_BORDO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-04-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Resina",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-05-1",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Peixe de Rio",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_GINSENG_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_CENOURA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-05-2",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Peixe Defumado",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MAD2_PINHEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_GINSENG_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-05-3",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Couro de Peixe",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 9
+    },
+    {
+     "item": "ITM_ERV2_GINSENG_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-06-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Trigo",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 2
+    }
+   ]
+  },
+  {
+   "id": "PKG-06-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Milho",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MILHO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 2
+    }
+   ]
+  },
+  {
+   "id": "PKG-06-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Farinha",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-07-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Couro Curtido",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-07-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Peles Tratadas",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-07-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Carne Salgada",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_CARNE_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-08-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Ervas Medicinais",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-08-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Raiz Sombria",
+   "difficulty": 2,
+   "inputs": 12,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 4
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-08-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Extrato Venenoso",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-09-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Linho",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_LINHO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-09-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Fibras Resistentes",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ALGODAO_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_LINHO_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-09-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Cordas",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ALGODAO_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_LINHO_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-10-1",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Ferro Refinado",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_MIN2_FERRO_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_BARRA_FERRO_v01",
+     "qtd": 12
+    }
+   ]
+  },
+  {
+   "id": "PKG-10-2",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Minério Processado",
+   "difficulty": 3,
+   "inputs": 18,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 6
+    },
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 12
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 12
+    }
+   ]
+  },
+  {
+   "id": "PKG-10-3",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Liga Sombria",
+   "difficulty": 4,
+   "inputs": 29,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 7
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-11-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Peixe Defumado",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-11-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Óleo de Peixe",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_TABUA_BORDO_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-11-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Mariscos",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_FERRO_v01",
+     "qtd": 9
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-12-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Peixe Seco",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-12-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Sal Marinho",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_MIN2_FERRO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-13-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Madeira Refinada",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_TABUA_BORDO_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-13-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Resina",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-13-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Tábuas Nobres",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "item": "ITM_TABUA_BORDO_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-14-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Fragmentos Antigos",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_MIN2_FERRO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-14-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Pedra Talhada",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_MIN2_FERRO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-14-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Componentes Arcanos",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_MIN2_FERRO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-15-1",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Aço Temperado",
+   "difficulty": 4,
+   "inputs": 25,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 17
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 17
+    }
+   ]
+  },
+  {
+   "id": "PKG-15-2",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Ferragens",
+   "difficulty": 2,
+   "inputs": 12,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 4
+    },
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 8
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 8
+    }
+   ]
+  },
+  {
+   "id": "PKG-15-3",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Componentes de Armadura",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_TABUA_CEREJEIRA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-16-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Arroz",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 2
+    }
+   ]
+  },
+  {
+   "id": "PKG-16-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Farinha Fina",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-16-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Fibras de Linho",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "item": "ITM_LINHO_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-17-1",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Ouro Refinado",
+   "difficulty": 4,
+   "inputs": 29,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 15
+    },
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 14
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 14
+    }
+   ]
+  },
+  {
+   "id": "PKG-17-2",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Prata Refinada",
+   "difficulty": 2,
+   "inputs": 13,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 2
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-17-3",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Cristal Lapidado",
+   "difficulty": 3,
+   "inputs": 17,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 5
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_JADE_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BARRA_JADE_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-18-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Peixe Lunar",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 11
+    }
+   ]
+  },
+  {
+   "id": "PKG-18-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Escamas",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-19-1",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Óleo Vegetal",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_17",
+   "destName": "Montanhas de Auris",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_CEREJA_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-19-2",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Sementes",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 6
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_CEREJA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-19-3",
+   "origin": "REG_AER_11",
+   "originName": "Bosque de Aerith",
+   "name": "Ervas Preparadas",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-20-1",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Extratos Medicinais",
+   "difficulty": 3,
+   "inputs": 17,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_ERV2_LIRIO_GLACIAL_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 10
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_ERV2_LIRIO_GLACIAL_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-20-2",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Tônicos",
+   "difficulty": 3,
+   "inputs": 17,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ERV2_LIRIO_GLACIAL_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 10
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_ERV2_LIRIO_GLACIAL_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-20-3",
+   "origin": "REG_AER_17",
+   "originName": "Montanhas de Auris",
+   "name": "Ervas Refinadas",
+   "difficulty": 2,
+   "inputs": 11,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ERV2_LIRIO_GLACIAL_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 6
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_ERV2_LIRIO_GLACIAL_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_LIRIO_GLACIAL_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-21-1",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Peixe Raro",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 25,
+   "profitGold": 17,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_GINSENG_v01",
+     "qtd": 24
+    },
+    {
+     "item": "ITM_CENOURA_v01",
+     "qtd": 23
+    }
+   ]
+  },
+  {
+   "id": "PKG-21-2",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Óleo Marinho",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_AER_11",
+   "destName": "Bosque de Aerith",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_PO_GINSENG_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_TABUA_PINHEIRO_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-21-3",
+   "origin": "REG_AER_01",
+   "originName": "Península Solis",
+   "name": "Mercadoria Marítima",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Muito longa",
+   "distance": 12,
+   "mult": 3.0,
+   "rewardGold": 75,
+   "profitGold": 67,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MACA_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_TABUA_PINHEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BARRA_COBRE_v01",
+     "qtd": 14
+    }
+   ]
+  },
+  {
+   "id": "PKG-22-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Pérolas Classificadas",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 13
+    }
+   ]
+  },
+  {
+   "id": "PKG-22-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Mariscos",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 9
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-22-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Peixe Salgado",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 6
+    },
+    {
+     "item": "ITM_ERV2_MIOSOTIS_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-23-1",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Ervas Tropicais",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_COGUMELO_RUBRO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-23-2",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Frutas Secas",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_FRUTAS_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-23-3",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Resinas",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "item": "ITM_MAD2_BORDO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-24-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Milho",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_MILHO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BATATA_v01",
+     "qtd": 2
+    }
+   ]
+  },
+  {
+   "id": "PKG-24-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Farinha",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-24-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Cereais Torrados",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_BATATA_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_MAD2_COQUEIRO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-25-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Frutas Secas",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_FRUTAS_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_MAD2_COQUEIRO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-25-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Água Mineral",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-25-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Ervas Secas",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ERV2_MIOSOTIS_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-26-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Vidro Mineral",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-26-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Sal do Deserto",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-26-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Cristais Brutos",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_BARRA_CARVAO_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-27-1",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Ferro Refinado",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_MIN2_FERRO_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_BARRA_FERRO_v01",
+     "qtd": 12
+    }
+   ]
+  },
+  {
+   "id": "PKG-27-2",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Ouro",
+   "difficulty": 2,
+   "inputs": 14,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 6
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-27-3",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Liga Rubra",
+   "difficulty": 4,
+   "inputs": 32,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-28-1",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Liga Vulcânica",
+   "difficulty": 4,
+   "inputs": 32,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-28-2",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Cristal Ígneo",
+   "difficulty": 4,
+   "inputs": 28,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 23,
+   "profitGold": 18,
+   "receita": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 5
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-28-3",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Metal Temperado",
+   "difficulty": 4,
+   "inputs": 30,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 17
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 17
+    }
+   ]
+  },
+  {
+   "id": "PKG-29-1",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Pacote Comercial",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_TABUA_BORDO_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_BARRA_FERRO_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-29-2",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Mercadoria Processada",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 23,
+   "profitGold": 18,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_TABUA_BORDO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_FERRO_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-29-3",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Componentes de Comércio",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_TABUA_BORDO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_FERRO_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-30-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Madeira Clara",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_MAD2_COQUEIRO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_TABUA_COQUEIRO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-30-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Resina",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_MAD2_COQUEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_MIOSOTIS_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-30-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Tábuas Nobres",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "item": "ITM_TABUA_COQUEIRO_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_MAD2_COQUEIRO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-31-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Fragmentos de Zharos",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_MIOSOTIS_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-31-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Pedra Antiga",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-31-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Cristais",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_BARRA_CARVAO_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-32-1",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Arroz",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 2
+    }
+   ]
+  },
+  {
+   "id": "PKG-32-2",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Farinha de Arroz",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-32-3",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Fibras",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_ALGODAO_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_LINHO_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-33-1",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Ervas Sagradas",
+   "difficulty": 2,
+   "inputs": 14,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 6
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-33-2",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Incenso",
+   "difficulty": 2,
+   "inputs": 14,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 6
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-33-3",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Extratos",
+   "difficulty": 3,
+   "inputs": 20,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-34-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Trigo",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 2
+    }
+   ]
+  },
+  {
+   "id": "PKG-34-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Grãos Dourados",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_BATATA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-35-1",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Pedras Rúnicas",
+   "difficulty": 4,
+   "inputs": 28,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 5
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-35-2",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Fragmentos",
+   "difficulty": 2,
+   "inputs": 13,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 5
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-35-3",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Componentes Arcanos",
+   "difficulty": 4,
+   "inputs": 28,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 5
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-36-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Coral Processado",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 13
+    }
+   ]
+  },
+  {
+   "id": "PKG-36-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Pérolas",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 23,
+   "profitGold": 18,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 13
+    }
+   ]
+  },
+  {
+   "id": "PKG-36-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Peixe Marinho",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_MIOSOTIS_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-37-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Peixe de Coral",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_MIOSOTIS_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 11
+    }
+   ]
+  },
+  {
+   "id": "PKG-37-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Conchas",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 9
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-37-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Coral",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 19,
+   "profitGold": 16,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-38-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Peixe Raro",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 25,
+   "profitGold": 17,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_MIOSOTIS_v01",
+     "qtd": 24
+    },
+    {
+     "item": "ITM_BETERRABA_v01",
+     "qtd": 23
+    }
+   ]
+  },
+  {
+   "id": "PKG-38-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Mercadoria Marítima",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 38,
+   "profitGold": 30,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_LIMAO_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_TABUA_COQUEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BARRA_CARVAO_v01",
+     "qtd": 14
+    }
+   ]
+  },
+  {
+   "id": "PKG-38-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Cargas Comerciais",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_49",
+   "destName": "Cidade de Nivora",
+   "route": "Muito longa",
+   "distance": 12,
+   "mult": 3.0,
+   "rewardGold": 75,
+   "profitGold": 67,
+   "receita": [
+    {
+     "item": "ITM_BATATA_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_TABUA_COQUEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BARRA_CARVAO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-39-1",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Couro Curtido",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-39-2",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Peles",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_RUBRO_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-39-3",
+   "origin": "REG_KAR_29",
+   "originName": "Cidade de Ardenia",
+   "name": "Carne Seca",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_CARNE_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-40-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Rubi Lapidado",
+   "difficulty": 4,
+   "inputs": 22,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_BARRA_CARVAO_v01",
+     "qtd": 10
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 24
+    },
+    {
+     "item": "ITM_BARRA_CARVAO_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-40-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Pedra Refinada",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-40-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Cristal",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_33",
+   "destName": "Brejo Sagrado",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_CARVAO_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_PO_MIOSOTIS_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-41-2",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Liga Ígnea",
+   "difficulty": 4,
+   "inputs": 32,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_24",
+   "destName": "Planícies Ardentes",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 23,
+   "profitGold": 18,
+   "receita": [
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 8
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_OURO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_PO_RAIZ_SOMBRIA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-41-3",
+   "origin": "REG_KAR_33",
+   "originName": "Brejo Sagrado",
+   "name": "Componentes de Arma",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_BARRA_OURO_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_TABUA_PALMEIRA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-42-1",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Peixe Defumado",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MAD2_COQUEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_MIOSOTIS_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-42-2",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Carne Defumada",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_CARNE_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_MAD2_COQUEIRO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-42-3",
+   "origin": "REG_KAR_24",
+   "originName": "Planícies Ardentes",
+   "name": "Sal",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_KAR_29",
+   "destName": "Cidade de Ardenia",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_MIN2_CARVAO_v01",
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "PKG-43-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Peixe Congelado",
+   "difficulty": 2,
+   "inputs": 8,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 2
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-43-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Carne Conservada",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_CARNE_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_MIN2_PEDRA_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-43-3",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Gelo Mineral",
+   "difficulty": 4,
+   "inputs": 22,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 10
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 24
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-44-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Cristal Lapidado",
+   "difficulty": 3,
+   "inputs": 17,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 5
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-44-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Fragmentos Cristalinos",
+   "difficulty": 2,
+   "inputs": 11,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 3
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-44-3",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Vidro Arcano",
+   "difficulty": 4,
+   "inputs": 22,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 10
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 24
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-45-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Leite Processado",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 9,
+   "profitGold": 6,
+   "receita": [
+    {
+     "item": "ITM_LEITE_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_OVO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-45-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Queijo",
+   "difficulty": 3,
+   "inputs": 24,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_LEITE_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_OVO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-46-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Grãos Eternos",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 25,
+   "profitGold": 17,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 29
+    },
+    {
+     "item": "ITM_TRIGO_v01",
+     "qtd": 19
+    }
+   ]
+  },
+  {
+   "id": "PKG-46-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Ervas Raras",
+   "difficulty": 5,
+   "inputs": 33,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 38,
+   "profitGold": 30,
+   "receita": [
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 19
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 29
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 19
+    }
+   ]
+  },
+  {
+   "id": "PKG-46-3",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Sementes Especiais",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 50,
+   "profitGold": 42,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_ABOBORA_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BANANA_v01",
+     "qtd": 15
+    }
+   ]
+  },
+  {
+   "id": "PKG-47-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Diamante Processado",
+   "difficulty": 5,
+   "inputs": 31,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 25,
+   "profitGold": 17,
+   "receita": [
+    {
+     "item": "ITM_MIN2_DIAMANTE_v01",
+     "qtd": 17
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 14
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_DIAMANTE_v01",
+     "qtd": 34
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 14
+    }
+   ]
+  },
+  {
+   "id": "PKG-47-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Metal Ancestral",
+   "difficulty": 5,
+   "inputs": 36,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 38,
+   "profitGold": 30,
+   "receita": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 24
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 24
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 24
+    }
+   ]
+  },
+  {
+   "id": "PKG-47-3",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Cristal",
+   "difficulty": 2,
+   "inputs": 11,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 3
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-48-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Peles de Tundra",
+   "difficulty": 5,
+   "inputs": 43,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 25,
+   "profitGold": 17,
+   "receita": [
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 29
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 9
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 29
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 9
+    }
+   ]
+  },
+  {
+   "id": "PKG-48-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Couro Frio",
+   "difficulty": 2,
+   "inputs": 15,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 2
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 3
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-48-3",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Lã",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_LA_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-49-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Mercadoria Glacial",
+   "difficulty": 4,
+   "inputs": 34,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 15,
+   "profitGold": 10,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_TABUA_SALGUEIRO_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-49-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Cristais",
+   "difficulty": 4,
+   "inputs": 24,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 23,
+   "profitGold": 18,
+   "receita": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 7
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_RUBI_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_PO_COGUMELO_LUNAR_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-49-3",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Cargas Comerciais",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 50,
+   "profitGold": 42,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_TABUA_SALGUEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-50-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Madeira Boreal",
+   "difficulty": 2,
+   "inputs": 11,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 6,
+   "profitGold": 5,
+   "receita": [
+    {
+     "item": "ITM_MAD2_SALGUEIRO_v01",
+     "qtd": 6
+    },
+    {
+     "item": "ITM_TABUA_SALGUEIRO_v01",
+     "qtd": 5
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MAD2_SALGUEIRO_v01",
+     "qtd": 11
+    },
+    {
+     "item": "ITM_TABUA_SALGUEIRO_v01",
+     "qtd": 5
+    }
+   ]
+  },
+  {
+   "id": "PKG-50-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Resina Fria",
+   "difficulty": 3,
+   "inputs": 12,
+   "gather": "40–75 min",
+   "productionMin": 25,
+   "costGold": 3,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 14,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_MAD2_SALGUEIRO_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 5
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MAD2_SALGUEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 10
+    }
+   ]
+  },
+  {
+   "id": "PKG-50-3",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Tábuas",
+   "difficulty": 2,
+   "inputs": 15,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 12,
+   "profitGold": 11,
+   "receita": [
+    {
+     "item": "ITM_TABUA_SALGUEIRO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_MAD2_SALGUEIRO_v01",
+     "qtd": 2
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_TABUA_SALGUEIRO_v01",
+     "qtd": 13
+    },
+    {
+     "item": "ITM_MAD2_SALGUEIRO_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-51-1",
+   "origin": "REG_VYR_51",
+   "originName": "Ilha Trucaí",
+   "name": "Mercadoria Insular",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_49",
+   "destName": "Cidade de Nivora",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 25,
+   "profitGold": 17,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_UVA_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_TABUA_ANCESTRAL_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BARRA_ADAMANTITA_v01",
+     "qtd": 14
+    }
+   ]
+  },
+  {
+   "id": "PKG-51-2",
+   "origin": "REG_VYR_51",
+   "originName": "Ilha Trucaí",
+   "name": "Peixe Raro",
+   "difficulty": 5,
+   "inputs": 36,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_49",
+   "destName": "Cidade de Nivora",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 38,
+   "profitGold": 30,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_ETEREO_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_ABOBORA_v01",
+     "qtd": 23
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_ETEREO_v01",
+     "qtd": 24
+    },
+    {
+     "item": "ITM_ABOBORA_v01",
+     "qtd": 23
+    }
+   ]
+  },
+  {
+   "id": "PKG-51-3",
+   "origin": "REG_VYR_51",
+   "originName": "Ilha Trucaí",
+   "name": "Cristais",
+   "difficulty": 4,
+   "inputs": 24,
+   "gather": "75–120 min",
+   "productionMin": 40,
+   "costGold": 5,
+   "dest": "REG_VYR_49",
+   "destName": "Cidade de Nivora",
+   "route": "Longa",
+   "distance": 8,
+   "mult": 2.0,
+   "rewardGold": 30,
+   "profitGold": 25,
+   "receita": [
+    {
+     "item": "ITM_MIN2_ADAMANTITA_v01",
+     "qtd": 10
+    },
+    {
+     "item": "ITM_BARRA_ADAMANTITA_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_PO_COGUMELO_ETEREO_v01",
+     "qtd": 7
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "item": "ITM_MIN2_ADAMANTITA_v01",
+     "qtd": 20
+    },
+    {
+     "item": "ITM_BARRA_ADAMANTITA_v01",
+     "qtd": 7
+    },
+    {
+     "item": "ITM_PO_COGUMELO_ETEREO_v01",
+     "qtd": 7
+    }
+   ]
+  },
+  {
+   "id": "PKG-52-1",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Peixe Raro",
+   "difficulty": 5,
+   "inputs": 36,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Curta",
+   "distance": 1,
+   "mult": 1.0,
+   "rewardGold": 25,
+   "profitGold": 17,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 12
+    },
+    {
+     "item": "ITM_ABOBORA_v01",
+     "qtd": 23
+    }
+   ],
+   "receitaAntes2410": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_ERV2_COGUMELO_LUNAR_v01",
+     "qtd": 24
+    },
+    {
+     "item": "ITM_ABOBORA_v01",
+     "qtd": 23
+    }
+   ]
+  },
+  {
+   "id": "PKG-52-2",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Carga Glacial",
+   "difficulty": 2,
+   "inputs": 16,
+   "gather": "20–40 min",
+   "productionMin": 15,
+   "costGold": 1,
+   "dest": "REG_VYR_51",
+   "destName": "Ilha Trucaí",
+   "route": "Média",
+   "distance": 4,
+   "mult": 1.5,
+   "rewardGold": 9,
+   "profitGold": 8,
+   "receita": [
+    {
+     "item": "ITM_ARROZ_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_TABUA_SALGUEIRO_v01",
+     "qtd": 5
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 3
+    },
+    {
+     "item": "ITM_COURO_v01",
+     "qtd": 3
+    }
+   ]
+  },
+  {
+   "id": "PKG-52-3",
+   "origin": "REG_VYR_49",
+   "originName": "Cidade de Nivora",
+   "name": "Mercadoria Marítima",
+   "difficulty": 5,
+   "inputs": 48,
+   "gather": "2–4 h",
+   "productionMin": 70,
+   "costGold": 8,
+   "dest": "REG_AER_01",
+   "destName": "Península Solis",
+   "route": "Muito longa",
+   "distance": 12,
+   "mult": 3.0,
+   "rewardGold": 75,
+   "profitGold": 67,
+   "receita": [
+    {
+     "grupo": "peixe",
+     "qtd": 1
+    },
+    {
+     "item": "ITM_BANANA_v01",
+     "qtd": 19
+    },
+    {
+     "item": "ITM_TABUA_SALGUEIRO_v01",
+     "qtd": 14
+    },
+    {
+     "item": "ITM_BARRA_RUBI_v01",
+     "qtd": 14
+    }
+   ]
+  }
+ ],
+ "regras": {
+  "_note": "Dono 14/10: o pacote feito numa cidade pode ser entregue em QUALQUER Guilda de Transportes (menos na própria cidade); paga mais quanto maior a distância: valor = base da dificuldade × (1 + distância em tiles ÷ tilesPorMult), entre multMin e multMax. A produção leva producaoSeg segundos (tendo os insumos). Regra em src/regras/pacotes.js (jogo e servidor). Os campos dest/route/rewardGold de cada pacote são do Atlas antigo (só referência).",
+  "producaoSeg": 5,
+  "tilesPorMult": 1800, "tilesPorMultAntes3110": 400, "multMaxDist": 2.6, "zonaMult": { "verde": 1, "amarela": 1.3, "vermelha": 1.55 }, "_zonaNota3110": "dono 31/10: mais longe e mais difícil = mais caro; destino em território de paz (verde) mais barato, neutro (amarela) ×1,3, PvP (vermelha) ×1,55. Distância: 1 + tiles ÷ tilesPorMult, até multMaxDist; total até multMax (o teto de ~4 mi/h de 16/10 continua).",
+  "multMin": 1,
+  "multMax": 4,
+  "_multMaxNote": "Dono 16/10: pacote ~4 mi/h no máximo. Com ×5 a rota mais longa chegava a ~4,1–4,8 mi/h (pelo tempo de juntar os insumos); com ×4 fica ~3,2–3,8 mi/h. Rotas curtas: ~0,7–2 mi/h.",
+  "valor2110": {
+   "_note": "Dono 21/10: o pacote mais caro (dificuldade 5, rota mais longa) paga valorMax de ouro; o resto (taxa, outras dificuldades e distâncias) na mesma proporção. ref = os valores de antes. tools/precos_peixes_pacotes.py",
+   "valorMax": 100,
+   "ref": {
+    "difficulty": {
+     "2": {
+      "cost": 150000,
+      "base": 650000
+     },
+     "3": {
+      "cost": 300000,
+      "base": 1050000
+     },
+     "4": {
+      "cost": 550000,
+      "base": 1700000
+     },
+     "5": {
+      "cost": 900000,
+      "base": 2800000
+     }
+    },
+    "pacotes": {
+     "PKG-01-1": [
+      150000,
+      650000
+     ],
+     "PKG-01-2": [
+      150000,
+      980000
+     ],
+     "PKG-01-3": [
+      150000,
+      1300000
+     ],
+     "PKG-02-1": [
+      300000,
+      1050000
+     ],
+     "PKG-02-3": [
+      150000,
+      1300000
+     ],
+     "PKG-03-1": [
+      150000,
+      650000
+     ],
+     "PKG-03-2": [
+      150000,
+      980000
+     ],
+     "PKG-03-3": [
+      150000,
+      1300000
+     ],
+     "PKG-04-1": [
+      150000,
+      650000
+     ],
+     "PKG-04-2": [
+      150000,
+      980000
+     ],
+     "PKG-04-3": [
+      300000,
+      2100000
+     ],
+     "PKG-05-1": [
+      150000,
+      650000
+     ],
+     "PKG-05-2": [
+      300000,
+      1580000
+     ],
+     "PKG-05-3": [
+      150000,
+      1300000
+     ],
+     "PKG-06-1": [
+      150000,
+      650000
+     ],
+     "PKG-06-2": [
+      150000,
+      980000
+     ],
+     "PKG-06-3": [
+      150000,
+      1300000
+     ],
+     "PKG-07-1": [
+      300000,
+      1050000
+     ],
+     "PKG-07-2": [
+      300000,
+      1580000
+     ],
+     "PKG-07-3": [
+      150000,
+      1300000
+     ],
+     "PKG-08-1": [
+      150000,
+      650000
+     ],
+     "PKG-08-2": [
+      150000,
+      980000
+     ],
+     "PKG-08-3": [
+      150000,
+      1300000
+     ],
+     "PKG-09-1": [
+      150000,
+      650000
+     ],
+     "PKG-09-2": [
+      300000,
+      1580000
+     ],
+     "PKG-09-3": [
+      150000,
+      1300000
+     ],
+     "PKG-10-1": [
+      300000,
+      1050000
+     ],
+     "PKG-10-2": [
+      300000,
+      1580000
+     ],
+     "PKG-10-3": [
+      550000,
+      3400000
+     ],
+     "PKG-11-1": [
+      300000,
+      1050000
+     ],
+     "PKG-11-2": [
+      300000,
+      1580000
+     ],
+     "PKG-11-3": [
+      150000,
+      1300000
+     ],
+     "PKG-12-1": [
+      150000,
+      650000
+     ],
+     "PKG-12-2": [
+      150000,
+      980000
+     ],
+     "PKG-13-1": [
+      300000,
+      1050000
+     ],
+     "PKG-13-2": [
+      300000,
+      1580000
+     ],
+     "PKG-13-3": [
+      300000,
+      2100000
+     ],
+     "PKG-14-1": [
+      150000,
+      650000
+     ],
+     "PKG-14-2": [
+      300000,
+      1580000
+     ],
+     "PKG-14-3": [
+      550000,
+      3400000
+     ],
+     "PKG-15-1": [
+      550000,
+      1700000
+     ],
+     "PKG-15-2": [
+      150000,
+      980000
+     ],
+     "PKG-15-3": [
+      550000,
+      3400000
+     ],
+     "PKG-16-1": [
+      150000,
+      650000
+     ],
+     "PKG-16-2": [
+      300000,
+      1580000
+     ],
+     "PKG-16-3": [
+      300000,
+      2100000
+     ],
+     "PKG-17-1": [
+      550000,
+      1700000
+     ],
+     "PKG-17-2": [
+      150000,
+      980000
+     ],
+     "PKG-17-3": [
+      300000,
+      2100000
+     ],
+     "PKG-18-1": [
+      300000,
+      1050000
+     ],
+     "PKG-18-3": [
+      300000,
+      2100000
+     ],
+     "PKG-19-1": [
+      300000,
+      1050000
+     ],
+     "PKG-19-2": [
+      150000,
+      980000
+     ],
+     "PKG-19-3": [
+      150000,
+      1300000
+     ],
+     "PKG-20-1": [
+      300000,
+      1050000
+     ],
+     "PKG-20-2": [
+      300000,
+      1580000
+     ],
+     "PKG-20-3": [
+      150000,
+      1300000
+     ],
+     "PKG-21-1": [
+      900000,
+      2800000
+     ],
+     "PKG-21-2": [
+      300000,
+      1580000
+     ],
+     "PKG-21-3": [
+      900000,
+      8400000
+     ],
+     "PKG-22-1": [
+      550000,
+      1700000
+     ],
+     "PKG-22-2": [
+      150000,
+      980000
+     ],
+     "PKG-22-3": [
+      150000,
+      1300000
+     ],
+     "PKG-23-1": [
+      150000,
+      650000
+     ],
+     "PKG-23-2": [
+      300000,
+      1580000
+     ],
+     "PKG-23-3": [
+      300000,
+      2100000
+     ],
+     "PKG-24-1": [
+      150000,
+      650000
+     ],
+     "PKG-24-2": [
+      150000,
+      980000
+     ],
+     "PKG-24-3": [
+      150000,
+      1300000
+     ],
+     "PKG-25-1": [
+      300000,
+      1050000
+     ],
+     "PKG-25-2": [
+      150000,
+      980000
+     ],
+     "PKG-25-3": [
+      150000,
+      1300000
+     ],
+     "PKG-26-1": [
+      150000,
+      650000
+     ],
+     "PKG-26-2": [
+      150000,
+      980000
+     ],
+     "PKG-26-3": [
+      550000,
+      3400000
+     ],
+     "PKG-27-1": [
+      300000,
+      1050000
+     ],
+     "PKG-27-2": [
+      150000,
+      980000
+     ],
+     "PKG-27-3": [
+      550000,
+      3400000
+     ],
+     "PKG-28-1": [
+      550000,
+      1700000
+     ],
+     "PKG-28-2": [
+      550000,
+      2550000
+     ],
+     "PKG-28-3": [
+      550000,
+      3400000
+     ],
+     "PKG-29-1": [
+      150000,
+      650000
+     ],
+     "PKG-29-2": [
+      550000,
+      2550000
+     ],
+     "PKG-29-3": [
+      550000,
+      3400000
+     ],
+     "PKG-30-1": [
+      150000,
+      650000
+     ],
+     "PKG-30-2": [
+      300000,
+      1580000
+     ],
+     "PKG-30-3": [
+      300000,
+      2100000
+     ],
+     "PKG-31-1": [
+      550000,
+      1700000
+     ],
+     "PKG-31-2": [
+      150000,
+      980000
+     ],
+     "PKG-31-3": [
+      550000,
+      3400000
+     ],
+     "PKG-32-1": [
+      150000,
+      650000
+     ],
+     "PKG-32-2": [
+      150000,
+      980000
+     ],
+     "PKG-32-3": [
+      150000,
+      1300000
+     ],
+     "PKG-33-1": [
+      150000,
+      650000
+     ],
+     "PKG-33-2": [
+      150000,
+      980000
+     ],
+     "PKG-33-3": [
+      300000,
+      2100000
+     ],
+     "PKG-34-1": [
+      150000,
+      650000
+     ],
+     "PKG-34-3": [
+      150000,
+      1300000
+     ],
+     "PKG-35-1": [
+      550000,
+      1700000
+     ],
+     "PKG-35-2": [
+      150000,
+      980000
+     ],
+     "PKG-35-3": [
+      550000,
+      3400000
+     ],
+     "PKG-36-1": [
+      550000,
+      1700000
+     ],
+     "PKG-36-2": [
+      550000,
+      2550000
+     ],
+     "PKG-36-3": [
+      150000,
+      1300000
+     ],
+     "PKG-37-1": [
+      300000,
+      1050000
+     ],
+     "PKG-37-2": [
+      150000,
+      980000
+     ],
+     "PKG-37-3": [
+      300000,
+      2100000
+     ],
+     "PKG-38-1": [
+      900000,
+      2800000
+     ],
+     "PKG-38-2": [
+      900000,
+      4200000
+     ],
+     "PKG-38-3": [
+      900000,
+      8400000
+     ],
+     "PKG-39-1": [
+      300000,
+      1050000
+     ],
+     "PKG-39-2": [
+      150000,
+      980000
+     ],
+     "PKG-39-3": [
+      150000,
+      1300000
+     ],
+     "PKG-40-1": [
+      550000,
+      1700000
+     ],
+     "PKG-40-2": [
+      150000,
+      980000
+     ],
+     "PKG-40-3": [
+      150000,
+      1300000
+     ],
+     "PKG-41-2": [
+      550000,
+      2550000
+     ],
+     "PKG-41-3": [
+      550000,
+      3400000
+     ],
+     "PKG-42-1": [
+      300000,
+      1050000
+     ],
+     "PKG-42-2": [
+      150000,
+      980000
+     ],
+     "PKG-42-3": [
+      150000,
+      1300000
+     ],
+     "PKG-43-1": [
+      150000,
+      650000
+     ],
+     "PKG-43-2": [
+      300000,
+      1580000
+     ],
+     "PKG-43-3": [
+      550000,
+      3400000
+     ],
+     "PKG-44-1": [
+      300000,
+      1050000
+     ],
+     "PKG-44-2": [
+      150000,
+      980000
+     ],
+     "PKG-44-3": [
+      550000,
+      3400000
+     ],
+     "PKG-45-1": [
+      300000,
+      1050000
+     ],
+     "PKG-45-2": [
+      300000,
+      1580000
+     ],
+     "PKG-46-1": [
+      900000,
+      2800000
+     ],
+     "PKG-46-2": [
+      900000,
+      4200000
+     ],
+     "PKG-46-3": [
+      900000,
+      5600000
+     ],
+     "PKG-47-1": [
+      900000,
+      2800000
+     ],
+     "PKG-47-2": [
+      900000,
+      4200000
+     ],
+     "PKG-47-3": [
+      150000,
+      1300000
+     ],
+     "PKG-48-1": [
+      900000,
+      2800000
+     ],
+     "PKG-48-2": [
+      150000,
+      980000
+     ],
+     "PKG-48-3": [
+      150000,
+      1300000
+     ],
+     "PKG-49-1": [
+      550000,
+      1700000
+     ],
+     "PKG-49-2": [
+      550000,
+      2550000
+     ],
+     "PKG-49-3": [
+      900000,
+      5600000
+     ],
+     "PKG-50-1": [
+      150000,
+      650000
+     ],
+     "PKG-50-2": [
+      300000,
+      1580000
+     ],
+     "PKG-50-3": [
+      150000,
+      1300000
+     ],
+     "PKG-51-1": [
+      900000,
+      2800000
+     ],
+     "PKG-51-2": [
+      900000,
+      4200000
+     ],
+     "PKG-51-3": [
+      550000,
+      3400000
+     ],
+     "PKG-52-1": [
+      900000,
+      2800000
+     ],
+     "PKG-52-2": [
+      150000,
+      980000
+     ],
+     "PKG-52-3": [
+      900000,
+      8400000
+     ]
+    }
+   }
+  },
+  "faixas": [
+   {
+    "ate": 300,
+    "rota": "Curta"
+   },
+   {
+    "ate": 600,
+    "rota": "Média"
+   },
+   {
+    "ate": 900,
+    "rota": "Longa"
+   },
+   {
+    "ate": 1000000000,
+    "rota": "Muito longa"
+   }
+  ],
+  "receitaNote": "Cada pacote pede produtos próprios (packages[].receita, gerado por tools/receitas_pacotes.py, dono 14/10). {grupo: \"peixe\"} = qualquer peixe pescado. Sem receita, vale o modo antigo (qualquer insumo, só a quantidade)."
+ },
+ "_reajusteCargas2410": "Dono 24/10: pacotes com material bruto do Nv 33+ pedem menos (×0,75 no 33, ×0,5 do 40 em diante) por causa da coleta com cargas; antigas em receitaAntes2410."
+}

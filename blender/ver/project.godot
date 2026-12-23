@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="Ver modelos"
+run/main_scene="res://ver.tscn"
+config/features=PackedStringArray("4.3","GL Compatibility")
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[shader_globals]
+vento_forca={"type":"float","value":0.0}

@@ -1,0 +1,521 @@
+{
+ "_note": "Tabelas compartilhadas por família (Catálogo de Materiais V1 §6). Na morte: cada drop próprio do monstro (regions.json → ownDrops) rola a sua chance; da tabela da família sai no máximo 1 item (sorteado por peso, com a chance dele); elite rola também a tabela \"elite\". Moeda é separada.",
+ "tables": {
+  "florestal": [
+   {
+    "item": "ITM_DROP_D02_v01",
+    "chance": 0.7,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROP_D03_v01",
+    "chance": 0.35,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_04_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_CARNE_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_COURO_v01",
+    "chance": 0.4,
+    "qty": [
+     1,
+     2
+    ]
+   }
+  ],
+  "besta": [
+   {
+    "item": "ITM_DROPV2_29_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_30_v01",
+    "chance": 0.35,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_CARNE_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_COURO_v01",
+    "chance": 0.45,
+    "qty": [
+     1,
+     2
+    ]
+   }
+  ],
+  "inseto": [
+   {
+    "item": "ITM_DROPV2_07_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_06_v01",
+    "chance": 0.35,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_ESCAMA_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_VENENO_v01",
+    "chance": 0.25,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "humanoide": [
+   {
+    "item": "ITM_RETALHO_v01",
+    "chance": 0.65,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_10_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROP_D07_v01",
+    "chance": 0.12,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_17_v01",
+    "chance": 0.25,
+    "qty": [
+     1,
+     2
+    ]
+   }
+  ],
+  "goblinoide": [
+   {
+    "item": "ITM_DROPV2_08_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_09_v01",
+    "chance": 0.4,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_10_v01",
+    "chance": 0.35,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROP_D09_v01",
+    "chance": 0.12,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "orc": [
+   {
+    "item": "ITM_DROP_D05_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROP_D06_v01",
+    "chance": 0.5,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROP_D07_v01",
+    "chance": 0.15,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "morto_vivo": [
+   {
+    "item": "ITM_DROP_D08_v01",
+    "chance": 0.8,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROP_D09_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_16_v01",
+    "chance": 0.12,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_17_v01",
+    "chance": 0.25,
+    "qty": [
+     1,
+     2
+    ]
+   }
+  ],
+  "elemental": [
+   {
+    "item": "ITM_DROP_D10_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROP_D11_v01",
+    "chance": 0.15,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_21_v01",
+    "chance": 0.45,
+    "qty": [
+     1,
+     3
+    ]
+   }
+  ],
+  "elemental_fogo": [
+   {
+    "item": "ITM_DROPV2_20_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_21_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROP_D11_v01",
+    "chance": 0.1,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "elemental_gelo": [
+   {
+    "item": "ITM_DROPV2_22_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_23_v01",
+    "chance": 0.45,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_FRAG_GELO_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     3
+    ]
+   }
+  ],
+  "espirito": [
+   {
+    "item": "ITM_DROP_D09_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_16_v01",
+    "chance": 0.2,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_RETALHO_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "demonio": [
+   {
+    "item": "ITM_DROPV2_24_v01",
+    "chance": 0.5,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_25_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_16_v01",
+    "chance": 0.15,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "dragao": [
+   {
+    "item": "ITM_DROP_D12_v01",
+    "chance": 0.7,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROP_D13_v01",
+    "chance": 0.4,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROP_D14_v01",
+    "chance": 0.2,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "marinho": [
+   {
+    "item": "ITM_DROPV2_31_v01",
+    "chance": 0.65,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_32_v01",
+    "chance": 0.3,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_33_v01",
+    "chance": 0.15,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_34_v01",
+    "chance": 0.4,
+    "qty": [
+     1,
+     2
+    ]
+   }
+  ],
+  "ave": [
+   {
+    "item": "ITM_PENA_v01",
+    "chance": 0.75,
+    "qty": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "ITM_CARNE_v01",
+    "chance": 0.4,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_DROP_D03_v01",
+    "chance": 0.2,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "lodo": [
+   {
+    "item": "ITM_DROP_D01_v01",
+    "chance": 0.8,
+    "qty": [
+     1,
+     4
+    ]
+   },
+   {
+    "item": "ITM_LODO_v01",
+    "chance": 0.45,
+    "qty": [
+     1,
+     2
+    ]
+   }
+  ],
+  "trucai": [
+   {
+    "item": "ITM_DROPV2_35_v01",
+    "chance": 0.4,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_36_v01",
+    "chance": 0.4,
+    "qty": [
+     1,
+     2
+    ]
+   },
+   {
+    "item": "ITM_DROPV2_37_v01",
+    "chance": 0.08,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ],
+  "elite": [
+   {
+    "item": "ITM_DROP_ELITE_v01",
+    "chance": 1.0,
+    "qty": [
+     1,
+     1
+    ]
+   },
+   {
+    "item": "ITM_NUCLEO_FORJA_v01",
+    "chance": 0.6,
+    "qty": [
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}

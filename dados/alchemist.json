@@ -1,0 +1,995 @@
+{
+ "_note": "ALQUIMISTA (PDF do usuário). 12 ativas + 10 passivas; talentos 6/skill (2V+2R+2r, 1 por nível; 35 pts; V1/R2/r3). Sequência A/P de evolução em 'seq'. 'unsupported' = o que o motor ainda não faz (selos, aliados, zonas persistentes, passivas). Arte: null (usuário manda).",
+ "talentSystem": {
+  "perSkill": 6,
+  "pickPerTier": 1,
+  "points": 35,
+  "cost": {
+   "verde": 1,
+   "roxo": 2,
+   "vermelho": 3
+  }
+ },
+ "sequence": [
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "P",
+  "P",
+  "A",
+  "P",
+  "P",
+  "P",
+  "A",
+  "P",
+  "A",
+  "A",
+  "P",
+  "A",
+  "P",
+  "A",
+  "P",
+  "P"
+ ],
+ "skills": [
+  {
+   "id": "SKL_ALQ_01",
+   "name": "Transformação Direcional",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": null,
+   "areaShape": "single",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 7100,
+   "mastery": 0,
+   "learn": null,
+   "base60": 534.2,
+   "coefficient": 0,
+   "combatProfile": "hybrid",
+   "unlockLevel": 2,
+   "seq": 1,
+   "icon": null,
+   "effectFrames": [],
+   "description": "534,2 dano mágico + 289,5 cura. Selo da Força: Queimadura de Frio 4 s. Selo de Apoio: Regeneração 4 s.",
+   "unsupported": [
+    "cura junto ao dano",
+    "selos (Força/Apoio)",
+    "Queimadura de Frio",
+    "Regeneração"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Poder contra monstros",
+     "text": "+30% de dano contra monstros."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Recarga reduzida",
+     "text": "Recarga 7,1 s → 6,1 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Redução",
+     "text": "Redução por 5 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Atenuação",
+     "text": "Vulnerabilidade x2 por 5 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Piromancia",
+     "text": "Queimadura por 3 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Cura Vinculada",
+     "text": "Cura também em 3 aliados em até 5 m."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_02",
+   "name": "Círculo de Transmutação",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": 2,
+   "areaShape": "circle",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 15900,
+   "mastery": 0,
+   "learn": null,
+   "base60": 482.1,
+   "coefficient": 0,
+   "combatProfile": "hybrid",
+   "unlockLevel": 3,
+   "seq": 2,
+   "icon": null,
+   "effectFrames": [],
+   "description": "482,1 dano + 964,7 cura em área (3,5 m). Selo da Força: +15% dano, −10% cura.",
+   "unsupported": [
+    "cura em área",
+    "selos",
+    "Enraizamento/Medo/Barreira de talentos"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Símbolo de Poder",
+     "text": "+10% de dano."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Escritor Habilidoso",
+     "text": "Recarga −2 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Símbolo da Vida e da Morte",
+     "text": "+10% cura e +20% dano acima de 50% HP."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Símbolo de Imobilização",
+     "text": "Enraizamento 3 s nos inimigos."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Símbolo do Medo",
+     "text": "Medo por 2 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Barreira Protetora",
+     "text": "Curados recebem Barreira fraca 5 s."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_03",
+   "name": "Elixir da Vida",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": null,
+   "areaShape": "self",
+   "targetType": "self",
+   "damageType": "magico",
+   "castMs": 1000,
+   "cooldownMs": 40700,
+   "mastery": 0,
+   "learn": null,
+   "base60": 0,
+   "coefficient": 0,
+   "combatProfile": "buff",
+   "unlockLevel": 4,
+   "seq": 3,
+   "icon": null,
+   "effectFrames": [],
+   "description": "+20% HP máximo, Regeneração e +50% cura recebida. Selo de Apoio x2. Poção de cura dá Pressa 6 s.",
+   "unsupported": [
+    "+HP máximo",
+    "Regeneração",
+    "selos",
+    "Pressa"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Fórmula Melhorada",
+     "text": "Recarga −5 s."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Rumo à Imortalidade",
+     "text": "Duração +20%."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Reflexos Superiores",
+     "text": "Pressa + Agilidade 6 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Concentração Elevada",
+     "text": "Regeneração extra."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Extrato Protetor",
+     "text": "Selo x2; grupo ganha Defesa 6 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Fortalecimento",
+     "text": "A cada 3 s restaura 427,5 HP aos aliados em 5 m."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_04",
+   "name": "Círculo do Poder Antigo",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": null,
+   "areaShape": "self",
+   "targetType": "self",
+   "damageType": "magico",
+   "castMs": 1000,
+   "cooldownMs": 37200,
+   "mastery": 59,
+   "learn": "1 h",
+   "base60": 0,
+   "coefficient": 0,
+   "combatProfile": "buff",
+   "unlockLevel": 5,
+   "seq": 4,
+   "icon": null,
+   "effectFrames": [],
+   "description": "+20% de dano e Pressa enquanto ativo.",
+   "unsupported": [
+    "Pressa",
+    "efeitos de grupo",
+    "Barreira/Fraqueza de talentos"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Poder Liberado",
+     "text": "Selo da Força x2; grupo em 5 m ganha Força x2 6 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Energia Ancestral",
+     "text": "A cada 3 s: Fraqueza+Vulnerabilidade nos inimigos em 5 m; grupo ganha Barreira 6 s."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_05",
+   "name": "Elixir de Cura",
+   "kind": "ativa",
+   "school": "Técnica",
+   "target": "Você/aliado",
+   "rangeTiles": 4,
+   "areaRadiusTiles": null,
+   "areaShape": "single",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 12400,
+   "mastery": 59,
+   "learn": null,
+   "base60": 1540.4,
+   "coefficient": 0,
+   "combatProfile": "heal",
+   "unlockLevel": 6,
+   "seq": 5,
+   "icon": null,
+   "effectFrames": [],
+   "description": "Cura 1.540,4 HP. Saturação 8 s. Selo de Apoio: cura aliados em 5 m em 20%.",
+   "unsupported": [
+    "Saturação",
+    "selos",
+    "cura em aliados",
+    "Desintoxicação/ressuscitar de talentos"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Mistura Restauradora",
+     "text": "Defesa 5 s."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Projeto Salutar",
+     "text": "Regeneração 6 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Quinto Elemento",
+     "text": "Em inimigo: 634,4 dano + Saturação."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Ressuscitação",
+     "text": "Remove controles."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Desintoxicação",
+     "text": "Remove DoTs + imunidade 3 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Regeneração Acelerada",
+     "text": "Em aliado: você recupera 30% da cura."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_06",
+   "name": "Mistura Ácida",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": 2,
+   "areaShape": "circle",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 14200,
+   "mastery": 150,
+   "learn": "2 h",
+   "base60": 166.2,
+   "coefficient": 0,
+   "combatProfile": "dot",
+   "unlockLevel": 7,
+   "seq": 8,
+   "icon": null,
+   "effectFrames": [],
+   "description": "166,2 dano/s por 5 s. +15% com Queimadura. Selo da Força: −30% na próxima recarga.",
+   "unsupported": [
+    "Queimadura",
+    "selos",
+    "Mandinga/Silenciamento/Correntes de talentos"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Corrupção",
+     "text": "Mandinga 5 s + recupera 10% do dano."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Estilhaçante",
+     "text": "Silenciamento 3 s; com Queimadura de Frio, Correntes 3 s."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_07",
+   "name": "Barreira Protetora",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Você/aliado",
+   "rangeTiles": 4,
+   "areaRadiusTiles": null,
+   "areaShape": "single",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 500,
+   "cooldownMs": 17700,
+   "mastery": 216,
+   "learn": null,
+   "base60": 0,
+   "coefficient": 0,
+   "combatProfile": "shield",
+   "unlockLevel": 8,
+   "seq": 12,
+   "icon": null,
+   "effectFrames": [],
+   "description": "Barreira x2 por 6 s. Selo de Apoio: +1 Barreira.",
+   "unsupported": [
+    "Barreira x2",
+    "selos",
+    "gatilhos ao remover (talentos)"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Duplicação",
+     "text": "Em aliado: você ganha Barreira 3 s."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Curando Feridas",
+     "text": "Alvo recupera 123,1 HP ao sofrer ataque automático."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Chama da Fênix",
+     "text": "Ao remover: Queimadura nos inimigos em 5 m 6 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Onda de Cura",
+     "text": "Ao remover: Regeneração nos aliados em 5 m 6 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Escudo Antimagia",
+     "text": "Correntes nos inimigos em 5 m 3 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Barreira de Gelo",
+     "text": "Queimadura de Frio nos inimigos em 5 m."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_08",
+   "name": "Mistura Instável",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": null,
+   "areaShape": "single",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 17700,
+   "mastery": 258,
+   "learn": null,
+   "base60": 300.0,
+   "coefficient": 0,
+   "combatProfile": "damage",
+   "unlockLevel": 9,
+   "seq": 14,
+   "icon": null,
+   "effectFrames": [],
+   "description": "Salta 2 vezes entre aliados/inimigos (6 m). Aliados: Regeneração; inimigos: Queimadura 6 s. Selo da Força: +2 saltos.",
+   "unsupported": [
+    "saltos entre alvos",
+    "Regeneração/Queimadura",
+    "selos",
+    "Pressa/Força de talentos"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Resposta Rápida",
+     "text": "Recarga −50% com Elixir da Vida ativo."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Volume Alto",
+     "text": "4 saltos."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Impacto Duplo",
+     "text": "Aliados: Pressa; inimigos: Desaceleração 3 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Ingrediente Secreto",
+     "text": "Aliados: Força; inimigos: Vulnerabilidade 5 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Mistura Curativa",
+     "text": "Regeneração extra nos aliados."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Mistura Inflamável",
+     "text": "Queimadura extra nos inimigos."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_09",
+   "name": "Frasco de Nitrogênio",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": null,
+   "areaShape": "single",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 13300,
+   "mastery": 323,
+   "learn": "2d 4h",
+   "base60": 400.0,
+   "coefficient": 0,
+   "combatProfile": "cc",
+   "unlockLevel": 10,
+   "seq": 15,
+   "icon": null,
+   "effectFrames": [],
+   "description": "Queimadura de Frio x2 4 s + Congelar 1,5 s no alvo e em 3 m. Aliados: Defesa 6 s. Selo da Força: +2 s/+1,5 s.",
+   "unsupported": [
+    "Queimadura de Frio",
+    "Congelar",
+    "selos",
+    "Defesa em aliados"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Talento não informado",
+     "text": "Não fornecido."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Vínculo Congelante",
+     "text": "Fraqueza x2 + Congelamento 6 s; remove Pressa."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Criogênese",
+     "text": "+1 Queimadura de Frio 6 s; com Mandinga, +1."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_10",
+   "name": "Transformação de Cura",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": null,
+   "areaShape": "single",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 23000,
+   "mastery": 330,
+   "learn": null,
+   "base60": 1923.7,
+   "coefficient": 0,
+   "combatProfile": "heal",
+   "unlockLevel": 11,
+   "seq": 17,
+   "icon": null,
+   "effectFrames": [],
+   "description": "Sacrifica 30% do HP e restaura 1.923,7 HP aos aliados em 5 m. Selo de Apoio: custo 20%.",
+   "unsupported": [
+    "custo de HP",
+    "cura em aliados (cura você)",
+    "dano de Efeito Inesperado"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Conversor de Experiência",
+     "text": "Recarga −3 s."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Antevissão",
+     "text": "Defesa 6 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Catalisador",
+     "text": "+5% cura por aliado, até +25%."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Recuperação de Força",
+     "text": "10 s após, restaura 50% do HP perdido."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Efeito Inesperado",
+     "text": "Dano mágico = 50% do HP perdido entre inimigos."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Tranquilidade",
+     "text": "Recarga 2x mais rápida com HP cheio."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_11",
+   "name": "Fazer Poções",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": 2,
+   "areaShape": "circle",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 20400,
+   "mastery": 646,
+   "learn": null,
+   "base60": 0,
+   "coefficient": 0,
+   "combatProfile": "special",
+   "unlockLevel": 12,
+   "seq": 19,
+   "icon": null,
+   "effectFrames": [],
+   "description": "Cria 3 Frascos de Vida (20% HP, 15 s). Selo de Apoio: +1 frasco.",
+   "unsupported": [
+    "tudo: frascos no chão (sem sistema) — mensagem por enquanto"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Diploma em fazer poções",
+     "text": "Recarga −3 s."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Fermentação Atrasada",
+     "text": "Frascos 22,5 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Carga do Vigor",
+     "text": "Frasco dá Pressa 3 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Extra por um dia chuvoso",
+     "text": "HP <20%: frasco próximo; 1x/90 s."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Poção nunca é demais",
+     "text": "+1 Frasco."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Garrafa Surpresa",
+     "text": "Queimadura + Queimadura de Frio na área; −1 frasco."
+    }
+   ]
+  },
+  {
+   "id": "SKL_ALQ_12",
+   "name": "Selo de Distorção",
+   "kind": "ativa",
+   "school": "Feitiço",
+   "target": "Inimigo",
+   "rangeTiles": 4,
+   "areaRadiusTiles": 2,
+   "areaShape": "circle",
+   "targetType": "enemy",
+   "damageType": "magico",
+   "castMs": 0,
+   "cooldownMs": 26600,
+   "mastery": 804,
+   "learn": "8d",
+   "base60": 130.1,
+   "coefficient": 0,
+   "combatProfile": "dot",
+   "unlockLevel": 13,
+   "seq": 21,
+   "icon": null,
+   "effectFrames": [],
+   "description": "Selo 7 s: 130,1 dano/s + Desaceleração (inevitável); revela invisíveis; atordoa 1 s. Selo da Força: +3 s.",
+   "unsupported": [
+    "zona persistente (vira pulsos na área)",
+    "revelar invisível",
+    "atordoar",
+    "Pressa em aliados"
+   ],
+   "talents": [
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Mestre da Caligrafia",
+     "text": "Recarga −3 s."
+    },
+    {
+     "tier": 1,
+     "color": "verde",
+     "cost": 1,
+     "name": "Chama Liberada",
+     "text": "Queimadura 6 s na área, 1x/5 s por inimigo."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Paralisação Completa",
+     "text": "Enraizamento 2 s no alcance, 1x/5 s."
+    },
+    {
+     "tier": 2,
+     "color": "roxo",
+     "cost": 2,
+     "name": "Runas Defensivas",
+     "text": "Aliados: Defesa no alcance."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Selo de Supressão",
+     "text": "Inimigos: −15% dano."
+    },
+    {
+     "tier": 3,
+     "color": "vermelho",
+     "cost": 3,
+     "name": "Talento não confirmado",
+     "text": "Sem 2º vermelho ('Incendiário' é passiva)."
+    }
+   ]
+  }
+ ],
+ "passives": [
+  {
+   "id": "PAS_ALQ_01",
+   "name": "Sem Tempo Para Erros",
+   "seq": 6,
+   "bonus": "+75",
+   "text": "Curas 10% mais efetivas abaixo de 50% HP."
+  },
+  {
+   "id": "PAS_ALQ_02",
+   "name": "Manuseio Cuidadoso",
+   "seq": 7,
+   "bonus": "+84",
+   "text": "+20% cura em aliados."
+  },
+  {
+   "id": "PAS_ALQ_03",
+   "name": "Maestria em Síntese",
+   "seq": 9,
+   "bonus": "+108",
+   "learn": "7h30",
+   "text": "Queimadura/Queimadura de Frio até +15% (Ressonância); com ambas, +10% todo dano."
+  },
+  {
+   "id": "PAS_ALQ_04",
+   "name": "Composto Aprimorado",
+   "seq": 10,
+   "bonus": "+116",
+   "learn": "15h",
+   "text": "Velocidade de ataque e −recargas até 15% (Ressonância). Não acumula."
+  },
+  {
+   "id": "PAS_ALQ_05",
+   "name": "Tônico de Vida",
+   "seq": 11,
+   "bonus": "+116",
+   "text": "+5% HP máximo aos aliados em 10 m. Não acumula."
+  },
+  {
+   "id": "PAS_ALQ_06",
+   "name": "Ajudinha",
+   "seq": 13,
+   "bonus": "+162",
+   "text": "A cada 5 s: Regeneração 6 s num aliado aleatório abaixo de 50% HP."
+  },
+  {
+   "id": "PAS_ALQ_07",
+   "name": "Componente Proibido",
+   "seq": 16,
+   "bonus": "+191",
+   "text": "+20% dano causado, +15% dano recebido."
+  },
+  {
+   "id": "PAS_ALQ_08",
+   "name": "Dispersão",
+   "seq": 18,
+   "bonus": "+359",
+   "learn": "4d4h",
+   "text": "Ao curar: remove 1 Veneno/Sangramento/Queimadura/Queimadura de Frio. 1x/3 s."
+  },
+  {
+   "id": "PAS_ALQ_09",
+   "name": "Incendiário",
+   "seq": 20,
+   "bonus": "+453",
+   "learn": "5d20h",
+   "text": "Queimadura aplica Ignição 5 s; automáticos têm 15% de aplicar Queimadura 5 s."
+  },
+  {
+   "id": "PAS_ALQ_10",
+   "name": "Vingança do Alquimista",
+   "seq": 21,
+   "bonus": "+501",
+   "learn": "6d16h",
+   "text": "Balanço: +dano, −cura (exceto Fazer Poções). % não fornecidos."
+  }
+ ]
+}

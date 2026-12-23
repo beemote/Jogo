@@ -1,0 +1,12 @@
+.git
+.godot
+assets
+build
+docs
+testes
+tools
+*.db
+*.db-wal
+*.db-shm
+*.keystore
+*.jks

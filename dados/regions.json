@@ -1,0 +1,7261 @@
+{
+ "version": "V4.5 (ajustes)",
+ "tileSize": 32,
+ "regions": [
+  {
+   "id": "REG_AER_01",
+   "index": 1,
+   "slug": "peninsula_solis",
+   "name": "Península Solis",
+   "continent": "Aerith",
+   "widthTiles": 48,
+   "heightTiles": 40,
+   "widthPx": 1536,
+   "heightPx": 1280,
+   "levelMin": 1,
+   "levelMax": 5,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Pedra"
+    ],
+    "lumber": [
+     "Carvalho"
+    ],
+    "herbs": [
+     "Erva Dourada"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Rato Cinzento",
+     "category": "comum",
+     "level": 3,
+     "hp": 114,
+     "atq": 14,
+     "def": 10,
+     "xp": 50,
+     "familia": "RATO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N01_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_01_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PELO_CINZENTO_DE_RATO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PRESA_DE_GNOLL_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_COLAR_DE_DENTES_DE_GNOLL_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_02",
+   "index": 2,
+   "slug": "costa_de_salin",
+   "name": "Costa de Salin",
+   "continent": "Aerith",
+   "widthTiles": 48,
+   "heightTiles": 40,
+   "widthPx": 1536,
+   "heightPx": 1280,
+   "levelMin": 3,
+   "levelMax": 7,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Pedra",
+     "Minério de Cobre"
+    ],
+    "lumber": [
+     "Carvalho",
+     "Pinheiro"
+    ],
+    "herbs": [
+     "Erva Dourada",
+     "Ginseng"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Rato Cinzento",
+     "category": "comum",
+     "level": 5,
+     "hp": 158,
+     "atq": 18,
+     "def": 13,
+     "xp": 71,
+     "familia": "RATO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N01_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_01_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PELO_CINZENTO_DE_RATO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PRESA_DE_GNOLL_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_COLAR_DE_DENTES_DE_GNOLL_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_03",
+   "index": 3,
+   "slug": "vale_dourado",
+   "name": "Vale Dourado",
+   "continent": "Aerith",
+   "widthTiles": 60,
+   "heightTiles": 60,
+   "widthPx": 1920,
+   "heightPx": 1920,
+   "levelMin": 4,
+   "levelMax": 9,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Pedra",
+     "Minério de Cobre"
+    ],
+    "lumber": [
+     "Carvalho",
+     "Pinheiro"
+    ],
+    "herbs": [
+     "Erva Dourada",
+     "Ginseng"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Rato Bravo",
+     "category": "comum",
+     "level": 6,
+     "hp": 197,
+     "atq": 22,
+     "def": 15,
+     "xp": 89,
+     "familia": "RATO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N01_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_01_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_DENTES_DE_RATO_BRAVO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_COLAR_DE_DENTES_DE_GNOLL_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ORELHA_DE_GOBLIN_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_04",
+   "index": 4,
+   "slug": "floresta_de_lirien",
+   "name": "Prados de Lirien",
+   "continent": "Aerith",
+   "widthTiles": 80,
+   "heightTiles": 64,
+   "widthPx": 2560,
+   "heightPx": 2048,
+   "levelMin": 11,
+   "levelMax": 15,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Minério de Cobre",
+     "Carvão"
+    ],
+    "lumber": [
+     "Pinheiro",
+     "Coqueiro"
+    ],
+    "herbs": [
+     "Ginseng",
+     "Miosótis"
+    ]
+   },
+   "package": "Madeira regional + erva",
+   "station": "Estação florestal",
+   "monsters": [
+    {
+     "name": "Goblin Guerreiro",
+     "category": "comum",
+     "level": 13,
+     "hp": 308,
+     "atq": 34,
+     "def": 24,
+     "xp": 155,
+     "familia": "GOBLIN",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "marinho",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_04_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_MAO_DE_GOBLIN_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_DEDO_DE_ORC_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_PE_DE_GOBLIN_BRUTAMONTES_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_05",
+   "index": 5,
+   "slug": "rio_sereno",
+   "name": "Rio Sereno",
+   "continent": "Aerith",
+   "widthTiles": 40,
+   "heightTiles": 48,
+   "widthPx": 1280,
+   "heightPx": 1536,
+   "levelMin": 6,
+   "levelMax": 11,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Pedra",
+     "Minério de Cobre"
+    ],
+    "lumber": [
+     "Carvalho",
+     "Pinheiro"
+    ],
+    "herbs": [
+     "Erva Dourada",
+     "Ginseng"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Goblin Miudo",
+     "category": "comum",
+     "level": 8,
+     "hp": 234,
+     "atq": 26,
+     "def": 18,
+     "xp": 108,
+     "familia": "GOBLIN",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N07_v01",
+     "dropTable": "marinho",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_04_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ORELHA_DE_GOBLIN_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_DENTES_DE_RATO_BRAVO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_JUBA_DE_GNOLL_ALFA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_06",
+   "index": 6,
+   "slug": "planicies_verdejantes",
+   "name": "Planícies Verdejantes",
+   "continent": "Aerith",
+   "widthTiles": 64,
+   "heightTiles": 48,
+   "widthPx": 2048,
+   "heightPx": 1536,
+   "levelMin": 9,
+   "levelMax": 13,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Minério de Cobre",
+     "Carvão"
+    ],
+    "lumber": [
+     "Pinheiro",
+     "Coqueiro"
+    ],
+    "herbs": [
+     "Ginseng",
+     "Miosótis"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Goblin Miudo",
+     "category": "comum",
+     "level": 11,
+     "hp": 211,
+     "atq": 24,
+     "def": 18,
+     "xp": 105,
+     "familia": "GOBLIN",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N07_v01",
+     "dropTable": "marinho",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_04_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ORELHA_DE_GOBLIN_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_DENTES_DE_RATO_BRAVO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_JUBA_DE_GNOLL_ALFA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_07",
+   "index": 7,
+   "slug": "colinas_de_trento",
+   "name": "Colinas de Trento",
+   "continent": "Aerith",
+   "widthTiles": 56,
+   "heightTiles": 56,
+   "widthPx": 1792,
+   "heightPx": 1792,
+   "levelMin": 14,
+   "levelMax": 18,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão"
+    ],
+    "lumber": [
+     "Coqueiro"
+    ],
+    "herbs": [
+     "Miosótis"
+    ]
+   },
+   "package": "Minério + pedra lapidada",
+   "station": "Estação mineral",
+   "monsters": [
+    {
+     "name": "Goblin Brutamontes",
+     "category": "comum",
+     "level": 16,
+     "hp": 350,
+     "atq": 39,
+     "def": 28,
+     "xp": 185,
+     "familia": "GOBLIN",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "marinho",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_04_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PE_DE_GOBLIN_BRUTAMONTES_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_MAO_DE_GOBLIN_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_PRESAS_DE_ORC_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Senhor Goblin",
+     "category": "elite",
+     "level": 19,
+     "hp": 1046,
+     "atq": 92,
+     "def": 53,
+     "xp": 372,
+     "familia": "GOBLIN",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_AER_04_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_08",
+   "index": 8,
+   "slug": "pantano_sombrio",
+   "name": "Mata Sombria",
+   "continent": "Aerith",
+   "widthTiles": 56,
+   "heightTiles": 64,
+   "widthPx": 1792,
+   "heightPx": 2048,
+   "levelMin": 18,
+   "levelMax": 22,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão",
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Coqueiro",
+     "Bordo"
+    ],
+    "herbs": [
+     "Miosótis",
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Vampiro Neofito",
+     "category": "comum",
+     "level": 20,
+     "hp": 493,
+     "atq": 54,
+     "def": 38,
+     "xp": 275,
+     "familia": "VAMPIRO",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_08_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_SANGUE_FRESCO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CRANIO_ESMAGADO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_COGUMELO_TOXICO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_09",
+   "index": 9,
+   "slug": "desfiladeiro_do_vento",
+   "name": "Desfiladeiro do Vento",
+   "continent": "Aerith",
+   "widthTiles": 48,
+   "heightTiles": 64,
+   "widthPx": 1536,
+   "heightPx": 2048,
+   "levelMin": 12,
+   "levelMax": 17,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobre",
+     "Carvão"
+    ],
+    "lumber": [
+     "Pinheiro",
+     "Coqueiro"
+    ],
+    "herbs": [
+     "Ginseng",
+     "Miosótis"
+    ]
+   },
+   "package": "Minério + pedra lapidada",
+   "station": "Estação mineral",
+   "monsters": [
+    {
+     "name": "Goblin Guerreiro",
+     "category": "comum",
+     "level": 14,
+     "hp": 367,
+     "atq": 40,
+     "def": 27,
+     "xp": 186,
+     "familia": "GOBLIN",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "marinho",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_04_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_MAO_DE_GOBLIN_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_DEDO_DE_ORC_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_PE_DE_GOBLIN_BRUTAMONTES_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_10",
+   "index": 10,
+   "slug": "montanhas_sombrias",
+   "name": "Montanhas Sombrias",
+   "continent": "Aerith",
+   "widthTiles": 72,
+   "heightTiles": 80,
+   "widthPx": 2304,
+   "heightPx": 2560,
+   "levelMin": 27,
+   "levelMax": 32,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobalto"
+    ],
+    "lumber": [
+     "Árvore Musgosa"
+    ],
+    "herbs": [
+     "Algodão-de-seda"
+    ]
+   },
+   "package": "Minério + pedra lapidada",
+   "station": "Estação mineral",
+   "monsters": [
+    {
+     "name": "Vampiro Cacador",
+     "category": "comum",
+     "level": 30,
+     "hp": 1412,
+     "atq": 142,
+     "def": 92,
+     "xp": 891,
+     "familia": "VAMPIRO",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_08_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ASA_DE_MORCEGO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_BULBO_CACADOR_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CORACAO_DE_PLANTA_ANCESTRAL_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_11",
+   "index": 11,
+   "slug": "costa_tempestuosa",
+   "name": "Aerith",
+   "continent": "Aerith",
+   "widthTiles": 56,
+   "heightTiles": 48,
+   "widthPx": 1792,
+   "heightPx": 1536,
+   "levelMin": 16,
+   "levelMax": 20,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão",
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Coqueiro",
+     "Bordo"
+    ],
+    "herbs": [
+     "Miosótis",
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Cogumelo Saltitante",
+     "category": "comum",
+     "level": 18,
+     "hp": 554,
+     "atq": 58,
+     "def": 38,
+     "xp": 294,
+     "familia": "COGUMELO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_06_v01",
+       "chance": 0.65,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_07_v01",
+       "chance": 0.25,
+       "qty": [
+        1,
+        1
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_07_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CHAPEU_SALTITANTE_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PRESAS_DE_ORC_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CHIFRE_DE_DIABRETE_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_12",
+   "index": 12,
+   "slug": "ilha_das_gaviotas",
+   "name": "Ilha das Gaviotas",
+   "continent": "Aerith",
+   "widthTiles": 40,
+   "heightTiles": 32,
+   "widthPx": 1280,
+   "heightPx": 1024,
+   "levelMin": 8,
+   "levelMax": 12,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobre"
+    ],
+    "lumber": [
+     "Pinheiro"
+    ],
+    "herbs": [
+     "Ginseng"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Ratazana Gigante",
+     "category": "comum",
+     "level": 10,
+     "hp": 174,
+     "atq": 21,
+     "def": 16,
+     "xp": 86,
+     "familia": "RATO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N07_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_01_003_v09",
+     "matsKill": [{"item": "ITM_DROPM_JUBA_DE_GNOLL_ALFA_v01", "cadeia": [0.8, 0.4, 0.2], "abaixo": true}, {"item": "ITM_DROPM_DEDO_DE_ORC_v01", "cadeia": [0.5, 0.25, 0.1], "acima": true}], "matsKillAntes3110": [{"item": "ITM_DROPM_COURO_DE_RATAZANA_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_JUBA_DE_GNOLL_ALFA_v01", "cadeia": [0.8, 0.4, 0.2], "abaixo": true}, {"item": "ITM_DROPM_DEDO_DE_ORC_v01", "cadeia": [0.5, 0.25, 0.1], "acima": true}]
+    },
+    {
+     "name": "Rei Rato",
+     "category": "elite",
+     "level": 13,
+     "hp": 615,
+     "atq": 56,
+     "def": 34,
+     "xp": 178,
+     "familia": "RATO",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_AER_01_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_13",
+   "index": 13,
+   "slug": "bosque_de_elian",
+   "name": "Bosque de Elian",
+   "continent": "Aerith",
+   "widthTiles": 64,
+   "heightTiles": 64,
+   "widthPx": 2048,
+   "heightPx": 2048,
+   "levelMin": 16,
+   "levelMax": 20,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão",
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Coqueiro",
+     "Bordo"
+    ],
+    "herbs": [
+     "Miosótis",
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Madeira regional + erva",
+   "station": "Estação florestal",
+   "monsters": [
+    {
+     "name": "Cogumelo Saltitante",
+     "category": "comum",
+     "level": 18,
+     "hp": 554,
+     "atq": 58,
+     "def": 38,
+     "xp": 294,
+     "familia": "COGUMELO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_06_v01",
+       "chance": 0.65,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_07_v01",
+       "chance": 0.25,
+       "qty": [
+        1,
+        1
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_07_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CHAPEU_SALTITANTE_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PRESAS_DE_ORC_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CHIFRE_DE_DIABRETE_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_14",
+   "index": 14,
+   "slug": "ruinas_de_kael",
+   "name": "Ruínas de Kael",
+   "continent": "Aerith",
+   "widthTiles": 48,
+   "heightTiles": 48,
+   "widthPx": 1536,
+   "heightPx": 1536,
+   "levelMin": 19,
+   "levelMax": 24,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão",
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Coqueiro",
+     "Bordo"
+    ],
+    "herbs": [
+     "Miosótis",
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Relíquias locais + materiais",
+   "station": "Estação regional",
+   "monsters": [
+    {
+     "name": "Cogumelo Toxico",
+     "category": "comum",
+     "level": 22,
+     "hp": 586,
+     "atq": 64,
+     "def": 44,
+     "xp": 336,
+     "familia": "COGUMELO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_06_v01",
+       "chance": 0.65,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_07_v01",
+       "chance": 0.25,
+       "qty": [
+        1,
+        1
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_07_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_COGUMELO_TOXICO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_SANGUE_FRESCO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_PENA_IGNEA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_15",
+   "index": 15,
+   "slug": "fortalezas_verdes",
+   "name": "Fortalezas Verdes",
+   "continent": "Aerith",
+   "widthTiles": 56,
+   "heightTiles": 56,
+   "widthPx": 1792,
+   "heightPx": 1792,
+   "levelMin": 24,
+   "levelMax": 28,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro",
+     "Minério de Cobalto"
+    ],
+    "lumber": [
+     "Bordo",
+     "Árvore Musgosa"
+    ],
+    "herbs": [
+     "Cogumelo Rubro",
+     "Algodão-de-seda"
+    ]
+   },
+   "package": "Relíquias locais + materiais",
+   "station": "Estação regional",
+   "monsters": [
+    {
+     "name": "Cogumelo Anciao",
+     "category": "comum",
+     "level": 26,
+     "hp": 894,
+     "atq": 94,
+     "def": 63,
+     "xp": 538,
+     "familia": "COGUMELO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_06_v01",
+       "chance": 0.65,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_07_v01",
+       "chance": 0.25,
+       "qty": [
+        1,
+        1
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_07_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_COGUMELO_ANCIAO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_SEIVA_CARNIVORA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_BULBO_CACADOR_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Rei Cogumelo",
+     "category": "elite",
+     "level": 29,
+     "hp": 2674,
+     "atq": 221,
+     "def": 120,
+     "xp": 1076,
+     "familia": "COGUMELO",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_AER_07_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_16",
+   "index": 16,
+   "slug": "planicie_de_lirien",
+   "name": "Mata de Lirien",
+   "continent": "Aerith",
+   "widthTiles": 72,
+   "heightTiles": 56,
+   "widthPx": 2304,
+   "heightPx": 1792,
+   "levelMin": 25,
+   "levelMax": 30,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro",
+     "Minério de Cobalto"
+    ],
+    "lumber": [
+     "Bordo",
+     "Árvore Musgosa"
+    ],
+    "herbs": [
+     "Cogumelo Rubro",
+     "Algodão-de-seda"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Vampiro Cacador",
+     "category": "comum",
+     "level": 28,
+     "hp": 1311,
+     "atq": 131,
+     "def": 83,
+     "xp": 799,
+     "familia": "VAMPIRO",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_08_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ASA_DE_MORCEGO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_BULBO_CACADOR_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CORACAO_DE_PLANTA_ANCESTRAL_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_17",
+   "index": 17,
+   "slug": "montanhas_de_auris",
+   "name": "Montanhas de Auris",
+   "continent": "Aerith",
+   "widthTiles": 80,
+   "heightTiles": 80,
+   "widthPx": 2560,
+   "heightPx": 2560,
+   "levelMin": 31,
+   "levelMax": 35,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobalto",
+     "Minério de Ouro"
+    ],
+    "lumber": [
+     "Árvore Musgosa",
+     "Palmeira Real"
+    ],
+    "herbs": [
+     "Algodão-de-seda",
+     "Raiz Sombria"
+    ]
+   },
+   "package": "Minério + pedra lapidada",
+   "station": "Estação mineral",
+   "monsters": [
+    {
+     "name": "Vampiro Anciao",
+     "category": "comum",
+     "level": 33,
+     "hp": 2018,
+     "atq": 197,
+     "def": 122,
+     "xp": 1316,
+     "familia": "VAMPIRO",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N33_v01",
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_08_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ASA_DE_VAMPIRO_ANCIAO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CORACAO_DE_PLANTA_ANCESTRAL_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_OSSOS_VELHOS_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Conde Vampiro",
+     "category": "elite",
+     "level": 36,
+     "hp": 4234,
+     "atq": 350,
+     "def": 190,
+     "xp": 2632,
+     "familia": "VAMPIRO",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N33_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_AER_08_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_18",
+   "index": 18,
+   "slug": "lago_da_lua",
+   "name": "Lago da Lua",
+   "continent": "Aerith",
+   "widthTiles": 48,
+   "heightTiles": 48,
+   "widthPx": 1536,
+   "heightPx": 1536,
+   "levelMin": 23,
+   "levelMax": 27,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro",
+     "Minério de Cobalto"
+    ],
+    "lumber": [
+     "Bordo",
+     "Árvore Musgosa"
+    ],
+    "herbs": [
+     "Cogumelo Rubro",
+     "Algodão-de-seda"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Cogumelo Toxico",
+     "category": "comum",
+     "level": 25,
+     "hp": 886,
+     "atq": 92,
+     "def": 61,
+     "xp": 523,
+     "familia": "COGUMELO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_02_v01",
+       "chance": 0.7,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_03_v01",
+       "chance": 0.4,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_06_v01",
+       "chance": 0.65,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_07_v01",
+       "chance": 0.25,
+       "qty": [
+        1,
+        1
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_07_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_COGUMELO_TOXICO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_SANGUE_FRESCO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_PENA_IGNEA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_19",
+   "index": 19,
+   "slug": "campos_de_hera",
+   "name": "Floresta de Hera",
+   "continent": "Aerith",
+   "widthTiles": 60,
+   "heightTiles": 48,
+   "widthPx": 1920,
+   "heightPx": 1536,
+   "levelMin": 21,
+   "levelMax": 25,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Bordo"
+    ],
+    "herbs": [
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Vampiro Neofito",
+     "category": "comum",
+     "level": 23,
+     "hp": 852,
+     "atq": 87,
+     "def": 57,
+     "xp": 485,
+     "familia": "VAMPIRO",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_08_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_SANGUE_FRESCO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CRANIO_ESMAGADO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_COGUMELO_TOXICO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_20",
+   "index": 20,
+   "slug": "vale_das_vertentes",
+   "name": "Vale das Vertentes",
+   "continent": "Aerith",
+   "widthTiles": 56,
+   "heightTiles": 56,
+   "widthPx": 1792,
+   "heightPx": 1792,
+   "levelMin": 29,
+   "levelMax": 33,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobalto",
+     "Minério de Ouro"
+    ],
+    "lumber": [
+     "Árvore Musgosa",
+     "Palmeira Real"
+    ],
+    "herbs": [
+     "Algodão-de-seda",
+     "Raiz Sombria"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Vampiro Anciao",
+     "category": "comum",
+     "level": 31,
+     "hp": 1486,
+     "atq": 150,
+     "def": 97,
+     "xp": 952,
+     "familia": "VAMPIRO",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_08_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ASA_DE_VAMPIRO_ANCIAO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CORACAO_DE_PLANTA_ANCESTRAL_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_OSSOS_VELHOS_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_AER_21",
+   "index": 21,
+   "slug": "mar_de_nula",
+   "name": "Mar de Nula",
+   "continent": "Aerith",
+   "widthTiles": 96,
+   "heightTiles": 96,
+   "widthPx": 3072,
+   "heightPx": 3072,
+   "levelMin": 1,
+   "levelMax": 60,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Pedra",
+     "Minério de Cobre",
+     "Carvão",
+     "Minério de Ferro",
+     "Minério de Cobalto",
+     "Minério de Ouro",
+     "Jade bruto",
+     "Rubi bruto",
+     "Diamante bruto",
+     "Adamantita"
+    ],
+    "lumber": [
+     "Carvalho",
+     "Pinheiro",
+     "Coqueiro",
+     "Bordo",
+     "Árvore Musgosa",
+     "Palmeira Real",
+     "Cerejeira Florida",
+     "Salgueiro",
+     "Fruteira Antiga",
+     "Pinheiro Ancestral"
+    ],
+    "herbs": [
+     "Erva Dourada",
+     "Ginseng",
+     "Miosótis",
+     "Cogumelo Rubro",
+     "Algodão-de-seda",
+     "Raiz Sombria",
+     "Lírio Glacial",
+     "Cogumelo Lunar",
+     "Flor Arcana",
+     "Cogumelo Etéreo"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Enguia Gigante",
+     "category": "comum",
+     "level": 22,
+     "hp": 586,
+     "atq": 64,
+     "def": 44,
+     "xp": 336,
+     "familia": "MARINHO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "marinho",
+     "drops": "carne/escama/peixe",
+     "chance": "60–85%",
+     "id": "MON_AER_21_001_v08",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_BARBATANA_DE_ENGUIA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PENA_IGNEA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ESPINHOS_INFERNAIS_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Leviata",
+     "category": "elite",
+     "level": 60,
+     "hp": 46512,
+     "atq": 3250,
+     "def": 1470,
+     "xp": 76216,
+     "familia": "MARINHO",
+     "ownDrops": [
+      {
+       "item": "ITM_DROPV2_31_v01",
+       "chance": 0.55,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_32_v01",
+       "chance": 0.3,
+       "qty": [
+        1,
+        1
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01",
+     "dropTable": "marinho",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%; eq. 5–15%; exc. 1–3%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_AER_21_002_v08"
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_22",
+   "index": 22,
+   "slug": "costa_das_perolas",
+   "name": "Costa das Pérolas",
+   "continent": "Karun",
+   "widthTiles": 48,
+   "heightTiles": 40,
+   "widthPx": 1536,
+   "heightPx": 1280,
+   "levelMin": 6,
+   "levelMax": 11,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Pedra",
+     "Minério de Cobre"
+    ],
+    "lumber": [
+     "Carvalho",
+     "Pinheiro"
+    ],
+    "herbs": [
+     "Erva Dourada",
+     "Ginseng"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Gnoll Cacador",
+     "category": "comum",
+     "level": 8,
+     "hp": 234,
+     "atq": 26,
+     "def": 18,
+     "xp": 108,
+     "familia": "GNOLL",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N07_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_34_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_COLAR_DE_DENTES_DE_GNOLL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PELO_CINZENTO_DE_RATO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_DENTES_DE_RATO_BRAVO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_23",
+   "index": 23,
+   "slug": "selva_esmeralda",
+   "name": "Areias Esmeralda",
+   "continent": "Karun",
+   "widthTiles": 80,
+   "heightTiles": 64,
+   "widthPx": 2560,
+   "heightPx": 2048,
+   "levelMin": 16,
+   "levelMax": 20,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Carvão",
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Coqueiro",
+     "Bordo"
+    ],
+    "herbs": [
+     "Miosótis",
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Madeira regional + erva",
+   "station": "Estação florestal",
+   "monsters": [
+    {
+     "name": "Diabrete Travesso",
+     "category": "comum",
+     "level": 18,
+     "hp": 554,
+     "atq": 58,
+     "def": 38,
+     "xp": 294,
+     "familia": "DIABRETE",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_23_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CHIFRE_DE_DIABRETE_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CHAPEU_SALTITANTE_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CRANIO_ESMAGADO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_24",
+   "index": 24,
+   "slug": "planicies_ardentes",
+   "name": "Planícies Ardentes",
+   "continent": "Karun",
+   "widthTiles": 64,
+   "heightTiles": 56,
+   "widthPx": 2048,
+   "heightPx": 1792,
+   "levelMin": 8,
+   "levelMax": 12,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobre"
+    ],
+    "lumber": [
+     "Pinheiro"
+    ],
+    "herbs": [
+     "Ginseng"
+    ]
+   },
+   "package": "Especiarias + fibras secas",
+   "station": "Estação do deserto",
+   "monsters": [
+    {
+     "name": "Gnoll Alfa",
+     "category": "comum",
+     "level": 10,
+     "hp": 174,
+     "atq": 21,
+     "def": 16,
+     "xp": 86,
+     "familia": "GNOLL",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N07_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_34_003_v09",
+     "matsKill": [{"item": "ITM_DROPM_JUBA_DE_GNOLL_ALFA_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_ORELHA_DE_GOBLIN_v01", "cadeia": [0.8, 0.4, 0.2], "abaixo": true}], "matsKillAntes3110": [{"item": "ITM_DROPM_JUBA_DE_GNOLL_ALFA_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_ORELHA_DE_GOBLIN_v01", "cadeia": [0.8, 0.4, 0.2], "abaixo": true}, {"item": "ITM_DROPM_COURO_DE_RATAZANA_v01", "cadeia": [0.5, 0.25, 0.1], "acima": true}]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_25",
+   "index": 25,
+   "slug": "oasis_cinzento",
+   "name": "Oásis Cinzento",
+   "continent": "Karun",
+   "widthTiles": 48,
+   "heightTiles": 40,
+   "widthPx": 1536,
+   "heightPx": 1280,
+   "levelMin": 14,
+   "levelMax": 18,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão"
+    ],
+    "lumber": [
+     "Coqueiro"
+    ],
+    "herbs": [
+     "Miosótis"
+    ]
+   },
+   "package": "Especiarias + fibras secas",
+   "station": "Estação do deserto",
+   "monsters": [
+    {
+     "name": "Orc Guerreiro",
+     "category": "comum",
+     "level": 16,
+     "hp": 350,
+     "atq": 39,
+     "def": 28,
+     "xp": 185,
+     "familia": "ORC",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_32_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PRESAS_DE_ORC_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PE_DE_GOBLIN_BRUTAMONTES_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CHAPEU_SALTITANTE_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_26",
+   "index": 26,
+   "slug": "deserto_de_tharion",
+   "name": "Deserto de Tharion",
+   "continent": "Karun",
+   "widthTiles": 96,
+   "heightTiles": 64,
+   "widthPx": 3072,
+   "heightPx": 2048,
+   "levelMin": 9,
+   "levelMax": 13,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobre",
+     "Carvão"
+    ],
+    "lumber": [
+     "Pinheiro",
+     "Coqueiro"
+    ],
+    "herbs": [
+     "Ginseng",
+     "Miosótis"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Orc Recruta",
+     "category": "comum",
+     "level": 11,
+     "hp": 211,
+     "atq": 24,
+     "def": 18,
+     "xp": 105,
+     "familia": "ORC",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N07_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_32_001_v09",
+     "matsKill": [{"item": "ITM_DROPM_DEDO_DE_ORC_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_MAO_DE_GOBLIN_v01", "cadeia": [0.5, 0.25, 0.1], "acima": true}], "matsKillAntes3110": [{"item": "ITM_DROPM_DEDO_DE_ORC_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_COURO_DE_RATAZANA_v01", "cadeia": [0.8, 0.4, 0.2], "abaixo": true}, {"item": "ITM_DROPM_MAO_DE_GOBLIN_v01", "cadeia": [0.5, 0.25, 0.1], "acima": true}]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_27",
+   "index": 27,
+   "slug": "montanhas_rubras",
+   "name": "Brejo Rubro",
+   "continent": "Karun",
+   "widthTiles": 80,
+   "heightTiles": 80,
+   "widthPx": 2560,
+   "heightPx": 2560,
+   "levelMin": 31,
+   "levelMax": 35,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobalto",
+     "Minério de Ouro"
+    ],
+    "lumber": [
+     "Árvore Musgosa",
+     "Palmeira Real"
+    ],
+    "herbs": [
+     "Algodão-de-seda",
+     "Raiz Sombria"
+    ]
+   },
+   "package": "Minério + pedra lapidada",
+   "station": "Estação mineral",
+   "monsters": [
+    {
+     "name": "Planta Ancestral",
+     "category": "comum",
+     "level": 33,
+     "hp": 2018,
+     "atq": 197,
+     "def": 122,
+     "xp": 1316,
+     "familia": "PLANTA",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N33_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_22_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CORACAO_DE_PLANTA_ANCESTRAL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ASA_DE_MORCEGO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ASA_DE_VAMPIRO_ANCIAO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Mae Carnivora",
+     "category": "elite",
+     "level": 36,
+     "hp": 4234,
+     "atq": 350,
+     "def": 190,
+     "xp": 2632,
+     "familia": "PLANTA",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N33_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_KAR_22_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_28",
+   "index": 28,
+   "slug": "canion_das_chamas",
+   "name": "Charco Fumegante",
+   "continent": "Karun",
+   "widthTiles": 64,
+   "heightTiles": 72,
+   "widthPx": 2048,
+   "heightPx": 2304,
+   "levelMin": 29,
+   "levelMax": 33,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobalto",
+     "Minério de Ouro"
+    ],
+    "lumber": [
+     "Árvore Musgosa",
+     "Palmeira Real"
+    ],
+    "herbs": [
+     "Algodão-de-seda",
+     "Raiz Sombria"
+    ]
+   },
+   "package": "Especiarias + fibras secas",
+   "station": "Estação do deserto",
+   "monsters": [
+    {
+     "name": "Planta Ancestral",
+     "category": "comum",
+     "level": 31,
+     "hp": 1486,
+     "atq": 150,
+     "def": 97,
+     "xp": 952,
+     "familia": "PLANTA",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_22_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CORACAO_DE_PLANTA_ANCESTRAL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ASA_DE_MORCEGO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ASA_DE_VAMPIRO_ANCIAO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_29",
+   "index": 29,
+   "slug": "cidade_de_ardenia",
+   "name": "Karun",
+   "continent": "Karun",
+   "widthTiles": 48,
+   "heightTiles": 48,
+   "widthPx": 1536,
+   "heightPx": 1536,
+   "levelMin": 16,
+   "levelMax": 20,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão",
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Coqueiro",
+     "Bordo"
+    ],
+    "herbs": [
+     "Miosótis",
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Relíquias locais + materiais",
+   "station": "Estação regional",
+   "monsters": [
+    {
+     "name": "Diabrete Travesso",
+     "category": "comum",
+     "level": 18,
+     "hp": 554,
+     "atq": 58,
+     "def": 38,
+     "xp": 294,
+     "familia": "DIABRETE",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_23_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CHIFRE_DE_DIABRETE_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CHAPEU_SALTITANTE_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CRANIO_ESMAGADO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_30",
+   "index": 30,
+   "slug": "floresta_de_marfim",
+   "name": "Dunas de Marfim",
+   "continent": "Karun",
+   "widthTiles": 64,
+   "heightTiles": 64,
+   "widthPx": 2048,
+   "heightPx": 2048,
+   "levelMin": 11,
+   "levelMax": 15,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Minério de Cobre",
+     "Carvão"
+    ],
+    "lumber": [
+     "Pinheiro",
+     "Coqueiro"
+    ],
+    "herbs": [
+     "Ginseng",
+     "Miosótis"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Gnoll Alfa",
+     "category": "comum",
+     "level": 13,
+     "hp": 308,
+     "atq": 34,
+     "def": 24,
+     "xp": 155,
+     "familia": "GNOLL",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_34_003_v09",
+     "matsKill": [{"item": "ITM_DROPM_JUBA_DE_GNOLL_ALFA_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_ORELHA_DE_GOBLIN_v01", "cadeia": [0.8, 0.4, 0.2], "abaixo": true}], "matsKillAntes3110": [{"item": "ITM_DROPM_JUBA_DE_GNOLL_ALFA_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_ORELHA_DE_GOBLIN_v01", "cadeia": [0.8, 0.4, 0.2], "abaixo": true}, {"item": "ITM_DROPM_COURO_DE_RATAZANA_v01", "cadeia": [0.5, 0.25, 0.1], "acima": true}]
+    },
+    {
+     "name": "Senhor da Alcateia",
+     "category": "elite",
+     "level": 16,
+     "hp": 700,
+     "atq": 64,
+     "def": 39,
+     "xp": 310,
+     "familia": "GNOLL",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_KAR_34_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_31",
+   "index": 31,
+   "slug": "ruinas_de_zharos",
+   "name": "Ruínas de Zharos",
+   "continent": "Karun",
+   "widthTiles": 56,
+   "heightTiles": 56,
+   "widthPx": 1792,
+   "heightPx": 1792,
+   "levelMin": 12,
+   "levelMax": 17,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobre",
+     "Carvão"
+    ],
+    "lumber": [
+     "Pinheiro",
+     "Coqueiro"
+    ],
+    "herbs": [
+     "Ginseng",
+     "Miosótis"
+    ]
+   },
+   "package": "Relíquias locais + materiais",
+   "station": "Estação regional",
+   "monsters": [
+    {
+     "name": "Orc Recruta",
+     "category": "comum",
+     "level": 14,
+     "hp": 367,
+     "atq": 40,
+     "def": 27,
+     "xp": 186,
+     "familia": "ORC",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N13_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_32_001_v09",
+     "matsKill": [{"item": "ITM_DROPM_DEDO_DE_ORC_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_MAO_DE_GOBLIN_v01", "cadeia": [0.5, 0.25, 0.1], "acima": true}], "matsKillAntes3110": [{"item": "ITM_DROPM_DEDO_DE_ORC_v01", "cadeia": [1.0, 0.5, 0.25]}, {"item": "ITM_DROPM_COURO_DE_RATAZANA_v01", "cadeia": [0.8, 0.4, 0.2], "abaixo": true}, {"item": "ITM_DROPM_MAO_DE_GOBLIN_v01", "cadeia": [0.5, 0.25, 0.1], "acima": true}]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_32",
+   "index": 32,
+   "slug": "campos_de_lotus",
+   "name": "Campos de Lótus",
+   "continent": "Karun",
+   "widthTiles": 56,
+   "heightTiles": 48,
+   "widthPx": 1792,
+   "heightPx": 1536,
+   "levelMin": 21,
+   "levelMax": 25,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Bordo"
+    ],
+    "herbs": [
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Ervas raras + extratos",
+   "station": "Estação de ervas",
+   "monsters": [
+    {
+     "name": "Diabrete Igneo",
+     "category": "comum",
+     "level": 23,
+     "hp": 852,
+     "atq": 87,
+     "def": 57,
+     "xp": 485,
+     "familia": "DIABRETE",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_23_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PENA_IGNEA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_COGUMELO_TOXICO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_BARBATANA_DE_ENGUIA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_33",
+   "index": 33,
+   "slug": "planalto_sagrado",
+   "name": "Brejo Sagrado",
+   "continent": "Karun",
+   "widthTiles": 64,
+   "heightTiles": 56,
+   "widthPx": 2048,
+   "heightPx": 1792,
+   "levelMin": 27,
+   "levelMax": 32,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Cobalto"
+    ],
+    "lumber": [
+     "Árvore Musgosa"
+    ],
+    "herbs": [
+     "Algodão-de-seda"
+    ]
+   },
+   "package": "Minério + pedra lapidada",
+   "station": "Estação mineral",
+   "monsters": [
+    {
+     "name": "Diabrete Infernal",
+     "category": "comum",
+     "level": 30,
+     "hp": 1412,
+     "atq": 142,
+     "def": 92,
+     "xp": 891,
+     "familia": "DIABRETE",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_23_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ESPINHOS_INFERNAIS_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_BARBATANA_DE_ENGUIA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_SEIVA_CARNIVORA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Principe Diabrete",
+     "category": "elite",
+     "level": 33,
+     "hp": 4036,
+     "atq": 325,
+     "def": 171,
+     "xp": 1782,
+     "familia": "DIABRETE",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N33_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_KAR_23_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_34",
+   "index": 34,
+   "slug": "estepes_douradas",
+   "name": "Estepes Douradas",
+   "continent": "Karun",
+   "widthTiles": 80,
+   "heightTiles": 56,
+   "widthPx": 2560,
+   "heightPx": 1792,
+   "levelMin": 4,
+   "levelMax": 9,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Pedra",
+     "Minério de Cobre"
+    ],
+    "lumber": [
+     "Carvalho",
+     "Pinheiro"
+    ],
+    "herbs": [
+     "Erva Dourada",
+     "Ginseng"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Gnoll Cacador",
+     "category": "comum",
+     "level": 6,
+     "hp": 197,
+     "atq": 22,
+     "def": 15,
+     "xp": 89,
+     "familia": "GNOLL",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N01_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_34_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_COLAR_DE_DENTES_DE_GNOLL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PELO_CINZENTO_DE_RATO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_DENTES_DE_RATO_BRAVO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_35",
+   "index": 35,
+   "slug": "templo_caido",
+   "name": "Templo Caído",
+   "continent": "Karun",
+   "widthTiles": 48,
+   "heightTiles": 48,
+   "widthPx": 1536,
+   "heightPx": 1536,
+   "levelMin": 25,
+   "levelMax": 30,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro",
+     "Minério de Cobalto"
+    ],
+    "lumber": [
+     "Bordo",
+     "Árvore Musgosa"
+    ],
+    "herbs": [
+     "Cogumelo Rubro",
+     "Algodão-de-seda"
+    ]
+   },
+   "package": "Relíquias locais + materiais",
+   "station": "Estação regional",
+   "monsters": [
+    {
+     "name": "Planta Cacadora",
+     "category": "comum",
+     "level": 28,
+     "hp": 1311,
+     "atq": 131,
+     "def": 83,
+     "xp": 799,
+     "familia": "PLANTA",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_22_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_BULBO_CACADOR_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_COGUMELO_ANCIAO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ASA_DE_MORCEGO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_36",
+   "index": 36,
+   "slug": "costa_do_coral",
+   "name": "Costa do Coral",
+   "continent": "Karun",
+   "widthTiles": 56,
+   "heightTiles": 48,
+   "widthPx": 1792,
+   "heightPx": 1536,
+   "levelMin": 3,
+   "levelMax": 7,
+   "zone": "verde",
+   "resources": {
+    "mining": [
+     "Pedra",
+     "Minério de Cobre"
+    ],
+    "lumber": [
+     "Carvalho",
+     "Pinheiro"
+    ],
+    "herbs": [
+     "Erva Dourada",
+     "Ginseng"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Gnoll Jovem",
+     "category": "comum",
+     "level": 5,
+     "hp": 158,
+     "atq": 18,
+     "def": 13,
+     "xp": 71,
+     "familia": "GNOLL",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N01_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_34_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PRESA_DE_GNOLL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PELO_CINZENTO_DE_RATO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_37",
+   "index": 37,
+   "slug": "ilha_do_coral",
+   "name": "Ilha do Coral",
+   "continent": "Karun",
+   "widthTiles": 40,
+   "heightTiles": 40,
+   "widthPx": 1280,
+   "heightPx": 1280,
+   "levelMin": 1,
+   "levelMax": 5,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Pedra"
+    ],
+    "lumber": [
+     "Carvalho"
+    ],
+    "herbs": [
+     "Erva Dourada"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Gnoll Jovem",
+     "category": "comum",
+     "level": 3,
+     "hp": 114,
+     "atq": 14,
+     "def": 10,
+     "xp": 50,
+     "familia": "GNOLL",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N01_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_34_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PRESA_DE_GNOLL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PELO_CINZENTO_DE_RATO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_38",
+   "index": 38,
+   "slug": "mar_de_karun",
+   "name": "Mar de Karun",
+   "continent": "Karun",
+   "widthTiles": 96,
+   "heightTiles": 96,
+   "widthPx": 3072,
+   "heightPx": 3072,
+   "levelMin": 1,
+   "levelMax": 60,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Pedra",
+     "Minério de Cobre",
+     "Carvão",
+     "Minério de Ferro",
+     "Minério de Cobalto",
+     "Minério de Ouro",
+     "Jade bruto",
+     "Rubi bruto",
+     "Diamante bruto",
+     "Adamantita"
+    ],
+    "lumber": [
+     "Carvalho",
+     "Pinheiro",
+     "Coqueiro",
+     "Bordo",
+     "Árvore Musgosa",
+     "Palmeira Real",
+     "Cerejeira Florida",
+     "Salgueiro",
+     "Fruteira Antiga",
+     "Pinheiro Ancestral"
+    ],
+    "herbs": [
+     "Erva Dourada",
+     "Ginseng",
+     "Miosótis",
+     "Cogumelo Rubro",
+     "Algodão-de-seda",
+     "Raiz Sombria",
+     "Lírio Glacial",
+     "Cogumelo Lunar",
+     "Flor Arcana",
+     "Cogumelo Etéreo"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Enguia Gigante",
+     "category": "comum",
+     "level": 22,
+     "hp": 586,
+     "atq": 64,
+     "def": 44,
+     "xp": 336,
+     "familia": "MARINHO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "marinho",
+     "drops": "carne/escama/peixe",
+     "chance": "60–85%",
+     "id": "MON_AER_21_001_v08",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_BARBATANA_DE_ENGUIA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PENA_IGNEA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ESPINHOS_INFERNAIS_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Leviata",
+     "category": "elite",
+     "level": 60,
+     "hp": 46512,
+     "atq": 3250,
+     "def": 1470,
+     "xp": 76216,
+     "familia": "MARINHO",
+     "ownDrops": [
+      {
+       "item": "ITM_DROPV2_31_v01",
+       "chance": 0.55,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_32_v01",
+       "chance": 0.3,
+       "qty": [
+        1,
+        1
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01",
+     "dropTable": "marinho",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%; eq. 5–15%; exc. 1–3%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_AER_21_002_v08"
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_39",
+   "index": 39,
+   "slug": "colinas_salientes",
+   "name": "Charcos Salientes",
+   "continent": "Karun",
+   "widthTiles": 56,
+   "heightTiles": 56,
+   "widthPx": 1792,
+   "heightPx": 1792,
+   "levelMin": 23,
+   "levelMax": 27,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro",
+     "Minério de Cobalto"
+    ],
+    "lumber": [
+     "Bordo",
+     "Árvore Musgosa"
+    ],
+    "herbs": [
+     "Cogumelo Rubro",
+     "Algodão-de-seda"
+    ]
+   },
+   "package": "Minério + pedra lapidada",
+   "station": "Estação mineral",
+   "monsters": [
+    {
+     "name": "Diabrete Infernal",
+     "category": "comum",
+     "level": 25,
+     "hp": 886,
+     "atq": 92,
+     "def": 61,
+     "xp": 523,
+     "familia": "DIABRETE",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_23_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ESPINHOS_INFERNAIS_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_BARBATANA_DE_ENGUIA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_SEIVA_CARNIVORA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_40",
+   "index": 40,
+   "slug": "vale_rubi",
+   "name": "Vale Rubi",
+   "continent": "Karun",
+   "widthTiles": 64,
+   "heightTiles": 56,
+   "widthPx": 2048,
+   "heightPx": 1792,
+   "levelMin": 18,
+   "levelMax": 22,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão",
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Coqueiro",
+     "Bordo"
+    ],
+    "herbs": [
+     "Miosótis",
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Orc Esmaga-cranios",
+     "category": "comum",
+     "level": 20,
+     "hp": 493,
+     "atq": 54,
+     "def": 38,
+     "xp": 275,
+     "familia": "ORC",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_32_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CRANIO_ESMAGADO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CHIFRE_DE_DIABRETE_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_SANGUE_FRESCO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Senhor Orc",
+     "category": "elite",
+     "level": 23,
+     "hp": 1704,
+     "atq": 144,
+     "def": 80,
+     "xp": 550,
+     "familia": "ORC",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_KAR_32_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_41",
+   "index": 41,
+   "slug": "fronteira_do_fogo",
+   "name": "Fronteira do Brejo",
+   "continent": "Karun",
+   "widthTiles": 72,
+   "heightTiles": 72,
+   "widthPx": 2304,
+   "heightPx": 2304,
+   "levelMin": 24,
+   "levelMax": 28,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro",
+     "Minério de Cobalto"
+    ],
+    "lumber": [
+     "Bordo",
+     "Árvore Musgosa"
+    ],
+    "herbs": [
+     "Cogumelo Rubro",
+     "Algodão-de-seda"
+    ]
+   },
+   "package": "Especiarias + fibras secas",
+   "station": "Estação do deserto",
+   "monsters": [
+    {
+     "name": "Broto Carnivoro",
+     "category": "comum",
+     "level": 26,
+     "hp": 894,
+     "atq": 94,
+     "def": 63,
+     "xp": 538,
+     "familia": "PLANTA",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N26_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_22_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_SEIVA_CARNIVORA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ESPINHOS_INFERNAIS_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_COGUMELO_ANCIAO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_KAR_42",
+   "index": 42,
+   "slug": "costa_das_cinzas",
+   "name": "Costa das Cinzas",
+   "continent": "Karun",
+   "widthTiles": 56,
+   "heightTiles": 48,
+   "widthPx": 1792,
+   "heightPx": 1536,
+   "levelMin": 19,
+   "levelMax": 24,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Carvão",
+     "Minério de Ferro"
+    ],
+    "lumber": [
+     "Coqueiro",
+     "Bordo"
+    ],
+    "herbs": [
+     "Miosótis",
+     "Cogumelo Rubro"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Diabrete Igneo",
+     "category": "comum",
+     "level": 22,
+     "hp": 586,
+     "atq": 64,
+     "def": 44,
+     "xp": 336,
+     "familia": "DIABRETE",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_VENENO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "inseto",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_23_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PENA_IGNEA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_COGUMELO_TOXICO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_BARBATANA_DE_ENGUIA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_43",
+   "index": 43,
+   "slug": "costa_do_gelo",
+   "name": "Costa das Pedras",
+   "continent": "Vyrthen",
+   "widthTiles": 64,
+   "heightTiles": 48,
+   "widthPx": 2048,
+   "heightPx": 1536,
+   "levelMin": 35,
+   "levelMax": 41,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ouro",
+     "Jade bruto"
+    ],
+    "lumber": [
+     "Palmeira Real",
+     "Cerejeira Florida"
+    ],
+    "herbs": [
+     "Raiz Sombria",
+     "Lírio Glacial"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Esqueleto Caido",
+     "category": "comum",
+     "level": 38,
+     "hp": 3104,
+     "atq": 297,
+     "def": 179,
+     "xp": 2168,
+     "familia": "ESQUELETO",
+     "ownDrops": [
+      {
+       "item": "ITM_DROP_D07_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_RETALHO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_16_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N33_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_VYR_46_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_OSSOS_VELHOS_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ASA_DE_VAMPIRO_ANCIAO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_MANDIBULA_DE_ESQUELETO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_44",
+   "index": 44,
+   "slug": "planicie_cristalina",
+   "name": "Rochedos Cristalinos",
+   "continent": "Vyrthen",
+   "widthTiles": 72,
+   "heightTiles": 56,
+   "widthPx": 2304,
+   "heightPx": 1792,
+   "levelMin": 36,
+   "levelMax": 42,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ouro",
+     "Jade bruto"
+    ],
+    "lumber": [
+     "Palmeira Real",
+     "Cerejeira Florida"
+    ],
+    "herbs": [
+     "Raiz Sombria",
+     "Lírio Glacial"
+    ]
+   },
+   "package": "Cristais + peles",
+   "station": "Estação glacial",
+   "monsters": [
+    {
+     "name": "Golem de Pedra",
+     "category": "comum",
+     "level": 39,
+     "hp": 3166,
+     "atq": 305,
+     "def": 186,
+     "xp": 2252,
+     "familia": "GOLEM",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N33_v01",
+     "dropTable": "elemental",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_33_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_FRAGMENTO_DE_PEDRA_VIVA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_MANDIBULA_DE_ESQUELETO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_LASCA_DE_GRANITO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_45",
+   "index": 45,
+   "slug": "vale_de_neve",
+   "name": "Vale de Neve",
+   "continent": "Vyrthen",
+   "widthTiles": 64,
+   "heightTiles": 64,
+   "widthPx": 2048,
+   "heightPx": 2048,
+   "levelMin": 40,
+   "levelMax": 46,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Jade bruto",
+     "Rubi bruto"
+    ],
+    "lumber": [
+     "Cerejeira Florida",
+     "Salgueiro"
+    ],
+    "herbs": [
+     "Lírio Glacial",
+     "Cogumelo Lunar"
+    ]
+   },
+   "package": "Cristais + peles",
+   "station": "Estação glacial",
+   "monsters": [
+    {
+     "name": "Golem de Granito",
+     "category": "comum",
+     "level": 43,
+     "hp": 4777,
+     "atq": 446,
+     "def": 264,
+     "xp": 3571,
+     "familia": "GOLEM",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N40_v01",
+     "dropTable": "elemental",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_33_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_LASCA_DE_GRANITO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_FRAGMENTO_DE_PEDRA_VIVA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ELMO_DE_ESQUELETO_CAVALEIRO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_46",
+   "index": 46,
+   "slug": "campos_eternos",
+   "name": "Campos Eternos",
+   "continent": "Vyrthen",
+   "widthTiles": 80,
+   "heightTiles": 64,
+   "widthPx": 2560,
+   "heightPx": 2048,
+   "levelMin": 44,
+   "levelMax": 50,
+   "zone": "vermelha",
+   "resources": {
+    "mining": [
+     "Jade bruto",
+     "Rubi bruto"
+    ],
+    "lumber": [
+     "Cerejeira Florida",
+     "Salgueiro"
+    ],
+    "herbs": [
+     "Lírio Glacial",
+     "Cogumelo Lunar"
+    ]
+   },
+   "package": "Grãos + fibras",
+   "station": "Estação agrícola",
+   "monsters": [
+    {
+     "name": "Golem Colossal",
+     "category": "comum",
+     "level": 47,
+     "hp": 5057,
+     "atq": 490,
+     "def": 303,
+     "xp": 4080,
+     "familia": "GOLEM",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N46_v01",
+     "dropTable": "elemental",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_33_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CRISTAL_DE_GOLEM_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ELMO_DE_ESQUELETO_CAVALEIRO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ECTOPLASMA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Tita de Pedra",
+     "category": "elite",
+     "level": 51,
+     "hp": 15282,
+     "atq": 1185,
+     "def": 602,
+     "xp": 8720,
+     "familia": "GOLEM",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N46_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_KAR_33_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_47",
+   "index": 47,
+   "slug": "picos_nebulosos",
+   "name": "Picos Nebulosos",
+   "continent": "Vyrthen",
+   "widthTiles": 96,
+   "heightTiles": 96,
+   "widthPx": 3072,
+   "heightPx": 3072,
+   "levelMin": 42,
+   "levelMax": 48,
+   "zone": "vermelha",
+   "resources": {
+    "mining": [
+     "Jade bruto",
+     "Rubi bruto"
+    ],
+    "lumber": [
+     "Cerejeira Florida",
+     "Salgueiro"
+    ],
+    "herbs": [
+     "Lírio Glacial",
+     "Cogumelo Lunar"
+    ]
+   },
+   "package": "Cristais + peles",
+   "station": "Estação glacial",
+   "monsters": [
+    {
+     "name": "Golem de Granito",
+     "category": "comum",
+     "level": 45,
+     "hp": 5675,
+     "atq": 525,
+     "def": 307,
+     "xp": 4360,
+     "familia": "GOLEM",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N40_v01",
+     "dropTable": "elemental",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_33_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_LASCA_DE_GRANITO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_FRAGMENTO_DE_PEDRA_VIVA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ELMO_DE_ESQUELETO_CAVALEIRO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_48",
+   "index": 48,
+   "slug": "tundra_azul",
+   "name": "Tundra Azul",
+   "continent": "Vyrthen",
+   "widthTiles": 72,
+   "heightTiles": 64,
+   "widthPx": 2304,
+   "heightPx": 2048,
+   "levelMin": 41,
+   "levelMax": 47,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Jade bruto",
+     "Rubi bruto"
+    ],
+    "lumber": [
+     "Cerejeira Florida",
+     "Salgueiro"
+    ],
+    "herbs": [
+     "Lírio Glacial",
+     "Cogumelo Lunar"
+    ]
+   },
+   "package": "Cristais + peles",
+   "station": "Estação glacial",
+   "monsters": [
+    {
+     "name": "Golem Colossal",
+     "category": "comum",
+     "level": 44,
+     "hp": 5226,
+     "atq": 486,
+     "def": 286,
+     "xp": 3966,
+     "familia": "GOLEM",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N40_v01",
+     "dropTable": "elemental",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_33_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CRISTAL_DE_GOLEM_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ELMO_DE_ESQUELETO_CAVALEIRO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ECTOPLASMA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_49",
+   "index": 49,
+   "slug": "cidade_de_nivora",
+   "name": "Vyrthen",
+   "continent": "Vyrthen",
+   "widthTiles": 48,
+   "heightTiles": 48,
+   "widthPx": 1536,
+   "heightPx": 1536,
+   "levelMin": 40,
+   "levelMax": 46,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Jade bruto",
+     "Rubi bruto"
+    ],
+    "lumber": [
+     "Cerejeira Florida",
+     "Salgueiro"
+    ],
+    "herbs": [
+     "Lírio Glacial",
+     "Cogumelo Lunar"
+    ]
+   },
+   "package": "Relíquias locais + materiais",
+   "station": "Estação regional",
+   "monsters": [
+    {
+     "name": "Golem de Pedra",
+     "category": "comum",
+     "level": 43,
+     "hp": 4777,
+     "atq": 446,
+     "def": 264,
+     "xp": 3571,
+     "familia": "GOLEM",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N40_v01",
+     "dropTable": "elemental",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_KAR_33_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_FRAGMENTO_DE_PEDRA_VIVA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_MANDIBULA_DE_ESQUELETO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_LASCA_DE_GRANITO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_50",
+   "index": 50,
+   "slug": "floresta_boreal",
+   "name": "Penhascos Boreais",
+   "continent": "Vyrthen",
+   "widthTiles": 72,
+   "heightTiles": 72,
+   "widthPx": 2304,
+   "heightPx": 2304,
+   "levelMin": 38,
+   "levelMax": 44,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ouro",
+     "Jade bruto"
+    ],
+    "lumber": [
+     "Palmeira Real",
+     "Cerejeira Florida"
+    ],
+    "herbs": [
+     "Raiz Sombria",
+     "Lírio Glacial"
+    ]
+   },
+   "package": "Madeira regional + erva",
+   "station": "Estação florestal",
+   "monsters": [
+    {
+     "name": "Esqueleto Guerreiro",
+     "category": "comum",
+     "level": 38,
+     "hp": 3104,
+     "atq": 297,
+     "def": 179,
+     "xp": 2168,
+     "familia": "ESQUELETO",
+     "ownDrops": [
+      {
+       "item": "ITM_DROP_D07_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_RETALHO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_16_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N33_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_VYR_46_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_MANDIBULA_DE_ESQUELETO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_OSSOS_VELHOS_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_FRAGMENTO_DE_PEDRA_VIVA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Esqueleto Cavaleiro",
+     "category": "comum",
+     "level": 44,
+     "hp": 5226,
+     "atq": 486,
+     "def": 286,
+     "xp": 3966,
+     "familia": "ESQUELETO",
+     "ownDrops": [
+      {
+       "item": "ITM_DROP_D07_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_RETALHO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_16_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N40_v01",
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_VYR_46_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ELMO_DE_ESQUELETO_CAVALEIRO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_LASCA_DE_GRANITO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CRISTAL_DE_GOLEM_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Senhor dos Ossos",
+     "category": "elite",
+     "level": 45,
+     "hp": 11350,
+     "atq": 866,
+     "def": 430,
+     "xp": 7932,
+     "familia": "ESQUELETO",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N40_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_VYR_46_004_v09"
+    }
+   ]
+  },
+  {
+   "id": "REG_VYR_51",
+   "index": 51,
+   "slug": "ilha_trucai",
+   "name": "Ilha Trucaí",
+   "continent": "Ilhas",
+   "widthTiles": 56,
+   "heightTiles": 56,
+   "widthPx": 1792,
+   "heightPx": 1792,
+   "levelMin": 50,
+   "levelMax": 60,
+   "zone": "vermelha",
+   "_resources2110": "Dono 21/10 (balanceamento): Rubi, Salgueiro e Cogumelo Lunar saem só daqui (sobram em outras regiões) — os pontos da ilha dão só os recursos do fim do jogo, que eram o gargalo.",
+   "resources": {
+    "mining": [
+     "Diamante bruto",
+     "Adamantita"
+    ],
+    "lumber": [
+     "Fruteira Antiga",
+     "Pinheiro Ancestral"
+    ],
+    "herbs": [
+     "Flor Arcana",
+     "Cogumelo Etéreo"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Zumbi Arrastado",
+     "category": "comum",
+     "level": 50,
+     "hp": 7501,
+     "atq": 699,
+     "def": 414,
+     "xp": 6295,
+     "familia": "ZUMBI",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N46_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_10_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_DEDO_PODRE_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PENA_ESPECTRAL_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_LINGUA_PODRE_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Zumbi Faminto",
+     "category": "comum",
+     "level": 55,
+     "hp": 13687,
+     "atq": 1205,
+     "def": 671,
+     "xp": 12045,
+     "familia": "ZUMBI",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N53_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_10_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_LINGUA_PODRE_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_DEDO_PODRE_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_VISCERAS_DE_ZUMBI_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Zumbi Colossal",
+     "category": "comum",
+     "level": 60,
+     "hp": 23256,
+     "atq": 1970,
+     "def": 1050,
+     "xp": 21776,
+     "familia": "ZUMBI",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_AER_10_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_VISCERAS_DE_ZUMBI_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_LINGUA_PODRE_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      }
+     ]
+    },
+    {
+     "name": "Senhor Zumbi",
+     "category": "elite",
+     "level": 60,
+     "hp": 46512,
+     "atq": 3250,
+     "def": 1470,
+     "xp": 43552,
+     "familia": "ZUMBI",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N60_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_AER_10_004_v09"
+    }
+   ],
+   "_note": "Nível 45–55 pelo mapa-múndi aprovado. BESTIÁRIO PENDENTE: monstros ainda são os 55–60 herdados; precisam ser refeitos para 45–55."
+  },
+  {
+   "id": "REG_VYR_52",
+   "index": 52,
+   "slug": "mar_do_norte",
+   "name": "Mar do Norte",
+   "continent": "Vyrthen",
+   "widthTiles": 112,
+   "heightTiles": 112,
+   "widthPx": 3584,
+   "heightPx": 3584,
+   "levelMin": 20,
+   "levelMax": 60,
+   "zone": "amarela",
+   "resources": {
+    "mining": [
+     "Minério de Ferro",
+     "Minério de Cobalto",
+     "Minério de Ouro",
+     "Jade bruto",
+     "Rubi bruto",
+     "Diamante bruto",
+     "Adamantita"
+    ],
+    "lumber": [
+     "Bordo",
+     "Árvore Musgosa",
+     "Palmeira Real",
+     "Cerejeira Florida",
+     "Salgueiro",
+     "Fruteira Antiga",
+     "Pinheiro Ancestral"
+    ],
+    "herbs": [
+     "Cogumelo Rubro",
+     "Algodão-de-seda",
+     "Raiz Sombria",
+     "Lírio Glacial",
+     "Cogumelo Lunar",
+     "Flor Arcana",
+     "Cogumelo Etéreo"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Enguia Gigante",
+     "category": "comum",
+     "level": 22,
+     "hp": 586,
+     "atq": 64,
+     "def": 44,
+     "xp": 336,
+     "familia": "MARINHO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N20_v01",
+     "dropTable": "marinho",
+     "drops": "carne/escama/peixe",
+     "chance": "60–85%",
+     "id": "MON_AER_21_001_v08",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_BARBATANA_DE_ENGUIA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PENA_IGNEA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ESPINHOS_INFERNAIS_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Leviata",
+     "category": "elite",
+     "level": 60,
+     "hp": 46512,
+     "atq": 3250,
+     "def": 1470,
+     "xp": 76216,
+     "familia": "MARINHO",
+     "ownDrops": [
+      {
+       "item": "ITM_DROPV2_31_v01",
+       "chance": 0.55,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_32_v01",
+       "chance": 0.3,
+       "qty": [
+        1,
+        1
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01",
+     "dropTable": "marinho",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%; eq. 5–15%; exc. 1–3%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_AER_21_002_v08"
+    }
+   ]
+  },
+  {
+   "id": "REG_ILH_53",
+   "index": 53,
+   "slug": "ilha_sombria",
+   "name": "Ilha Sombria",
+   "continent": "Ilhas",
+   "widthTiles": 56,
+   "heightTiles": 56,
+   "widthPx": 1792,
+   "heightPx": 1792,
+   "levelMin": 45,
+   "levelMax": 50,
+   "zone": "vermelha",
+   "resources": {
+    "mining": [
+     "Jade bruto",
+     "Rubi bruto"
+    ],
+    "lumber": [
+     "Cerejeira Florida",
+     "Salgueiro"
+    ],
+    "herbs": [
+     "Lírio Glacial",
+     "Cogumelo Lunar"
+    ]
+   },
+   "package": "Peixe salgado + conchas",
+   "station": "Estação costeira",
+   "monsters": [
+    {
+     "name": "Sussurro",
+     "category": "comum",
+     "level": 45,
+     "hp": 5675,
+     "atq": 525,
+     "def": 307,
+     "xp": 4360,
+     "familia": "FANTASMA",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N40_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_VYR_43_001_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ECTOPLASMA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CRISTAL_DE_GOLEM_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_VEU_ESPECTRAL_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Aparicao",
+     "category": "comum",
+     "level": 48,
+     "hp": 7349,
+     "atq": 671,
+     "def": 387,
+     "xp": 5883,
+     "familia": "FANTASMA",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N46_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_VYR_43_002_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_VEU_ESPECTRAL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ECTOPLASMA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_PENA_ESPECTRAL_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Espectro Sombrio",
+     "category": "comum",
+     "level": 50,
+     "hp": 7501,
+     "atq": 699,
+     "def": 414,
+     "xp": 6295,
+     "familia": "FANTASMA",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N46_v01",
+     "dropTable": "humanoide",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_VYR_43_003_v09",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PENA_ESPECTRAL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_VEU_ESPECTRAL_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_DEDO_PODRE_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ]
+    },
+    {
+     "name": "Senhor Espectral",
+     "category": "elite",
+     "level": 51,
+     "hp": 15282,
+     "atq": 1185,
+     "def": 602,
+     "xp": 12590,
+     "familia": "FANTASMA",
+     "ownDrops": [],
+     "bolsa": "ITM_BOLSA_N46_v01",
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "id": "MON_VYR_43_004_v09"
+    }
+   ],
+   "_note": "Região criada pelo mapa-múndi aprovado (V4.5). Recebeu o bestiário 55–60 que estava na Trucaí."
+  },
+  {
+   "id": "REG_MAS_LUC",
+   "index": 54,
+   "slug": "masmorra_lucida",
+   "name": "Floresta Lúcida",
+   "continent": "Masmorra",
+   "masmorra": "MLUC",
+   "widthTiles": 0,
+   "heightTiles": 0,
+   "widthPx": 0,
+   "heightPx": 0,
+   "levelMin": 60,
+   "levelMax": 70,
+   "zone": "vermelha",
+   "resources": {},
+   "package": "",
+   "station": "",
+   "_nota": "Região de MASMORRA (dono 15/10): não fica no mapa; guarda os monstros da masmorra (tipos 1 e 2 nas salas, elite na última sala, tipo 3 = chefe Nv 70).",
+   "monsters": [
+    {
+     "name": "Broto Vivo",
+     "category": "comum",
+     "level": 62,
+     "hp": 28757,
+     "atq": 2397,
+     "def": 1259,
+     "xp": 27560,
+     "familia": "ENT",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_04_v01",
+       "chance": 0.55,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_05_v01",
+       "chance": 0.45,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_LUC_001_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_MUDA_VIVA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ESSENCIA_SOMBRIA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CHIFRES_DE_DEMONIO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Ent Guardiao",
+     "category": "comum",
+     "level": 66,
+     "hp": 43971,
+     "atq": 3547,
+     "def": 1810,
+     "xp": 44146,
+     "familia": "ENT",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_04_v01",
+       "chance": 0.55,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_05_v01",
+       "chance": 0.45,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_LUC_002_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_GALHO_DE_ENT_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PRESAS_DEMONIACAS_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ESCAMAS_DE_GUERREIRO_LAGARTO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Anciao da Floresta",
+     "category": "elite",
+     "level": 68,
+     "hp": 108744,
+     "atq": 7121,
+     "def": 3038,
+     "xp": 111745,
+     "familia": "ENT",
+     "ownDrops": [],
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "id": "MON_MAS_LUC_003_v01",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Ent Milenar",
+     "category": "comum",
+     "level": 70,
+     "hp": 67233,
+     "atq": 5251,
+     "def": 2602,
+     "xp": 70714,
+     "familia": "ENT",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_04_v01",
+       "chance": 0.55,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_05_v01",
+       "chance": 0.45,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "florestal",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_LUC_004_v01",
+     "soChefe": true,
+     "_nota": "o tipo 3 da família é o corpo do chefe nível 70 (só existe como chefe): este registro guarda o material dele",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CASCA_MILENAR_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CORACAO_ABISSAL_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_PELE_DE_LAGARTO_ANCIAO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    }
+   ]
+  },
+  {
+   "id": "REG_MAS_CEU",
+   "index": 55,
+   "slug": "masmorra_ceu",
+   "name": "Ilhas no Céu",
+   "continent": "Masmorra",
+   "masmorra": "MCEU",
+   "widthTiles": 0,
+   "heightTiles": 0,
+   "widthPx": 0,
+   "heightPx": 0,
+   "levelMin": 60,
+   "levelMax": 70,
+   "zone": "vermelha",
+   "resources": {},
+   "package": "",
+   "station": "",
+   "_nota": "Região de MASMORRA (dono 15/10): não fica no mapa; guarda os monstros da masmorra (tipos 1 e 2 nas salas, elite na última sala, tipo 3 = chefe Nv 70).",
+   "monsters": [
+    {
+     "name": "Olho Flutuante",
+     "category": "comum",
+     "level": 62,
+     "hp": 28757,
+     "atq": 2397,
+     "def": 1259,
+     "xp": 27560,
+     "familia": "BEHOLDER",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_CEU_001_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_IRIS_FLUTUANTE_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ESCAMA_DO_BREJO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_OLHO_HIPNOTICO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Beholder Hipnotico",
+     "category": "comum",
+     "level": 66,
+     "hp": 43971,
+     "atq": 3547,
+     "def": 1810,
+     "xp": 44146,
+     "familia": "BEHOLDER",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_CEU_002_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_OLHO_HIPNOTICO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_IRIS_FLUTUANTE_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_PRESAS_DEMONIACAS_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Olho Tirano",
+     "category": "elite",
+     "level": 68,
+     "hp": 108744,
+     "atq": 7121,
+     "def": 3038,
+     "xp": 111745,
+     "familia": "BEHOLDER",
+     "ownDrops": [],
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "id": "MON_MAS_CEU_003_v01",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Beholder Supremo",
+     "category": "comum",
+     "level": 70,
+     "hp": 67233,
+     "atq": 5251,
+     "def": 2602,
+     "xp": 70714,
+     "familia": "BEHOLDER",
+     "ownDrops": [
+      {
+       "item": "ITM_MAT_C03_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_FRAG_GELO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "besta",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_CEU_004_v01",
+     "soChefe": true,
+     "_nota": "o tipo 3 da família é o corpo do chefe nível 70 (só existe como chefe): este registro guarda o material dele",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_OLHO_SUPREMO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CRANIO_AMALDICOADO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CORACAO_ABISSAL_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    }
+   ]
+  },
+  {
+   "id": "REG_MAS_PED",
+   "index": 56,
+   "slug": "masmorra_pedra",
+   "name": "Masmorra de Pedra",
+   "continent": "Masmorra",
+   "masmorra": "MPED",
+   "widthTiles": 0,
+   "heightTiles": 0,
+   "widthPx": 0,
+   "heightPx": 0,
+   "levelMin": 60,
+   "levelMax": 70,
+   "zone": "vermelha",
+   "resources": {},
+   "package": "",
+   "station": "",
+   "_nota": "Região de MASMORRA (dono 15/10): não fica no mapa; guarda os monstros da masmorra (tipos 1 e 2 nas salas, elite na última sala, tipo 3 = chefe Nv 70).",
+   "monsters": [
+    {
+     "name": "Aprendiz Sombrio",
+     "category": "comum",
+     "level": 62,
+     "hp": 28757,
+     "atq": 2397,
+     "def": 1259,
+     "xp": 27560,
+     "familia": "LICH",
+     "ownDrops": [
+      {
+       "item": "ITM_DROP_D07_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_RETALHO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_16_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "espirito",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_PED_001_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ESSENCIA_SOMBRIA_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_MUDA_VIVA_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Necromante",
+     "category": "comum",
+     "level": 66,
+     "hp": 43971,
+     "atq": 3547,
+     "def": 1810,
+     "xp": 44146,
+     "familia": "LICH",
+     "ownDrops": [
+      {
+       "item": "ITM_DROP_D07_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_RETALHO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_16_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "espirito",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_PED_002_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CRANIO_AMALDICOADO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_ESCAMAS_DE_GUERREIRO_LAGARTO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_OLHO_SUPREMO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Arquilich",
+     "category": "elite",
+     "level": 68,
+     "hp": 108744,
+     "atq": 7121,
+     "def": 3038,
+     "xp": 111745,
+     "familia": "LICH",
+     "ownDrops": [],
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "id": "MON_MAS_PED_003_v01",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Lich Anciao",
+     "category": "comum",
+     "level": 70,
+     "hp": 67233,
+     "atq": 5251,
+     "def": 2602,
+     "xp": 70714,
+     "familia": "LICH",
+     "ownDrops": [
+      {
+       "item": "ITM_DROP_D07_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_RETALHO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROPV2_16_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "espirito",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_PED_004_v01",
+     "soChefe": true,
+     "_nota": "o tipo 3 da família é o corpo do chefe nível 70 (só existe como chefe): este registro guarda o material dele",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_COROA_DO_LICH_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_PELE_DE_LAGARTO_ANCIAO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    }
+   ]
+  },
+  {
+   "id": "REG_MAS_INF",
+   "index": 57,
+   "slug": "masmorra_infernal",
+   "name": "Masmorra Infernal",
+   "continent": "Masmorra",
+   "masmorra": "MINF",
+   "widthTiles": 0,
+   "heightTiles": 0,
+   "widthPx": 0,
+   "heightPx": 0,
+   "levelMin": 60,
+   "levelMax": 70,
+   "zone": "vermelha",
+   "resources": {},
+   "package": "",
+   "station": "",
+   "_nota": "Região de MASMORRA (dono 15/10): não fica no mapa; guarda os monstros da masmorra (tipos 1 e 2 nas salas, elite na última sala, tipo 3 = chefe Nv 70).",
+   "monsters": [
+    {
+     "name": "Demonio Menor",
+     "category": "comum",
+     "level": 62,
+     "hp": 28757,
+     "atq": 2397,
+     "def": 1259,
+     "xp": 27560,
+     "familia": "DEMONIO",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "elemental_fogo",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_INF_001_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CHIFRES_DE_DEMONIO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_MUDA_VIVA_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_ESCAMA_DO_BREJO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Demonio Guerreiro",
+     "category": "comum",
+     "level": 66,
+     "hp": 43971,
+     "atq": 3547,
+     "def": 1810,
+     "xp": 44146,
+     "familia": "DEMONIO",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "elemental_fogo",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_INF_002_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PRESAS_DEMONIACAS_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_OLHO_HIPNOTICO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_GALHO_DE_ENT_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Lorde Demonio",
+     "category": "elite",
+     "level": 68,
+     "hp": 108744,
+     "atq": 7121,
+     "def": 3038,
+     "xp": 111745,
+     "familia": "DEMONIO",
+     "ownDrops": [],
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "id": "MON_MAS_INF_003_v01",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Demonio Abissal",
+     "category": "comum",
+     "level": 70,
+     "hp": 67233,
+     "atq": 5251,
+     "def": 2602,
+     "xp": 70714,
+     "familia": "DEMONIO",
+     "ownDrops": [
+      {
+       "item": "ITM_COURO_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "ITM_DROP_D11_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        2
+       ]
+      }
+     ],
+     "dropTable": "elemental_fogo",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_INF_004_v01",
+     "soChefe": true,
+     "_nota": "o tipo 3 da família é o corpo do chefe nível 70 (só existe como chefe): este registro guarda o material dele",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_CORACAO_ABISSAL_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_OLHO_SUPREMO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CASCA_MILENAR_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    }
+   ]
+  },
+  {
+   "id": "REG_MAS_OCE",
+   "index": 58,
+   "slug": "masmorra_oceano",
+   "name": "Masmorra do Oceano",
+   "continent": "Masmorra",
+   "masmorra": "MOCE",
+   "widthTiles": 0,
+   "heightTiles": 0,
+   "widthPx": 0,
+   "heightPx": 0,
+   "levelMin": 60,
+   "levelMax": 70,
+   "zone": "vermelha",
+   "resources": {},
+   "package": "",
+   "station": "",
+   "_nota": "Região de MASMORRA (dono 15/10): não fica no mapa; guarda os monstros da masmorra (tipos 1 e 2 nas salas, elite na última sala, tipo 3 = chefe Nv 70).",
+   "monsters": [
+    {
+     "name": "Lagarto do Brejo",
+     "category": "comum",
+     "level": 62,
+     "hp": 28757,
+     "atq": 2397,
+     "def": 1259,
+     "xp": 27560,
+     "familia": "LAGARTO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "dropTable": "marinho",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_OCE_001_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ESCAMA_DO_BREJO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CHIFRES_DE_DEMONIO_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_IRIS_FLUTUANTE_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Guerreiro Lagarto",
+     "category": "comum",
+     "level": 66,
+     "hp": 43971,
+     "atq": 3547,
+     "def": 1810,
+     "xp": 44146,
+     "familia": "LAGARTO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "dropTable": "marinho",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_OCE_002_v01",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_ESCAMAS_DE_GUERREIRO_LAGARTO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_GALHO_DE_ENT_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_CRANIO_AMALDICOADO_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Rei Lagarto",
+     "category": "elite",
+     "level": 68,
+     "hp": 108744,
+     "atq": 7121,
+     "def": 3038,
+     "xp": 111745,
+     "familia": "LAGARTO",
+     "ownDrops": [],
+     "dropTable": "humanoide",
+     "drops": "materiais ×5; equipamento; drop exclusivo",
+     "chance": "mat. 90%",
+     "id": "MON_MAS_OCE_003_v01",
+     "dropFamilia": {
+      "chance": 0.9,
+      "qtd": [
+       1,
+       3
+      ]
+     },
+     "bolsa": "ITM_BOLSA_N60_v01"
+    },
+    {
+     "name": "Lagarto Anciao",
+     "category": "comum",
+     "level": 70,
+     "hp": 67233,
+     "atq": 5251,
+     "def": 2602,
+     "xp": 70714,
+     "familia": "LAGARTO",
+     "ownDrops": [
+      {
+       "item": "ITM_CARNE_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      },
+      {
+       "item": "ITM_ESCAMA_v01",
+       "chance": 0.72,
+       "qty": [
+        1,
+        3
+       ]
+      }
+     ],
+     "dropTable": "marinho",
+     "drops": "carne/couro/material da família",
+     "chance": "60–85%",
+     "id": "MON_MAS_OCE_004_v01",
+     "soChefe": true,
+     "_nota": "o tipo 3 da família é o corpo do chefe nível 70 (só existe como chefe): este registro guarda o material dele",
+     "matsKill": [
+      {
+       "item": "ITM_DROPM_PELE_DE_LAGARTO_ANCIAO_v01",
+       "cadeia": [
+        1.0,
+        0.5,
+        0.25
+       ]
+      },
+      {
+       "item": "ITM_DROPM_CASCA_MILENAR_v01",
+       "cadeia": [
+        0.8,
+        0.4,
+        0.2
+       ],
+       "abaixo": true
+      },
+      {
+       "item": "ITM_DROPM_COROA_DO_LICH_v01",
+       "cadeia": [
+        0.5,
+        0.25,
+        0.1
+       ],
+       "acima": true
+      }
+     ],
+     "bolsa": "ITM_BOLSA_N60_v01"
+    }
+   ]
+  }
+ ]
+}

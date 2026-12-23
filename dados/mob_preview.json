@@ -1,0 +1,956 @@
+[
+ {
+  "reg": "REG_AER_01",
+  "name": "Península Solis",
+  "lv": "1-8",
+  "fam": "RATO",
+  "mobs": [
+   [
+    "Rato Cinzento",
+    1,
+    "comum"
+   ],
+   [
+    "Rei Rato",
+    8,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_02",
+  "name": "Costa de Salin",
+  "lv": "1-10",
+  "fam": "RATO",
+  "mobs": [
+   [
+    "Rato Bravo",
+    2,
+    "incomum"
+   ],
+   [
+    "Rei Rato",
+    10,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_22",
+  "name": "Costa das Pérolas",
+  "lv": "1-10",
+  "fam": "GNOLL",
+  "mobs": [
+   [
+    "Senhor da Alcateia",
+    10,
+    "elite"
+   ],
+   [
+    "Gnoll Jovem",
+    12,
+    "comum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_21",
+  "name": "Mar de Nula",
+  "lv": "1-60",
+  "fam": "LAGARTO",
+  "mobs": [
+   [
+    "Enguia Gigante",
+    22,
+    "comum"
+   ],
+   [
+    "Leviata",
+    60,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_38",
+  "name": "Mar de Karun",
+  "lv": "1-60",
+  "fam": "LAGARTO",
+  "mobs": [
+   [
+    "Planta Ancestral",
+    21,
+    "raro"
+   ],
+   [
+    "Leviata",
+    60,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_03",
+  "name": "Vale Dourado",
+  "lv": "5-15",
+  "fam": "RATO",
+  "mobs": [
+   [
+    "Ratazana Gigante",
+    3,
+    "raro"
+   ],
+   [
+    "Rei Rato",
+    15,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_05",
+  "name": "Rio Sereno",
+  "lv": "5-15",
+  "fam": "GOBLIN",
+  "mobs": [
+   [
+    "Goblin Miudo",
+    5,
+    "comum"
+   ],
+   [
+    "Senhor Goblin",
+    15,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_04",
+  "name": "Prados de Lirien",
+  "lv": "10-20",
+  "fam": "COGUMELO",
+  "mobs": [
+   [
+    "Cogumelo Saltitante",
+    8,
+    "comum"
+   ],
+   [
+    "Rei Cogumelo",
+    20,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_06",
+  "name": "Planícies Verdejantes",
+  "lv": "10-20",
+  "fam": "GOBLIN",
+  "mobs": [
+   [
+    "Goblin Guerreiro",
+    6,
+    "incomum"
+   ],
+   [
+    "Senhor Goblin",
+    20,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_23",
+  "name": "Areias Esmeralda",
+  "lv": "10-20",
+  "fam": "ZUMBI",
+  "mobs": [
+   [
+    "Senhor Zumbi",
+    20,
+    "elite"
+   ],
+   [
+    "Zumbi Arrastado",
+    29,
+    "comum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_30",
+  "name": "Dunas de Marfim",
+  "lv": "10-20",
+  "fam": "PLANTA",
+  "mobs": [
+   [
+    "Broto Carnivoro",
+    19,
+    "comum"
+   ],
+   [
+    "Mae Carnivora",
+    20,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_36",
+  "name": "Costa do Coral",
+  "lv": "10-20",
+  "fam": "GNOLL",
+  "mobs": [
+   [
+    "Gnoll Cacador",
+    13,
+    "incomum"
+   ],
+   [
+    "Senhor da Alcateia",
+    20,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_07",
+  "name": "Colinas de Trento",
+  "lv": "15-25",
+  "fam": "GOBLIN",
+  "mobs": [
+   [
+    "Goblin Brutamontes",
+    7,
+    "raro"
+   ],
+   [
+    "Senhor Goblin",
+    25,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_08",
+  "name": "Mata Sombria",
+  "lv": "15-25",
+  "fam": "ZUMBI",
+  "mobs": [
+   [
+    "Senhor Zumbi",
+    25,
+    "elite"
+   ],
+   [
+    "Zumbi Faminto",
+    31,
+    "incomum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_24",
+  "name": "Planícies Ardentes",
+  "lv": "15-25",
+  "fam": "ORC",
+  "mobs": [
+   [
+    "Orc Recruta",
+    15,
+    "comum"
+   ],
+   [
+    "Senhor Orc",
+    25,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_32",
+  "name": "Campos de Lótus",
+  "lv": "15-25",
+  "fam": "ZUMBI",
+  "mobs": [
+   [
+    "Senhor Zumbi",
+    25,
+    "elite"
+   ],
+   [
+    "Zumbi Colossal",
+    32,
+    "raro"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_09",
+  "name": "Desfiladeiro do Vento",
+  "lv": "20-30",
+  "fam": "GOLEM",
+  "mobs": [
+   [
+    "Tita de Pedra",
+    30,
+    "elite"
+   ],
+   [
+    "Golem de Pedra",
+    47,
+    "comum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_12",
+  "name": "Ilha das Gaviotas",
+  "lv": "20-30",
+  "fam": "LAGARTO",
+  "mobs": [
+   [
+    "Lagarto do Brejo",
+    22,
+    "comum"
+   ],
+   [
+    "Rei Lagarto",
+    30,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_13",
+  "name": "Bosque de Elian",
+  "lv": "20-30",
+  "fam": "COGUMELO",
+  "mobs": [
+   [
+    "Cogumelo Toxico",
+    9,
+    "incomum"
+   ],
+   [
+    "Rei Cogumelo",
+    30,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_19",
+  "name": "Floresta de Hera",
+  "lv": "20-30",
+  "fam": "COGUMELO",
+  "mobs": [
+   [
+    "Cogumelo Anciao",
+    10,
+    "raro"
+   ],
+   [
+    "Rei Cogumelo",
+    30,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_25",
+  "name": "Oásis Cinzento",
+  "lv": "20-30",
+  "fam": "PLANTA",
+  "mobs": [
+   [
+    "Planta Cacadora",
+    20,
+    "incomum"
+   ],
+   [
+    "Mae Carnivora",
+    30,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_37",
+  "name": "Ilha do Coral",
+  "lv": "20-30",
+  "fam": "GNOLL",
+  "mobs": [
+   [
+    "Gnoll Alfa",
+    14,
+    "raro"
+   ],
+   [
+    "Senhor da Alcateia",
+    30,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_43",
+  "name": "Costa das Pedras",
+  "lv": "20-30",
+  "fam": "FANTASMA",
+  "mobs": [
+   [
+    "Senhor Espectral",
+    30,
+    "elite"
+   ],
+   [
+    "Sussurro",
+    36,
+    "comum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_29",
+  "name": "Karun",
+  "lv": "20-40",
+  "fam": "LICH",
+  "mobs": [
+   [
+    "Aprendiz Sombrio",
+    40,
+    "comum"
+   ],
+   [
+    "Arquilich",
+    40,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_52",
+  "name": "Mar do Norte",
+  "lv": "20-60",
+  "fam": "LAGARTO",
+  "mobs": [
+   [
+    "Ent Milenar",
+    53,
+    "raro"
+   ],
+   [
+    "Leviata",
+    60,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_11",
+  "name": "Aerith",
+  "lv": "25-35",
+  "fam": "LAGARTO",
+  "mobs": [
+   [
+    "Guerreiro Lagarto",
+    23,
+    "incomum"
+   ],
+   [
+    "Rei Lagarto",
+    35,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_14",
+  "name": "Ruínas de Kael",
+  "lv": "25-35",
+  "fam": "ESQUELETO",
+  "mobs": [
+   [
+    "Esqueleto Caido",
+    26,
+    "comum"
+   ],
+   [
+    "Senhor dos Ossos",
+    35,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_16",
+  "name": "Mata de Lirien",
+  "lv": "25-35",
+  "fam": "ENT",
+  "mobs": [
+   [
+    "Anciao da Floresta",
+    35,
+    "elite"
+   ],
+   [
+    "Broto Vivo",
+    51,
+    "comum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_18",
+  "name": "Lago da Lua",
+  "lv": "25-35",
+  "fam": "ENT",
+  "mobs": [
+   [
+    "Anciao da Floresta",
+    35,
+    "elite"
+   ],
+   [
+    "Ent Guardiao",
+    52,
+    "incomum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_34",
+  "name": "Estepes Douradas",
+  "lv": "25-35",
+  "fam": "ORC",
+  "mobs": [
+   [
+    "Orc Guerreiro",
+    16,
+    "incomum"
+   ],
+   [
+    "Senhor Orc",
+    35,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_39",
+  "name": "Charcos Salientes",
+  "lv": "25-35",
+  "fam": "DEMONIO",
+  "mobs": [
+   [
+    "Lorde Demonio",
+    35,
+    "elite"
+   ],
+   [
+    "Demonio Menor",
+    58,
+    "comum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_44",
+  "name": "Rochedos Cristalinos",
+  "lv": "25-35",
+  "fam": "FANTASMA",
+  "mobs": [
+   [
+    "Senhor Espectral",
+    35,
+    "elite"
+   ],
+   [
+    "Aparicao",
+    38,
+    "incomum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_50",
+  "name": "Penhascos Boreais",
+  "lv": "25-35",
+  "fam": "VAMPIRO",
+  "mobs": [
+   [
+    "Vampiro Neofito",
+    33,
+    "comum"
+   ],
+   [
+    "Conde Vampiro",
+    35,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_10",
+  "name": "Montanhas Sombrias",
+  "lv": "30-40",
+  "fam": "GOLEM",
+  "mobs": [
+   [
+    "Tita de Pedra",
+    40,
+    "elite"
+   ],
+   [
+    "Golem de Granito",
+    48,
+    "incomum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_15",
+  "name": "Fortalezas Verdes",
+  "lv": "30-40",
+  "fam": "ESQUELETO",
+  "mobs": [
+   [
+    "Esqueleto Guerreiro",
+    27,
+    "incomum"
+   ],
+   [
+    "Senhor dos Ossos",
+    40,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_20",
+  "name": "Vale das Vertentes",
+  "lv": "30-40",
+  "fam": "ESQUELETO",
+  "mobs": [
+   [
+    "Esqueleto Cavaleiro",
+    28,
+    "raro"
+   ],
+   [
+    "Senhor dos Ossos",
+    40,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_31",
+  "name": "Ruínas de Zharos",
+  "lv": "30-40",
+  "fam": "LICH",
+  "mobs": [
+   [
+    "Arquilich",
+    40,
+    "elite"
+   ],
+   [
+    "Necromante",
+    41,
+    "incomum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_33",
+  "name": "Brejo Sagrado",
+  "lv": "30-40",
+  "fam": "DEMONIO",
+  "mobs": [
+   [
+    "Lorde Demonio",
+    40,
+    "elite"
+   ],
+   [
+    "Demonio Guerreiro",
+    59,
+    "incomum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_42",
+  "name": "Costa das Cinzas",
+  "lv": "30-40",
+  "fam": "DIABRETE",
+  "mobs": [
+   [
+    "Principe Diabrete",
+    40,
+    "elite"
+   ],
+   [
+    "Diabrete Travesso",
+    43,
+    "comum"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_45",
+  "name": "Vale de Neve",
+  "lv": "30-40",
+  "fam": "VAMPIRO",
+  "mobs": [
+   [
+    "Vampiro Cacador",
+    34,
+    "incomum"
+   ],
+   [
+    "Conde Vampiro",
+    40,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_AER_17",
+  "name": "Montanhas de Auris",
+  "lv": "35-45",
+  "fam": "GOLEM",
+  "mobs": [
+   [
+    "Tita de Pedra",
+    45,
+    "elite"
+   ],
+   [
+    "Golem Colossal",
+    49,
+    "raro"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_26",
+  "name": "Deserto de Tharion",
+  "lv": "35-45",
+  "fam": "ORC",
+  "mobs": [
+   [
+    "Orc Esmaga-cranios",
+    18,
+    "raro"
+   ],
+   [
+    "Senhor Orc",
+    45,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_35",
+  "name": "Templo Caído",
+  "lv": "35-45",
+  "fam": "LICH",
+  "mobs": [
+   [
+    "Lich Anciao",
+    42,
+    "raro"
+   ],
+   [
+    "Arquilich",
+    45,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_40",
+  "name": "Vale Rubi",
+  "lv": "35-45",
+  "fam": "DIABRETE",
+  "mobs": [
+   [
+    "Diabrete Travesso",
+    43,
+    "comum"
+   ],
+   [
+    "Principe Diabrete",
+    45,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_48",
+  "name": "Tundra Azul",
+  "lv": "35-45",
+  "fam": "VAMPIRO",
+  "mobs": [
+   [
+    "Vampiro Anciao",
+    35,
+    "raro"
+   ],
+   [
+    "Conde Vampiro",
+    45,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_27",
+  "name": "Brejo Rubro",
+  "lv": "40-50",
+  "fam": "DEMONIO",
+  "mobs": [
+   [
+    "Lorde Demonio",
+    50,
+    "elite"
+   ],
+   [
+    "Demonio Abissal",
+    60,
+    "raro"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_41",
+  "name": "Fronteira do Brejo",
+  "lv": "40-50",
+  "fam": "DIABRETE",
+  "mobs": [
+   [
+    "Diabrete Igneo",
+    45,
+    "incomum"
+   ],
+   [
+    "Principe Diabrete",
+    50,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_49",
+  "name": "Vyrthen",
+  "lv": "40-60",
+  "fam": "BEHOLDER",
+  "mobs": [
+   [
+    "Olho Flutuante",
+    54,
+    "comum"
+   ],
+   [
+    "Olho Tirano",
+    60,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_KAR_28",
+  "name": "Charco Fumegante",
+  "lv": "45-55",
+  "fam": "DIABRETE",
+  "mobs": [
+   [
+    "Diabrete Infernal",
+    46,
+    "raro"
+   ],
+   [
+    "Principe Diabrete",
+    55,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_46",
+  "name": "Campos Eternos",
+  "lv": "45-55",
+  "fam": "FANTASMA",
+  "mobs": [
+   [
+    "Espectro Sombrio",
+    39,
+    "raro"
+   ],
+   [
+    "Senhor Espectral",
+    55,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_51",
+  "name": "Ilha Trucaí",
+  "lv": "45-55",
+  "fam": "LAGARTO",
+  "mobs": [
+   [
+    "Lagarto Anciao",
+    25,
+    "raro"
+   ],
+   [
+    "Rei Lagarto",
+    55,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_VYR_47",
+  "name": "Picos Nebulosos",
+  "lv": "50-60",
+  "fam": "BEHOLDER",
+  "mobs": [
+   [
+    "Beholder Hipnotico",
+    55,
+    "incomum"
+   ],
+   [
+    "Olho Tirano",
+    60,
+    "elite"
+   ]
+  ]
+ },
+ {
+  "reg": "REG_ILH_53",
+  "name": "Ilha Sombria",
+  "lv": "55-60",
+  "fam": "BEHOLDER",
+  "mobs": [
+   [
+    "Beholder Supremo",
+    56,
+    "raro"
+   ],
+   [
+    "Olho Tirano",
+    60,
+    "elite"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,3028 @@
+{
+ "_note": "Joias (usuário 08–09/10): 3 tipos (Destruição≈Pesado, Controle≈Médio, Avassalador≈Leve), qualquer classe, 4 peças (anel, colar, brinco, capa), 10 artes nos níveis 1, 7, 13 … 60. Nv1 = vem com o personagem (e no NPC Joalheiro / Alfaiate), Nv7 = só NPC, Nv13+ = só craft ou drop. Do Nv40 em diante cada item pode vir PvE ou PvP (chancePvp; mesma chance de drop em monstro PvE e PvP; craft também sorteia; raridade à parte): o PvP tem ID próprio (campo pvp), mesma arte com selo de espadas e \"(PVP)\" na frente do nome. Materiais = mesmos das armas no nível + Corda de Lã (capa/colar).",
+ "pvpDesde": 40,
+ "chancePvp": 0.5,
+ "tipos": [
+  {
+   "id": "DESTRUICAO",
+   "tipo": "Destruição",
+   "equivale": "Pesado",
+   "pecas": [
+    {
+     "id": "ANEL",
+     "nome": "Anel",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N01",
+       "nome": "Anel Novato da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N01_v01",
+       "slot": "anel1",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 64
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N07",
+       "nome": "Anel de Aprendiz da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N07_v01",
+       "slot": "anel1",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 144
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N13",
+       "nome": "Anel de Viajante da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N13_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 33
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N20",
+       "nome": "Anel de Batedor da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N20_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 33
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N26",
+       "nome": "Anel Real da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N26_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Cobalto"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 13,
+       "drop1em": 38
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N33",
+       "nome": "Anel Carmim da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N33_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 18,
+       "drop1em": 54
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N40",
+       "nome": "Anel Ígneo da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N40_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 66,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_ANEL_N40_PVP",
+        "nome": "(PVP) Anel Ígneo da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_ANEL_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N46",
+       "nome": "Anel Abissal da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N46_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 34,
+       "drop1em": 83,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_ANEL_N46_PVP",
+        "nome": "(PVP) Anel Abissal da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_ANEL_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N53",
+       "nome": "Anel Silvestre da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N53_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Diamante"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 45,
+       "drop1em": 98,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_ANEL_N53_PVP",
+        "nome": "(PVP) Anel Silvestre da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_ANEL_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_DESTRUICAO_ANEL_N60",
+       "nome": "Anel Ancestral da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_ANEL_N60_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Adamantita"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 58,
+       "drop1em": 118,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_ANEL_N60_PVP",
+        "nome": "(PVP) Anel Ancestral da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_ANEL_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "COLAR",
+     "nome": "Colar",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N01",
+       "nome": "Colar Novato da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N01_v01",
+       "slot": "colar",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 80
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N07",
+       "nome": "Colar de Aprendiz da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N07_v01",
+       "slot": "colar",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 180
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N13",
+       "nome": "Colar de Viajante da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N13_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 41
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N20",
+       "nome": "Colar de Batedor da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N20_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 41
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N26",
+       "nome": "Colar Real da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N26_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Cobalto"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 48
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N33",
+       "nome": "Colar Carmim da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N33_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 67
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N40",
+       "nome": "Colar Ígneo da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N40_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 32,
+       "drop1em": 83,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_COLAR_N40_PVP",
+        "nome": "(PVP) Colar Ígneo da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_COLAR_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N46",
+       "nome": "Colar Abissal da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N46_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 42,
+       "drop1em": 103,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_COLAR_N46_PVP",
+        "nome": "(PVP) Colar Abissal da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_COLAR_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N53",
+       "nome": "Colar Silvestre da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N53_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Diamante"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 56,
+       "drop1em": 122,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_COLAR_N53_PVP",
+        "nome": "(PVP) Colar Silvestre da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_COLAR_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_DESTRUICAO_COLAR_N60",
+       "nome": "Colar Ancestral da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_COLAR_N60_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Adamantita"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 72,
+       "drop1em": 148,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_COLAR_N60_PVP",
+        "nome": "(PVP) Colar Ancestral da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_COLAR_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "BRINCO",
+     "nome": "Brinco",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N01",
+       "nome": "Brinco Novato da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N01_v01",
+       "slot": "brinco1",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 56
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N07",
+       "nome": "Brinco de Aprendiz da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N07_v01",
+       "slot": "brinco1",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 126
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N13",
+       "nome": "Brinco de Viajante da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N13_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 7,
+       "drop1em": 29
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N20",
+       "nome": "Brinco de Batedor da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N20_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         1,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 29
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N26",
+       "nome": "Brinco Real da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N26_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Cobalto"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 11,
+       "drop1em": 34
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N33",
+       "nome": "Brinco Carmim da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N33_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 15,
+       "drop1em": 47
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N40",
+       "nome": "Brinco Ígneo da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N40_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         2,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 58,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_BRINCO_N40_PVP",
+        "nome": "(PVP) Brinco Ígneo da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N46",
+       "nome": "Brinco Abissal da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N46_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 29,
+       "drop1em": 72,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_BRINCO_N46_PVP",
+        "nome": "(PVP) Brinco Abissal da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N53",
+       "nome": "Brinco Silvestre da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N53_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Diamante"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 39,
+       "drop1em": 86,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_BRINCO_N53_PVP",
+        "nome": "(PVP) Brinco Silvestre da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_DESTRUICAO_BRINCO_N60",
+       "nome": "Brinco Ancestral da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N60_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Adamantita"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         3,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 103,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_BRINCO_N60_PVP",
+        "nome": "(PVP) Brinco Ancestral da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_BRINCO_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "CAPA",
+     "nome": "Capa",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N01",
+       "nome": "Capa Novata da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N01_v01",
+       "slot": "capa",
+       "origem": "nascenca_ou_npc",
+       "npc": "Alfaiate",
+       "preco": 96
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N07",
+       "nome": "Capa de Aprendiz da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N07_v01",
+       "slot": "capa",
+       "origem": "npc",
+       "npc": "Alfaiate",
+       "preco": 216
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N13",
+       "nome": "Capa de Viajante da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N13_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 49
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N20",
+       "nome": "Capa de Batedor da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N20_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         3,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 14,
+       "drop1em": 49
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N26",
+       "nome": "Capa Real da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N26_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         3,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 19,
+       "drop1em": 58
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N33",
+       "nome": "Capa Carmim da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N33_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 81
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N40",
+       "nome": "Capa Ígnea da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N40_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         11,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         4,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 38,
+       "drop1em": 99,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_CAPA_N40_PVP",
+        "nome": "(PVP) Capa Ígnea da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_CAPA_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N46",
+       "nome": "Capa Abissal da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N46_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         12,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 124,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_CAPA_N46_PVP",
+        "nome": "(PVP) Capa Abissal da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_CAPA_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N53",
+       "nome": "Capa Silvestre da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N53_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         13,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         5,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 67,
+       "drop1em": 147,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_CAPA_N53_PVP",
+        "nome": "(PVP) Capa Silvestre da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_CAPA_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_DESTRUICAO_CAPA_N60",
+       "nome": "Capa Ancestral da Destruição",
+       "icon": "ICO_JOIA_DESTRUICAO_CAPA_N60_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         14,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         5,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 86,
+       "drop1em": 177,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_DESTRUICAO_CAPA_N60_PVP",
+        "nome": "(PVP) Capa Ancestral da Destruição",
+        "icon": "ICO_JOIA_DESTRUICAO_CAPA_N60_PVP_v01"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CONTROLE",
+   "tipo": "Controle",
+   "equivale": "Médio",
+   "pecas": [
+    {
+     "id": "ANEL",
+     "nome": "Anel",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N01",
+       "nome": "Anel Novato do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N01_v01",
+       "slot": "anel1",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 64
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N07",
+       "nome": "Anel de Aprendiz do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N07_v01",
+       "slot": "anel1",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 144
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N13",
+       "nome": "Anel de Viajante do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N13_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 33
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N20",
+       "nome": "Anel de Batedor do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N20_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 33
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N26",
+       "nome": "Anel Real do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N26_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Cobalto"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 13,
+       "drop1em": 38
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N33",
+       "nome": "Anel Carmim do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N33_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 18,
+       "drop1em": 54
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N40",
+       "nome": "Anel Ígneo do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N40_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 66,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_ANEL_N40_PVP",
+        "nome": "(PVP) Anel Ígneo do Controle",
+        "icon": "ICO_JOIA_CONTROLE_ANEL_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N46",
+       "nome": "Anel Abissal do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N46_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 34,
+       "drop1em": 83,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_ANEL_N46_PVP",
+        "nome": "(PVP) Anel Abissal do Controle",
+        "icon": "ICO_JOIA_CONTROLE_ANEL_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N53",
+       "nome": "Anel Silvestre do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N53_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Diamante"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 45,
+       "drop1em": 98,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_ANEL_N53_PVP",
+        "nome": "(PVP) Anel Silvestre do Controle",
+        "icon": "ICO_JOIA_CONTROLE_ANEL_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_CONTROLE_ANEL_N60",
+       "nome": "Anel Ancestral do Controle",
+       "icon": "ICO_JOIA_CONTROLE_ANEL_N60_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Adamantita"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 58,
+       "drop1em": 118,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_ANEL_N60_PVP",
+        "nome": "(PVP) Anel Ancestral do Controle",
+        "icon": "ICO_JOIA_CONTROLE_ANEL_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "COLAR",
+     "nome": "Colar",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N01",
+       "nome": "Colar Novato do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N01_v01",
+       "slot": "colar",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 80
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N07",
+       "nome": "Colar de Aprendiz do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N07_v01",
+       "slot": "colar",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 180
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N13",
+       "nome": "Colar de Viajante do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N13_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 41
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N20",
+       "nome": "Colar de Batedor do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N20_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 41
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N26",
+       "nome": "Colar Real do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N26_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Cobalto"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 48
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N33",
+       "nome": "Colar Carmim do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N33_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 67
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N40",
+       "nome": "Colar Ígneo do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N40_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 32,
+       "drop1em": 83,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_COLAR_N40_PVP",
+        "nome": "(PVP) Colar Ígneo do Controle",
+        "icon": "ICO_JOIA_CONTROLE_COLAR_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N46",
+       "nome": "Colar Abissal do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N46_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 42,
+       "drop1em": 103,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_COLAR_N46_PVP",
+        "nome": "(PVP) Colar Abissal do Controle",
+        "icon": "ICO_JOIA_CONTROLE_COLAR_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N53",
+       "nome": "Colar Silvestre do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N53_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Diamante"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 56,
+       "drop1em": 122,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_COLAR_N53_PVP",
+        "nome": "(PVP) Colar Silvestre do Controle",
+        "icon": "ICO_JOIA_CONTROLE_COLAR_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_CONTROLE_COLAR_N60",
+       "nome": "Colar Ancestral do Controle",
+       "icon": "ICO_JOIA_CONTROLE_COLAR_N60_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Adamantita"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 72,
+       "drop1em": 148,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_COLAR_N60_PVP",
+        "nome": "(PVP) Colar Ancestral do Controle",
+        "icon": "ICO_JOIA_CONTROLE_COLAR_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "BRINCO",
+     "nome": "Brinco",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N01",
+       "nome": "Brinco Novato do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N01_v01",
+       "slot": "brinco1",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 56
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N07",
+       "nome": "Brinco de Aprendiz do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N07_v01",
+       "slot": "brinco1",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 126
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N13",
+       "nome": "Brinco de Viajante do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N13_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 7,
+       "drop1em": 29
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N20",
+       "nome": "Brinco de Batedor do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N20_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         1,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 29
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N26",
+       "nome": "Brinco Real do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N26_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Cobalto"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 11,
+       "drop1em": 34
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N33",
+       "nome": "Brinco Carmim do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N33_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 15,
+       "drop1em": 47
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N40",
+       "nome": "Brinco Ígneo do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N40_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         2,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 58,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_BRINCO_N40_PVP",
+        "nome": "(PVP) Brinco Ígneo do Controle",
+        "icon": "ICO_JOIA_CONTROLE_BRINCO_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N46",
+       "nome": "Brinco Abissal do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N46_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 29,
+       "drop1em": 72,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_BRINCO_N46_PVP",
+        "nome": "(PVP) Brinco Abissal do Controle",
+        "icon": "ICO_JOIA_CONTROLE_BRINCO_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N53",
+       "nome": "Brinco Silvestre do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N53_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Diamante"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 39,
+       "drop1em": 86,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_BRINCO_N53_PVP",
+        "nome": "(PVP) Brinco Silvestre do Controle",
+        "icon": "ICO_JOIA_CONTROLE_BRINCO_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_CONTROLE_BRINCO_N60",
+       "nome": "Brinco Ancestral do Controle",
+       "icon": "ICO_JOIA_CONTROLE_BRINCO_N60_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Adamantita"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         3,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 103,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_BRINCO_N60_PVP",
+        "nome": "(PVP) Brinco Ancestral do Controle",
+        "icon": "ICO_JOIA_CONTROLE_BRINCO_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "CAPA",
+     "nome": "Capa",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N01",
+       "nome": "Capa Novata do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N01_v01",
+       "slot": "capa",
+       "origem": "nascenca_ou_npc",
+       "npc": "Alfaiate",
+       "preco": 96
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N07",
+       "nome": "Capa de Aprendiz do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N07_v01",
+       "slot": "capa",
+       "origem": "npc",
+       "npc": "Alfaiate",
+       "preco": 216
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N13",
+       "nome": "Capa de Viajante do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N13_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 49
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N20",
+       "nome": "Capa de Batedor do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N20_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         3,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 14,
+       "drop1em": 49
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N26",
+       "nome": "Capa Real do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N26_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         3,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 19,
+       "drop1em": 58
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N33",
+       "nome": "Capa Carmim do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N33_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 81
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N40",
+       "nome": "Capa Ígnea do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N40_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         11,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         4,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 38,
+       "drop1em": 99,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_CAPA_N40_PVP",
+        "nome": "(PVP) Capa Ígnea do Controle",
+        "icon": "ICO_JOIA_CONTROLE_CAPA_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N46",
+       "nome": "Capa Abissal do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N46_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         12,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 124,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_CAPA_N46_PVP",
+        "nome": "(PVP) Capa Abissal do Controle",
+        "icon": "ICO_JOIA_CONTROLE_CAPA_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N53",
+       "nome": "Capa Silvestre do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N53_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         13,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         5,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 67,
+       "drop1em": 147,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_CAPA_N53_PVP",
+        "nome": "(PVP) Capa Silvestre do Controle",
+        "icon": "ICO_JOIA_CONTROLE_CAPA_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_CONTROLE_CAPA_N60",
+       "nome": "Capa Ancestral do Controle",
+       "icon": "ICO_JOIA_CONTROLE_CAPA_N60_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         14,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         5,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 86,
+       "drop1em": 177,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_CONTROLE_CAPA_N60_PVP",
+        "nome": "(PVP) Capa Ancestral do Controle",
+        "icon": "ICO_JOIA_CONTROLE_CAPA_N60_PVP_v01"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AVASSALADOR",
+   "tipo": "Avassalador",
+   "equivale": "Leve",
+   "pecas": [
+    {
+     "id": "ANEL",
+     "nome": "Anel",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N01",
+       "nome": "Anel Novato do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N01_v01",
+       "slot": "anel1",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 64
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N07",
+       "nome": "Anel de Aprendiz do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N07_v01",
+       "slot": "anel1",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 144
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N13",
+       "nome": "Anel de Viajante do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N13_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 33
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N20",
+       "nome": "Anel de Batedor do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N20_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 33
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N26",
+       "nome": "Anel Real do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N26_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Cobalto"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 13,
+       "drop1em": 38
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N33",
+       "nome": "Anel Carmim do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N33_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 18,
+       "drop1em": 54
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N40",
+       "nome": "Anel Ígneo do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N40_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 66,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_ANEL_N40_PVP",
+        "nome": "(PVP) Anel Ígneo do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_ANEL_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N46",
+       "nome": "Anel Abissal do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N46_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 34,
+       "drop1em": 83,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_ANEL_N46_PVP",
+        "nome": "(PVP) Anel Abissal do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_ANEL_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N53",
+       "nome": "Anel Silvestre do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N53_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Diamante"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 45,
+       "drop1em": 98,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_ANEL_N53_PVP",
+        "nome": "(PVP) Anel Silvestre do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_ANEL_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_AVASSALADOR_ANEL_N60",
+       "nome": "Anel Ancestral do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_ANEL_N60_v01",
+       "slot": "anel1",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Adamantita"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 58,
+       "drop1em": 118,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_ANEL_N60_PVP",
+        "nome": "(PVP) Anel Ancestral do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_ANEL_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "COLAR",
+     "nome": "Colar",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N01",
+       "nome": "Colar Novato do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N01_v01",
+       "slot": "colar",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 80
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N07",
+       "nome": "Colar de Aprendiz do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N07_v01",
+       "slot": "colar",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 180
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N13",
+       "nome": "Colar de Viajante do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N13_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 41
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N20",
+       "nome": "Colar de Batedor do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N20_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 41
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N26",
+       "nome": "Colar Real do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N26_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Cobalto"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 48
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N33",
+       "nome": "Colar Carmim do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N33_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 67
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N40",
+       "nome": "Colar Ígneo do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N40_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 32,
+       "drop1em": 83,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_COLAR_N40_PVP",
+        "nome": "(PVP) Colar Ígneo do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_COLAR_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N46",
+       "nome": "Colar Abissal do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N46_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 42,
+       "drop1em": 103,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_COLAR_N46_PVP",
+        "nome": "(PVP) Colar Abissal do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_COLAR_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N53",
+       "nome": "Colar Silvestre do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N53_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Diamante"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 56,
+       "drop1em": 122,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_COLAR_N53_PVP",
+        "nome": "(PVP) Colar Silvestre do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_COLAR_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_AVASSALADOR_COLAR_N60",
+       "nome": "Colar Ancestral do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_COLAR_N60_v01",
+       "slot": "colar",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Adamantita"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 72,
+       "drop1em": 148,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_COLAR_N60_PVP",
+        "nome": "(PVP) Colar Ancestral do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_COLAR_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "BRINCO",
+     "nome": "Brinco",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N01",
+       "nome": "Brinco Novato do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N01_v01",
+       "slot": "brinco1",
+       "origem": "nascenca_ou_npc",
+       "npc": "Joalheiro",
+       "preco": 56
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N07",
+       "nome": "Brinco de Aprendiz do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N07_v01",
+       "slot": "brinco1",
+       "origem": "npc",
+       "npc": "Joalheiro",
+       "preco": 126
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N13",
+       "nome": "Brinco de Viajante do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N13_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 7,
+       "drop1em": 29
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N20",
+       "nome": "Brinco de Batedor do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N20_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         1,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 29
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N26",
+       "nome": "Brinco Real do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N26_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Cobalto"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 11,
+       "drop1em": 34
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N33",
+       "nome": "Brinco Carmim do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N33_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 15,
+       "drop1em": 47
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N40",
+       "nome": "Brinco Ígneo do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N40_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         2,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 58,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_BRINCO_N40_PVP",
+        "nome": "(PVP) Brinco Ígneo do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N46",
+       "nome": "Brinco Abissal do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N46_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 29,
+       "drop1em": 72,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_BRINCO_N46_PVP",
+        "nome": "(PVP) Brinco Abissal do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N53",
+       "nome": "Brinco Silvestre do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N53_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Diamante"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 39,
+       "drop1em": 86,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_BRINCO_N53_PVP",
+        "nome": "(PVP) Brinco Silvestre do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_AVASSALADOR_BRINCO_N60",
+       "nome": "Brinco Ancestral do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N60_v01",
+       "slot": "brinco1",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Adamantita"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         3,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 103,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_BRINCO_N60_PVP",
+        "nome": "(PVP) Brinco Ancestral do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_BRINCO_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "CAPA",
+     "nome": "Capa",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N01",
+       "nome": "Capa Novata do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N01_v01",
+       "slot": "capa",
+       "origem": "nascenca_ou_npc",
+       "npc": "Alfaiate",
+       "preco": 96
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N07",
+       "nome": "Capa de Aprendiz do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N07_v01",
+       "slot": "capa",
+       "origem": "npc",
+       "npc": "Alfaiate",
+       "preco": 216
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N13",
+       "nome": "Capa de Viajante do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N13_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 49
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N20",
+       "nome": "Capa de Batedor do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N20_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         3,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 14,
+       "drop1em": 49
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N26",
+       "nome": "Capa Real do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N26_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         3,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 19,
+       "drop1em": 58
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N33",
+       "nome": "Capa Carmim do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N33_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 81
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N40",
+       "nome": "Capa Ígnea do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N40_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         11,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         4,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 38,
+       "drop1em": 99,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_CAPA_N40_PVP",
+        "nome": "(PVP) Capa Ígnea do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_CAPA_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N46",
+       "nome": "Capa Abissal do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N46_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         12,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 124,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_CAPA_N46_PVP",
+        "nome": "(PVP) Capa Abissal do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_CAPA_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N53",
+       "nome": "Capa Silvestre do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N53_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         13,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         5,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 67,
+       "drop1em": 147,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_CAPA_N53_PVP",
+        "nome": "(PVP) Capa Silvestre do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_CAPA_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_JOIA_AVASSALADOR_CAPA_N60",
+       "nome": "Capa Ancestral do Avassalador",
+       "icon": "ICO_JOIA_AVASSALADOR_CAPA_N60_v01",
+       "slot": "capa",
+       "origem": "craft",
+       "receita": [
+        [
+         14,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         5,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 86,
+       "drop1em": 177,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_JOIA_AVASSALADOR_CAPA_N60_PVP",
+        "nome": "(PVP) Capa Ancestral do Avassalador",
+        "icon": "ICO_JOIA_AVASSALADOR_CAPA_N60_PVP_v01"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

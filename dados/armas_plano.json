@@ -1,0 +1,7123 @@
+{
+ "_note": "Plano de armas por nível (08/10, aprovado pelo usuário como plano — ainda NÃO ligado aos itens do jogo). 10 artes por tipo nos níveis 1, 7, 13, 20, 26, 33, 40, 46, 53, 60 (usuário 09/10: só as 10 armas que existem, sem recolorir). Nv1 vem com o personagem (também à venda no NPC Ferreiro), Nv7 só no NPC Ferreiro, Nv13+ só craft ou drop (usuário 09/10). Quantidade: secundária ×1, uma mão ×1,5, duas mãos ×2. Drop = 1 a cada N mortes dos monstros da faixa (calculado pelo tempo de craft). Nível máximo 60 (usuário 08/10). Materiais = só os 10 de cada coleta que já existem (o melhor que dá pra coletar no nível da arma — um material diferente por nível). Componente de monstro provisório (itens dos monstros a criar). Do Nv40 em diante cada arma pode vir PvE ou PvP (chancePvp; mesma chance de drop em monstro PvE e PvP; craft também sorteia; raridade à parte): o PvP tem ID próprio (campo pvp), mesma arte com selo de espadas e \"(PVP)\" na frente do nome.",
+ "cadeia": {
+  "barra": "3 minérios → 1 barra",
+  "tabua": "3 toras → 1 tábua",
+  "po": "3 ervas → 1 pó",
+  "corda": "2 Lã (fazenda) → 1 Corda de Lã (usuário 08/10)",
+  "nucleo": "Núcleo de Forja a partir do nível 20"
+ },
+ "pvpDesde": 40,
+ "chancePvp": 0.5,
+ "tipos": [
+  {
+   "id": "ESPADA",
+   "nome": "Espada",
+   "maos": "uma mão",
+   "classes": "Tank",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_ESPADA_N01",
+     "nome": "Espada de Madeira",
+     "icon": "ICO_ARMA_ESPADA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 40
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_ESPADA_N07",
+     "nome": "Espada de Cobre",
+     "icon": "ICO_ARMA_ESPADA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 120
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_ESPADA_N13",
+     "nome": "Espada de Bronze",
+     "icon": "ICO_ARMA_ESPADA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       3,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 10,
+     "drop1em": 34
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_ESPADA_N20",
+     "nome": "Espada de Aço Carbono",
+     "icon": "ICO_ARMA_ESPADA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       4,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 12,
+     "drop1em": 34
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_ESPADA_N26",
+     "nome": "Espada Real",
+     "icon": "ICO_ARMA_ESPADA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       4,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 40
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_ESPADA_N33",
+     "nome": "Espada Carmim",
+     "icon": "ICO_ARMA_ESPADA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Ouro"
+      ],
+      [
+       3,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       3,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       8,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 56
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_ESPADA_N40",
+     "nome": "Espada Ígnea",
+     "icon": "ICO_ARMA_ESPADA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Jade"
+      ],
+      [
+       3,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       4,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       9,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 32,
+     "drop1em": 69,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESPADA_N40_PVP",
+      "nome": "(PVP) Espada Ígnea",
+      "icon": "ICO_ARMA_ESPADA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_ESPADA_N46",
+     "nome": "Espada Abissal",
+     "icon": "ICO_ARMA_ESPADA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       12,
+       "Barra de Rubi"
+      ],
+      [
+       4,
+       "Tábua de Salgueiro"
+      ],
+      [
+       4,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       10,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 86,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESPADA_N46_PVP",
+      "nome": "(PVP) Espada Abissal",
+      "icon": "ICO_ARMA_ESPADA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_ESPADA_N53",
+     "nome": "Espada Silvestre",
+     "icon": "ICO_ARMA_ESPADA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       17,
+       "Barra de Diamante"
+      ],
+      [
+       6,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       8,
+       "Pó de Flor Arcana"
+      ],
+      [
+       14,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 102,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESPADA_N53_PVP",
+      "nome": "(PVP) Espada Silvestre",
+      "icon": "ICO_ARMA_ESPADA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_ESPADA_N60",
+     "nome": "Espada Ancestral",
+     "icon": "ICO_ARMA_ESPADA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       20,
+       "Barra de Adamantita"
+      ],
+      [
+       7,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       9,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       15,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 72,
+     "drop1em": 123,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESPADA_N60_PVP",
+      "nome": "(PVP) Espada Ancestral",
+      "icon": "ICO_ARMA_ESPADA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ESPADA_LONGA",
+   "nome": "Espada Longa",
+   "maos": "duas mãos",
+   "classes": "sem classe (guardada)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_ESPADA_LONGA_N01",
+     "nome": "Espada Longa de Madeira",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 67
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_ESPADA_LONGA_N07",
+     "nome": "Espada Longa de Cobre",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 200
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_ESPADA_LONGA_N13",
+     "nome": "Espada Longa de Bronze",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Carvão"
+      ],
+      [
+       2,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       4,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 14,
+     "drop1em": 46
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_ESPADA_LONGA_N20",
+     "nome": "Espada Longa de Aço Carbono",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Ferro"
+      ],
+      [
+       2,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       6,
+       "Esporo Vivo"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 46
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_ESPADA_LONGA_N26",
+     "nome": "Espada Longa Real",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       6,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       6,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 54
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_ESPADA_LONGA_N33",
+     "nome": "Espada Longa Carmim",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       10,
+       "Barra de Ouro"
+      ],
+      [
+       4,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       4,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       10,
+       "Cristal Bruto"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 30,
+     "drop1em": 74
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_ESPADA_LONGA_N40",
+     "nome": "Espada Longa Ígnea",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       12,
+       "Barra de Jade"
+      ],
+      [
+       4,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       6,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       12,
+       "Véu Espectral"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 92,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESPADA_LONGA_N40_PVP",
+      "nome": "(PVP) Espada Longa Ígnea",
+      "icon": "ICO_ARMA_ESPADA_LONGA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_ESPADA_LONGA_N46",
+     "nome": "Espada Longa Abissal",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       16,
+       "Barra de Rubi"
+      ],
+      [
+       6,
+       "Tábua de Salgueiro"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       14,
+       "Olho Arcano"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 114,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESPADA_LONGA_N46_PVP",
+      "nome": "(PVP) Espada Longa Abissal",
+      "icon": "ICO_ARMA_ESPADA_LONGA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_ESPADA_LONGA_N53",
+     "nome": "Espada Longa Silvestre",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       22,
+       "Barra de Diamante"
+      ],
+      [
+       8,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       10,
+       "Pó de Flor Arcana"
+      ],
+      [
+       18,
+       "Sangue Demoníaco"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 74,
+     "drop1em": 136,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESPADA_LONGA_N53_PVP",
+      "nome": "(PVP) Espada Longa Silvestre",
+      "icon": "ICO_ARMA_ESPADA_LONGA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_ESPADA_LONGA_N60",
+     "nome": "Espada Longa Ancestral",
+     "icon": "ICO_ARMA_ESPADA_LONGA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       27,
+       "Barra de Adamantita"
+      ],
+      [
+       9,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       12,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       20,
+       "Coração Abissal"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 96,
+     "drop1em": 164,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESPADA_LONGA_N60_PVP",
+      "nome": "(PVP) Espada Longa Ancestral",
+      "icon": "ICO_ARMA_ESPADA_LONGA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BESTA",
+   "nome": "Besta",
+   "maos": "duas mãos",
+   "classes": "Sobrevivente",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_BESTA_N01",
+     "nome": "Besta de Madeira",
+     "icon": "ICO_ARMA_BESTA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 60
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_BESTA_N07",
+     "nome": "Besta de Cobre",
+     "icon": "ICO_ARMA_BESTA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 180
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_BESTA_N13",
+     "nome": "Besta de Bronze",
+     "icon": "ICO_ARMA_BESTA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Carvão"
+      ],
+      [
+       3,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       4,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 14,
+     "drop1em": 46
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_BESTA_N20",
+     "nome": "Besta de Aço Carbono",
+     "icon": "ICO_ARMA_BESTA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Ferro"
+      ],
+      [
+       3,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       6,
+       "Esporo Vivo"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 46
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_BESTA_N26",
+     "nome": "Besta Real",
+     "icon": "ICO_ARMA_BESTA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Cobalto"
+      ],
+      [
+       4,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       6,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 54
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_BESTA_N33",
+     "nome": "Besta Carmim",
+     "icon": "ICO_ARMA_BESTA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Ouro"
+      ],
+      [
+       8,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       4,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       10,
+       "Cristal Bruto"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 30,
+     "drop1em": 74
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_BESTA_N40",
+     "nome": "Besta Ígnea",
+     "icon": "ICO_ARMA_BESTA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       6,
+       "Barra de Jade"
+      ],
+      [
+       9,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       12,
+       "Véu Espectral"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 92,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_BESTA_N40_PVP",
+      "nome": "(PVP) Besta Ígnea",
+      "icon": "ICO_ARMA_BESTA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_BESTA_N46",
+     "nome": "Besta Abissal",
+     "icon": "ICO_ARMA_BESTA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Rubi"
+      ],
+      [
+       12,
+       "Tábua de Salgueiro"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       14,
+       "Olho Arcano"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 114,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_BESTA_N46_PVP",
+      "nome": "(PVP) Besta Abissal",
+      "icon": "ICO_ARMA_BESTA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_BESTA_N53",
+     "nome": "Besta Silvestre",
+     "icon": "ICO_ARMA_BESTA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       10,
+       "Barra de Diamante"
+      ],
+      [
+       16,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       6,
+       "Corda de Lã"
+      ],
+      [
+       10,
+       "Pó de Flor Arcana"
+      ],
+      [
+       18,
+       "Sangue Demoníaco"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 74,
+     "drop1em": 136,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_BESTA_N53_PVP",
+      "nome": "(PVP) Besta Silvestre",
+      "icon": "ICO_ARMA_BESTA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_BESTA_N60",
+     "nome": "Besta Ancestral",
+     "icon": "ICO_ARMA_BESTA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       13,
+       "Barra de Adamantita"
+      ],
+      [
+       20,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       7,
+       "Corda de Lã"
+      ],
+      [
+       12,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       20,
+       "Coração Abissal"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 96,
+     "drop1em": 164,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_BESTA_N60_PVP",
+      "nome": "(PVP) Besta Ancestral",
+      "icon": "ICO_ARMA_BESTA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ARCO",
+   "nome": "Arco",
+   "maos": "duas mãos",
+   "classes": "Arqueiro",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_ARCO_N01",
+     "nome": "Arco de Madeira",
+     "icon": "ICO_ARMA_ARCO_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 53
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_ARCO_N07",
+     "nome": "Arco de Cobre",
+     "icon": "ICO_ARMA_ARCO_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 160
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_ARCO_N13",
+     "nome": "Arco de Bronze",
+     "icon": "ICO_ARMA_ARCO_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Carvão"
+      ],
+      [
+       4,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       4,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 14,
+     "drop1em": 46
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_ARCO_N20",
+     "nome": "Arco de Aço Carbono",
+     "icon": "ICO_ARMA_ARCO_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ferro"
+      ],
+      [
+       4,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       6,
+       "Esporo Vivo"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 46
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_ARCO_N26",
+     "nome": "Arco Real",
+     "icon": "ICO_ARMA_ARCO_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Cobalto"
+      ],
+      [
+       6,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       6,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 54
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_ARCO_N33",
+     "nome": "Arco Carmim",
+     "icon": "ICO_ARMA_ARCO_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ouro"
+      ],
+      [
+       10,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       6,
+       "Corda de Lã"
+      ],
+      [
+       4,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       10,
+       "Cristal Bruto"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 30,
+     "drop1em": 74
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_ARCO_N40",
+     "nome": "Arco Ígneo",
+     "icon": "ICO_ARMA_ARCO_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Jade"
+      ],
+      [
+       11,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       6,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       12,
+       "Véu Espectral"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 92,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ARCO_N40_PVP",
+      "nome": "(PVP) Arco Ígneo",
+      "icon": "ICO_ARMA_ARCO_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_ARCO_N46",
+     "nome": "Arco Abissal",
+     "icon": "ICO_ARMA_ARCO_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Rubi"
+      ],
+      [
+       15,
+       "Tábua de Salgueiro"
+      ],
+      [
+       9,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       14,
+       "Olho Arcano"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 114,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ARCO_N46_PVP",
+      "nome": "(PVP) Arco Abissal",
+      "icon": "ICO_ARMA_ARCO_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_ARCO_N53",
+     "nome": "Arco Silvestre",
+     "icon": "ICO_ARMA_ARCO_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Diamante"
+      ],
+      [
+       21,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       12,
+       "Corda de Lã"
+      ],
+      [
+       10,
+       "Pó de Flor Arcana"
+      ],
+      [
+       18,
+       "Sangue Demoníaco"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 74,
+     "drop1em": 136,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ARCO_N53_PVP",
+      "nome": "(PVP) Arco Silvestre",
+      "icon": "ICO_ARMA_ARCO_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_ARCO_N60",
+     "nome": "Arco Ancestral",
+     "icon": "ICO_ARMA_ARCO_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Adamantita"
+      ],
+      [
+       25,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       14,
+       "Corda de Lã"
+      ],
+      [
+       12,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       20,
+       "Coração Abissal"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 96,
+     "drop1em": 164,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ARCO_N60_PVP",
+      "nome": "(PVP) Arco Ancestral",
+      "icon": "ICO_ARMA_ARCO_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FLECHAS",
+   "nome": "Flechas",
+   "maos": "mão secundária",
+   "classes": "Arqueiro (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_FLECHAS_N01",
+     "nome": "Flechas de Madeira",
+     "icon": "ICO_ARMA_FLECHAS_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 57
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_FLECHAS_N07",
+     "nome": "Flechas de Cobre",
+     "icon": "ICO_ARMA_FLECHAS_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 170
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_FLECHAS_N13",
+     "nome": "Flechas de Bronze",
+     "icon": "ICO_ARMA_FLECHAS_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Carvão"
+      ],
+      [
+       2,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_FLECHAS_N20",
+     "nome": "Flechas de Aço Carbono",
+     "icon": "ICO_ARMA_FLECHAS_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ferro"
+      ],
+      [
+       2,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_FLECHAS_N26",
+     "nome": "Flechas Reais",
+     "icon": "ICO_ARMA_FLECHAS_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_FLECHAS_N33",
+     "nome": "Flechas Carmim",
+     "icon": "ICO_ARMA_FLECHAS_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Ouro"
+      ],
+      [
+       4,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_FLECHAS_N40",
+     "nome": "Flechas Ígneas",
+     "icon": "ICO_ARMA_FLECHAS_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Jade"
+      ],
+      [
+       5,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_FLECHAS_N40_PVP",
+      "nome": "(PVP) Flechas Ígneas",
+      "icon": "ICO_ARMA_FLECHAS_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_FLECHAS_N46",
+     "nome": "Flechas Abissais",
+     "icon": "ICO_ARMA_FLECHAS_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Rubi"
+      ],
+      [
+       7,
+       "Tábua de Salgueiro"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_FLECHAS_N46_PVP",
+      "nome": "(PVP) Flechas Abissais",
+      "icon": "ICO_ARMA_FLECHAS_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_FLECHAS_N53",
+     "nome": "Flechas Silvestres",
+     "icon": "ICO_ARMA_FLECHAS_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Diamante"
+      ],
+      [
+       9,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_FLECHAS_N53_PVP",
+      "nome": "(PVP) Flechas Silvestres",
+      "icon": "ICO_ARMA_FLECHAS_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_FLECHAS_N60",
+     "nome": "Flechas Ancestrais",
+     "icon": "ICO_ARMA_FLECHAS_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Adamantita"
+      ],
+      [
+       11,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_FLECHAS_N60_PVP",
+      "nome": "(PVP) Flechas Ancestrais",
+      "icon": "ICO_ARMA_FLECHAS_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "MARTELO",
+   "nome": "Martelo",
+   "maos": "duas mãos",
+   "classes": "sem classe (guardada)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_MARTELO_N01",
+     "nome": "Martelo de Madeira",
+     "icon": "ICO_ARMA_MARTELO_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 70
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_MARTELO_N07",
+     "nome": "Martelo de Cobre",
+     "icon": "ICO_ARMA_MARTELO_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 210
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_MARTELO_N13",
+     "nome": "Martelo de Bronze",
+     "icon": "ICO_ARMA_MARTELO_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       4,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 14,
+     "drop1em": 46
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_MARTELO_N20",
+     "nome": "Martelo de Aço Carbono",
+     "icon": "ICO_ARMA_MARTELO_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       6,
+       "Esporo Vivo"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 46
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_MARTELO_N26",
+     "nome": "Martelo Real",
+     "icon": "ICO_ARMA_MARTELO_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       6,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       6,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 54
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_MARTELO_N33",
+     "nome": "Martelo Carmim",
+     "icon": "ICO_ARMA_MARTELO_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       11,
+       "Barra de Ouro"
+      ],
+      [
+       3,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       4,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       10,
+       "Cristal Bruto"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 30,
+     "drop1em": 74
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_MARTELO_N40",
+     "nome": "Martelo Ígneo",
+     "icon": "ICO_ARMA_MARTELO_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       13,
+       "Barra de Jade"
+      ],
+      [
+       3,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       6,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       12,
+       "Véu Espectral"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 92,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MARTELO_N40_PVP",
+      "nome": "(PVP) Martelo Ígneo",
+      "icon": "ICO_ARMA_MARTELO_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_MARTELO_N46",
+     "nome": "Martelo Abissal",
+     "icon": "ICO_ARMA_MARTELO_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       18,
+       "Barra de Rubi"
+      ],
+      [
+       4,
+       "Tábua de Salgueiro"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       14,
+       "Olho Arcano"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 114,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MARTELO_N46_PVP",
+      "nome": "(PVP) Martelo Abissal",
+      "icon": "ICO_ARMA_MARTELO_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_MARTELO_N53",
+     "nome": "Martelo Silvestre",
+     "icon": "ICO_ARMA_MARTELO_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       24,
+       "Barra de Diamante"
+      ],
+      [
+       6,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       10,
+       "Pó de Flor Arcana"
+      ],
+      [
+       18,
+       "Sangue Demoníaco"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 74,
+     "drop1em": 136,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MARTELO_N53_PVP",
+      "nome": "(PVP) Martelo Silvestre",
+      "icon": "ICO_ARMA_MARTELO_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_MARTELO_N60",
+     "nome": "Martelo Ancestral",
+     "icon": "ICO_ARMA_MARTELO_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       29,
+       "Barra de Adamantita"
+      ],
+      [
+       7,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       12,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       20,
+       "Coração Abissal"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 96,
+     "drop1em": 164,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MARTELO_N60_PVP",
+      "nome": "(PVP) Martelo Ancestral",
+      "icon": "ICO_ARMA_MARTELO_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ESCUDO",
+   "nome": "Escudo",
+   "maos": "mão secundária",
+   "classes": "Tank (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_ESCUDO_N01",
+     "nome": "Escudo de Madeira",
+     "icon": "ICO_ARMA_ESCUDO_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 37
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_ESCUDO_N07",
+     "nome": "Escudo de Cobre",
+     "icon": "ICO_ARMA_ESCUDO_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 110
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_ESCUDO_N13",
+     "nome": "Escudo de Bronze",
+     "icon": "ICO_ARMA_ESCUDO_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Carvão"
+      ],
+      [
+       2,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_ESCUDO_N20",
+     "nome": "Escudo de Aço Carbono",
+     "icon": "ICO_ARMA_ESCUDO_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Ferro"
+      ],
+      [
+       2,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_ESCUDO_N26",
+     "nome": "Escudo Real",
+     "icon": "ICO_ARMA_ESCUDO_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_ESCUDO_N33",
+     "nome": "Escudo Carmim",
+     "icon": "ICO_ARMA_ESCUDO_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Ouro"
+      ],
+      [
+       4,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_ESCUDO_N40",
+     "nome": "Escudo Ígneo",
+     "icon": "ICO_ARMA_ESCUDO_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Jade"
+      ],
+      [
+       4,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESCUDO_N40_PVP",
+      "nome": "(PVP) Escudo Ígneo",
+      "icon": "ICO_ARMA_ESCUDO_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_ESCUDO_N46",
+     "nome": "Escudo Abissal",
+     "icon": "ICO_ARMA_ESCUDO_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       6,
+       "Barra de Rubi"
+      ],
+      [
+       6,
+       "Tábua de Salgueiro"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESCUDO_N46_PVP",
+      "nome": "(PVP) Escudo Abissal",
+      "icon": "ICO_ARMA_ESCUDO_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_ESCUDO_N53",
+     "nome": "Escudo Silvestre",
+     "icon": "ICO_ARMA_ESCUDO_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Diamante"
+      ],
+      [
+       8,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESCUDO_N53_PVP",
+      "nome": "(PVP) Escudo Silvestre",
+      "icon": "ICO_ARMA_ESCUDO_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_ESCUDO_N60",
+     "nome": "Escudo Ancestral",
+     "icon": "ICO_ARMA_ESCUDO_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Adamantita"
+      ],
+      [
+       9,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ESCUDO_N60_PVP",
+      "nome": "(PVP) Escudo Ancestral",
+      "icon": "ICO_ARMA_ESCUDO_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "MANGUAL",
+   "nome": "Mangual",
+   "maos": "uma mão",
+   "classes": "sem classe (guardada)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_MANGUAL_N01",
+     "nome": "Mangual de Madeira",
+     "icon": "ICO_ARMA_MANGUAL_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 50
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_MANGUAL_N07",
+     "nome": "Mangual de Cobre",
+     "icon": "ICO_ARMA_MANGUAL_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 150
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_MANGUAL_N13",
+     "nome": "Mangual de Bronze",
+     "icon": "ICO_ARMA_MANGUAL_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       3,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 10,
+     "drop1em": 34
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_MANGUAL_N20",
+     "nome": "Mangual de Aço Carbono",
+     "icon": "ICO_ARMA_MANGUAL_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       4,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 12,
+     "drop1em": 34
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_MANGUAL_N26",
+     "nome": "Mangual Real",
+     "icon": "ICO_ARMA_MANGUAL_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Cobalto"
+      ],
+      [
+       1,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       4,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 40
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_MANGUAL_N33",
+     "nome": "Mangual Carmim",
+     "icon": "ICO_ARMA_MANGUAL_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Ouro"
+      ],
+      [
+       2,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       3,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       8,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 56
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_MANGUAL_N40",
+     "nome": "Mangual Ígneo",
+     "icon": "ICO_ARMA_MANGUAL_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       10,
+       "Barra de Jade"
+      ],
+      [
+       2,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       4,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       9,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 32,
+     "drop1em": 69,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MANGUAL_N40_PVP",
+      "nome": "(PVP) Mangual Ígneo",
+      "icon": "ICO_ARMA_MANGUAL_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_MANGUAL_N46",
+     "nome": "Mangual Abissal",
+     "icon": "ICO_ARMA_MANGUAL_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       14,
+       "Barra de Rubi"
+      ],
+      [
+       2,
+       "Tábua de Salgueiro"
+      ],
+      [
+       4,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       10,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 86,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MANGUAL_N46_PVP",
+      "nome": "(PVP) Mangual Abissal",
+      "icon": "ICO_ARMA_MANGUAL_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_MANGUAL_N53",
+     "nome": "Mangual Silvestre",
+     "icon": "ICO_ARMA_MANGUAL_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       19,
+       "Barra de Diamante"
+      ],
+      [
+       3,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       8,
+       "Pó de Flor Arcana"
+      ],
+      [
+       14,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 102,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MANGUAL_N53_PVP",
+      "nome": "(PVP) Mangual Silvestre",
+      "icon": "ICO_ARMA_MANGUAL_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_MANGUAL_N60",
+     "nome": "Mangual Ancestral",
+     "icon": "ICO_ARMA_MANGUAL_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       23,
+       "Barra de Adamantita"
+      ],
+      [
+       4,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       9,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       15,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 72,
+     "drop1em": 123,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MANGUAL_N60_PVP",
+      "nome": "(PVP) Mangual Ancestral",
+      "icon": "ICO_ARMA_MANGUAL_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "MACHADO",
+   "nome": "Machado",
+   "maos": "duas mãos",
+   "classes": "sem classe (guardada)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_MACHADO_N01",
+     "nome": "Machado de Madeira",
+     "icon": "ICO_ARMA_MACHADO_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 67
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_MACHADO_N07",
+     "nome": "Machado de Cobre",
+     "icon": "ICO_ARMA_MACHADO_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 200
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_MACHADO_N13",
+     "nome": "Machado de Bronze",
+     "icon": "ICO_ARMA_MACHADO_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Carvão"
+      ],
+      [
+       2,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       4,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 14,
+     "drop1em": 46
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_MACHADO_N20",
+     "nome": "Machado de Aço Carbono",
+     "icon": "ICO_ARMA_MACHADO_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Ferro"
+      ],
+      [
+       2,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       6,
+       "Esporo Vivo"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 46
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_MACHADO_N26",
+     "nome": "Machado Real",
+     "icon": "ICO_ARMA_MACHADO_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Cobalto"
+      ],
+      [
+       3,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       6,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 54
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_MACHADO_N33",
+     "nome": "Machado Carmim",
+     "icon": "ICO_ARMA_MACHADO_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Ouro"
+      ],
+      [
+       5,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       4,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       10,
+       "Cristal Bruto"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 30,
+     "drop1em": 74
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_MACHADO_N40",
+     "nome": "Machado Ígneo",
+     "icon": "ICO_ARMA_MACHADO_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       10,
+       "Barra de Jade"
+      ],
+      [
+       6,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       6,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       12,
+       "Véu Espectral"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 92,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACHADO_N40_PVP",
+      "nome": "(PVP) Machado Ígneo",
+      "icon": "ICO_ARMA_MACHADO_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_MACHADO_N46",
+     "nome": "Machado Abissal",
+     "icon": "ICO_ARMA_MACHADO_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       14,
+       "Barra de Rubi"
+      ],
+      [
+       8,
+       "Tábua de Salgueiro"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       14,
+       "Olho Arcano"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 114,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACHADO_N46_PVP",
+      "nome": "(PVP) Machado Abissal",
+      "icon": "ICO_ARMA_MACHADO_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_MACHADO_N53",
+     "nome": "Machado Silvestre",
+     "icon": "ICO_ARMA_MACHADO_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       20,
+       "Barra de Diamante"
+      ],
+      [
+       10,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       10,
+       "Pó de Flor Arcana"
+      ],
+      [
+       18,
+       "Sangue Demoníaco"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 74,
+     "drop1em": 136,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACHADO_N53_PVP",
+      "nome": "(PVP) Machado Silvestre",
+      "icon": "ICO_ARMA_MACHADO_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_MACHADO_N60",
+     "nome": "Machado Ancestral",
+     "icon": "ICO_ARMA_MACHADO_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       23,
+       "Barra de Adamantita"
+      ],
+      [
+       13,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       12,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       20,
+       "Coração Abissal"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 96,
+     "drop1em": 164,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACHADO_N60_PVP",
+      "nome": "(PVP) Machado Ancestral",
+      "icon": "ICO_ARMA_MACHADO_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CAJADO",
+   "nome": "Cajado",
+   "maos": "duas mãos",
+   "classes": "Mago",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_CAJADO_N01",
+     "nome": "Cajado de Madeira",
+     "icon": "ICO_ARMA_CAJADO_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 57
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_CAJADO_N07",
+     "nome": "Cajado de Cobre",
+     "icon": "ICO_ARMA_CAJADO_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 170
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_CAJADO_N13",
+     "nome": "Cajado de Bronze",
+     "icon": "ICO_ARMA_CAJADO_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Carvão"
+      ],
+      [
+       4,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       4,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 14,
+     "drop1em": 46
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_CAJADO_N20",
+     "nome": "Cajado de Aço Carbono",
+     "icon": "ICO_ARMA_CAJADO_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ferro"
+      ],
+      [
+       4,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       6,
+       "Esporo Vivo"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 46
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_CAJADO_N26",
+     "nome": "Cajado Real",
+     "icon": "ICO_ARMA_CAJADO_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Cobalto"
+      ],
+      [
+       6,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       6,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 54
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_CAJADO_N33",
+     "nome": "Cajado Carmim",
+     "icon": "ICO_ARMA_CAJADO_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ouro"
+      ],
+      [
+       10,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       4,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       10,
+       "Cristal Bruto"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 30,
+     "drop1em": 74
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_CAJADO_N40",
+     "nome": "Cajado Ígneo",
+     "icon": "ICO_ARMA_CAJADO_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Jade"
+      ],
+      [
+       12,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       5,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       12,
+       "Véu Espectral"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 92,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_CAJADO_N40_PVP",
+      "nome": "(PVP) Cajado Ígneo",
+      "icon": "ICO_ARMA_CAJADO_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_CAJADO_N46",
+     "nome": "Cajado Abissal",
+     "icon": "ICO_ARMA_CAJADO_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Rubi"
+      ],
+      [
+       16,
+       "Tábua de Salgueiro"
+      ],
+      [
+       7,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       14,
+       "Olho Arcano"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 114,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_CAJADO_N46_PVP",
+      "nome": "(PVP) Cajado Abissal",
+      "icon": "ICO_ARMA_CAJADO_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_CAJADO_N53",
+     "nome": "Cajado Silvestre",
+     "icon": "ICO_ARMA_CAJADO_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Diamante"
+      ],
+      [
+       22,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       9,
+       "Corda de Lã"
+      ],
+      [
+       10,
+       "Pó de Flor Arcana"
+      ],
+      [
+       18,
+       "Sangue Demoníaco"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 74,
+     "drop1em": 136,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_CAJADO_N53_PVP",
+      "nome": "(PVP) Cajado Silvestre",
+      "icon": "ICO_ARMA_CAJADO_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_CAJADO_N60",
+     "nome": "Cajado Ancestral",
+     "icon": "ICO_ARMA_CAJADO_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Adamantita"
+      ],
+      [
+       27,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       11,
+       "Corda de Lã"
+      ],
+      [
+       12,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       20,
+       "Coração Abissal"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 96,
+     "drop1em": 164,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_CAJADO_N60_PVP",
+      "nome": "(PVP) Cajado Ancestral",
+      "icon": "ICO_ARMA_CAJADO_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "VARINHA",
+   "nome": "Varinha",
+   "maos": "mão secundária",
+   "classes": "Mago (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_VARINHA_N01",
+     "nome": "Varinha de Madeira",
+     "icon": "ICO_ARMA_VARINHA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 40
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_VARINHA_N07",
+     "nome": "Varinha de Cobre",
+     "icon": "ICO_ARMA_VARINHA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 120
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_VARINHA_N13",
+     "nome": "Varinha de Bronze",
+     "icon": "ICO_ARMA_VARINHA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Carvão"
+      ],
+      [
+       2,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_VARINHA_N20",
+     "nome": "Varinha de Aço Carbono",
+     "icon": "ICO_ARMA_VARINHA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ferro"
+      ],
+      [
+       2,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_VARINHA_N26",
+     "nome": "Varinha Real",
+     "icon": "ICO_ARMA_VARINHA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Cobalto"
+      ],
+      [
+       3,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_VARINHA_N33",
+     "nome": "Varinha Carmim",
+     "icon": "ICO_ARMA_VARINHA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ouro"
+      ],
+      [
+       5,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_VARINHA_N40",
+     "nome": "Varinha Ígnea",
+     "icon": "ICO_ARMA_VARINHA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Jade"
+      ],
+      [
+       6,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_VARINHA_N40_PVP",
+      "nome": "(PVP) Varinha Ígnea",
+      "icon": "ICO_ARMA_VARINHA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_VARINHA_N46",
+     "nome": "Varinha Abissal",
+     "icon": "ICO_ARMA_VARINHA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Rubi"
+      ],
+      [
+       8,
+       "Tábua de Salgueiro"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_VARINHA_N46_PVP",
+      "nome": "(PVP) Varinha Abissal",
+      "icon": "ICO_ARMA_VARINHA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_VARINHA_N53",
+     "nome": "Varinha Silvestre",
+     "icon": "ICO_ARMA_VARINHA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Diamante"
+      ],
+      [
+       11,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_VARINHA_N53_PVP",
+      "nome": "(PVP) Varinha Silvestre",
+      "icon": "ICO_ARMA_VARINHA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_VARINHA_N60",
+     "nome": "Varinha Ancestral",
+     "icon": "ICO_ARMA_VARINHA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Adamantita"
+      ],
+      [
+       14,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       5,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_VARINHA_N60_PVP",
+      "nome": "(PVP) Varinha Ancestral",
+      "icon": "ICO_ARMA_VARINHA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ADAGA",
+   "nome": "Adaga",
+   "maos": "uma mão",
+   "classes": "Ladino",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_ADAGA_N01",
+     "nome": "Adaga de Madeira",
+     "icon": "ICO_ARMA_ADAGA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 37
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_ADAGA_N07",
+     "nome": "Adaga de Cobre",
+     "icon": "ICO_ARMA_ADAGA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 110
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_ADAGA_N13",
+     "nome": "Adaga de Bronze",
+     "icon": "ICO_ARMA_ADAGA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       3,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 10,
+     "drop1em": 34
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_ADAGA_N20",
+     "nome": "Adaga de Aço Carbono",
+     "icon": "ICO_ARMA_ADAGA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       4,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 12,
+     "drop1em": 34
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_ADAGA_N26",
+     "nome": "Adaga Real",
+     "icon": "ICO_ARMA_ADAGA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       4,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 40
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_ADAGA_N33",
+     "nome": "Adaga Carmim",
+     "icon": "ICO_ARMA_ADAGA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Ouro"
+      ],
+      [
+       3,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       3,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       8,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 56
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_ADAGA_N40",
+     "nome": "Adaga Ígnea",
+     "icon": "ICO_ARMA_ADAGA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Jade"
+      ],
+      [
+       3,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       4,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       9,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 32,
+     "drop1em": 69,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ADAGA_N40_PVP",
+      "nome": "(PVP) Adaga Ígnea",
+      "icon": "ICO_ARMA_ADAGA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_ADAGA_N46",
+     "nome": "Adaga Abissal",
+     "icon": "ICO_ARMA_ADAGA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       12,
+       "Barra de Rubi"
+      ],
+      [
+       4,
+       "Tábua de Salgueiro"
+      ],
+      [
+       4,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       10,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 86,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ADAGA_N46_PVP",
+      "nome": "(PVP) Adaga Abissal",
+      "icon": "ICO_ARMA_ADAGA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_ADAGA_N53",
+     "nome": "Adaga Silvestre",
+     "icon": "ICO_ARMA_ADAGA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       17,
+       "Barra de Diamante"
+      ],
+      [
+       6,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       8,
+       "Pó de Flor Arcana"
+      ],
+      [
+       14,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 102,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ADAGA_N53_PVP",
+      "nome": "(PVP) Adaga Silvestre",
+      "icon": "ICO_ARMA_ADAGA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_ADAGA_N60",
+     "nome": "Adaga Ancestral",
+     "icon": "ICO_ARMA_ADAGA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       20,
+       "Barra de Adamantita"
+      ],
+      [
+       7,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       9,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       15,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 72,
+     "drop1em": 123,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_ADAGA_N60_PVP",
+      "nome": "(PVP) Adaga Ancestral",
+      "icon": "ICO_ARMA_ADAGA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "MACA",
+   "nome": "Maça",
+   "maos": "uma mão",
+   "classes": "Alquimista",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_MACA_N01",
+     "nome": "Maça de Madeira",
+     "icon": "ICO_ARMA_MACA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 50
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_MACA_N07",
+     "nome": "Maça de Cobre",
+     "icon": "ICO_ARMA_MACA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 150
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_MACA_N13",
+     "nome": "Maça de Bronze",
+     "icon": "ICO_ARMA_MACA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       3,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 10,
+     "drop1em": 34
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_MACA_N20",
+     "nome": "Maça de Aço Carbono",
+     "icon": "ICO_ARMA_MACA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       4,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 12,
+     "drop1em": 34
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_MACA_N26",
+     "nome": "Maça Real",
+     "icon": "ICO_ARMA_MACA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Cobalto"
+      ],
+      [
+       1,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       4,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 40
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_MACA_N33",
+     "nome": "Maça Carmim",
+     "icon": "ICO_ARMA_MACA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Ouro"
+      ],
+      [
+       2,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       3,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       8,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 56
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_MACA_N40",
+     "nome": "Maça Ígnea",
+     "icon": "ICO_ARMA_MACA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       10,
+       "Barra de Jade"
+      ],
+      [
+       2,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       4,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       9,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 32,
+     "drop1em": 69,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACA_N40_PVP",
+      "nome": "(PVP) Maça Ígnea",
+      "icon": "ICO_ARMA_MACA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_MACA_N46",
+     "nome": "Maça Abissal",
+     "icon": "ICO_ARMA_MACA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       13,
+       "Barra de Rubi"
+      ],
+      [
+       3,
+       "Tábua de Salgueiro"
+      ],
+      [
+       4,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       10,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 86,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACA_N46_PVP",
+      "nome": "(PVP) Maça Abissal",
+      "icon": "ICO_ARMA_MACA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_MACA_N53",
+     "nome": "Maça Silvestre",
+     "icon": "ICO_ARMA_MACA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       18,
+       "Barra de Diamante"
+      ],
+      [
+       4,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       8,
+       "Pó de Flor Arcana"
+      ],
+      [
+       14,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 102,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACA_N53_PVP",
+      "nome": "(PVP) Maça Silvestre",
+      "icon": "ICO_ARMA_MACA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_MACA_N60",
+     "nome": "Maça Ancestral",
+     "icon": "ICO_ARMA_MACA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       22,
+       "Barra de Adamantita"
+      ],
+      [
+       5,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       9,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       15,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 72,
+     "drop1em": 123,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACA_N60_PVP",
+      "nome": "(PVP) Maça Ancestral",
+      "icon": "ICO_ARMA_MACA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GRIMORIO",
+   "nome": "Grimório",
+   "maos": "mão secundária",
+   "classes": "Alquimista (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_GRIMORIO_N01",
+     "nome": "Grimório de Madeira",
+     "icon": "ICO_ARMA_GRIMORIO_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 43
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_GRIMORIO_N07",
+     "nome": "Grimório de Cobre",
+     "icon": "ICO_ARMA_GRIMORIO_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 130
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_GRIMORIO_N13",
+     "nome": "Grimório de Bronze",
+     "icon": "ICO_ARMA_GRIMORIO_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_GRIMORIO_N20",
+     "nome": "Grimório de Aço Carbono",
+     "icon": "ICO_ARMA_GRIMORIO_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_GRIMORIO_N26",
+     "nome": "Grimório Real",
+     "icon": "ICO_ARMA_GRIMORIO_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_GRIMORIO_N33",
+     "nome": "Grimório Carmim",
+     "icon": "ICO_ARMA_GRIMORIO_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ouro"
+      ],
+      [
+       3,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       8,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_GRIMORIO_N40",
+     "nome": "Grimório Ígneo",
+     "icon": "ICO_ARMA_GRIMORIO_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Jade"
+      ],
+      [
+       4,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       9,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GRIMORIO_N40_PVP",
+      "nome": "(PVP) Grimório Ígneo",
+      "icon": "ICO_ARMA_GRIMORIO_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_GRIMORIO_N46",
+     "nome": "Grimório Abissal",
+     "icon": "ICO_ARMA_GRIMORIO_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Rubi"
+      ],
+      [
+       5,
+       "Tábua de Salgueiro"
+      ],
+      [
+       12,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GRIMORIO_N46_PVP",
+      "nome": "(PVP) Grimório Abissal",
+      "icon": "ICO_ARMA_GRIMORIO_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_GRIMORIO_N53",
+     "nome": "Grimório Silvestre",
+     "icon": "ICO_ARMA_GRIMORIO_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Diamante"
+      ],
+      [
+       7,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       16,
+       "Corda de Lã"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GRIMORIO_N53_PVP",
+      "nome": "(PVP) Grimório Silvestre",
+      "icon": "ICO_ARMA_GRIMORIO_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_GRIMORIO_N60",
+     "nome": "Grimório Ancestral",
+     "icon": "ICO_ARMA_GRIMORIO_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Adamantita"
+      ],
+      [
+       8,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       20,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GRIMORIO_N60_PVP",
+      "nome": "(PVP) Grimório Ancestral",
+      "icon": "ICO_ARMA_GRIMORIO_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GARRA",
+   "nome": "Garra",
+   "maos": "uma mão",
+   "classes": "Víbora",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_GARRA_N01",
+     "nome": "Garra de Madeira",
+     "icon": "ICO_ARMA_GARRA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 47
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_GARRA_N07",
+     "nome": "Garra de Cobre",
+     "icon": "ICO_ARMA_GARRA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 140
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_GARRA_N13",
+     "nome": "Garra de Bronze",
+     "icon": "ICO_ARMA_GARRA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       3,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 10,
+     "drop1em": 34
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_GARRA_N20",
+     "nome": "Garra de Aço Carbono",
+     "icon": "ICO_ARMA_GARRA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       4,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 12,
+     "drop1em": 34
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_GARRA_N26",
+     "nome": "Garra Real",
+     "icon": "ICO_ARMA_GARRA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       4,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 40
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_GARRA_N33",
+     "nome": "Garra Carmim",
+     "icon": "ICO_ARMA_GARRA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Ouro"
+      ],
+      [
+       3,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       3,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       8,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 56
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_GARRA_N40",
+     "nome": "Garra Ígnea",
+     "icon": "ICO_ARMA_GARRA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Jade"
+      ],
+      [
+       3,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       4,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       9,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 32,
+     "drop1em": 69,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GARRA_N40_PVP",
+      "nome": "(PVP) Garra Ígnea",
+      "icon": "ICO_ARMA_GARRA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_GARRA_N46",
+     "nome": "Garra Abissal",
+     "icon": "ICO_ARMA_GARRA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       12,
+       "Barra de Rubi"
+      ],
+      [
+       4,
+       "Tábua de Salgueiro"
+      ],
+      [
+       4,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       10,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 86,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GARRA_N46_PVP",
+      "nome": "(PVP) Garra Abissal",
+      "icon": "ICO_ARMA_GARRA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_GARRA_N53",
+     "nome": "Garra Silvestre",
+     "icon": "ICO_ARMA_GARRA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       17,
+       "Barra de Diamante"
+      ],
+      [
+       6,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       8,
+       "Pó de Flor Arcana"
+      ],
+      [
+       14,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 102,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GARRA_N53_PVP",
+      "nome": "(PVP) Garra Silvestre",
+      "icon": "ICO_ARMA_GARRA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_GARRA_N60",
+     "nome": "Garra Ancestral",
+     "icon": "ICO_ARMA_GARRA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       20,
+       "Barra de Adamantita"
+      ],
+      [
+       7,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       9,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       15,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 72,
+     "drop1em": 123,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GARRA_N60_PVP",
+      "nome": "(PVP) Garra Ancestral",
+      "icon": "ICO_ARMA_GARRA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GADANHA",
+   "nome": "Gadanha",
+   "maos": "duas mãos",
+   "classes": "Bruxo",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_GADANHA_N01",
+     "nome": "Gadanha de Madeira",
+     "icon": "ICO_ARMA_GADANHA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 63
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_GADANHA_N07",
+     "nome": "Gadanha de Cobre",
+     "icon": "ICO_ARMA_GADANHA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 190
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_GADANHA_N13",
+     "nome": "Gadanha de Bronze",
+     "icon": "ICO_ARMA_GADANHA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Carvão"
+      ],
+      [
+       3,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       4,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 14,
+     "drop1em": 46
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_GADANHA_N20",
+     "nome": "Gadanha de Aço Carbono",
+     "icon": "ICO_ARMA_GADANHA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Ferro"
+      ],
+      [
+       3,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       6,
+       "Esporo Vivo"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 46
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_GADANHA_N26",
+     "nome": "Gadanha Real",
+     "icon": "ICO_ARMA_GADANHA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Cobalto"
+      ],
+      [
+       4,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       6,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 54
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_GADANHA_N33",
+     "nome": "Gadanha Carmim",
+     "icon": "ICO_ARMA_GADANHA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Ouro"
+      ],
+      [
+       8,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       4,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       10,
+       "Cristal Bruto"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 30,
+     "drop1em": 74
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_GADANHA_N40",
+     "nome": "Gadanha Ígnea",
+     "icon": "ICO_ARMA_GADANHA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       6,
+       "Barra de Jade"
+      ],
+      [
+       9,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       12,
+       "Véu Espectral"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 92,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GADANHA_N40_PVP",
+      "nome": "(PVP) Gadanha Ígnea",
+      "icon": "ICO_ARMA_GADANHA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_GADANHA_N46",
+     "nome": "Gadanha Abissal",
+     "icon": "ICO_ARMA_GADANHA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Rubi"
+      ],
+      [
+       12,
+       "Tábua de Salgueiro"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       14,
+       "Olho Arcano"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 114,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GADANHA_N46_PVP",
+      "nome": "(PVP) Gadanha Abissal",
+      "icon": "ICO_ARMA_GADANHA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_GADANHA_N53",
+     "nome": "Gadanha Silvestre",
+     "icon": "ICO_ARMA_GADANHA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       10,
+       "Barra de Diamante"
+      ],
+      [
+       16,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       6,
+       "Corda de Lã"
+      ],
+      [
+       10,
+       "Pó de Flor Arcana"
+      ],
+      [
+       18,
+       "Sangue Demoníaco"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 74,
+     "drop1em": 136,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GADANHA_N53_PVP",
+      "nome": "(PVP) Gadanha Silvestre",
+      "icon": "ICO_ARMA_GADANHA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_GADANHA_N60",
+     "nome": "Gadanha Ancestral",
+     "icon": "ICO_ARMA_GADANHA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       13,
+       "Barra de Adamantita"
+      ],
+      [
+       20,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       7,
+       "Corda de Lã"
+      ],
+      [
+       12,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       20,
+       "Coração Abissal"
+      ],
+      [
+       4,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 96,
+     "drop1em": 164,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GADANHA_N60_PVP",
+      "nome": "(PVP) Gadanha Ancestral",
+      "icon": "ICO_ARMA_GADANHA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CLAVA",
+   "nome": "Clava",
+   "maos": "uma mão",
+   "classes": "Druida",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_CLAVA_N01",
+     "nome": "Clava de Madeira",
+     "icon": "ICO_ARMA_CLAVA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 50
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_CLAVA_N07",
+     "nome": "Clava de Cobre",
+     "icon": "ICO_ARMA_CLAVA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 150
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_CLAVA_N13",
+     "nome": "Clava de Bronze",
+     "icon": "ICO_ARMA_CLAVA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Carvão"
+      ],
+      [
+       2,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       3,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 10,
+     "drop1em": 34
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_CLAVA_N20",
+     "nome": "Clava de Aço Carbono",
+     "icon": "ICO_ARMA_CLAVA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Ferro"
+      ],
+      [
+       2,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       4,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 12,
+     "drop1em": 34
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_CLAVA_N26",
+     "nome": "Clava Real",
+     "icon": "ICO_ARMA_CLAVA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Cobalto"
+      ],
+      [
+       3,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       4,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 40
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_CLAVA_N33",
+     "nome": "Clava Carmim",
+     "icon": "ICO_ARMA_CLAVA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Ouro"
+      ],
+      [
+       6,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       8,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 56
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_CLAVA_N40",
+     "nome": "Clava Ígnea",
+     "icon": "ICO_ARMA_CLAVA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Jade"
+      ],
+      [
+       7,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       4,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       9,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 32,
+     "drop1em": 69,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_CLAVA_N40_PVP",
+      "nome": "(PVP) Clava Ígnea",
+      "icon": "ICO_ARMA_CLAVA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_CLAVA_N46",
+     "nome": "Clava Abissal",
+     "icon": "ICO_ARMA_CLAVA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       6,
+       "Barra de Rubi"
+      ],
+      [
+       9,
+       "Tábua de Salgueiro"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       4,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       10,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 86,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_CLAVA_N46_PVP",
+      "nome": "(PVP) Clava Abissal",
+      "icon": "ICO_ARMA_CLAVA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_CLAVA_N53",
+     "nome": "Clava Silvestre",
+     "icon": "ICO_ARMA_CLAVA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Diamante"
+      ],
+      [
+       12,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       8,
+       "Pó de Flor Arcana"
+      ],
+      [
+       14,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 102,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_CLAVA_N53_PVP",
+      "nome": "(PVP) Clava Silvestre",
+      "icon": "ICO_ARMA_CLAVA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_CLAVA_N60",
+     "nome": "Clava Ancestral",
+     "icon": "ICO_ARMA_CLAVA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Adamantita"
+      ],
+      [
+       15,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       5,
+       "Corda de Lã"
+      ],
+      [
+       9,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       15,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 72,
+     "drop1em": 123,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_CLAVA_N60_PVP",
+      "nome": "(PVP) Clava Ancestral",
+      "icon": "ICO_ARMA_CLAVA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "DRUIDA_VARINHA",
+   "nome": "Varinha",
+   "maos": "mão secundária",
+   "classes": "Druida (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N01",
+     "nome": "Varinha de Madeira",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 40
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N07",
+     "nome": "Varinha de Cobre",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 120
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N13",
+     "nome": "Varinha de Bronze",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Carvão"
+      ],
+      [
+       2,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N20",
+     "nome": "Varinha de Aço Carbono",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ferro"
+      ],
+      [
+       2,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N26",
+     "nome": "Varinha Real",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Cobalto"
+      ],
+      [
+       3,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N33",
+     "nome": "Varinha Carmim",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ouro"
+      ],
+      [
+       5,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N40",
+     "nome": "Varinha Ígnea",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Jade"
+      ],
+      [
+       6,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_DRUIDA_VARINHA_N40_PVP",
+      "nome": "(PVP) Varinha Ígnea",
+      "icon": "ICO_ARMA_DRUIDA_VARINHA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N46",
+     "nome": "Varinha Abissal",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Rubi"
+      ],
+      [
+       8,
+       "Tábua de Salgueiro"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_DRUIDA_VARINHA_N46_PVP",
+      "nome": "(PVP) Varinha Abissal",
+      "icon": "ICO_ARMA_DRUIDA_VARINHA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N53",
+     "nome": "Varinha Silvestre",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Diamante"
+      ],
+      [
+       11,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_DRUIDA_VARINHA_N53_PVP",
+      "nome": "(PVP) Varinha Silvestre",
+      "icon": "ICO_ARMA_DRUIDA_VARINHA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_DRUIDA_VARINHA_N60",
+     "nome": "Varinha Ancestral",
+     "icon": "ICO_ARMA_DRUIDA_VARINHA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Adamantita"
+      ],
+      [
+       14,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       5,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_DRUIDA_VARINHA_N60_PVP",
+      "nome": "(PVP) Varinha Ancestral",
+      "icon": "ICO_ARMA_DRUIDA_VARINHA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "MACHADINHA",
+   "nome": "Machadinha",
+   "maos": "mão secundária",
+   "classes": "Berserker (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_MACHADINHA_N01",
+     "nome": "Machadinha de Madeira",
+     "icon": "ICO_ARMA_MACHADINHA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 43
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_MACHADINHA_N07",
+     "nome": "Machadinha de Cobre",
+     "icon": "ICO_ARMA_MACHADINHA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 130
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_MACHADINHA_N13",
+     "nome": "Machadinha de Bronze",
+     "icon": "ICO_ARMA_MACHADINHA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_MACHADINHA_N20",
+     "nome": "Machadinha de Aço Carbono",
+     "icon": "ICO_ARMA_MACHADINHA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_MACHADINHA_N26",
+     "nome": "Machadinha Real",
+     "icon": "ICO_ARMA_MACHADINHA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Cobalto"
+      ],
+      [
+       1,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_MACHADINHA_N33",
+     "nome": "Machadinha Carmim",
+     "icon": "ICO_ARMA_MACHADINHA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Ouro"
+      ],
+      [
+       2,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_MACHADINHA_N40",
+     "nome": "Machadinha Ígnea",
+     "icon": "ICO_ARMA_MACHADINHA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Jade"
+      ],
+      [
+       3,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACHADINHA_N40_PVP",
+      "nome": "(PVP) Machadinha Ígnea",
+      "icon": "ICO_ARMA_MACHADINHA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_MACHADINHA_N46",
+     "nome": "Machadinha Abissal",
+     "icon": "ICO_ARMA_MACHADINHA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       7,
+       "Barra de Rubi"
+      ],
+      [
+       4,
+       "Tábua de Salgueiro"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACHADINHA_N46_PVP",
+      "nome": "(PVP) Machadinha Abissal",
+      "icon": "ICO_ARMA_MACHADINHA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_MACHADINHA_N53",
+     "nome": "Machadinha Silvestre",
+     "icon": "ICO_ARMA_MACHADINHA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       10,
+       "Barra de Diamante"
+      ],
+      [
+       5,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACHADINHA_N53_PVP",
+      "nome": "(PVP) Machadinha Silvestre",
+      "icon": "ICO_ARMA_MACHADINHA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_MACHADINHA_N60",
+     "nome": "Machadinha Ancestral",
+     "icon": "ICO_ARMA_MACHADINHA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       12,
+       "Barra de Adamantita"
+      ],
+      [
+       6,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_MACHADINHA_N60_PVP",
+      "nome": "(PVP) Machadinha Ancestral",
+      "icon": "ICO_ARMA_MACHADINHA_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SHURIKEN",
+   "nome": "Shuriken",
+   "maos": "mão secundária",
+   "classes": "Ladino (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_SHURIKEN_N01",
+     "nome": "Shuriken de Madeira",
+     "icon": "ICO_ARMA_SHURIKEN_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 33
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_SHURIKEN_N07",
+     "nome": "Shuriken de Cobre",
+     "icon": "ICO_ARMA_SHURIKEN_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 100
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_SHURIKEN_N13",
+     "nome": "Shuriken de Bronze",
+     "icon": "ICO_ARMA_SHURIKEN_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_SHURIKEN_N20",
+     "nome": "Shuriken de Aço Carbono",
+     "icon": "ICO_ARMA_SHURIKEN_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_SHURIKEN_N26",
+     "nome": "Shuriken Real",
+     "icon": "ICO_ARMA_SHURIKEN_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Cobalto"
+      ],
+      [
+       1,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_SHURIKEN_N33",
+     "nome": "Shuriken Carmim",
+     "icon": "ICO_ARMA_SHURIKEN_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       6,
+       "Barra de Ouro"
+      ],
+      [
+       1,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_SHURIKEN_N40",
+     "nome": "Shuriken Ígnea",
+     "icon": "ICO_ARMA_SHURIKEN_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       7,
+       "Barra de Jade"
+      ],
+      [
+       1,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_SHURIKEN_N40_PVP",
+      "nome": "(PVP) Shuriken Ígnea",
+      "icon": "ICO_ARMA_SHURIKEN_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_SHURIKEN_N46",
+     "nome": "Shuriken Abissal",
+     "icon": "ICO_ARMA_SHURIKEN_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Rubi"
+      ],
+      [
+       2,
+       "Tábua de Salgueiro"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_SHURIKEN_N46_PVP",
+      "nome": "(PVP) Shuriken Abissal",
+      "icon": "ICO_ARMA_SHURIKEN_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_SHURIKEN_N53",
+     "nome": "Shuriken Silvestre",
+     "icon": "ICO_ARMA_SHURIKEN_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       13,
+       "Barra de Diamante"
+      ],
+      [
+       2,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_SHURIKEN_N53_PVP",
+      "nome": "(PVP) Shuriken Silvestre",
+      "icon": "ICO_ARMA_SHURIKEN_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_SHURIKEN_N60",
+     "nome": "Shuriken Ancestral",
+     "icon": "ICO_ARMA_SHURIKEN_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       15,
+       "Barra de Adamantita"
+      ],
+      [
+       3,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_SHURIKEN_N60_PVP",
+      "nome": "(PVP) Shuriken Ancestral",
+      "icon": "ICO_ARMA_SHURIKEN_N60_PVP_v01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SOBREV_FLECHAS",
+   "nome": "Flechas",
+   "maos": "mão secundária",
+   "classes": "Sobrevivente (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N01",
+     "nome": "Flechas de Madeira",
+     "icon": "ICO_ARMA_FLECHAS_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 57
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N07",
+     "nome": "Flechas de Cobre",
+     "icon": "ICO_ARMA_FLECHAS_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 170
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N13",
+     "nome": "Flechas de Bronze",
+     "icon": "ICO_ARMA_FLECHAS_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Carvão"
+      ],
+      [
+       2,
+       "Tábua de Coqueiro"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N20",
+     "nome": "Flechas de Aço Carbono",
+     "icon": "ICO_ARMA_FLECHAS_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ferro"
+      ],
+      [
+       2,
+       "Tábua de Bordo"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N26",
+     "nome": "Flechas Reais",
+     "icon": "ICO_ARMA_FLECHAS_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N33",
+     "nome": "Flechas Carmim",
+     "icon": "ICO_ARMA_FLECHAS_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Ouro"
+      ],
+      [
+       4,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       1,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N40",
+     "nome": "Flechas Ígneas",
+     "icon": "ICO_ARMA_FLECHAS_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       2,
+       "Barra de Jade"
+      ],
+      [
+       5,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_SOBREV_FLECHAS_N40_PVP",
+      "nome": "(PVP) Flechas Ígneas",
+      "icon": "ICO_ARMA_FLECHAS_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N46",
+     "nome": "Flechas Abissais",
+     "icon": "ICO_ARMA_FLECHAS_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Rubi"
+      ],
+      [
+       7,
+       "Tábua de Salgueiro"
+      ],
+      [
+       2,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_SOBREV_FLECHAS_N46_PVP",
+      "nome": "(PVP) Flechas Abissais",
+      "icon": "ICO_ARMA_FLECHAS_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N53",
+     "nome": "Flechas Silvestres",
+     "icon": "ICO_ARMA_FLECHAS_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Diamante"
+      ],
+      [
+       9,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_SOBREV_FLECHAS_N53_PVP",
+      "nome": "(PVP) Flechas Silvestres",
+      "icon": "ICO_ARMA_FLECHAS_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_SOBREV_FLECHAS_N60",
+     "nome": "Flechas Ancestrais",
+     "icon": "ICO_ARMA_FLECHAS_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       5,
+       "Barra de Adamantita"
+      ],
+      [
+       11,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_SOBREV_FLECHAS_N60_PVP",
+      "nome": "(PVP) Flechas Ancestrais",
+      "icon": "ICO_ARMA_FLECHAS_N60_PVP_v01"
+     }
+    }
+   ],
+   "iconesDe": "FLECHAS"
+  },
+  {
+   "id": "BRUXO_GRIMORIO",
+   "nome": "Grimório",
+   "maos": "mão secundária",
+   "classes": "Bruxo (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N01",
+     "nome": "Grimório de Madeira",
+     "icon": "ICO_ARMA_GRIMORIO_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 43
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N07",
+     "nome": "Grimório de Cobre",
+     "icon": "ICO_ARMA_GRIMORIO_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 130
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N13",
+     "nome": "Grimório de Bronze",
+     "icon": "ICO_ARMA_GRIMORIO_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Miosótis"
+      ],
+      [
+       2,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 7,
+     "drop1em": 23
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N20",
+     "nome": "Grimório de Aço Carbono",
+     "icon": "ICO_ARMA_GRIMORIO_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       3,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       3,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 8,
+     "drop1em": 23
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N26",
+     "nome": "Grimório Real",
+     "icon": "ICO_ARMA_GRIMORIO_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       4,
+       "Corda de Lã"
+      ],
+      [
+       1,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       3,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 11,
+     "drop1em": 27
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N33",
+     "nome": "Grimório Carmim",
+     "icon": "ICO_ARMA_GRIMORIO_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Ouro"
+      ],
+      [
+       3,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       8,
+       "Corda de Lã"
+      ],
+      [
+       2,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       5,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 15,
+     "drop1em": 37
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N40",
+     "nome": "Grimório Ígneo",
+     "icon": "ICO_ARMA_GRIMORIO_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Jade"
+      ],
+      [
+       4,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       9,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       6,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 21,
+     "drop1em": 46,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_BRUXO_GRIMORIO_N40_PVP",
+      "nome": "(PVP) Grimório Ígneo",
+      "icon": "ICO_ARMA_GRIMORIO_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N46",
+     "nome": "Grimório Abissal",
+     "icon": "ICO_ARMA_GRIMORIO_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Rubi"
+      ],
+      [
+       5,
+       "Tábua de Salgueiro"
+      ],
+      [
+       12,
+       "Corda de Lã"
+      ],
+      [
+       3,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       7,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 28,
+     "drop1em": 57,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_BRUXO_GRIMORIO_N46_PVP",
+      "nome": "(PVP) Grimório Abissal",
+      "icon": "ICO_ARMA_GRIMORIO_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N53",
+     "nome": "Grimório Silvestre",
+     "icon": "ICO_ARMA_GRIMORIO_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Diamante"
+      ],
+      [
+       7,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       16,
+       "Corda de Lã"
+      ],
+      [
+       5,
+       "Pó de Flor Arcana"
+      ],
+      [
+       9,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 37,
+     "drop1em": 68,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_BRUXO_GRIMORIO_N53_PVP",
+      "nome": "(PVP) Grimório Silvestre",
+      "icon": "ICO_ARMA_GRIMORIO_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_BRUXO_GRIMORIO_N60",
+     "nome": "Grimório Ancestral",
+     "icon": "ICO_ARMA_GRIMORIO_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       1,
+       "Barra de Adamantita"
+      ],
+      [
+       8,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       20,
+       "Corda de Lã"
+      ],
+      [
+       6,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       10,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 48,
+     "drop1em": 82,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_BRUXO_GRIMORIO_N60_PVP",
+      "nome": "(PVP) Grimório Ancestral",
+      "icon": "ICO_ARMA_GRIMORIO_N60_PVP_v01"
+     }
+    }
+   ],
+   "iconesDe": "GRIMORIO"
+  },
+  {
+   "id": "GARRA_SEC",
+   "nome": "Garra",
+   "maos": "mão secundária",
+   "classes": "Víbora (mão secundária)",
+   "itens": [
+    {
+     "nivel": 1,
+     "id": "ITM_ARMA_GARRA_SEC_N01",
+     "nome": "Garra de Madeira",
+     "icon": "ICO_ARMA_GARRA_N01_v01",
+     "origem": "nascenca_ou_npc",
+     "npc": "Ferreiro",
+     "preco": 47
+    },
+    {
+     "nivel": 7,
+     "id": "ITM_ARMA_GARRA_SEC_N07",
+     "nome": "Garra de Cobre",
+     "icon": "ICO_ARMA_GARRA_N07_v01",
+     "origem": "npc",
+     "npc": "Ferreiro",
+     "preco": 140
+    },
+    {
+     "nivel": 13,
+     "id": "ITM_ARMA_GARRA_SEC_N13",
+     "nome": "Garra de Bronze",
+     "icon": "ICO_ARMA_GARRA_N13_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Carvão"
+      ],
+      [
+       1,
+       "Tábua de Coqueiro"
+      ],
+      [
+       2,
+       "Pó de Miosótis"
+      ],
+      [
+       3,
+       "Glândula de Veneno"
+      ]
+     ],
+     "tempoMin": 10,
+     "drop1em": 34
+    },
+    {
+     "nivel": 20,
+     "id": "ITM_ARMA_GARRA_SEC_N20",
+     "nome": "Garra de Aço Carbono",
+     "icon": "ICO_ARMA_GARRA_N20_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       3,
+       "Barra de Ferro"
+      ],
+      [
+       1,
+       "Tábua de Bordo"
+      ],
+      [
+       2,
+       "Pó de Cogumelo Rubro"
+      ],
+      [
+       4,
+       "Esporo Vivo"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 12,
+     "drop1em": 34
+    },
+    {
+     "nivel": 26,
+     "id": "ITM_ARMA_GARRA_SEC_N26",
+     "nome": "Garra Real",
+     "icon": "ICO_ARMA_GARRA_N26_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       4,
+       "Barra de Cobalto"
+      ],
+      [
+       2,
+       "Tábua de Árvore Musgosa"
+      ],
+      [
+       2,
+       "Pó de Algodão-de-seda"
+      ],
+      [
+       4,
+       "Fragmento de Ferro Orc"
+      ],
+      [
+       1,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 16,
+     "drop1em": 40
+    },
+    {
+     "nivel": 33,
+     "id": "ITM_ARMA_GARRA_SEC_N33",
+     "nome": "Garra Carmim",
+     "icon": "ICO_ARMA_GARRA_N33_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       8,
+       "Barra de Ouro"
+      ],
+      [
+       3,
+       "Tábua de Palmeira Real"
+      ],
+      [
+       3,
+       "Pó de Raiz Sombria"
+      ],
+      [
+       8,
+       "Cristal Bruto"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 22,
+     "drop1em": 56
+    },
+    {
+     "nivel": 40,
+     "id": "ITM_ARMA_GARRA_SEC_N40",
+     "nome": "Garra Ígnea",
+     "icon": "ICO_ARMA_GARRA_N40_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       9,
+       "Barra de Jade"
+      ],
+      [
+       3,
+       "Tábua de Cerejeira Florida"
+      ],
+      [
+       4,
+       "Pó de Lírio Glacial"
+      ],
+      [
+       9,
+       "Véu Espectral"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 32,
+     "drop1em": 69,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GARRA_SEC_N40_PVP",
+      "nome": "(PVP) Garra Ígnea",
+      "icon": "ICO_ARMA_GARRA_N40_PVP_v01"
+     }
+    },
+    {
+     "nivel": 46,
+     "id": "ITM_ARMA_GARRA_SEC_N46",
+     "nome": "Garra Abissal",
+     "icon": "ICO_ARMA_GARRA_N46_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       12,
+       "Barra de Rubi"
+      ],
+      [
+       4,
+       "Tábua de Salgueiro"
+      ],
+      [
+       4,
+       "Pó de Cogumelo Lunar"
+      ],
+      [
+       10,
+       "Olho Arcano"
+      ],
+      [
+       2,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 42,
+     "drop1em": 86,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GARRA_SEC_N46_PVP",
+      "nome": "(PVP) Garra Abissal",
+      "icon": "ICO_ARMA_GARRA_N46_PVP_v01"
+     }
+    },
+    {
+     "nivel": 53,
+     "id": "ITM_ARMA_GARRA_SEC_N53",
+     "nome": "Garra Silvestre",
+     "icon": "ICO_ARMA_GARRA_N53_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       17,
+       "Barra de Diamante"
+      ],
+      [
+       6,
+       "Tábua de Fruteira Antiga"
+      ],
+      [
+       8,
+       "Pó de Flor Arcana"
+      ],
+      [
+       14,
+       "Sangue Demoníaco"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 56,
+     "drop1em": 102,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GARRA_SEC_N53_PVP",
+      "nome": "(PVP) Garra Silvestre",
+      "icon": "ICO_ARMA_GARRA_N53_PVP_v01"
+     }
+    },
+    {
+     "nivel": 60,
+     "id": "ITM_ARMA_GARRA_SEC_N60",
+     "nome": "Garra Ancestral",
+     "icon": "ICO_ARMA_GARRA_N60_v01",
+     "origem": "craft",
+     "receita": [
+      [
+       20,
+       "Barra de Adamantita"
+      ],
+      [
+       7,
+       "Tábua de Pinheiro Ancestral"
+      ],
+      [
+       9,
+       "Pó de Cogumelo Etéreo"
+      ],
+      [
+       15,
+       "Coração Abissal"
+      ],
+      [
+       3,
+       "Núcleo de Forja"
+      ]
+     ],
+     "tempoMin": 72,
+     "drop1em": 123,
+     "chancePvp": 0.5,
+     "pvp": {
+      "id": "ITM_ARMA_GARRA_SEC_N60_PVP",
+      "nome": "(PVP) Garra Ancestral",
+      "icon": "ICO_ARMA_GARRA_N60_PVP_v01"
+     }
+    }
+   ],
+   "iconesDe": "GARRA"
+  }
+ ]
+}

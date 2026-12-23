@@ -1,0 +1,836 @@
+{
+ "_note": "Catálogo de materiais V1 (PDF do usuário, 24/09). icon:null = ainda sem ícone definitivo, aguardando arte.",
+ "multiplicadorRaridade": {
+  "comum": 1.0,
+  "incomum": 1.5,
+  "raro": 2.5,
+  "epico": 5.0,
+  "lendario": 10.0,
+  "ancestral": 20.0
+ },
+ "madeira": [
+  {
+   "id": "ITM_MAT_M01_v01",
+   "nome": "Madeira Comum",
+   "raridade": "comum",
+   "local": "Florestas iniciais",
+   "valor": 5,
+   "nivel": "1-10",
+   "uso": "Tábuas/móveis",
+   "icon": "ICO_MAT_COMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_M02_v01",
+   "nome": "Madeira de Pinheiro",
+   "raridade": "comum",
+   "local": "Península Solis/Costa de Salin",
+   "valor": 8,
+   "nivel": "5-15",
+   "uso": "T1-T2",
+   "icon": "ICO_MAT_COMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_M03_v01",
+   "nome": "Madeira de Carvalho",
+   "raridade": "incomum",
+   "local": "Bosques de Aerith",
+   "valor": 18,
+   "nivel": "10-25",
+   "uso": "T2-T3",
+   "icon": "ICO_MAT_INCOMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_M04_v01",
+   "nome": "Madeira de Cedro",
+   "raridade": "incomum",
+   "local": "Colinas/florestas",
+   "valor": 30,
+   "nivel": "20-35",
+   "uso": "T3-T4",
+   "icon": "ICO_MAT_INCOMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_M05_v01",
+   "nome": "Madeira de Ébano",
+   "raridade": "raro",
+   "local": "Florestas sombrias",
+   "valor": 75,
+   "nivel": "30-45",
+   "uso": "T5-T6",
+   "icon": "ICO_MAT_RARO_v01"
+  },
+  {
+   "id": "ITM_MAT_M06_v01",
+   "nome": "Madeira Ancestral",
+   "raridade": "ancestral",
+   "local": "Penhascos Boreais/Trucaí",
+   "valor": 400,
+   "nivel": "50-60",
+   "uso": "T9-T10",
+   "icon": "ICO_MAT_ANCESTRAL_v01"
+  }
+ ],
+ "minerio": [
+  {
+   "id": "ITM_MAT_O01_v01",
+   "nome": "Minério de Cobre",
+   "raridade": "comum",
+   "local": "Montanhas iniciais",
+   "valor": 8,
+   "nivel": "1-10",
+   "uso": "Bronze/ferramentas",
+   "icon": "ICO_MAT_COMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_O02_v01",
+   "nome": "Minério de Ferro",
+   "raridade": "comum",
+   "local": "Veios de montanha",
+   "valor": 20,
+   "nivel": "5-20",
+   "uso": "Ferro/T2",
+   "icon": "ICO_MAT_COMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_O03_v01",
+   "nome": "Minério de Prata",
+   "raridade": "incomum",
+   "local": "Montanhas altas",
+   "valor": 60,
+   "nivel": "15-30",
+   "uso": "T3-T4",
+   "icon": "ICO_MAT_INCOMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_O04_v01",
+   "nome": "Minério de Ouro",
+   "raridade": "raro",
+   "local": "Cavernas douradas",
+   "valor": 150,
+   "nivel": "25-40",
+   "uso": "T4-T5",
+   "icon": "ICO_MAT_RARO_v01"
+  },
+  {
+   "id": "ITM_MAT_O05_v01",
+   "nome": "Minério de Mithril",
+   "raridade": "epico",
+   "local": "Terras geladas/cavernas",
+   "valor": 350,
+   "nivel": "35-50",
+   "uso": "T6-T7",
+   "icon": "ICO_MAT_EPICO_v01"
+  },
+  {
+   "id": "ITM_MAT_O06_v01",
+   "nome": "Minério Ancestral",
+   "raridade": "ancestral",
+   "local": "Ruínas/nós Lv50+",
+   "valor": 800,
+   "nivel": "50-60",
+   "uso": "T9-T10",
+   "icon": "ICO_MAT_ANCESTRAL_v01"
+  }
+ ],
+ "herbalismo": [
+  {
+   "id": "ITM_MAT_H01_v01",
+   "nome": "Erva Verde",
+   "raridade": "comum",
+   "local": "Planícies",
+   "valor": 5,
+   "nivel": "1-10",
+   "uso": "Poções básicas",
+   "icon": "ICO_MAT_COMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_H02_v01",
+   "nome": "Flor Branca",
+   "raridade": "comum",
+   "local": "Florestas",
+   "valor": 12,
+   "nivel": "5-15",
+   "uso": "Poções",
+   "icon": "ICO_MAT_COMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_H03_v01",
+   "nome": "Erva Medicinal",
+   "raridade": "incomum",
+   "local": "Bosques",
+   "valor": 28,
+   "nivel": "10-25",
+   "uso": "Curas",
+   "icon": "ICO_MAT_INCOMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_H04_v01",
+   "nome": "Flor de Mana",
+   "raridade": "incomum",
+   "local": "Terras altas",
+   "valor": 75,
+   "nivel": "20-35",
+   "uso": "Mana",
+   "icon": "ICO_MAT_INCOMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_H05_v01",
+   "nome": "Erva Rara",
+   "raridade": "raro",
+   "local": "Florestas místicas",
+   "valor": 180,
+   "nivel": "35-50",
+   "uso": "Poções avançadas",
+   "icon": "ICO_MAT_RARO_v01"
+  },
+  {
+   "id": "ITM_MAT_H06_v01",
+   "nome": "Flor Ancestral",
+   "raridade": "ancestral",
+   "local": "Ruínas antigas",
+   "valor": 450,
+   "nivel": "50-60",
+   "uso": "T9-T10",
+   "icon": "ICO_MAT_ANCESTRAL_v01"
+  }
+ ],
+ "fibras": [
+  {
+   "id": "ITM_MAT_C01_v01",
+   "nome": "Algodão",
+   "raridade": "comum",
+   "local": "Planícies agrícolas",
+   "valor": 20,
+   "nivel": "5-20",
+   "uso": "Tecidos",
+   "icon": "ICO_MAT_COMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_C02_v01",
+   "nome": "Linho",
+   "raridade": "incomum",
+   "local": "Terras verdes",
+   "valor": 50,
+   "nivel": "15-35",
+   "uso": "Cordas/tecidos",
+   "icon": "ICO_MAT_INCOMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_C03_v01",
+   "nome": "Couro Cru",
+   "raridade": "comum",
+   "local": "Caça/animais",
+   "valor": 30,
+   "nivel": "1-20",
+   "uso": "Couro curtido",
+   "icon": "ICO_MAT_COMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_C04_v01",
+   "nome": "Fibra de Seda",
+   "raridade": "raro",
+   "local": "Florestas densas",
+   "valor": 120,
+   "nivel": "30-50",
+   "uso": "Tecidos avançados",
+   "icon": "ICO_MAT_RARO_v01"
+  },
+  {
+   "id": "ITM_MAT_C05_v01",
+   "nome": "Resina",
+   "raridade": "incomum",
+   "local": "Árvores especiais",
+   "valor": 80,
+   "nivel": "20-45",
+   "uso": "Arcos/alquimia",
+   "icon": "ICO_MAT_INCOMUM_v01"
+  },
+  {
+   "id": "ITM_MAT_C06_v01",
+   "nome": "Cristal de Mana",
+   "raridade": "epico",
+   "local": "Cavernas mágicas",
+   "valor": 300,
+   "nivel": "40-60",
+   "uso": "Itens mágicos",
+   "icon": "ICO_MAT_EPICO_v01"
+  }
+ ],
+ "pesca": [
+  {
+   "id": "ITM_MAT_F04_v01",
+   "nome": "Peixe Raro",
+   "raridade": "raro",
+   "local": "Mares profundos",
+   "valor": 150,
+   "nivel": "35-50",
+   "uso": "Pacotes",
+   "icon": "ICO_MAT_RARO_v01"
+  },
+  {
+   "id": "ITM_MAT_F05_v01",
+   "nome": "Peixe Lendário",
+   "raridade": "lendario",
+   "local": "Spots especiais",
+   "valor": 500,
+   "nivel": "50-60",
+   "uso": "Pesca final",
+   "icon": "ICO_MAT_LENDARIO_v01"
+  }
+ ],
+ "especiais": [
+  {
+   "id": "ITM_MAT_S01_v01",
+   "nome": "Cogumelo Luminoso",
+   "raridade": "raro",
+   "local": "Cavernas",
+   "valor": 100,
+   "nivel": "20-40",
+   "uso": "Alquimia",
+   "icon": "ICO_MAT_RARO_v01"
+  },
+  {
+   "id": "ITM_MAT_S02_v01",
+   "nome": "Íris Celestial",
+   "raridade": "epico",
+   "local": "Locais secretos",
+   "valor": 250,
+   "nivel": "40-60",
+   "uso": "Poções/encantamento",
+   "icon": "ICO_MAT_EPICO_v01"
+  },
+  {
+   "id": "ITM_MAT_S03_v01",
+   "nome": "Raiz Ancestral",
+   "raridade": "ancestral",
+   "local": "Ruínas antigas",
+   "valor": 300,
+   "nivel": "45-60",
+   "uso": "T9-T10",
+   "icon": "ICO_MAT_ANCESTRAL_v01"
+  },
+  {
+   "id": "ITM_MAT_S04_v01",
+   "nome": "Essência Pura",
+   "raridade": "lendario",
+   "local": "Zonas especiais",
+   "valor": 600,
+   "nivel": "50-60",
+   "uso": "Evolução",
+   "icon": "ICO_MAT_LENDARIO_v01"
+  },
+  {
+   "id": "ITM_MAT_S05_v01",
+   "nome": "Fragmento de Estrela",
+   "raridade": "lendario",
+   "local": "Locais raros",
+   "valor": 1000,
+   "nivel": "50-60",
+   "uso": "T9",
+   "icon": "ICO_MAT_LENDARIO_v01"
+  },
+  {
+   "id": "ITM_MAT_S06_v01",
+   "nome": "Pó de Dragão",
+   "raridade": "ancestral",
+   "local": "Chefes/zonas dracônicas",
+   "valor": 2000,
+   "nivel": "55-60",
+   "uso": "T10",
+   "icon": "ICO_MAT_ANCESTRAL_v01"
+  }
+ ],
+ "dropsMonstro": [
+  {
+   "id": "ITM_DROPV2_01_v01",
+   "nome": "Gelatina de Slime",
+   "monstro": "Slime Verde",
+   "nivel": "1-5",
+   "chance": "80%",
+   "qtd": "1-4",
+   "tier": "T1",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_02_v01",
+   "nome": "Pelo de Lobo",
+   "monstro": "Lobo Cinzento",
+   "nivel": "5-12",
+   "chance": "70%",
+   "qtd": "1-3",
+   "tier": "T1-T2",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_03_v01",
+   "nome": "Garra de Lobo",
+   "monstro": "Lobo Cinzento",
+   "nivel": "5-12",
+   "chance": "40%",
+   "qtd": "1-2",
+   "tier": "T2",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_04_v01",
+   "nome": "Presa de Javali",
+   "monstro": "Javali Selvagem",
+   "nivel": "5-15",
+   "chance": "55%",
+   "qtd": "1-2",
+   "tier": "T1-T2",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_05_v01",
+   "nome": "Couro de Javali",
+   "monstro": "Javali Selvagem",
+   "nivel": "5-15",
+   "chance": "45%",
+   "qtd": "1-2",
+   "tier": "T1-T2",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_06_v01",
+   "nome": "Seda Bruta",
+   "monstro": "Aranha da Floresta",
+   "nivel": "8-18",
+   "chance": "65%",
+   "qtd": "1-3",
+   "tier": "T2",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_07_v01",
+   "nome": "Veneno de Aranha",
+   "monstro": "Aranha da Floresta",
+   "nivel": "8-18",
+   "chance": "25%",
+   "qtd": "1-1",
+   "tier": "T2-T3",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_08_v01",
+   "nome": "Dente de Goblin",
+   "monstro": "Goblin",
+   "nivel": "10-18",
+   "chance": "50%",
+   "qtd": "1-3",
+   "tier": "T2",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_09_v01",
+   "nome": "Couro Goblin",
+   "monstro": "Goblin",
+   "nivel": "10-18",
+   "chance": "35%",
+   "qtd": "1-2",
+   "tier": "T2",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_10_v01",
+   "nome": "Pano Goblin",
+   "monstro": "Goblin",
+   "nivel": "10-18",
+   "chance": "25%",
+   "qtd": "1-2",
+   "tier": "T2-T3",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_11_v01",
+   "nome": "Couro de Orc",
+   "monstro": "Orc Guerreiro",
+   "nivel": "15-25",
+   "chance": "60%",
+   "qtd": "1-3",
+   "tier": "T2-T3",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_12_v01",
+   "nome": "Dente de Orc",
+   "monstro": "Orc Guerreiro",
+   "nivel": "15-25",
+   "chance": "50%",
+   "qtd": "1-2",
+   "tier": "T2-T3",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_13_v01",
+   "nome": "Fragmento de Ferro Orc",
+   "monstro": "Orc Guerreiro",
+   "nivel": "15-25",
+   "chance": "40%",
+   "qtd": "1-2",
+   "tier": "T2-T3",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_14_v01",
+   "nome": "Osso Antigo",
+   "monstro": "Esqueleto",
+   "nivel": "20-30",
+   "chance": "80%",
+   "qtd": "1-4",
+   "tier": "T3",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_15_v01",
+   "nome": "Pó de Mana",
+   "monstro": "Esqueleto Mago",
+   "nivel": "20-30",
+   "chance": "30%",
+   "qtd": "1-2",
+   "tier": "T3-T4",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_16_v01",
+   "nome": "Fragmento Sombrio",
+   "monstro": "Cavaleiro Espectral",
+   "nivel": "28-40",
+   "chance": "35%",
+   "qtd": "1-1",
+   "tier": "T4-T5",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_17_v01",
+   "nome": "Placa Enferrujada",
+   "monstro": "Cavaleiro Espectral",
+   "nivel": "28-40",
+   "chance": "45%",
+   "qtd": "1-2",
+   "tier": "T4",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_18_v01",
+   "nome": "Núcleo de Pedra",
+   "monstro": "Golem de Pedra",
+   "nivel": "30-40",
+   "chance": "60%",
+   "qtd": "1-1",
+   "tier": "T5",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_19_v01",
+   "nome": "Cristal Bruto",
+   "monstro": "Golem de Pedra",
+   "nivel": "30-40",
+   "chance": "50%",
+   "qtd": "1-1",
+   "tier": "T5-T6",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_20_v01",
+   "nome": "Núcleo Ígneo",
+   "monstro": "Elemental Ígneo",
+   "nivel": "35-50",
+   "chance": "45%",
+   "qtd": "1-1",
+   "tier": "T6-T7",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_21_v01",
+   "nome": "Cinza Elemental",
+   "monstro": "Elemental Ígneo",
+   "nivel": "35-50",
+   "chance": "65%",
+   "qtd": "1-3",
+   "tier": "T6",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_22_v01",
+   "nome": "Núcleo Glacial",
+   "monstro": "Elemental Glacial",
+   "nivel": "35-50",
+   "chance": "45%",
+   "qtd": "1-1",
+   "tier": "T6-T7",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_23_v01",
+   "nome": "Fragmento de Gelo Arcano",
+   "monstro": "Elemental Glacial",
+   "nivel": "35-50",
+   "chance": "50%",
+   "qtd": "1-2",
+   "tier": "T7",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_24_v01",
+   "nome": "Chifre Demoníaco",
+   "monstro": "Demônio Menor",
+   "nivel": "40-55",
+   "chance": "40%",
+   "qtd": "1-2",
+   "tier": "T7-T8",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_25_v01",
+   "nome": "Sangue Demoníaco",
+   "monstro": "Demônio Menor",
+   "nivel": "40-55",
+   "chance": "25%",
+   "qtd": "1-1",
+   "tier": "T8",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_26_v01",
+   "nome": "Escama Dracônica",
+   "monstro": "Dragão Jovem",
+   "nivel": "50-60",
+   "chance": "70%",
+   "qtd": "1-2",
+   "tier": "T8-T9",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_27_v01",
+   "nome": "Essência Dracônica",
+   "monstro": "Dragão Jovem",
+   "nivel": "50-60",
+   "chance": "40%",
+   "qtd": "1-1",
+   "tier": "T9-T10",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_28_v01",
+   "nome": "Sangue Dracônico",
+   "monstro": "Dragão Jovem",
+   "nivel": "50-60",
+   "chance": "20%",
+   "qtd": "1-1",
+   "tier": "T10",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_29_v01",
+   "nome": "Pele Boreal",
+   "monstro": "Urso Boreal",
+   "nivel": "35-50",
+   "chance": "65%",
+   "qtd": "1-3",
+   "tier": "T6",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_30_v01",
+   "nome": "Garra Boreal",
+   "monstro": "Urso Boreal",
+   "nivel": "35-50",
+   "chance": "35%",
+   "qtd": "1-2",
+   "tier": "T6-T7",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_31_v01",
+   "nome": "Escama Marinha",
+   "monstro": "Serpente Marinha",
+   "nivel": "40-55",
+   "chance": "55%",
+   "qtd": "1-3",
+   "tier": "T7-T8",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_32_v01",
+   "nome": "Glândula Marinha",
+   "monstro": "Serpente Marinha",
+   "nivel": "40-55",
+   "chance": "30%",
+   "qtd": "1-1",
+   "tier": "T8",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_33_v01",
+   "nome": "Coral Vivo",
+   "monstro": "Fera Coralina",
+   "nivel": "25-45",
+   "chance": "65%",
+   "qtd": "1-3",
+   "tier": "T4-T5",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_34_v01",
+   "nome": "Fragmento de Coral",
+   "monstro": "Fera Coralina",
+   "nivel": "25-45",
+   "chance": "40%",
+   "qtd": "1-2",
+   "tier": "T5-T6",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_35_v01",
+   "nome": "Fragmento Ancestral",
+   "monstro": "Guardião Ancestral de Trucaí",
+   "nivel": "55-60",
+   "chance": "45%",
+   "qtd": "1-1",
+   "tier": "T9",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_36_v01",
+   "nome": "Osso Ancestral",
+   "monstro": "Guardião Ancestral de Trucaí",
+   "nivel": "55-60",
+   "chance": "60%",
+   "qtd": "1-2",
+   "tier": "T9-T10",
+   "icon": null
+  },
+  {
+   "id": "ITM_DROPV2_37_v01",
+   "nome": "Cristal Trucaí",
+   "monstro": "Guardião Ancestral de Trucaí",
+   "nivel": "55-60",
+   "chance": "20%",
+   "qtd": "1-1",
+   "tier": "T10",
+   "icon": null
+  }
+ ],
+ "moedaPorNivel": [
+  {
+   "nivel": "1-5",
+   "media": "8 Bronze",
+   "faixa": "4-15 Bronze",
+   "elite": "2x"
+  },
+  {
+   "nivel": "6-10",
+   "media": "15 Bronze",
+   "faixa": "8-30 Bronze",
+   "elite": "2x"
+  },
+  {
+   "nivel": "11-20",
+   "media": "30 Bronze",
+   "faixa": "15-60 Bronze",
+   "elite": "2x"
+  },
+  {
+   "nivel": "21-30",
+   "media": "1 Silver",
+   "faixa": "40 Bronze-2 Silver",
+   "elite": "2x"
+  },
+  {
+   "nivel": "31-40",
+   "media": "2 Silver",
+   "faixa": "1-4 Silver",
+   "elite": "2x"
+  },
+  {
+   "nivel": "41-50",
+   "media": "5 Silver",
+   "faixa": "2-10 Silver",
+   "elite": "2x"
+  },
+  {
+   "nivel": "51-60",
+   "media": "15 Silver",
+   "faixa": "8-30 Silver",
+   "elite": "2x"
+  }
+ ],
+ "cambioMoeda": {
+  "_note": "Moeda única: ouro (14/10). Sem câmbio.",
+  "bronzeParaSilver": 100,
+  "silverParaGold": 100
+ },
+ "evolucaoT1T10": [
+  {
+   "tier": "T1",
+   "coleta": "Cobre + Pinheiro",
+   "drop": "Gelatina/Pelo",
+   "essencia": "Essência Comum",
+   "valor": 1000
+  },
+  {
+   "tier": "T2",
+   "coleta": "Ferro + Carvalho",
+   "drop": "Couro Orc/Dente",
+   "essencia": "Essência Comum",
+   "valor": 2500
+  },
+  {
+   "tier": "T3",
+   "coleta": "Prata + Cedro",
+   "drop": "Osso/Pó de Mana",
+   "essencia": "Essência Menor",
+   "valor": 6000
+  },
+  {
+   "tier": "T4",
+   "coleta": "Ouro + Ébano",
+   "drop": "Núcleo de Pedra",
+   "essencia": "Essência Média",
+   "valor": 12000
+  },
+  {
+   "tier": "T5",
+   "coleta": "Mithril + Madeira Negra",
+   "drop": "Cristal Bruto/partes raras",
+   "essencia": "Essência Média",
+   "valor": 25000
+  },
+  {
+   "tier": "T6",
+   "coleta": "Liga avançada + Cristal Mana",
+   "drop": "Núcleo Elemental",
+   "essencia": "Essência Maior",
+   "valor": 50000
+  },
+  {
+   "tier": "T7",
+   "coleta": "Aço Celestial + Cristal raro",
+   "drop": "Essência de Elite",
+   "essencia": "Essência Maior",
+   "valor": 100000
+  },
+  {
+   "tier": "T8",
+   "coleta": "Pedra Ancestral + regional",
+   "drop": "Núcleo de Chefe",
+   "essencia": "Essência Superior",
+   "valor": 200000
+  },
+  {
+   "tier": "T9",
+   "coleta": "Fragmento de Estrela + Essência Pura",
+   "drop": "Parte de chefe",
+   "essencia": "Essência Superior",
+   "valor": 400000
+  },
+  {
+   "tier": "T10",
+   "coleta": "Lingote Divino + Pó de Dragão",
+   "drop": "Essência Ancestral",
+   "essencia": "Essência Ancestral",
+   "valor": 1000000
+  }
+ ]
+}

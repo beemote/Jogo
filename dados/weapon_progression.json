@@ -1,0 +1,941 @@
+{
+ "_note": "Progressão de armas T1–T10 (PDF do usuário). A arma é mantida e evoluída; custo em OURO (campo \"ouro\"; moeda única desde 14/10 — antes era prata ×100). Material A/B/C por tier; núcleos = Núcleo de Forja (drop de monstros; elites dão mais).",
+ "tiers": [
+  {
+   "tier": 1,
+   "materials": "Ferro + Madeira",
+   "levelMin": 1,
+   "levelMax": 6,
+   "A": "ITM_MIN_FERRO_v01",
+   "B": "ITM_MAD_PINHEIRO_v01",
+   "C": "ITM_COURO_v01"
+  },
+  {
+   "tier": 2,
+   "materials": "Ferro Refinado + Couro",
+   "levelMin": 7,
+   "levelMax": 12,
+   "A": "ITM_MIN_FERRO_PURO_v01",
+   "B": "ITM_COURO_v01",
+   "C": "ITM_MAD_CARVALHO_v01"
+  },
+  {
+   "tier": 3,
+   "materials": "Prata + Cristal Bruto",
+   "levelMin": 13,
+   "levelMax": 18,
+   "A": "ITM_MIN_PRATA_v01",
+   "B": "ITM_MIN_CRISTAL_BRUTO_v01",
+   "C": "ITM_MAD_CEDRO_v01"
+  },
+  {
+   "tier": 4,
+   "materials": "Ouro + Cristal Mágico",
+   "levelMin": 19,
+   "levelMax": 24,
+   "A": "ITM_MIN_OURO_v01",
+   "B": "ITM_MIN_CRISTAL_MAGICO_v01",
+   "C": "ITM_ERV_FLOR_LUNAR_v01"
+  },
+  {
+   "tier": 5,
+   "materials": "Ouro Refinado + Rubi",
+   "levelMin": 25,
+   "levelMax": 30,
+   "A": "ITM_MIN_OURO_v01",
+   "B": "ITM_MIN_RUBI_v01",
+   "C": "ITM_MAD_MADEIRA_NEGRA_v01"
+  },
+  {
+   "tier": 6,
+   "materials": "Diamante Bruto + Rubi + Raro",
+   "levelMin": 31,
+   "levelMax": 36,
+   "A": "ITM_MIN_DIAMANTE_v01",
+   "B": "ITM_MIN_RUBI_v01",
+   "C": "ITM_ERV_FLOR_ARCANA_v01"
+  },
+  {
+   "tier": 7,
+   "materials": "Diamante + Cristal Ancestral",
+   "levelMin": 37,
+   "levelMax": 42,
+   "A": "ITM_MIN_DIAMANTE_v01",
+   "B": "ITM_MIN_CRISTAL_ANCESTRAL_v01",
+   "C": "ITM_ERV_ERVA_ETEREA_v01"
+  },
+  {
+   "tier": 8,
+   "materials": "Diamante Refinado + Drop de Elite",
+   "levelMin": 43,
+   "levelMax": 48,
+   "A": "ITM_MIN_DIAMANTE_v01",
+   "B": "ITM_DROP_ELITE_v01",
+   "C": "ITM_MIN_CRISTAL_ANCESTRAL_v01"
+  },
+  {
+   "tier": 9,
+   "materials": "Rubi Ancestral + Cristal Ancestral",
+   "levelMin": 49,
+   "levelMax": 54,
+   "A": "ITM_MIN_RUBI_v01",
+   "B": "ITM_MIN_CRISTAL_ANCESTRAL_v01",
+   "C": "ITM_ERV_FLOR_ANCESTRAL_v01"
+  },
+  {
+   "tier": 10,
+   "materials": "Diamante Ancestral + Materiais Raríssimos",
+   "levelMin": 55,
+   "levelMax": 60,
+   "A": "ITM_MIN_DIAMANTE_v01",
+   "B": "ITM_MAD_MADEIRA_ANCESTRAL_v01",
+   "C": "ITM_ERV_ERVA_LENDARIA_v01"
+  }
+ ],
+ "weapons": {
+  "Espada": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 40,
+    "B": 15,
+    "C": 10,
+    "cores": 2,
+    "ouro": 50000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 55,
+    "B": 20,
+    "C": 15,
+    "cores": 3,
+    "ouro": 100000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 70,
+    "B": 25,
+    "C": 20,
+    "cores": 4,
+    "ouro": 200000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 90,
+    "B": 30,
+    "C": 25,
+    "cores": 5,
+    "ouro": 400000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 110,
+    "B": 40,
+    "C": 8,
+    "cores": 6,
+    "ouro": 800000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 130,
+    "B": 45,
+    "C": 12,
+    "cores": 7,
+    "ouro": 1500000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 160,
+    "B": 50,
+    "C": 10,
+    "cores": 8,
+    "ouro": 2500000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 180,
+    "B": 65,
+    "C": 15,
+    "cores": 10,
+    "ouro": 4000000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 250,
+    "B": 100,
+    "C": 80,
+    "cores": 15,
+    "ouro": 10000000
+   }
+  ],
+  "Machado": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 50,
+    "B": 8,
+    "C": 12,
+    "cores": 2,
+    "ouro": 60000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 65,
+    "B": 15,
+    "C": 0,
+    "cores": 3,
+    "ouro": 120000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 85,
+    "B": 20,
+    "C": 0,
+    "cores": 4,
+    "ouro": 250000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 110,
+    "B": 25,
+    "C": 0,
+    "cores": 5,
+    "ouro": 500000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 140,
+    "B": 35,
+    "C": 10,
+    "cores": 6,
+    "ouro": 1000000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 165,
+    "B": 40,
+    "C": 12,
+    "cores": 7,
+    "ouro": 1800000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 190,
+    "B": 45,
+    "C": 12,
+    "cores": 8,
+    "ouro": 3000000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 220,
+    "B": 60,
+    "C": 18,
+    "cores": 10,
+    "ouro": 4500000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 280,
+    "B": 110,
+    "C": 90,
+    "cores": 15,
+    "ouro": 11000000
+   }
+  ],
+  "Lança": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 35,
+    "B": 25,
+    "C": 8,
+    "cores": 2,
+    "ouro": 50000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 50,
+    "B": 25,
+    "C": 15,
+    "cores": 3,
+    "ouro": 100000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 65,
+    "B": 30,
+    "C": 15,
+    "cores": 4,
+    "ouro": 200000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 85,
+    "B": 30,
+    "C": 25,
+    "cores": 5,
+    "ouro": 400000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 105,
+    "B": 40,
+    "C": 10,
+    "cores": 6,
+    "ouro": 800000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 125,
+    "B": 45,
+    "C": 12,
+    "cores": 7,
+    "ouro": 1500000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 150,
+    "B": 50,
+    "C": 10,
+    "cores": 8,
+    "ouro": 2500000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 175,
+    "B": 60,
+    "C": 15,
+    "cores": 10,
+    "ouro": 4000000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 230,
+    "B": 90,
+    "C": 80,
+    "cores": 15,
+    "ouro": 10000000
+   }
+  ],
+  "Adaga": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 25,
+    "B": 10,
+    "C": 5,
+    "cores": 2,
+    "ouro": 40000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 40,
+    "B": 15,
+    "C": 10,
+    "cores": 3,
+    "ouro": 80000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 55,
+    "B": 20,
+    "C": 0,
+    "cores": 4,
+    "ouro": 150000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 70,
+    "B": 25,
+    "C": 0,
+    "cores": 5,
+    "ouro": 300000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 90,
+    "B": 35,
+    "C": 12,
+    "cores": 6,
+    "ouro": 600000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 110,
+    "B": 40,
+    "C": 15,
+    "cores": 7,
+    "ouro": 1200000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 130,
+    "B": 45,
+    "C": 12,
+    "cores": 8,
+    "ouro": 2000000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 155,
+    "B": 55,
+    "C": 18,
+    "cores": 10,
+    "ouro": 3500000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 200,
+    "B": 80,
+    "C": 70,
+    "cores": 15,
+    "ouro": 9000000
+   }
+  ],
+  "Arco": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 20,
+    "B": 30,
+    "C": 15,
+    "cores": 2,
+    "ouro": 50000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 35,
+    "B": 15,
+    "C": 30,
+    "cores": 3,
+    "ouro": 100000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 50,
+    "B": 20,
+    "C": 35,
+    "cores": 4,
+    "ouro": 200000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 65,
+    "B": 25,
+    "C": 40,
+    "cores": 5,
+    "ouro": 400000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 85,
+    "B": 35,
+    "C": 12,
+    "cores": 6,
+    "ouro": 800000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 100,
+    "B": 40,
+    "C": 15,
+    "cores": 7,
+    "ouro": 1500000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 120,
+    "B": 45,
+    "C": 12,
+    "cores": 8,
+    "ouro": 2500000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 145,
+    "B": 55,
+    "C": 18,
+    "cores": 10,
+    "ouro": 4000000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 190,
+    "B": 75,
+    "C": 80,
+    "cores": 15,
+    "ouro": 10000000
+   }
+  ],
+  "Besta": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 35,
+    "B": 15,
+    "C": 15,
+    "cores": 2,
+    "ouro": 60000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 50,
+    "B": 15,
+    "C": 15,
+    "cores": 3,
+    "ouro": 120000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 70,
+    "B": 20,
+    "C": 20,
+    "cores": 4,
+    "ouro": 250000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 90,
+    "B": 25,
+    "C": 0,
+    "cores": 5,
+    "ouro": 500000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 115,
+    "B": 40,
+    "C": 10,
+    "cores": 6,
+    "ouro": 1000000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 140,
+    "B": 45,
+    "C": 12,
+    "cores": 7,
+    "ouro": 1800000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 165,
+    "B": 50,
+    "C": 12,
+    "cores": 8,
+    "ouro": 3000000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 195,
+    "B": 60,
+    "C": 18,
+    "cores": 10,
+    "ouro": 4500000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 250,
+    "B": 100,
+    "C": 90,
+    "cores": 15,
+    "ouro": 11000000
+   }
+  ],
+  "Cajado": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 20,
+    "B": 35,
+    "C": 15,
+    "cores": 2,
+    "ouro": 50000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 35,
+    "B": 30,
+    "C": 30,
+    "cores": 3,
+    "ouro": 100000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 45,
+    "B": 40,
+    "C": 35,
+    "cores": 4,
+    "ouro": 200000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 65,
+    "B": 35,
+    "C": 40,
+    "cores": 5,
+    "ouro": 400000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 80,
+    "B": 45,
+    "C": 15,
+    "cores": 6,
+    "ouro": 800000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 100,
+    "B": 55,
+    "C": 15,
+    "cores": 7,
+    "ouro": 1500000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 120,
+    "B": 60,
+    "C": 12,
+    "cores": 8,
+    "ouro": 2500000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 145,
+    "B": 70,
+    "C": 18,
+    "cores": 10,
+    "ouro": 4000000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 190,
+    "B": 100,
+    "C": 100,
+    "cores": 15,
+    "ouro": 10000000
+   }
+  ],
+  "Grimório": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 15,
+    "B": 20,
+    "C": 20,
+    "cores": 2,
+    "ouro": 50000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 30,
+    "B": 25,
+    "C": 25,
+    "cores": 3,
+    "ouro": 100000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 40,
+    "B": 45,
+    "C": 30,
+    "cores": 4,
+    "ouro": 200000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 55,
+    "B": 35,
+    "C": 50,
+    "cores": 5,
+    "ouro": 400000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 70,
+    "B": 50,
+    "C": 15,
+    "cores": 6,
+    "ouro": 800000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 90,
+    "B": 60,
+    "C": 15,
+    "cores": 7,
+    "ouro": 1500000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 110,
+    "B": 65,
+    "C": 12,
+    "cores": 8,
+    "ouro": 2500000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 135,
+    "B": 75,
+    "C": 18,
+    "cores": 10,
+    "ouro": 4000000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 150,
+    "B": 120,
+    "C": 140,
+    "cores": 15,
+    "ouro": 12000000
+   }
+  ],
+  "Martelo": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 60,
+    "B": 8,
+    "C": 15,
+    "cores": 2,
+    "ouro": 70000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 75,
+    "B": 15,
+    "C": 0,
+    "cores": 3,
+    "ouro": 140000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 95,
+    "B": 20,
+    "C": 0,
+    "cores": 4,
+    "ouro": 280000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 120,
+    "B": 30,
+    "C": 0,
+    "cores": 5,
+    "ouro": 550000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 155,
+    "B": 40,
+    "C": 10,
+    "cores": 6,
+    "ouro": 1100000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 185,
+    "B": 45,
+    "C": 12,
+    "cores": 7,
+    "ouro": 2000000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 215,
+    "B": 50,
+    "C": 12,
+    "cores": 8,
+    "ouro": 3200000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 250,
+    "B": 65,
+    "C": 18,
+    "cores": 10,
+    "ouro": 5000000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 320,
+    "B": 120,
+    "C": 80,
+    "cores": 15,
+    "ouro": 12000000
+   }
+  ],
+  "Foice": [
+   {
+    "from": 1,
+    "to": 2,
+    "A": 35,
+    "B": 15,
+    "C": 12,
+    "cores": 2,
+    "ouro": 50000
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "A": 50,
+    "B": 18,
+    "C": 0,
+    "cores": 3,
+    "ouro": 100000
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "A": 65,
+    "B": 25,
+    "C": 0,
+    "cores": 4,
+    "ouro": 200000
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "A": 85,
+    "B": 28,
+    "C": 0,
+    "cores": 5,
+    "ouro": 400000
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "A": 105,
+    "B": 38,
+    "C": 12,
+    "cores": 6,
+    "ouro": 800000
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "A": 125,
+    "B": 45,
+    "C": 15,
+    "cores": 7,
+    "ouro": 1500000
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "A": 150,
+    "B": 50,
+    "C": 12,
+    "cores": 8,
+    "ouro": 2500000
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "A": 175,
+    "B": 60,
+    "C": 18,
+    "cores": 10,
+    "ouro": 4000000
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "A": 220,
+    "B": 90,
+    "C": 90,
+    "cores": 15,
+    "ouro": 10000000
+   }
+  ]
+ },
+ "statPerTier": {
+  "atq": [
+   10,
+   20,
+   34,
+   52,
+   74,
+   100,
+   130,
+   165,
+   205,
+   250
+  ]
+ }
+}

@@ -1,0 +1,3065 @@
+{
+ "_note": "Armaduras (usuário 08–09/10): 3 sets Leve/Médio/Pesado, qualquer classe, 4 peças (cabeça, peito, luvas, botas), 10 artes nos níveis 1, 7, 13 … 60. Nv1 = vem com o personagem (e à venda no NPC), Nv7 = só NPC, Nv13+ = só craft ou drop. Do Nv40 em diante cada item pode vir PvE ou PvP (chancePvp; mesma chance de drop em monstro PvE e PvP; craft também sorteia; raridade à parte): o PvP tem ID próprio (campo pvp), mesma arte com selo de espadas e \"(PVP)\" na frente do nome. Materiais = mesmos das armas no nível + Corda de Lã. Núcleo de Forja NÃO entra.",
+ "pvpDesde": 40,
+ "chancePvp": 0.5,
+ "sets": [
+  {
+   "id": "LEVE",
+   "tipo": "Leve",
+   "pecas": [
+    {
+     "id": "CABECA",
+     "nome": "Chapéu",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_LEVE_CABECA_N01",
+       "nome": "Chapéu Novato",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Alfaiate",
+       "preco": 48
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_LEVE_CABECA_N07",
+       "nome": "Chapéu de Aprendiz",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N07_v01",
+       "origem": "npc",
+       "npc": "Alfaiate",
+       "preco": 112
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_LEVE_CABECA_N13",
+       "nome": "Chapéu de Viajante",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 37
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_LEVE_CABECA_N20",
+       "nome": "Chapéu de Batedor",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 37
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_LEVE_CABECA_N26",
+       "nome": "Chapéu Real",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 44
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_LEVE_CABECA_N33",
+       "nome": "Chapéu Carmim",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 62
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_LEVE_CABECA_N40",
+       "nome": "Chapéu Ígneo",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 32,
+       "drop1em": 76,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_CABECA_N40_PVP",
+        "nome": "(PVP) Chapéu Ígneo",
+        "icon": "ICO_ARMAD_LEVE_CABECA_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_LEVE_CABECA_N46",
+       "nome": "Chapéu Abissal",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 42,
+       "drop1em": 95,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_CABECA_N46_PVP",
+        "nome": "(PVP) Chapéu Abissal",
+        "icon": "ICO_ARMAD_LEVE_CABECA_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_LEVE_CABECA_N53",
+       "nome": "Chapéu Silvestre",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         11,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 56,
+       "drop1em": 112,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_CABECA_N53_PVP",
+        "nome": "(PVP) Chapéu Silvestre",
+        "icon": "ICO_ARMAD_LEVE_CABECA_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_LEVE_CABECA_N60",
+       "nome": "Chapéu Ancestral",
+       "icon": "ICO_ARMAD_LEVE_CABECA_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         12,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 72,
+       "drop1em": 135,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_CABECA_N60_PVP",
+        "nome": "(PVP) Chapéu Ancestral",
+        "icon": "ICO_ARMAD_LEVE_CABECA_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "PEITO",
+     "nome": "Túnica",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_LEVE_PEITO_N01",
+       "nome": "Túnica Novata",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Alfaiate",
+       "preco": 77
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_LEVE_PEITO_N07",
+       "nome": "Túnica de Aprendiz",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N07_v01",
+       "origem": "npc",
+       "npc": "Alfaiate",
+       "preco": 179
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_LEVE_PEITO_N13",
+       "nome": "Túnica de Viajante",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Miosótis"
+        ],
+        [
+         3,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 60
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_LEVE_PEITO_N20",
+       "nome": "Túnica de Batedor",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         3,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 19,
+       "drop1em": 60
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_LEVE_PEITO_N26",
+       "nome": "Túnica Real",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         4,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 70
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_LEVE_PEITO_N33",
+       "nome": "Túnica Carmim",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         12,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         5,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 35,
+       "drop1em": 99
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_LEVE_PEITO_N40",
+       "nome": "Túnica Ígnea",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         14,
+         "Corda de Lã"
+        ],
+        [
+         4,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         5,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 51,
+       "drop1em": 121,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_PEITO_N40_PVP",
+        "nome": "(PVP) Túnica Ígnea",
+        "icon": "ICO_ARMAD_LEVE_PEITO_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_LEVE_PEITO_N46",
+       "nome": "Túnica Abissal",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         16,
+         "Corda de Lã"
+        ],
+        [
+         4,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         6,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 67,
+       "drop1em": 151,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_PEITO_N46_PVP",
+        "nome": "(PVP) Túnica Abissal",
+        "icon": "ICO_ARMAD_LEVE_PEITO_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_LEVE_PEITO_N53",
+       "nome": "Túnica Silvestre",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         17,
+         "Corda de Lã"
+        ],
+        [
+         4,
+         "Pó de Flor Arcana"
+        ],
+        [
+         7,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 90,
+       "drop1em": 180,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_PEITO_N53_PVP",
+        "nome": "(PVP) Túnica Silvestre",
+        "icon": "ICO_ARMAD_LEVE_PEITO_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_LEVE_PEITO_N60",
+       "nome": "Túnica Ancestral",
+       "icon": "ICO_ARMAD_LEVE_PEITO_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         19,
+         "Corda de Lã"
+        ],
+        [
+         5,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         7,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 115,
+       "drop1em": 216,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_PEITO_N60_PVP",
+        "nome": "(PVP) Túnica Ancestral",
+        "icon": "ICO_ARMAD_LEVE_PEITO_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "LUVAS",
+     "nome": "Luvas",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N01",
+       "nome": "Luvas Novatas",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Alfaiate",
+       "preco": 38
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N07",
+       "nome": "Luvas de Aprendiz",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N07_v01",
+       "origem": "npc",
+       "npc": "Alfaiate",
+       "preco": 90
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N13",
+       "nome": "Luvas de Viajante",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 30
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N20",
+       "nome": "Luvas de Batedor",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 30
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N26",
+       "nome": "Luvas Reais",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 13,
+       "drop1em": 35
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N33",
+       "nome": "Luvas Carmim",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 18,
+       "drop1em": 49
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N40",
+       "nome": "Luvas Ígneas",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 61,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_LUVAS_N40_PVP",
+        "nome": "(PVP) Luvas Ígneas",
+        "icon": "ICO_ARMAD_LEVE_LUVAS_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N46",
+       "nome": "Luvas Abissais",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 34,
+       "drop1em": 76,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_LUVAS_N46_PVP",
+        "nome": "(PVP) Luvas Abissais",
+        "icon": "ICO_ARMAD_LEVE_LUVAS_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N53",
+       "nome": "Luvas Silvestres",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 45,
+       "drop1em": 90,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_LUVAS_N53_PVP",
+        "nome": "(PVP) Luvas Silvestres",
+        "icon": "ICO_ARMAD_LEVE_LUVAS_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_LEVE_LUVAS_N60",
+       "nome": "Luvas Ancestrais",
+       "icon": "ICO_ARMAD_LEVE_LUVAS_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 58,
+       "drop1em": 108,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_LUVAS_N60_PVP",
+        "nome": "(PVP) Luvas Ancestrais",
+        "icon": "ICO_ARMAD_LEVE_LUVAS_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "BOTAS",
+     "nome": "Sapatos",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N01",
+       "nome": "Sapatos Novatos",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Alfaiate",
+       "preco": 43
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N07",
+       "nome": "Sapatos de Aprendiz",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N07_v01",
+       "origem": "npc",
+       "npc": "Alfaiate",
+       "preco": 101
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N13",
+       "nome": "Sapatos de Viajante",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 9,
+       "drop1em": 34
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N20",
+       "nome": "Sapatos de Batedor",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 11,
+       "drop1em": 34
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N26",
+       "nome": "Sapatos Reais",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 14,
+       "drop1em": 40
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N33",
+       "nome": "Sapatos Carmim",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 20,
+       "drop1em": 55
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N40",
+       "nome": "Sapatos Ígneos",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 29,
+       "drop1em": 68,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_BOTAS_N40_PVP",
+        "nome": "(PVP) Sapatos Ígneos",
+        "icon": "ICO_ARMAD_LEVE_BOTAS_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N46",
+       "nome": "Sapatos Abissais",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 38,
+       "drop1em": 85,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_BOTAS_N46_PVP",
+        "nome": "(PVP) Sapatos Abissais",
+        "icon": "ICO_ARMAD_LEVE_BOTAS_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N53",
+       "nome": "Sapatos Silvestres",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 101,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_BOTAS_N53_PVP",
+        "nome": "(PVP) Sapatos Silvestres",
+        "icon": "ICO_ARMAD_LEVE_BOTAS_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_LEVE_BOTAS_N60",
+       "nome": "Sapatos Ancestrais",
+       "icon": "ICO_ARMAD_LEVE_BOTAS_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         11,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 65,
+       "drop1em": 122,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_LEVE_BOTAS_N60_PVP",
+        "nome": "(PVP) Sapatos Ancestrais",
+        "icon": "ICO_ARMAD_LEVE_BOTAS_N60_PVP_v01"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MEDIO",
+   "tipo": "Médio",
+   "pecas": [
+    {
+     "id": "CABECA",
+     "nome": "Capacete",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N01",
+       "nome": "Capacete Novato",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Coureiro",
+       "preco": 60
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N07",
+       "nome": "Capacete de Aprendiz",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N07_v01",
+       "origem": "npc",
+       "npc": "Coureiro",
+       "preco": 140
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N13",
+       "nome": "Capacete de Viajante",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Carvão"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 37
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N20",
+       "nome": "Capacete de Batedor",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ferro"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 37
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N26",
+       "nome": "Capacete Real",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Cobalto"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 44
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N33",
+       "nome": "Capacete Carmim",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Ouro"
+        ],
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 62
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N40",
+       "nome": "Capacete Ígneo",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Jade"
+        ],
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 32,
+       "drop1em": 76,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_CABECA_N40_PVP",
+        "nome": "(PVP) Capacete Ígneo",
+        "icon": "ICO_ARMAD_MEDIO_CABECA_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N46",
+       "nome": "Capacete Abissal",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Rubi"
+        ],
+        [
+         6,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 42,
+       "drop1em": 95,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_CABECA_N46_PVP",
+        "nome": "(PVP) Capacete Abissal",
+        "icon": "ICO_ARMAD_MEDIO_CABECA_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N53",
+       "nome": "Capacete Silvestre",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Diamante"
+        ],
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 56,
+       "drop1em": 112,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_CABECA_N53_PVP",
+        "nome": "(PVP) Capacete Silvestre",
+        "icon": "ICO_ARMAD_MEDIO_CABECA_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_MEDIO_CABECA_N60",
+       "nome": "Capacete Ancestral",
+       "icon": "ICO_ARMAD_MEDIO_CABECA_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Adamantita"
+        ],
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 72,
+       "drop1em": 135,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_CABECA_N60_PVP",
+        "nome": "(PVP) Capacete Ancestral",
+        "icon": "ICO_ARMAD_MEDIO_CABECA_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "PEITO",
+     "nome": "Gibão",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N01",
+       "nome": "Gibão Novato",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Coureiro",
+       "preco": 96
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N07",
+       "nome": "Gibão de Aprendiz",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N07_v01",
+       "origem": "npc",
+       "npc": "Coureiro",
+       "preco": 224
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N13",
+       "nome": "Gibão de Viajante",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Carvão"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         3,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 60
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N20",
+       "nome": "Gibão de Batedor",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Ferro"
+        ],
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         3,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 19,
+       "drop1em": 60
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N26",
+       "nome": "Gibão Real",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Cobalto"
+        ],
+        [
+         6,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         4,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 70
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N33",
+       "nome": "Gibão Carmim",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Ouro"
+        ],
+        [
+         7,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         5,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 35,
+       "drop1em": 99
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N40",
+       "nome": "Gibão Ígneo",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Jade"
+        ],
+        [
+         8,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         5,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 51,
+       "drop1em": 121,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_PEITO_N40_PVP",
+        "nome": "(PVP) Gibão Ígneo",
+        "icon": "ICO_ARMAD_MEDIO_PEITO_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N46",
+       "nome": "Gibão Abissal",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Barra de Rubi"
+        ],
+        [
+         9,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         6,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 67,
+       "drop1em": 151,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_PEITO_N46_PVP",
+        "nome": "(PVP) Gibão Abissal",
+        "icon": "ICO_ARMAD_MEDIO_PEITO_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N53",
+       "nome": "Gibão Silvestre",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Barra de Diamante"
+        ],
+        [
+         10,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         7,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 90,
+       "drop1em": 180,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_PEITO_N53_PVP",
+        "nome": "(PVP) Gibão Silvestre",
+        "icon": "ICO_ARMAD_MEDIO_PEITO_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_MEDIO_PEITO_N60",
+       "nome": "Gibão Ancestral",
+       "icon": "ICO_ARMAD_MEDIO_PEITO_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Barra de Adamantita"
+        ],
+        [
+         12,
+         "Corda de Lã"
+        ],
+        [
+         4,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         7,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 115,
+       "drop1em": 216,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_PEITO_N60_PVP",
+        "nome": "(PVP) Gibão Ancestral",
+        "icon": "ICO_ARMAD_MEDIO_PEITO_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "LUVAS",
+     "nome": "Braçadeiras",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N01",
+       "nome": "Braçadeiras Novatas",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Coureiro",
+       "preco": 48
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N07",
+       "nome": "Braçadeiras de Aprendiz",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N07_v01",
+       "origem": "npc",
+       "npc": "Coureiro",
+       "preco": 112
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N13",
+       "nome": "Braçadeiras de Viajante",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Carvão"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 30
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N20",
+       "nome": "Braçadeiras de Batedor",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Ferro"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 30
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N26",
+       "nome": "Braçadeiras Reais",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Cobalto"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 13,
+       "drop1em": 35
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N33",
+       "nome": "Braçadeiras Carmim",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ouro"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 18,
+       "drop1em": 49
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N40",
+       "nome": "Braçadeiras Ígneas",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Jade"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 61,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_LUVAS_N40_PVP",
+        "nome": "(PVP) Braçadeiras Ígneas",
+        "icon": "ICO_ARMAD_MEDIO_LUVAS_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N46",
+       "nome": "Braçadeiras Abissais",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Rubi"
+        ],
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 34,
+       "drop1em": 76,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_LUVAS_N46_PVP",
+        "nome": "(PVP) Braçadeiras Abissais",
+        "icon": "ICO_ARMAD_MEDIO_LUVAS_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N53",
+       "nome": "Braçadeiras Silvestres",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Diamante"
+        ],
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 45,
+       "drop1em": 90,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_LUVAS_N53_PVP",
+        "nome": "(PVP) Braçadeiras Silvestres",
+        "icon": "ICO_ARMAD_MEDIO_LUVAS_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_MEDIO_LUVAS_N60",
+       "nome": "Braçadeiras Ancestrais",
+       "icon": "ICO_ARMAD_MEDIO_LUVAS_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Adamantita"
+        ],
+        [
+         6,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 58,
+       "drop1em": 108,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_LUVAS_N60_PVP",
+        "nome": "(PVP) Braçadeiras Ancestrais",
+        "icon": "ICO_ARMAD_MEDIO_LUVAS_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "BOTAS",
+     "nome": "Botas",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N01",
+       "nome": "Botas Novatas",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Coureiro",
+       "preco": 54
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N07",
+       "nome": "Botas de Aprendiz",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N07_v01",
+       "origem": "npc",
+       "npc": "Coureiro",
+       "preco": 126
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N13",
+       "nome": "Botas de Viajante",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         2,
+         "Barra de Carvão"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 9,
+       "drop1em": 34
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N20",
+       "nome": "Botas de Batedor",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ferro"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 11,
+       "drop1em": 34
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N26",
+       "nome": "Botas Reais",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Cobalto"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 14,
+       "drop1em": 40
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N33",
+       "nome": "Botas Carmim",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         3,
+         "Barra de Ouro"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 20,
+       "drop1em": 55
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N40",
+       "nome": "Botas Ígneas",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Jade"
+        ],
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 29,
+       "drop1em": 68,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_BOTAS_N40_PVP",
+        "nome": "(PVP) Botas Ígneas",
+        "icon": "ICO_ARMAD_MEDIO_BOTAS_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N46",
+       "nome": "Botas Abissais",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Rubi"
+        ],
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 38,
+       "drop1em": 85,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_BOTAS_N46_PVP",
+        "nome": "(PVP) Botas Abissais",
+        "icon": "ICO_ARMAD_MEDIO_BOTAS_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N53",
+       "nome": "Botas Silvestres",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Diamante"
+        ],
+        [
+         6,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 101,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_BOTAS_N53_PVP",
+        "nome": "(PVP) Botas Silvestres",
+        "icon": "ICO_ARMAD_MEDIO_BOTAS_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_MEDIO_BOTAS_N60",
+       "nome": "Botas Ancestrais",
+       "icon": "ICO_ARMAD_MEDIO_BOTAS_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Adamantita"
+        ],
+        [
+         6,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 65,
+       "drop1em": 122,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_MEDIO_BOTAS_N60_PVP",
+        "nome": "(PVP) Botas Ancestrais",
+        "icon": "ICO_ARMAD_MEDIO_BOTAS_N60_PVP_v01"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PESADO",
+   "tipo": "Pesado",
+   "pecas": [
+    {
+     "id": "CABECA",
+     "nome": "Elmo",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_PESADO_CABECA_N01",
+       "nome": "Elmo Novato",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Ferreiro",
+       "preco": 78
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_PESADO_CABECA_N07",
+       "nome": "Elmo de Aprendiz",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N07_v01",
+       "origem": "npc",
+       "npc": "Ferreiro",
+       "preco": 182
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_PESADO_CABECA_N13",
+       "nome": "Elmo de Viajante",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 37
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_PESADO_CABECA_N20",
+       "nome": "Elmo de Batedor",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 12,
+       "drop1em": 37
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_PESADO_CABECA_N26",
+       "nome": "Elmo Real",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Cobalto"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 44
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_PESADO_CABECA_N33",
+       "nome": "Elmo Carmim",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 22,
+       "drop1em": 62
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_PESADO_CABECA_N40",
+       "nome": "Elmo Ígneo",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 32,
+       "drop1em": 76,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_CABECA_N40_PVP",
+        "nome": "(PVP) Elmo Ígneo",
+        "icon": "ICO_ARMAD_PESADO_CABECA_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_PESADO_CABECA_N46",
+       "nome": "Elmo Abissal",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         4,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 42,
+       "drop1em": 95,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_CABECA_N46_PVP",
+        "nome": "(PVP) Elmo Abissal",
+        "icon": "ICO_ARMAD_PESADO_CABECA_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_PESADO_CABECA_N53",
+       "nome": "Elmo Silvestre",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         11,
+         "Barra de Diamante"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 56,
+       "drop1em": 112,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_CABECA_N53_PVP",
+        "nome": "(PVP) Elmo Silvestre",
+        "icon": "ICO_ARMAD_PESADO_CABECA_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_PESADO_CABECA_N60",
+       "nome": "Elmo Ancestral",
+       "icon": "ICO_ARMAD_PESADO_CABECA_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         12,
+         "Barra de Adamantita"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 72,
+       "drop1em": 135,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_CABECA_N60_PVP",
+        "nome": "(PVP) Elmo Ancestral",
+        "icon": "ICO_ARMAD_PESADO_CABECA_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "PEITO",
+     "nome": "Peitoral",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_PESADO_PEITO_N01",
+       "nome": "Peitoral Novato",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Ferreiro",
+       "preco": 125
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_PESADO_PEITO_N07",
+       "nome": "Peitoral de Aprendiz",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N07_v01",
+       "origem": "npc",
+       "npc": "Ferreiro",
+       "preco": 291
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_PESADO_PEITO_N13",
+       "nome": "Peitoral de Viajante",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Carvão"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         3,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 16,
+       "drop1em": 60
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_PESADO_PEITO_N20",
+       "nome": "Peitoral de Batedor",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Barra de Ferro"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         3,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 19,
+       "drop1em": 60
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_PESADO_PEITO_N26",
+       "nome": "Peitoral Real",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Barra de Cobalto"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         4,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 70
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_PESADO_PEITO_N33",
+       "nome": "Peitoral Carmim",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         12,
+         "Barra de Ouro"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         5,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 35,
+       "drop1em": 99
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_PESADO_PEITO_N40",
+       "nome": "Peitoral Ígneo",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         14,
+         "Barra de Jade"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         5,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 51,
+       "drop1em": 121,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_PEITO_N40_PVP",
+        "nome": "(PVP) Peitoral Ígneo",
+        "icon": "ICO_ARMAD_PESADO_PEITO_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_PESADO_PEITO_N46",
+       "nome": "Peitoral Abissal",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         16,
+         "Barra de Rubi"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         6,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 67,
+       "drop1em": 151,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_PEITO_N46_PVP",
+        "nome": "(PVP) Peitoral Abissal",
+        "icon": "ICO_ARMAD_PESADO_PEITO_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_PESADO_PEITO_N53",
+       "nome": "Peitoral Silvestre",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         17,
+         "Barra de Diamante"
+        ],
+        [
+         4,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Flor Arcana"
+        ],
+        [
+         7,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 90,
+       "drop1em": 180,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_PEITO_N53_PVP",
+        "nome": "(PVP) Peitoral Silvestre",
+        "icon": "ICO_ARMAD_PESADO_PEITO_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_PESADO_PEITO_N60",
+       "nome": "Peitoral Ancestral",
+       "icon": "ICO_ARMAD_PESADO_PEITO_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         19,
+         "Barra de Adamantita"
+        ],
+        [
+         5,
+         "Corda de Lã"
+        ],
+        [
+         3,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         7,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 115,
+       "drop1em": 216,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_PEITO_N60_PVP",
+        "nome": "(PVP) Peitoral Ancestral",
+        "icon": "ICO_ARMAD_PESADO_PEITO_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "LUVAS",
+     "nome": "Manoplas",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N01",
+       "nome": "Manoplas Novatas",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Ferreiro",
+       "preco": 62
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N07",
+       "nome": "Manoplas de Aprendiz",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N07_v01",
+       "origem": "npc",
+       "npc": "Ferreiro",
+       "preco": 146
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N13",
+       "nome": "Manoplas de Viajante",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         1,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 8,
+       "drop1em": 30
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N20",
+       "nome": "Manoplas de Batedor",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 10,
+       "drop1em": 30
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N26",
+       "nome": "Manoplas Reais",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Cobalto"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 13,
+       "drop1em": 35
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N33",
+       "nome": "Manoplas Carmim",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         2,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 18,
+       "drop1em": 49
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N40",
+       "nome": "Manoplas Ígneas",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 26,
+       "drop1em": 61,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_LUVAS_N40_PVP",
+        "nome": "(PVP) Manoplas Ígneas",
+        "icon": "ICO_ARMAD_PESADO_LUVAS_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N46",
+       "nome": "Manoplas Abissais",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 34,
+       "drop1em": 76,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_LUVAS_N46_PVP",
+        "nome": "(PVP) Manoplas Abissais",
+        "icon": "ICO_ARMAD_PESADO_LUVAS_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N53",
+       "nome": "Manoplas Silvestres",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Barra de Diamante"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Flor Arcana"
+        ],
+        [
+         3,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 45,
+       "drop1em": 90,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_LUVAS_N53_PVP",
+        "nome": "(PVP) Manoplas Silvestres",
+        "icon": "ICO_ARMAD_PESADO_LUVAS_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_PESADO_LUVAS_N60",
+       "nome": "Manoplas Ancestrais",
+       "icon": "ICO_ARMAD_PESADO_LUVAS_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Barra de Adamantita"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 58,
+       "drop1em": 108,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_LUVAS_N60_PVP",
+        "nome": "(PVP) Manoplas Ancestrais",
+        "icon": "ICO_ARMAD_PESADO_LUVAS_N60_PVP_v01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "BOTAS",
+     "nome": "Grevas",
+     "itens": [
+      {
+       "nivel": 1,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N01",
+       "nome": "Grevas Novatas",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N01_v01",
+       "origem": "nascenca_ou_npc",
+       "npc": "Ferreiro",
+       "preco": 70
+      },
+      {
+       "nivel": 7,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N07",
+       "nome": "Grevas de Aprendiz",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N07_v01",
+       "origem": "npc",
+       "npc": "Ferreiro",
+       "preco": 164
+      },
+      {
+       "nivel": 13,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N13",
+       "nome": "Grevas de Viajante",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N13_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         4,
+         "Barra de Carvão"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Miosótis"
+        ],
+        [
+         2,
+         "Glândula de Veneno"
+        ]
+       ],
+       "tempoMin": 9,
+       "drop1em": 34
+      },
+      {
+       "nivel": 20,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N20",
+       "nome": "Grevas de Batedor",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N20_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         5,
+         "Barra de Ferro"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Rubro"
+        ],
+        [
+         2,
+         "Esporo Vivo"
+        ]
+       ],
+       "tempoMin": 11,
+       "drop1em": 34
+      },
+      {
+       "nivel": 26,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N26",
+       "nome": "Grevas Reais",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N26_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         6,
+         "Barra de Cobalto"
+        ],
+        [
+         1,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Algodão-de-seda"
+        ],
+        [
+         2,
+         "Fragmento de Ferro Orc"
+        ]
+       ],
+       "tempoMin": 14,
+       "drop1em": 40
+      },
+      {
+       "nivel": 33,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N33",
+       "nome": "Grevas Carmim",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N33_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         7,
+         "Barra de Ouro"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Raiz Sombria"
+        ],
+        [
+         3,
+         "Cristal Bruto"
+        ]
+       ],
+       "tempoMin": 20,
+       "drop1em": 55
+      },
+      {
+       "nivel": 40,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N40",
+       "nome": "Grevas Ígneas",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N40_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         8,
+         "Barra de Jade"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Lírio Glacial"
+        ],
+        [
+         3,
+         "Véu Espectral"
+        ]
+       ],
+       "tempoMin": 29,
+       "drop1em": 68,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_BOTAS_N40_PVP",
+        "nome": "(PVP) Grevas Ígneas",
+        "icon": "ICO_ARMAD_PESADO_BOTAS_N40_PVP_v01"
+       }
+      },
+      {
+       "nivel": 46,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N46",
+       "nome": "Grevas Abissais",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N46_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         9,
+         "Barra de Rubi"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Cogumelo Lunar"
+        ],
+        [
+         3,
+         "Olho Arcano"
+        ]
+       ],
+       "tempoMin": 38,
+       "drop1em": 85,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_BOTAS_N46_PVP",
+        "nome": "(PVP) Grevas Abissais",
+        "icon": "ICO_ARMAD_PESADO_BOTAS_N46_PVP_v01"
+       }
+      },
+      {
+       "nivel": 53,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N53",
+       "nome": "Grevas Silvestres",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N53_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         10,
+         "Barra de Diamante"
+        ],
+        [
+         2,
+         "Corda de Lã"
+        ],
+        [
+         1,
+         "Pó de Flor Arcana"
+        ],
+        [
+         4,
+         "Sangue Demoníaco"
+        ]
+       ],
+       "tempoMin": 50,
+       "drop1em": 101,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_BOTAS_N53_PVP",
+        "nome": "(PVP) Grevas Silvestres",
+        "icon": "ICO_ARMAD_PESADO_BOTAS_N53_PVP_v01"
+       }
+      },
+      {
+       "nivel": 60,
+       "id": "ITM_ARMAD_PESADO_BOTAS_N60",
+       "nome": "Grevas Ancestrais",
+       "icon": "ICO_ARMAD_PESADO_BOTAS_N60_v01",
+       "origem": "craft",
+       "receita": [
+        [
+         11,
+         "Barra de Adamantita"
+        ],
+        [
+         3,
+         "Corda de Lã"
+        ],
+        [
+         2,
+         "Pó de Cogumelo Etéreo"
+        ],
+        [
+         4,
+         "Coração Abissal"
+        ]
+       ],
+       "tempoMin": 65,
+       "drop1em": 122,
+       "chancePvp": 0.5,
+       "pvp": {
+        "id": "ITM_ARMAD_PESADO_BOTAS_N60_PVP",
+        "nome": "(PVP) Grevas Ancestrais",
+        "icon": "ICO_ARMAD_PESADO_BOTAS_N60_PVP_v01"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

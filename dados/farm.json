@@ -1,0 +1,1942 @@
+{
+ "_economiaDiv100": "dono 21/10: dinheiro ÷100 (tools/economia_div100.py)",
+ "cronometro": {
+  "_note": "dono 19/10: cronômetro pequeno em cima das plantas e dos animais (perto do jogador): quanto falta para colher/coletar",
+  "ligado": true,
+  "raioTiles": 12,
+  "fontePx": 9,
+  "textoRegar": "regar",
+  "textoFome": "fome"
+ },
+ "cercaColisao": false,
+ "_cercaColisaoNote": "dono 19/10: as cercas (em volta da fazenda e dos cercados) são só enfeite — o personagem passa por cima. true = volta a bloquear.",
+ "cercado": {
+  "_note": "CERCADO DE ANIMAIS (dono 18/10): na janela do espantalho/Moinho escolhe quanto da fazenda vira cercado (por quadras de 8×8; src/regras/cercado.js). opcoes = frações por tamanho; maxAnimais = soltos + na mochila, por personagem.",
+  "opcoes": {
+   "P": [
+    0,
+    1
+   ],
+   "M": [
+    0,
+    0.5,
+    1
+   ],
+   "G": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+   ],
+   "GUILDA": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+   ]
+  },
+  "maxAnimais": 6
+ },
+ "_note": "Culturas v3: tipo verdura (colheu, acabou) / fruta (árvore 2×2 perene: colheu → árvore sem fruto, rega de novo e dá de novo) / erva (Herbalismo) / madeira (Lenhador; corte = toras + toco). level = nível da profissão (prof). Estágios = desenhos em ordem (o último = pronta); resto = o que fica depois de colher. escala = tamanho do desenho. oculto = não vende mais a semente. Tudo planta na fazenda (só dono/autorizados mexem) ou em qualquer lugar do mapa (público: qualquer um rega e colhe).",
+ "soil": {
+  "arado": "assets/farm/SOLO_ARADO_v01.png",
+  "molhado": "assets/farm/SOLO_MOLHADO_v01.png"
+ },
+ "plots": {
+  "P": {
+   "size": 8,
+   "price": 4,
+   "name": "Fazenda 8×8",
+   "limite": 1,
+   "layout": {
+    "espantalho": {
+     "tipo": "P",
+     "x": 4,
+     "y": 5,
+     "terra": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "colisao": [
+      3,
+      4,
+      2,
+      1
+     ]
+    },
+    "predios": [],
+    "agua": [],
+    "caminho": [],
+    "enfeites": [],
+    "quadras": {
+     "tam": 8
+    }
+   }
+  },
+  "M": {
+   "size": 16,
+   "price": 15,
+   "name": "Fazenda 16×16",
+   "limite": 1,
+   "layout": {
+    "espantalho": {
+     "tipo": "M",
+     "x": 8,
+     "y": 9,
+     "terra": [
+      7,
+      7,
+      2,
+      2
+     ],
+     "colisao": [
+      7,
+      8,
+      2,
+      1
+     ]
+    },
+    "predios": [],
+    "agua": [],
+    "caminho": [],
+    "enfeites": [],
+    "quadras": {
+     "tam": 8
+    }
+   }
+  },
+  "G": {
+   "size": 32,
+   "price": 60,
+   "name": "Fazenda 32×32",
+   "limite": 1,
+   "layout": {
+    "quadras": {
+     "tam": 8
+    },
+    "predios": [
+     {
+      "nome": "Moinho",
+      "prop": "OBJ_FAZ_CONSTRUCAO_19_v01",
+      "x": 16,
+      "y": 18.7,
+      "colisao": [
+       14,
+       15,
+       4,
+       4
+      ],
+      "pas": {
+       "x": 65,
+       "y": 86
+      },
+      "porta": {
+       "room": "moinho",
+       "label": "Moinho",
+       "x": 16,
+       "y": 19.3,
+       "bau": "bau_casa",
+       "npc": {
+        "cid": "CHR_SKIN_FARMER_v01",
+        "shop": "fazenda",
+        "label": "Vendedor da Fazenda"
+       }
+      },
+      "terra": [
+       13,
+       10,
+       6,
+       9
+      ]
+     }
+    ],
+    "agua": [
+     {
+      "tipo": "poco",
+      "x": 12.4,
+      "y": 19.0,
+      "colisao": [
+       11,
+       17,
+       2,
+       2
+      ]
+     }
+    ],
+    "placa": {
+     "x": 19.5,
+     "y": 19.3,
+     "colisao": [
+      19,
+      18,
+      1,
+      1
+     ]
+    },
+    "caminho": [],
+    "enfeites": [],
+    "terra": [
+     [
+      15,
+      19,
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  "GUILDA": {
+   "size": 64,
+   "price": 300,
+   "name": "Fazenda da Guilda 64×64",
+   "limite": 1,
+   "guilda": true,
+   "layout": {
+    "quadras": {
+     "tam": 8
+    },
+    "predios": [
+     {
+      "nome": "Sede da Guilda",
+      "prop": "OBJ_FAZ_CONSTRUCAO_02_v01",
+      "x": 32,
+      "y": 33,
+      "colisao": [
+       29,
+       29,
+       7,
+       4
+      ],
+      "porta": {
+       "room": "casa",
+       "label": "Sede da Guilda",
+       "x": 32,
+       "y": 33.6,
+       "bau": "bau_guilda",
+       "npc": {
+        "cid": "CHR_SKIN_FARMER_v01",
+        "shop": "fazenda",
+        "label": "Vendedor da Fazenda"
+       }
+      },
+      "terra": [
+       28,
+       25,
+       8,
+       8
+      ]
+     }
+    ],
+    "agua": [
+     {
+      "tipo": "poco",
+      "x": 37.4,
+      "y": 33.2,
+      "colisao": [
+       36,
+       31,
+       2,
+       2
+      ]
+     }
+    ],
+    "placa": {
+     "x": 27.2,
+     "y": 33.4,
+     "colisao": [
+      26,
+      32,
+      2,
+      2
+     ]
+    },
+    "caminho": [],
+    "enfeites": [],
+    "terra": [
+     [
+      31,
+      33,
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "crops": {
+  "UVA": {
+   "name": "Uvas",
+   "stages": [
+    "assets/farm/v2/CUL2_UVA_1_v01.png",
+    "assets/farm/v2/CUL2_UVA_2_v01.png",
+    "assets/farm/v2/CUL2_UVA_3_v01.png"
+   ],
+   "growMinutes": 360,
+   "seed": "ITM_SEMENTE_UVA_v01",
+   "harvest": "ITM_UVA_v01",
+   "yield": [
+    2,
+    4
+   ],
+   "extra": false,
+   "level": 60,
+   "water": 5,
+   "xp": 220,
+   "priceG": 1,
+   "v5": true,
+   "resto": "assets/farm/v2/CUL2_UVA_RESTO_v01.png",
+   "pacote": "200380",
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "levelAntes2410": 60,
+   "growMinutesAntes2410": 152,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "PIMENTA": {
+   "name": "Pimenta",
+   "stages": [
+    "assets/farm/v2/CUL2_PIMENTA_1_v01.png",
+    "assets/farm/v2/CUL2_PIMENTA_2_v01.png",
+    "assets/farm/v2/CUL2_PIMENTA_3_v01.png"
+   ],
+   "growMinutes": 73,
+   "seed": "ITM_SEMENTE_PIMENTA_v01",
+   "harvest": "ITM_PIMENTA_v01",
+   "yield": [
+    1,
+    3
+   ],
+   "extra": true,
+   "resto": "assets/farm/v2/CUL2_PIMENTA_RESTO_v01.png",
+   "v5": true,
+   "pacote": "200380",
+   "level": 27,
+   "water": 2,
+   "xp": 89,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "guardado": true,
+   "oculto": true
+  },
+  "COUVE_FLOR": {
+   "name": "Couve-flor",
+   "stages": [
+    "assets/farm/v2/CUL2_COUVE_FLOR_1_v01.png",
+    "assets/farm/v2/CUL2_COUVE_FLOR_2_v01.png",
+    "assets/farm/v2/CUL2_COUVE_FLOR_3_v01.png"
+   ],
+   "growMinutes": 90,
+   "seed": "ITM_SEMENTE_COUVE_FLOR_v01",
+   "harvest": "ITM_COUVE_FLOR_v01",
+   "yield": [
+    1,
+    3
+   ],
+   "extra": true,
+   "resto": "assets/farm/v2/CUL2_COUVE_FLOR_RESTO_v01.png",
+   "v5": true,
+   "pacote": "200380",
+   "level": 34,
+   "water": 3,
+   "xp": 110,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "guardado": true,
+   "oculto": true
+  },
+  "FEIJAO": {
+   "name": "Feijão",
+   "stages": [
+    "assets/farm/v2/CUL2_FEIJAO_1_v01.png",
+    "assets/farm/v2/CUL2_FEIJAO_2_v01.png",
+    "assets/farm/v2/CUL2_FEIJAO_3_v01.png"
+   ],
+   "growMinutes": 120,
+   "seed": "ITM_SEMENTE_FEIJAO_v01",
+   "harvest": "ITM_FEIJAO_v01",
+   "yield": [
+    2,
+    4
+   ],
+   "extra": true,
+   "resto": "assets/farm/v2/CUL2_FEIJAO_RESTO_v01.png",
+   "v5": true,
+   "pacote": "200380",
+   "level": 26,
+   "water": 2,
+   "xp": 101,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "levelAntes2410": 23,
+   "growMinutesAntes2410": 63,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "REPOLHO": {
+   "name": "Repolho",
+   "stages": [
+    "assets/farm/v2/CUL2_REPOLHO_1_v01.png",
+    "assets/farm/v2/CUL2_REPOLHO_2_v01.png",
+    "assets/farm/v2/CUL2_REPOLHO_3_v01.png"
+   ],
+   "growMinutes": 20,
+   "seed": "ITM_SEMENTE_REPOLHO_v01",
+   "harvest": "ITM_REPOLHO_v01",
+   "yield": [
+    1,
+    3
+   ],
+   "extra": true,
+   "resto": "assets/farm/v2/CUL2_REPOLHO_RESTO_v01.png",
+   "v5": true,
+   "pacote": "200380",
+   "level": 5,
+   "water": 1,
+   "xp": 23,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "guardado": true,
+   "oculto": true
+  },
+  "PEPINO": {
+   "name": "Pepino",
+   "stages": [
+    "assets/farm/v2/CUL2_PEPINO_1_v01.png",
+    "assets/farm/v2/CUL2_PEPINO_2_v01.png",
+    "assets/farm/v2/CUL2_PEPINO_3_v01.png"
+   ],
+   "growMinutes": 200,
+   "seed": "ITM_SEMENTE_PEPINO_v01",
+   "harvest": "ITM_PEPINO_v01",
+   "yield": [
+    2,
+    4
+   ],
+   "extra": true,
+   "resto": "assets/farm/v2/CUL2_PEPINO_RESTO_v01.png",
+   "v5": true,
+   "pacote": "200380",
+   "level": 40,
+   "water": 3,
+   "xp": 150,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "levelAntes2410": 38,
+   "growMinutesAntes2410": 99,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "ABOBORA": {
+   "name": "Abóbora",
+   "stages": [
+    "assets/farm/v2/CUL2_ABOBORA_1_v01.png",
+    "assets/farm/v2/CUL2_ABOBORA_2_v01.png",
+    "assets/farm/v2/CUL2_ABOBORA_3_v01.png"
+   ],
+   "growMinutes": 250,
+   "seed": "ITM_SEMENTE_ABOBORA_v01",
+   "harvest": "ITM_ABOBORA_v01",
+   "yield": [
+    2,
+    4
+   ],
+   "extra": true,
+   "resto": "assets/farm/v2/CUL2_ABOBORA_RESTO_v01.png",
+   "v5": true,
+   "pacote": "200380",
+   "level": 46,
+   "water": 4,
+   "xp": 171,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "levelAntes2410": 45,
+   "growMinutesAntes2410": 116,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "ABACAXI": {
+   "name": "Abacaxi",
+   "stages": [
+    "assets/farm/v2/CUL2_ABACAXI_1_v01.png",
+    "assets/farm/v2/CUL2_ABACAXI_2_v01.png",
+    "assets/farm/v2/CUL2_ABACAXI_3_v01.png"
+   ],
+   "growMinutes": 142,
+   "seed": "ITM_SEMENTE_ABACAXI_v01",
+   "harvest": "ITM_ABACAXI_v01",
+   "yield": [
+    1,
+    3
+   ],
+   "extra": true,
+   "resto": "assets/farm/v2/CUL2_ABACAXI_RESTO_v01.png",
+   "v5": true,
+   "pacote": "200380",
+   "level": 56,
+   "water": 4,
+   "xp": 176,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "guardado": true,
+   "oculto": true
+  },
+  "TRIGO": {
+   "name": "Trigo",
+   "stages": [
+    "assets/farm/v2/CUL2_TRIGO_1_v01.png",
+    "assets/farm/v2/CUL2_TRIGO_2_v01.png",
+    "assets/farm/v2/CUL2_TRIGO_3_v01.png"
+   ],
+   "growMinutes": 30,
+   "seed": "ITM_SEMENTE_TRIGO_v01",
+   "harvest": "ITM_TRIGO_v01",
+   "yield": [
+    2,
+    4
+   ],
+   "extra": false,
+   "level": 1,
+   "water": 1,
+   "xp": 14,
+   "priceG": 1,
+   "v5": true,
+   "resto": "assets/farm/v2/CUL2_TRIGO_RESTO_v01.png",
+   "pacote": "200380",
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "levelAntes2410": 1,
+   "growMinutesAntes2410": 10,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "GIRASSOL": {
+   "name": "Girassol",
+   "stages": [
+    "assets/farm/v2/CUL2_GIRASSOL_1_v01.png",
+    "assets/farm/v2/CUL2_GIRASSOL_2_v01.png",
+    "assets/farm/v2/CUL2_GIRASSOL_3_v01.png"
+   ],
+   "growMinutes": 46,
+   "seed": "ITM_SEMENTE_GIRASSOL_v01",
+   "harvest": "ITM_GIRASSOL_v01",
+   "yield": [
+    1,
+    3
+   ],
+   "extra": true,
+   "resto": "assets/farm/v2/CUL2_GIRASSOL_RESTO_v01.png",
+   "v5": true,
+   "pacote": "200380",
+   "level": 16,
+   "water": 2,
+   "xp": 56,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "guardado": true,
+   "oculto": true
+  },
+  "MILHO": {
+   "name": "Milho",
+   "stages": [
+    "assets/farm/CUL_MILHO_1_v01.png",
+    "assets/farm/CUL_MILHO_2_v01.png",
+    "assets/farm/CUL_MILHO_3_v01.png"
+   ],
+   "level": 20,
+   "growMinutes": 90,
+   "water": 2,
+   "yield": [
+    2,
+    4
+   ],
+   "xp": 80,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_MILHO_v01",
+   "harvest": "ITM_MILHO_v01",
+   "extra": false,
+   "v5": true,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "escala": 0.7,
+   "levelAntes2410": 19,
+   "growMinutesAntes2410": 54,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "CENOURA": {
+   "name": "Cenoura",
+   "stages": [
+    "assets/farm/v2/CUL2_CENOURA_1_v01.png",
+    "assets/farm/v2/CUL2_CENOURA_2_v01.png",
+    "assets/farm/v2/CUL2_CENOURA_3_v01.png"
+   ],
+   "level": 7,
+   "growMinutes": 45,
+   "water": 1,
+   "yield": [
+    2,
+    4
+   ],
+   "xp": 34,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_CENOURA_v01",
+   "harvest": "ITM_CENOURA_v01",
+   "extra": false,
+   "v5": true,
+   "resto": "assets/farm/v2/CUL2_CENOURA_RESTO_v01.png",
+   "pacote": "200380",
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "levelAntes2410": 8,
+   "growMinutesAntes2410": 27,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "BATATA": {
+   "name": "Batata",
+   "stages": [
+    "assets/farm/CUL_BATATA_1_v01.png",
+    "assets/farm/CUL_BATATA_2_v01.png",
+    "assets/farm/CUL_BATATA_3_v01.png"
+   ],
+   "level": 13,
+   "growMinutes": 25,
+   "water": 2,
+   "yield": [
+    3,
+    7
+   ],
+   "xp": 35,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_BATATA_v01",
+   "harvest": "ITM_BATATA_v01",
+   "extra": false,
+   "v5": true,
+   "oculto": true
+  },
+  "TOMATE": {
+   "name": "Tomate",
+   "stages": [
+    "assets/farm/CUL_TOMATE_1_v01.png",
+    "assets/farm/CUL_TOMATE_2_v01.png",
+    "assets/farm/CUL_TOMATE_3_v01.png"
+   ],
+   "level": 33,
+   "growMinutes": 150,
+   "water": 3,
+   "yield": [
+    2,
+    4
+   ],
+   "xp": 126,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_TOMATE_v01",
+   "harvest": "ITM_TOMATE_v01",
+   "extra": false,
+   "v5": true,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "escala": 0.7,
+   "levelAntes2410": 31,
+   "growMinutesAntes2410": 82,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "ALGODAO": {
+   "name": "Algodão",
+   "stages": [
+    "assets/farm/CUL_ALGODAO_1_v01.png",
+    "assets/farm/CUL_ALGODAO_2_v01.png",
+    "assets/farm/CUL_ALGODAO_3_v01.png"
+   ],
+   "level": 20,
+   "growMinutes": 40,
+   "water": 3,
+   "yield": [
+    3,
+    7
+   ],
+   "xp": 50,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_ALGODAO_v01",
+   "harvest": "ITM_ALGODAO_v01",
+   "extra": false,
+   "v5": true,
+   "oculto": true
+  },
+  "ARROZ": {
+   "name": "Arroz",
+   "stages": [
+    "assets/farm/CUL_ARROZ_1_v01.png",
+    "assets/farm/CUL_ARROZ_2_v01.png",
+    "assets/farm/CUL_ARROZ_3_v01.png"
+   ],
+   "level": 25,
+   "growMinutes": 60,
+   "water": 3,
+   "yield": [
+    4,
+    9
+   ],
+   "xp": 75,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_ARROZ_v01",
+   "harvest": "ITM_ARROZ_v01",
+   "extra": false,
+   "v5": true,
+   "oculto": true
+  },
+  "LINHO": {
+   "name": "Linho",
+   "stages": [
+    "assets/farm/CUL_LINHO_1_v01.png",
+    "assets/farm/CUL_LINHO_2_v01.png",
+    "assets/farm/CUL_LINHO_3_v01.png"
+   ],
+   "level": 28,
+   "growMinutes": 75,
+   "water": 4,
+   "yield": [
+    4,
+    9
+   ],
+   "xp": 85,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_LINHO_v01",
+   "harvest": "ITM_LINHO_v01",
+   "extra": false,
+   "v5": true,
+   "oculto": true
+  },
+  "FRUTAS": {
+   "name": "Frutas",
+   "stages": [
+    "assets/farm/CUL_FRUTAS_1_v01.png",
+    "assets/farm/CUL_FRUTAS_2_v01.png",
+    "assets/farm/CUL_FRUTAS_3_v01.png"
+   ],
+   "level": 31,
+   "growMinutes": 90,
+   "water": 4,
+   "yield": [
+    4,
+    9
+   ],
+   "xp": 95,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_FRUTAS_v01",
+   "harvest": "ITM_FRUTAS_v01",
+   "extra": false,
+   "v5": true,
+   "oculto": true
+  },
+  "FLORES": {
+   "name": "Flores especiais",
+   "stages": [
+    "assets/farm/CUL_FLORES_1_v01.png",
+    "assets/farm/CUL_FLORES_2_v01.png",
+    "assets/farm/CUL_FLORES_3_v01.png"
+   ],
+   "level": 40,
+   "growMinutes": 240,
+   "water": 6,
+   "yield": [
+    5,
+    12
+   ],
+   "xp": 190,
+   "priceG": 1,
+   "seed": "ITM_SEMENTE_FLORES_v01",
+   "harvest": "ITM_FLORES_v01",
+   "extra": false,
+   "v5": true,
+   "oculto": true
+  },
+  "ERVAS": {
+   "name": "Ervas raras",
+   "stages": [
+    "assets/farm/CUL_ERVAS_1_v01.png",
+    "assets/farm/CUL_ERVAS_2_v01.png",
+    "assets/farm/CUL_ERVAS_3_v01.png"
+   ],
+   "level": 49,
+   "growMinutes": 480,
+   "water": 8,
+   "yield": [
+    6,
+    15
+   ],
+   "xp": 300,
+   "priceG": 2,
+   "seed": "ITM_SEMENTE_ERVAS_v01",
+   "harvest": "ITM_ERVAS_v01",
+   "extra": false,
+   "v5": true,
+   "oculto": true
+  },
+  "ANCESTRAL": {
+   "name": "Cultura ancestral",
+   "stages": [
+    "assets/farm/CUL_ANCESTRAL_1_v01.png",
+    "assets/farm/CUL_ANCESTRAL_2_v01.png",
+    "assets/farm/CUL_ANCESTRAL_3_v01.png"
+   ],
+   "level": 55,
+   "growMinutes": 720,
+   "water": 10,
+   "yield": [
+    6,
+    15
+   ],
+   "xp": 450,
+   "priceG": 4,
+   "seed": "ITM_SEMENTE_ANCESTRAL_v01",
+   "harvest": "ITM_ANCESTRAL_v01",
+   "extra": false,
+   "v5": true,
+   "oculto": true
+  },
+  "LUPULO": {
+   "name": "Lúpulo",
+   "stages": [
+    "assets/farm/v2/CUL2_LUPULO_1_v01.png",
+    "assets/farm/v2/CUL2_LUPULO_2_v01.png",
+    "assets/farm/v2/CUL2_LUPULO_3_v01.png"
+   ],
+   "resto": "assets/farm/v2/CUL2_LUPULO_RESTO_v01.png",
+   "seed": "ITM_SEMENTE_LUPULO_v01",
+   "harvest": "ITM_LUPULO_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "level": 49,
+   "water": 4,
+   "growMinutes": 126,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 155,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "guardado": true,
+   "oculto": true
+  },
+  "BETERRABA": {
+   "name": "Beterraba",
+   "stages": [
+    "assets/farm/v2/CUL2_BETERRABA_1_v01.png",
+    "assets/farm/v2/CUL2_BETERRABA_2_v01.png",
+    "assets/farm/v2/CUL2_BETERRABA_3_v01.png"
+   ],
+   "resto": "assets/farm/v2/CUL2_BETERRABA_RESTO_v01.png",
+   "seed": "ITM_SEMENTE_BETERRABA_v01",
+   "harvest": "ITM_BETERRABA_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "level": 13,
+   "water": 1,
+   "growMinutes": 60,
+   "yield": [
+    2,
+    4
+   ],
+   "xp": 56,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "levelAntes2410": 12,
+   "growMinutesAntes2410": 37,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "COGUMELO": {
+   "name": "Cogumelo",
+   "stages": [
+    "assets/farm/v2/CUL2_COGUMELO_1_v01.png",
+    "assets/farm/v2/CUL2_COGUMELO_2_v01.png",
+    "assets/farm/v2/CUL2_COGUMELO_3_v01.png"
+   ],
+   "resto": "assets/farm/v2/CUL2_COGUMELO_RESTO_v01.png",
+   "seed": "ITM_SEMENTE_COGUMELO_v01",
+   "harvest": "ITM_COGUMELO_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "level": 42,
+   "water": 3,
+   "growMinutes": 109,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 134,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "guardado": true,
+   "oculto": true
+  },
+  "COGUMELO_BRANCO": {
+   "name": "Cogumelo branco",
+   "stages": [
+    "assets/farm/v2/CUL2_COGUMELO_BRANCO_1_v01.png",
+    "assets/farm/v2/CUL2_COGUMELO_BRANCO_2_v01.png",
+    "assets/farm/v2/CUL2_COGUMELO_BRANCO_3_v01.png"
+   ],
+   "resto": "assets/farm/v2/CUL2_COGUMELO_BRANCO_RESTO_v01.png",
+   "seed": "ITM_SEMENTE_COGUMELO_BRANCO_v01",
+   "harvest": "ITM_COGUMELO_BRANCO_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "level": 53,
+   "water": 4,
+   "growMinutes": 300,
+   "yield": [
+    2,
+    4
+   ],
+   "xp": 196,
+   "tipo": "verdura",
+   "prof": "agricultura",
+   "levelAntes2410": 53,
+   "growMinutesAntes2410": 135,
+   "yieldAntes2410": [
+    1,
+    3
+   ]
+  },
+  "AMEIXA": {
+   "name": "Ameixeira",
+   "stages": [
+    "assets/farm/v2/ARV_AMEIXA_1_v01.png",
+    "assets/farm/v2/ARV_AMEIXA_2_v01.png",
+    "assets/farm/v2/ARV_AMEIXA_3_v01.png",
+    "assets/farm/v2/ARV_AMEIXA_4_v01.png",
+    "assets/farm/v2/ARV_AMEIXA_5_v01.png"
+   ],
+   "resto": "assets/farm/v2/ARV_AMEIXA_4_v01.png",
+   "seed": "ITM_MUDA_AMEIXA_v01",
+   "harvest": "ITM_AMEIXA_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "perene": true,
+   "arvore": true,
+   "tam": 2,
+   "level": 36,
+   "water": 5,
+   "growMinutes": 240,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 174,
+   "rebrotaMin": 33,
+   "tipo": "fruta",
+   "prof": "agricultura",
+   "growMinutesAntes2410": 148,
+   "cargas": true,
+   "xpCarga": 58,
+   "madeira": "ITM_MAD2_PALMEIRA_v01",
+   "madeiraQtd": [
+    2,
+    4
+   ]
+  },
+  "LIMAO": {
+   "name": "Limoeiro",
+   "stages": [
+    "assets/farm/v2/ARV_LIMAO_1_v01.png",
+    "assets/farm/v2/ARV_LIMAO_2_v01.png",
+    "assets/farm/v2/ARV_LIMAO_3_v01.png",
+    "assets/farm/v2/ARV_LIMAO_4_v01.png",
+    "assets/farm/v2/ARV_LIMAO_5_v01.png"
+   ],
+   "resto": "assets/farm/v2/ARV_LIMAO_4_v01.png",
+   "seed": "ITM_MUDA_LIMAO_v01",
+   "harvest": "ITM_LIMAO_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "perene": true,
+   "arvore": true,
+   "tam": 2,
+   "level": 13,
+   "water": 3,
+   "growMinutes": 120,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 82,
+   "rebrotaMin": 21,
+   "tipo": "fruta",
+   "prof": "agricultura",
+   "growMinutesAntes2410": 79,
+   "cargas": true,
+   "xpCarga": 27,
+   "madeira": "ITM_MAD2_COQUEIRO_v01",
+   "madeiraQtd": [
+    2,
+    4
+   ]
+  },
+  "MACA": {
+   "name": "Macieira",
+   "stages": [
+    "assets/farm/v2/ARV_MACA_1_v01.png",
+    "assets/farm/v2/ARV_MACA_2_v01.png",
+    "assets/farm/v2/ARV_MACA_3_v01.png",
+    "assets/farm/v2/ARV_MACA_4_v01.png",
+    "assets/farm/v2/ARV_MACA_5_v01.png"
+   ],
+   "resto": "assets/farm/v2/ARV_MACA_4_v01.png",
+   "seed": "ITM_MUDA_MACA_v01",
+   "harvest": "ITM_MACA_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "perene": true,
+   "arvore": true,
+   "tam": 2,
+   "level": 1,
+   "water": 3,
+   "growMinutes": 60,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 34,
+   "rebrotaMin": 15,
+   "tipo": "fruta",
+   "prof": "agricultura",
+   "growMinutesAntes2410": 43,
+   "cargas": true,
+   "xpCarga": 11,
+   "madeira": "ITM_MAD2_CARVALHO_v01",
+   "madeiraQtd": [
+    2,
+    4
+   ]
+  },
+  "BANANA": {
+   "name": "Bananeira",
+   "stages": [
+    "assets/farm/v2/ARV_BANANA_1_v01.png",
+    "assets/farm/v2/ARV_BANANA_2_v01.png",
+    "assets/farm/v2/ARV_BANANA_3_v01.png",
+    "assets/farm/v2/ARV_BANANA_4_v01.png",
+    "assets/farm/v2/ARV_BANANA_5_v01.png"
+   ],
+   "resto": "assets/farm/v2/ARV_BANANA_4_v01.png",
+   "seed": "ITM_MUDA_BANANA_v01",
+   "harvest": "ITM_BANANA_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "perene": true,
+   "arvore": true,
+   "tam": 2,
+   "level": 48,
+   "water": 6,
+   "growMinutes": 300,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 222,
+   "rebrotaMin": 39,
+   "tipo": "fruta",
+   "prof": "agricultura",
+   "growMinutesAntes2410": 184,
+   "cargas": true,
+   "xpCarga": 74,
+   "madeira": "ITM_MAD2_SALGUEIRO_v01",
+   "madeiraQtd": [
+    2,
+    4
+   ]
+  },
+  "COCO": {
+   "name": "Coqueiro",
+   "stages": [
+    "assets/farm/v2/ARV_COCO_1_v01.png",
+    "assets/farm/v2/ARV_COCO_2_v01.png",
+    "assets/farm/v2/ARV_COCO_3_v01.png",
+    "assets/farm/v2/ARV_COCO_4_v01.png",
+    "assets/farm/v2/ARV_COCO_5_v01.png"
+   ],
+   "resto": "assets/farm/v2/ARV_COCO_4_v01.png",
+   "seed": "ITM_MUDA_COCO_v01",
+   "harvest": "ITM_COCO_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "perene": true,
+   "arvore": true,
+   "tam": 2,
+   "level": 60,
+   "water": 7,
+   "growMinutes": 360,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 270,
+   "rebrotaMin": 45,
+   "tipo": "fruta",
+   "prof": "agricultura",
+   "growMinutesAntes2410": 220,
+   "cargas": true,
+   "xpCarga": 90,
+   "madeira": "ITM_MAD2_ANCESTRAL_v01",
+   "madeiraQtd": [
+    2,
+    4
+   ]
+  },
+  "CEREJA": {
+   "name": "Cerejeira",
+   "stages": [
+    "assets/farm/v2/ARV_MACA_1_v01.png",
+    {
+     "sheet": "assets/farm/v3/ARV_CEREJA_P_SF_anim_v01.png",
+     "fw": 72,
+     "fh": 80,
+     "quadros": 13,
+     "fps": 6
+    },
+    {
+     "sheet": "assets/farm/v3/ARV_CEREJA_M_SF_anim_v01.png",
+     "fw": 72,
+     "fh": 80,
+     "quadros": 13,
+     "fps": 6
+    },
+    {
+     "sheet": "assets/farm/v3/ARV_CEREJA_G_SF_anim_v01.png",
+     "fw": 72,
+     "fh": 80,
+     "quadros": 13,
+     "fps": 6
+    },
+    {
+     "sheet": "assets/farm/v2/ARV_CEREJA_G_anim_v01.png",
+     "fw": 72,
+     "fh": 80,
+     "quadros": 13,
+     "fps": 6
+    }
+   ],
+   "resto": {
+    "sheet": "assets/farm/v3/ARV_CEREJA_G_SF_anim_v01.png",
+    "fw": 72,
+    "fh": 80,
+    "quadros": 13,
+    "fps": 6
+   },
+   "seed": "ITM_MUDA_CEREJA_v01",
+   "harvest": "ITM_CEREJA_v01",
+   "extra": false,
+   "v5": true,
+   "pacote": "200380",
+   "perene": true,
+   "arvore": true,
+   "tam": 2,
+   "level": 25,
+   "water": 4,
+   "growMinutes": 180,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 130,
+   "rebrotaMin": 27,
+   "tipo": "fruta",
+   "prof": "agricultura",
+   "growMinutesAntes2410": 115,
+   "cargas": true,
+   "xpCarga": 43,
+   "madeira": "ITM_MAD2_BORDO_v01",
+   "madeiraQtd": [
+    2,
+    4
+   ]
+  },
+  "ERVA_ERVA_DOURADA": {
+   "name": "Erva Dourada",
+   "stages": [
+    "assets/farm/v3/ERV_ERVA_DOURADA_1_v01.png",
+    "assets/farm/v3/ERV_ERVA_DOURADA_2_v01.png",
+    "assets/farm/v3/ERV_ERVA_DOURADA_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_ERVA_DOURADA_v01",
+   "harvest": "ITM_ERV2_ERVA_DOURADA_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 1,
+   "v5": true,
+   "water": 1,
+   "growMinutes": 12,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 8
+  },
+  "ERVA_GINSENG": {
+   "name": "Ginseng",
+   "stages": [
+    "assets/farm/v3/ERV_GINSENG_1_v01.png",
+    "assets/farm/v3/ERV_GINSENG_2_v01.png",
+    "assets/farm/v3/ERV_GINSENG_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_GINSENG_v01",
+   "harvest": "ITM_ERV2_GINSENG_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 7,
+   "v5": true,
+   "water": 1,
+   "growMinutes": 24,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 20
+  },
+  "ERVA_MIOSOTIS": {
+   "name": "Miosótis",
+   "stages": [
+    "assets/farm/v3/ERV_MIOSOTIS_1_v01.png",
+    "assets/farm/v3/ERV_MIOSOTIS_2_v01.png",
+    "assets/farm/v3/ERV_MIOSOTIS_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_MIOSOTIS_v01",
+   "harvest": "ITM_ERV2_MIOSOTIS_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 13,
+   "v5": true,
+   "water": 1,
+   "growMinutes": 36,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 32
+  },
+  "ERVA_COGUMELO_RUBRO": {
+   "name": "Cogumelo Rubro",
+   "stages": [
+    "assets/farm/v3/ERV_COGUMELO_RUBRO_1_v01.png",
+    "assets/farm/v3/ERV_COGUMELO_RUBRO_2_v01.png",
+    "assets/farm/v3/ERV_COGUMELO_RUBRO_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_COGUMELO_RUBRO_v01",
+   "harvest": "ITM_ERV2_COGUMELO_RUBRO_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 20,
+   "v5": true,
+   "water": 1,
+   "growMinutes": 48,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 44
+  },
+  "ERVA_ALGODAO_SEDA": {
+   "name": "Algodão-de-seda",
+   "stages": [
+    "assets/farm/v3/ERV_ALGODAO_SEDA_1_v01.png",
+    "assets/farm/v3/ERV_ALGODAO_SEDA_2_v01.png",
+    "assets/farm/v3/ERV_ALGODAO_SEDA_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_ALGODAO_SEDA_v01",
+   "harvest": "ITM_ERV2_ALGODAO_SEDA_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 26,
+   "v5": true,
+   "water": 2,
+   "growMinutes": 60,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 56
+  },
+  "ERVA_RAIZ_SOMBRIA": {
+   "name": "Raiz Sombria",
+   "stages": [
+    "assets/farm/v3/ERV_RAIZ_SOMBRIA_1_v01.png",
+    "assets/farm/v3/ERV_RAIZ_SOMBRIA_2_v01.png",
+    "assets/farm/v3/ERV_RAIZ_SOMBRIA_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_RAIZ_SOMBRIA_v01",
+   "harvest": "ITM_ERV2_RAIZ_SOMBRIA_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 33,
+   "v5": true,
+   "water": 2,
+   "growMinutes": 72,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 68
+  },
+  "ERVA_LIRIO_GLACIAL": {
+   "name": "Lírio Glacial",
+   "stages": [
+    "assets/farm/v3/ERV_LIRIO_GLACIAL_1_v01.png",
+    "assets/farm/v3/ERV_LIRIO_GLACIAL_2_v01.png",
+    "assets/farm/v3/ERV_LIRIO_GLACIAL_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_LIRIO_GLACIAL_v01",
+   "harvest": "ITM_ERV2_LIRIO_GLACIAL_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 40,
+   "v5": true,
+   "water": 2,
+   "growMinutes": 84,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 80
+  },
+  "ERVA_COGUMELO_LUNAR": {
+   "name": "Cogumelo Lunar",
+   "stages": [
+    "assets/farm/v3/ERV_COGUMELO_LUNAR_1_v01.png",
+    "assets/farm/v3/ERV_COGUMELO_LUNAR_2_v01.png",
+    "assets/farm/v3/ERV_COGUMELO_LUNAR_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_COGUMELO_LUNAR_v01",
+   "harvest": "ITM_ERV2_COGUMELO_LUNAR_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 46,
+   "v5": true,
+   "water": 3,
+   "growMinutes": 96,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 92
+  },
+  "ERVA_FLOR_ARCANA": {
+   "name": "Flor Arcana",
+   "stages": [
+    "assets/farm/v3/ERV_FLOR_ARCANA_1_v01.png",
+    "assets/farm/v3/ERV_FLOR_ARCANA_2_v01.png",
+    "assets/farm/v3/ERV_FLOR_ARCANA_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_FLOR_ARCANA_v01",
+   "harvest": "ITM_ERV2_FLOR_ARCANA_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 53,
+   "v5": true,
+   "water": 3,
+   "growMinutes": 108,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 104
+  },
+  "ERVA_COGUMELO_ETEREO": {
+   "name": "Cogumelo Etéreo",
+   "stages": [
+    "assets/farm/v3/ERV_COGUMELO_ETEREO_1_v01.png",
+    "assets/farm/v3/ERV_COGUMELO_ETEREO_2_v01.png",
+    "assets/farm/v3/ERV_COGUMELO_ETEREO_3_v01.png"
+   ],
+   "resto": null,
+   "seed": "ITM_SEMENTE_ERVA_COGUMELO_ETEREO_v01",
+   "harvest": "ITM_ERV2_COGUMELO_ETEREO_v01",
+   "tipo": "erva",
+   "prof": "herbalismo",
+   "level": 60,
+   "v5": true,
+   "water": 3,
+   "growMinutes": 120,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 116
+  },
+  "MADEIRA_CARVALHO": {
+   "name": "Carvalho",
+   "stages": [
+    "assets/farm/v3/MAD_CARVALHO_1_v01.png",
+    "assets/farm/v3/MAD_CARVALHO_2_v01.png",
+    "assets/farm/v3/MAD_CARVALHO_3_v01.png",
+    "assets/farm/v3/MAD_CARVALHO_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_CARVALHO_v01",
+   "harvest": "ITM_MAD2_CARVALHO_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 1,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 2,
+   "growMinutes": 32,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 23
+  },
+  "MADEIRA_PINHEIRO": {
+   "name": "Pinheiro",
+   "stages": [
+    "assets/farm/v3/MAD_PINHEIRO_1_v01.png",
+    "assets/farm/v3/MAD_PINHEIRO_2_v01.png",
+    "assets/farm/v3/MAD_PINHEIRO_3_v01.png",
+    "assets/farm/v3/MAD_PINHEIRO_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_PINHEIRO_v01",
+   "harvest": "ITM_MAD2_PINHEIRO_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 7,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 2,
+   "growMinutes": 48,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 41
+  },
+  "MADEIRA_COQUEIRO": {
+   "name": "Coqueiro",
+   "stages": [
+    "assets/farm/v3/MAD_COQUEIRO_1_v01.png",
+    "assets/farm/v3/MAD_COQUEIRO_2_v01.png",
+    "assets/farm/v3/MAD_COQUEIRO_3_v01.png",
+    "assets/farm/v3/MAD_COQUEIRO_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_COQUEIRO_v01",
+   "harvest": "ITM_MAD2_COQUEIRO_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 13,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 2,
+   "growMinutes": 62,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 59
+  },
+  "MADEIRA_BORDO": {
+   "name": "Bordo",
+   "stages": [
+    "assets/farm/v3/MAD_BORDO_1_v01.png",
+    "assets/farm/v3/MAD_BORDO_2_v01.png",
+    "assets/farm/v3/MAD_BORDO_3_v01.png",
+    "assets/farm/v3/MAD_BORDO_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_BORDO_v01",
+   "harvest": "ITM_MAD2_BORDO_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 20,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 2,
+   "growMinutes": 78,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 77
+  },
+  "MADEIRA_MUSGOSA": {
+   "name": "Árvore Musgosa",
+   "stages": [
+    "assets/farm/v3/MAD_MUSGOSA_1_v01.png",
+    "assets/farm/v3/MAD_MUSGOSA_2_v01.png",
+    "assets/farm/v3/MAD_MUSGOSA_3_v01.png",
+    "assets/farm/v3/MAD_MUSGOSA_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_MUSGOSA_v01",
+   "harvest": "ITM_MAD2_MUSGOSA_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 26,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 3,
+   "growMinutes": 92,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 95
+  },
+  "MADEIRA_PALMEIRA": {
+   "name": "Palmeira Real",
+   "stages": [
+    "assets/farm/v3/MAD_PALMEIRA_1_v01.png",
+    "assets/farm/v3/MAD_PALMEIRA_2_v01.png",
+    "assets/farm/v3/MAD_PALMEIRA_3_v01.png",
+    "assets/farm/v3/MAD_PALMEIRA_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_PALMEIRA_v01",
+   "harvest": "ITM_MAD2_PALMEIRA_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 33,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 3,
+   "growMinutes": 108,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 113
+  },
+  "MADEIRA_CEREJEIRA": {
+   "name": "Cerejeira Florida",
+   "stages": [
+    "assets/farm/v3/MAD_CEREJEIRA_1_v01.png",
+    "assets/farm/v3/MAD_CEREJEIRA_2_v01.png",
+    "assets/farm/v3/MAD_CEREJEIRA_3_v01.png",
+    "assets/farm/v3/MAD_CEREJEIRA_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_CEREJEIRA_v01",
+   "harvest": "ITM_MAD2_CEREJEIRA_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 40,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 3,
+   "growMinutes": 122,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 131
+  },
+  "MADEIRA_SALGUEIRO": {
+   "name": "Salgueiro",
+   "stages": [
+    "assets/farm/v3/MAD_SALGUEIRO_1_v01.png",
+    "assets/farm/v3/MAD_SALGUEIRO_2_v01.png",
+    "assets/farm/v3/MAD_SALGUEIRO_3_v01.png",
+    "assets/farm/v3/MAD_SALGUEIRO_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_SALGUEIRO_v01",
+   "harvest": "ITM_MAD2_SALGUEIRO_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 46,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 4,
+   "growMinutes": 138,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 149
+  },
+  "MADEIRA_FRUTEIRA": {
+   "name": "Fruteira Antiga",
+   "stages": [
+    "assets/farm/v3/MAD_FRUTEIRA_1_v01.png",
+    "assets/farm/v3/MAD_FRUTEIRA_2_v01.png",
+    "assets/farm/v3/MAD_FRUTEIRA_3_v01.png",
+    "assets/farm/v3/MAD_FRUTEIRA_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_FRUTEIRA_v01",
+   "harvest": "ITM_MAD2_FRUTEIRA_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 53,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 4,
+   "growMinutes": 152,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 167
+  },
+  "MADEIRA_ANCESTRAL": {
+   "name": "Pinheiro Ancestral",
+   "stages": [
+    "assets/farm/v3/MAD_ANCESTRAL_1_v01.png",
+    "assets/farm/v3/MAD_ANCESTRAL_2_v01.png",
+    "assets/farm/v3/MAD_ANCESTRAL_3_v01.png",
+    "assets/farm/v3/MAD_ANCESTRAL_4_v01.png"
+   ],
+   "resto": "assets/farm/v3/ARV_TOCO_v01.png",
+   "seed": "ITM_MUDA_MADEIRA_ANCESTRAL_v01",
+   "harvest": "ITM_MAD2_ANCESTRAL_v01",
+   "tipo": "madeira",
+   "prof": "lenhador",
+   "level": 60,
+   "arvore": true,
+   "tam": 2,
+   "corte": true,
+   "v5": true,
+   "water": 4,
+   "growMinutes": 168,
+   "yield": [
+    1,
+    3
+   ],
+   "xp": 185
+  }
+ },
+ "quality": {
+  "_note": "V5: Normal 1,00×; Boa 1,25×; Excelente 1,50×; Rara 1,75×; Ancestral 2,00× — altera valor (aqui: unidades extras na colheita e XP).",
+  "tiers": [
+   [
+    "Normal",
+    1.0,
+    0.6
+   ],
+   [
+    "Boa",
+    1.25,
+    0.25
+   ],
+   [
+    "Excelente",
+    1.5,
+    0.1
+   ],
+   [
+    "Rara",
+    1.75,
+    0.04
+   ],
+   [
+    "Ancestral",
+    2.0,
+    0.01
+   ]
+  ],
+  "levelBonus": 0.004
+ },
+ "seedReturn": {
+  "_note": "dono 24/10: a semente pode voltar na colheita — a chance sobe com o nível da planta (byLevel: [nível até, chance]); regar em dia soma wateredBonus. Frutíferas não devolvem (continuam plantadas).",
+  "byLevel": [
+   [
+    1,
+    0.3
+   ],
+   [
+    7,
+    0.35
+   ],
+   [
+    13,
+    0.4
+   ],
+   [
+    20,
+    0.45
+   ],
+   [
+    26,
+    0.5
+   ],
+   [
+    33,
+    0.55
+   ],
+   [
+    40,
+    0.6
+   ],
+   [
+    46,
+    0.65
+   ],
+   [
+    53,
+    0.7
+   ],
+   [
+    60,
+    0.75
+   ]
+  ],
+  "wateredBonus": 0.15
+ },
+ "decay": {
+  "_note": "V5: pronta fica 2 ciclos da própria cultura; depois deteriora (colheita pela metade); 4 ciclos = perdida.",
+  "keepCycles": 2,
+  "lostCycles": 4,
+  "rotYield": 0.5
+ },
+ "_espantalhosNota3010": "Dono 30/10: \"os espantalhos vão ser os mesmos para todas as fazendas … esse do pacote que está parado\" — todos usam o espantalho de abóbora do pacote da casa (OBJ_HOME_EXTERIOR_055, parado). Os animados antigos ficam em *Antes3010.",
+ "espantalhos": {
+  "P": {
+   "image": "assets/props/home/OBJ_HOME_EXTERIOR_055_v01.png",
+   "quadros": 1,
+   "fps": 1,
+   "fw": 52,
+   "fh": 56,
+   "imageAntes3010": "assets/farm/ESPANTALHO_P_v01.png",
+   "quadrosAntes3010": 6,
+   "fpsAntes3010": 5,
+   "fwAntes3010": 44,
+   "fhAntes3010": 60
+  },
+  "M": {
+   "image": "assets/props/home/OBJ_HOME_EXTERIOR_055_v01.png",
+   "quadros": 1,
+   "fps": 1,
+   "fw": 52,
+   "fh": 56,
+   "imageAntes3010": "assets/farm/ESPANTALHO_M_v01.png",
+   "quadrosAntes3010": 6,
+   "fpsAntes3010": 5,
+   "fwAntes3010": 46,
+   "fhAntes3010": 62
+  },
+  "G": {
+   "image": "assets/props/home/OBJ_HOME_EXTERIOR_055_v01.png",
+   "quadros": 1,
+   "fps": 1,
+   "fw": 52,
+   "fh": 56,
+   "imageAntes3010": "assets/farm/ESPANTALHO_G_v01.png",
+   "quadrosAntes3010": 6,
+   "fpsAntes3010": 5,
+   "fwAntes3010": 50,
+   "fhAntes3010": 66
+  },
+  "GUILDA": {
+   "image": "assets/props/home/OBJ_HOME_EXTERIOR_055_v01.png",
+   "quadros": 1,
+   "fps": 1,
+   "fw": 52,
+   "fh": 56,
+   "imageAntes3010": "assets/farm/ESPANTALHO_GUILDA_v01.png",
+   "quadrosAntes3010": 6,
+   "fpsAntes3010": 5,
+   "fwAntes3010": 56,
+   "fhAntes3010": 84
+  }
+ },
+ "_layoutNote": "Layout de cada tamanho (plots.<k>.layout), em tiles a partir do canto da fazenda (x, y = base do desenho): espantalho (8×8 e 16×16), quadras (32×32 e guilda), predios (colisao = não passa; porta → interior e baú; pas = eixo das pás do moinho no desenho), agua (poço), placa, caminho, enfeites (col = não passa). A cerca em volta, as cercas dos cercados e as porteiras são automáticas.",
+ "leilao": {
+  "_note": "Leilão de fazendas: o dono escolhe lance mínimo e duração; os outros dão lances (o dinheiro fica guardado; quem é superado recebe de volta); o dono decide se vende pelo maior lance (até `decidirHoras` depois do fim). taxa = parte do leiloeiro. passo = aumento mínimo sobre o maior lance.",
+  "taxa": 0.05,
+  "precoMin": 1,
+  "passo": 0.05,
+  "decidirHoras": 24,
+  "duracoesHoras": [
+   1,
+   6,
+   12,
+   24,
+   72,
+   168
+  ]
+ },
+ "pecas": {
+  "_note": "Peças desenhadas no estilo do pacote (tools/draw_farm_props.py, tools/build_farm_fence.py).",
+  "poco": {
+   "image": "assets/props/home/OBJ_HOME_EXTERIOR_051_v01.png",
+   "fw": 35,
+   "fh": 41,
+   "quadros": 1,
+   "fps": 1,
+   "nome": "Poço",
+   "escala": 2,
+   "_escala3010": "dono 30/10: \"põe maior esse poço, o dobro do tamanho\"",
+   "imageAntes3010": "assets/farm/POCO_FAZ_v01.png",
+   "fwAntes3010": 52,
+   "fhAntes3010": 68,
+   "quadrosAntes3010": 4,
+   "fpsAntes3010": 4,
+   "_nota3010": "Dono 30/10: o poço do pacote da casa (OBJ_HOME_EXTERIOR_051) no lugar do nosso"
+  },
+  "cerca": {
+   "image": "assets/farm/CERCA_FAZ_v01.png",
+   "cor": "branca",
+   "pecas": [
+    "H_cima",
+    "H_baixo",
+    "V_esq",
+    "V_dir",
+    "dentro↖",
+    "dentro↗",
+    "dentro↙",
+    "dentro↘",
+    "fora↖",
+    "fora↗",
+    "fora↙",
+    "fora↘"
+   ]
+  },
+  "placa": {
+   "image": "assets/farm/PLACA_FAZ_v01.png",
+   "fw": 40,
+   "fh": 44,
+   "quadros": 4,
+   "fps": 2,
+   "nome": "Placa da fazenda"
+  },
+  "pas": {
+   "image": "assets/farm/MOINHO_PAS_v01.png",
+   "fw": 140,
+   "fh": 140,
+   "quadros": 6,
+   "fps": 6,
+   "nome": "Pás do moinho"
+  },
+  "portaoCima": {
+   "image": "assets/farm/CERCA_FAZ_PORTAO_CIMA_v01.png",
+   "fw": 64,
+   "fh": 32,
+   "quadros": 4
+  },
+  "portaoBaixo": {
+   "image": "assets/farm/CERCA_FAZ_PORTAO_BAIXO_v01.png",
+   "fw": 64,
+   "fh": 32,
+   "quadros": 4
+  },
+  "regador": {
+   "image": "assets/farm/REGADOR_v01.png",
+   "fw": 40,
+   "fh": 32,
+   "quadros": 4,
+   "fps": 8,
+   "nome": "Regador (animação de regar)"
+  },
+  "gota": {
+   "image": "assets/farm/GOTA_v01.png",
+   "fw": 3,
+   "fh": 5,
+   "nome": "Gota de água"
+  }
+ },
+ "agua": {
+  "_note": "Regador: cada rega gasta 1. Enche (F) no poço das fazendas 32×32 e da guilda, ou na beira de lago/rio (água doce; mar não). Quem tem 8×8 e 16×16 enche no lago. cap = regas por enchida.",
+  "cap": 20,
+  "balde": "ITM_BALDE_AGUA_v01"
+ },
+ "cercaAuto": {
+  "_note": "Cerca do pacote em volta de toda fazenda colocada (por fora do terreno: precisa de 1 tile livre em volta) com porteira embaixo, no meio.",
+  "ligado": true
+ },
+ "quadrasNote": "quadras.tam = lado da quadra em tiles (8): a fazenda vira (tamanho/8)² quadras e o jogador escolhe em cada uma plantação ou cercado (salvo em quadras[\"qx,qy\"]). terra = chão sem plantio (o que o desenho do prédio cobre e a frente da porta).",
+ "portaoAbreA": 2.2,
+ "areaLimpa": false,
+ "areaLimpaNote": "Dono 17/10 (mapa 2×, áreas na beira do mar): false = a área de fazenda continua com árvore, minério, ervas e monstros; só onde uma fazenda é construída (ou está em construção) o terreno fica limpo sozinho e os monstros não nascem perto (semMonstros tiles). true = como era antes (a área inteira limpa e sem monstros).",
+ "pergaminhos": {
+  "_note": "No NPC cada personagem compra só 1 pergaminho de cada tamanho (8×8, 16×16, 32×32). Remover a fazenda devolve o pergaminho.",
+  "P": "ITM_PERGAMINHO_CASA_P_v01",
+  "M": "ITM_PERGAMINHO_CASA_M_v01",
+  "G": "ITM_PERGAMINHO_CASA_G_v01",
+  "GUILDA": "ITM_PERGAMINHO_FAZENDA_GUILDA_v01"
+ },
+ "taxa": {
+  "_note": "Taxa semanal (especificação 08/10): cobra todo dia da semana em que a fazenda foi criada; sem pagar → +1 semana de prazo com contador; acabou o prazo → fazenda perdida e o pergaminho volta. Pagar atrasado não muda o dia da cobrança. Valores em bronze.",
+  "valor": {
+   "P": 500,
+   "M": 2000,
+   "G": 8000,
+   "GUILDA": 20000
+  },
+  "cicloDias": 7,
+  "prazoDias": 7
+ },
+ "seedReturnAntes2410": {
+  "_note": "v3: colheu, acabou — a semente não volta (compre de novo).",
+  "byLevel": [
+   [
+    60,
+    0
+   ]
+  ],
+  "wateredBonus": 0
+ },
+ "frutasCargasNote": "dono 24/10: frutífera (cargas: true) cresce uma vez; madura e DENTRO da fazenda (fora dela só corta), dá frutos pelas cargas de resources.json → cargas (pelo nível da árvore). Cada colheita gasta 1 carga (xpCarga de XP) e pode vir 2 (chance de 2 da coleta). Cortar = madeira (madeiraQtd do item madeira) e a árvore some."
+}

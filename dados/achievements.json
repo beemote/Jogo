@@ -1,0 +1,1936 @@
+{
+ "_economiaDiv100": "dono 21/10: dinheiro ÷100 (tools/economia_div100.py)",
+ "_note": "Conquistas (10/10/2026) — gerado por tools/inserir_missoes.py. stat = contador da vida toda (ch.stats) ou estado: nivel, bronze, bestiario, missoes, conquistas, prof:<id>, missao:<id>. titulo/tituloBonus: título que a conquista libera e o bônus dele quando em uso (atributos dos itens).",
+ "conquistas": [
+  {
+   "id": "PRIMEIRO_MONSTRO",
+   "nome": "Primeiro sangue",
+   "desc": "Derrote o seu primeiro monstro.",
+   "cat": "Combate",
+   "stat": "mortes",
+   "qtd": 1
+  },
+  {
+   "id": "MORTES_50",
+   "nome": "Caçador I",
+   "desc": "Derrote 50 monstros.",
+   "cat": "Combate",
+   "stat": "mortes",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "MORTES_250",
+   "nome": "Caçador II",
+   "desc": "Derrote 250 monstros.",
+   "cat": "Combate",
+   "stat": "mortes",
+   "qtd": 250,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "MORTES_1000",
+   "nome": "Caçador III",
+   "desc": "Derrote 1.000 monstros.",
+   "cat": "Combate",
+   "stat": "mortes",
+   "qtd": 1000,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "MORTES_5000",
+   "nome": "Caçador IV",
+   "desc": "Derrote 5.000 monstros.",
+   "cat": "Combate",
+   "stat": "mortes",
+   "qtd": 5000,
+   "recompensa": {
+    "bronze": 16
+   },
+   "titulo": "Matador",
+   "tituloBonus": {
+    "poderAtqPct": 0.02
+   }
+  },
+  {
+   "id": "MORTES_20000",
+   "nome": "Caçador V",
+   "desc": "Derrote 20.000 monstros.",
+   "cat": "Combate",
+   "stat": "mortes",
+   "qtd": 20000,
+   "recompensa": {
+    "bronze": 25
+   },
+   "titulo": "Lenda das Batalhas",
+   "tituloBonus": {
+    "poderAtqPct": 0.03,
+    "poderHabPct": 0.03
+   }
+  },
+  {
+   "id": "BESTIARIO_10",
+   "nome": "Estudioso do bestiário I",
+   "desc": "Derrote 10 tipos diferentes de monstro.",
+   "cat": "Combate",
+   "stat": "bestiario",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "BESTIARIO_25",
+   "nome": "Estudioso do bestiário II",
+   "desc": "Derrote 25 tipos diferentes de monstro.",
+   "cat": "Combate",
+   "stat": "bestiario",
+   "qtd": 25,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "BESTIARIO_50",
+   "nome": "Estudioso do bestiário III",
+   "desc": "Derrote 50 tipos diferentes de monstro.",
+   "cat": "Combate",
+   "stat": "bestiario",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 9
+   },
+   "titulo": "Sábio dos Monstros",
+   "tituloBonus": {
+    "penetracao": 0.01
+   }
+  },
+  {
+   "id": "FAMILIA_RATO",
+   "nome": "Terror dos ratos",
+   "desc": "Derrote 100 ratos.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:RATO",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_GOBLIN",
+   "nome": "Terror dos goblins",
+   "desc": "Derrote 100 goblins.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:GOBLIN",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_COGUMELO",
+   "nome": "Terror dos cogumelos",
+   "desc": "Derrote 100 cogumelos.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:COGUMELO",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_ENT",
+   "nome": "Terror dos ents",
+   "desc": "Derrote 100 ents.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:ENT",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_GNOLL",
+   "nome": "Terror dos gnolls",
+   "desc": "Derrote 100 gnolls.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:GNOLL",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_ORC",
+   "nome": "Terror dos orcs",
+   "desc": "Derrote 100 orcs.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:ORC",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_LAGARTO",
+   "nome": "Terror dos lagartos",
+   "desc": "Derrote 100 lagartos.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:LAGARTO",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_PLANTA",
+   "nome": "Jardineiro implacável",
+   "desc": "Derrote 100 plantas carnívoras.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:PLANTA",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_BEHOLDER",
+   "nome": "Terror dos beholders",
+   "desc": "Derrote 100 beholders.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:BEHOLDER",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_GOLEM",
+   "nome": "Terror dos golens",
+   "desc": "Derrote 100 golens.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:GOLEM",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_ESQUELETO",
+   "nome": "Terror dos esqueletos",
+   "desc": "Derrote 100 esqueletos.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:ESQUELETO",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_LICH",
+   "nome": "Terror dos liches",
+   "desc": "Derrote 100 liches.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:LICH",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_FANTASMA",
+   "nome": "Terror dos fantasmas",
+   "desc": "Derrote 100 fantasmas.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:FANTASMA",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_ZUMBI",
+   "nome": "Terror dos zumbis",
+   "desc": "Derrote 100 zumbis.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:ZUMBI",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_DIABRETE",
+   "nome": "Terror dos diabretes",
+   "desc": "Derrote 100 diabretes.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:DIABRETE",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_DEMONIO",
+   "nome": "Terror dos demônios",
+   "desc": "Derrote 100 demônios.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:DEMONIO",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "FAMILIA_VAMPIRO",
+   "nome": "Terror dos vampiros",
+   "desc": "Derrote 100 vampiros.",
+   "cat": "Famílias de monstros",
+   "stat": "mortes:VAMPIRO",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PRIMEIRA_QUEDA",
+   "nome": "Acontece",
+   "desc": "Seja derrotado pela primeira vez.",
+   "cat": "Combate",
+   "stat": "quedas",
+   "qtd": 1,
+   "oculta": true
+  },
+  {
+   "id": "POCAO_1",
+   "nome": "Gole salvador",
+   "desc": "Use a sua primeira poção.",
+   "cat": "Combate",
+   "stat": "pocoes",
+   "qtd": 1
+  },
+  {
+   "id": "POCAO_100",
+   "nome": "Estômago de ferro",
+   "desc": "Use 100 poções.",
+   "cat": "Combate",
+   "stat": "pocoes",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 3
+   },
+   "titulo": "Estômago de Ferro",
+   "tituloBonus": {
+    "curaRecebida": 0.02
+   }
+  },
+  {
+   "id": "ELITE_1",
+   "nome": "Derrubou um chefe",
+   "desc": "Derrote o seu primeiro monstro de elite.",
+   "cat": "Elites",
+   "stat": "elites",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "CHEFE_MORPHEIA",
+   "nome": "Morpheia caiu",
+   "desc": "Derrote Morpheia, Tecelã de Sonhos, na Floresta Lúcida.",
+   "cat": "Chefes de masmorra",
+   "stat": "chefe:BOSS_MORPHEIA",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 14
+   }
+  },
+  {
+   "id": "CHEFE_GRUMBAK",
+   "nome": "Grumbak caiu",
+   "desc": "Derrote Grumbak, Guardião de Pedra, na Masmorra de Pedra.",
+   "cat": "Chefes de masmorra",
+   "stat": "chefe:BOSS_GRUMBAK",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 14
+   }
+  },
+  {
+   "id": "CHEFE_AEOLUS",
+   "nome": "Aeolus caiu",
+   "desc": "Derrote Aeolus, Senhor das Tempestades, na masmorra Ilhas no Céu.",
+   "cat": "Chefes de masmorra",
+   "stat": "chefe:BOSS_AEOLUS",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 14
+   }
+  },
+  {
+   "id": "CHEFE_THALASSA",
+   "nome": "Thalassa caiu",
+   "desc": "Derrote Thalassa, Abissal das Marés, na Masmorra do Oceano.",
+   "cat": "Chefes de masmorra",
+   "stat": "chefe:BOSS_THALASSA",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 14
+   }
+  },
+  {
+   "id": "CHEFE_MALGRATH",
+   "nome": "Malgrath caiu",
+   "desc": "Derrote Malgrath, Forjador de Cinzas, na Masmorra Infernal.",
+   "cat": "Chefes de masmorra",
+   "stat": "chefe:BOSS_MALGRATH",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 14
+   }
+  },
+  {
+   "id": "CHEFES_TODOS",
+   "nome": "Os cinco guardiões",
+   "desc": "Derrote os 5 chefes de masmorra pelo menos uma vez.",
+   "cat": "Chefes de masmorra",
+   "stat": "chefes_diferentes",
+   "qtd": 5,
+   "recompensa": {
+    "bronze": 50
+   },
+   "titulo": "Guardião dos Cinco",
+   "tituloBonus": {
+    "vidaMaxPct": 0.03
+   }
+  },
+  {
+   "id": "CHEFES_10",
+   "nome": "Caça-chefes I",
+   "desc": "Vença 10 lutas de chefe de masmorra.",
+   "cat": "Chefes de masmorra",
+   "stat": "chefes",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "CHEFES_50",
+   "nome": "Caça-chefes II",
+   "desc": "Vença 50 lutas de chefe de masmorra.",
+   "cat": "Chefes de masmorra",
+   "stat": "chefes",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 4
+   },
+   "titulo": "Caça-Chefes",
+   "tituloBonus": {
+    "poderAtqPct": 0.02,
+    "poderHabPct": 0.02
+   }
+  },
+  {
+   "id": "ELITES_5",
+   "nome": "Caçador de elites I",
+   "desc": "Derrote 5 monstros de elite.",
+   "cat": "Elites",
+   "stat": "elites",
+   "qtd": 5,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "ELITES_20",
+   "nome": "Caçador de elites II",
+   "desc": "Derrote 20 monstros de elite.",
+   "cat": "Elites",
+   "stat": "elites",
+   "qtd": 20,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "ELITES_100",
+   "nome": "Caçador de elites III",
+   "desc": "Derrote 100 monstros de elite.",
+   "cat": "Elites",
+   "stat": "elites",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 9
+   },
+   "titulo": "Flagelo dos Elites",
+   "tituloBonus": {
+    "crit": 0.01
+   }
+  },
+  {
+   "id": "ELITE_SENHOR_GOBLIN",
+   "nome": "Senhor Goblin",
+   "desc": "Derrote o elite Senhor Goblin (Colinas de Trento).",
+   "cat": "Elites",
+   "stat": "elite:Senhor Goblin",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 5
+   }
+  },
+  {
+   "id": "ELITE_REI_RATO",
+   "nome": "Rei Rato",
+   "desc": "Derrote o elite Rei Rato (Ilha das Gaviotas).",
+   "cat": "Elites",
+   "stat": "elite:Rei Rato",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "ELITE_REI_COGUMELO",
+   "nome": "Rei Cogumelo",
+   "desc": "Derrote o elite Rei Cogumelo (Fortalezas Verdes).",
+   "cat": "Elites",
+   "stat": "elite:Rei Cogumelo",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 7
+   }
+  },
+  {
+   "id": "ELITE_CONDE_VAMPIRO",
+   "nome": "Conde Vampiro",
+   "desc": "Derrote o elite Conde Vampiro (Montanhas de Auris).",
+   "cat": "Elites",
+   "stat": "elite:Conde Vampiro",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "ELITE_MAE_CARNIVORA",
+   "nome": "Mae Carnivora",
+   "desc": "Derrote o elite Mae Carnivora (Brejo Rubro).",
+   "cat": "Elites",
+   "stat": "elite:Mae Carnivora",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "ELITE_SENHOR_DA_ALCATEIA",
+   "nome": "Senhor da Alcateia",
+   "desc": "Derrote o elite Senhor da Alcateia (Dunas de Marfim).",
+   "cat": "Elites",
+   "stat": "elite:Senhor da Alcateia",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 5
+   }
+  },
+  {
+   "id": "ELITE_PRINCIPE_DIABRETE",
+   "nome": "Principe Diabrete",
+   "desc": "Derrote o elite Principe Diabrete (Brejo Sagrado).",
+   "cat": "Elites",
+   "stat": "elite:Principe Diabrete",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 8
+   }
+  },
+  {
+   "id": "ELITE_SENHOR_ORC",
+   "nome": "Senhor Orc",
+   "desc": "Derrote o elite Senhor Orc (Vale Rubi).",
+   "cat": "Elites",
+   "stat": "elite:Senhor Orc",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 6
+   }
+  },
+  {
+   "id": "ELITE_TITA_DE_PEDRA",
+   "nome": "Tita de Pedra",
+   "desc": "Derrote o elite Tita de Pedra (Campos Eternos).",
+   "cat": "Elites",
+   "stat": "elite:Tita de Pedra",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 12
+   },
+   "oculta": true
+  },
+  {
+   "id": "ELITE_SENHOR_DOS_OSSOS",
+   "nome": "Senhor dos Ossos",
+   "desc": "Derrote o elite Senhor dos Ossos (Penhascos Boreais).",
+   "cat": "Elites",
+   "stat": "elite:Senhor dos Ossos",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 10
+   },
+   "oculta": true
+  },
+  {
+   "id": "ELITE_SENHOR_ZUMBI",
+   "nome": "Senhor Zumbi",
+   "desc": "Derrote o elite Senhor Zumbi (Ilha Trucaí).",
+   "cat": "Elites",
+   "stat": "elite:Senhor Zumbi",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 14
+   },
+   "oculta": true
+  },
+  {
+   "id": "ELITE_SENHOR_ESPECTRAL",
+   "nome": "Senhor Espectral",
+   "desc": "Derrote o elite Senhor Espectral (Ilha Sombria).",
+   "cat": "Elites",
+   "stat": "elite:Senhor Espectral",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 12
+   },
+   "oculta": true
+  },
+  {
+   "id": "ELITE_ANCIAO_DA_FLORESTA",
+   "nome": "Anciao da Floresta",
+   "desc": "Derrote o elite Anciao da Floresta (Floresta Lúcida).",
+   "cat": "Elites",
+   "stat": "elite:Anciao da Floresta",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 15
+   },
+   "oculta": true
+  },
+  {
+   "id": "ELITE_OLHO_TIRANO",
+   "nome": "Olho Tirano",
+   "desc": "Derrote o elite Olho Tirano (Ilhas no Céu).",
+   "cat": "Elites",
+   "stat": "elite:Olho Tirano",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 15
+   },
+   "oculta": true
+  },
+  {
+   "id": "ELITE_ARQUILICH",
+   "nome": "Arquilich",
+   "desc": "Derrote o elite Arquilich (Masmorra de Pedra).",
+   "cat": "Elites",
+   "stat": "elite:Arquilich",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 15
+   },
+   "oculta": true
+  },
+  {
+   "id": "ELITE_LORDE_DEMONIO",
+   "nome": "Lorde Demonio",
+   "desc": "Derrote o elite Lorde Demonio (Masmorra Infernal).",
+   "cat": "Elites",
+   "stat": "elite:Lorde Demonio",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 15
+   },
+   "oculta": true
+  },
+  {
+   "id": "ELITE_REI_LAGARTO",
+   "nome": "Rei Lagarto",
+   "desc": "Derrote o elite Rei Lagarto (Masmorra do Oceano).",
+   "cat": "Elites",
+   "stat": "elite:Rei Lagarto",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 15
+   },
+   "oculta": true
+  },
+  {
+   "id": "REGIOES_5",
+   "nome": "Explorador I",
+   "desc": "Visite 5 regiões diferentes.",
+   "cat": "Exploração",
+   "stat": "regioes",
+   "qtd": 5,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "REGIOES_15",
+   "nome": "Explorador II",
+   "desc": "Visite 15 regiões diferentes.",
+   "cat": "Exploração",
+   "stat": "regioes",
+   "qtd": 15,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "REGIOES_30",
+   "nome": "Explorador III",
+   "desc": "Visite 30 regiões diferentes.",
+   "cat": "Exploração",
+   "stat": "regioes",
+   "qtd": 30,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "REGIOES_50",
+   "nome": "Explorador IV",
+   "desc": "Visite 50 regiões diferentes.",
+   "cat": "Exploração",
+   "stat": "regioes",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 16
+   },
+   "titulo": "Andarilho",
+   "tituloBonus": {
+    "velocidade": 0.03
+   }
+  },
+  {
+   "id": "VISITOU_KARUN",
+   "nome": "Areias de Karun",
+   "desc": "Pise no continente de Karun.",
+   "cat": "Exploração",
+   "stat": "visitou:Karun",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "VISITOU_AERITH",
+   "nome": "Bosques de Aerith",
+   "desc": "Pise no continente de Aerith.",
+   "cat": "Exploração",
+   "stat": "visitou:Aerith",
+   "qtd": 1
+  },
+  {
+   "id": "VISITOU_VYRTHEN",
+   "nome": "Neve de Vyrthen",
+   "desc": "Pise no continente de Vyrthen.",
+   "cat": "Exploração",
+   "stat": "visitou:Vyrthen",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 5
+   }
+  },
+  {
+   "id": "VISITOU_ILHAS",
+   "nome": "Ilhas do fim do mapa",
+   "desc": "Pise na Ilha Trucaí ou na Ilha Sombria.",
+   "cat": "Exploração",
+   "stat": "visitou:Ilhas",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 10
+   }
+  },
+  {
+   "id": "MUNDO_TODO",
+   "nome": "Volta ao mundo",
+   "desc": "Visite os quatro territórios: Aerith, Karun, Vyrthen e as Ilhas.",
+   "cat": "Exploração",
+   "stat": "continentes",
+   "qtd": 4,
+   "recompensa": {
+    "bronze": 20
+   },
+   "titulo": "Viajante do Mundo",
+   "tituloBonus": {
+    "velocidade": 0.02
+   }
+  },
+  {
+   "id": "PRIMEIRA_LUMBER",
+   "nome": "Primeira árvore",
+   "desc": "Corte a sua primeira árvore.",
+   "cat": "Coleta",
+   "stat": "coleta:lumber",
+   "qtd": 1
+  },
+  {
+   "id": "LUMBER_10",
+   "nome": "Lenhador I",
+   "desc": "Corte madeira 10 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:lumber",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "LUMBER_50",
+   "nome": "Lenhador II",
+   "desc": "Corte madeira 50 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:lumber",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "LUMBER_100",
+   "nome": "Lenhador III",
+   "desc": "Corte madeira 100 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:lumber",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "LUMBER_500",
+   "nome": "Lenhador IV",
+   "desc": "Corte madeira 500 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:lumber",
+   "qtd": 500,
+   "recompensa": {
+    "bronze": 16
+   }
+  },
+  {
+   "id": "LUMBER_1000",
+   "nome": "Lenhador V",
+   "desc": "Corte madeira 1.000 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:lumber",
+   "qtd": 1000,
+   "recompensa": {
+    "bronze": 25
+   }
+  },
+  {
+   "id": "LUMBER_5000",
+   "nome": "Lenhador VI",
+   "desc": "Corte madeira 5.000 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:lumber",
+   "qtd": 5000,
+   "recompensa": {
+    "bronze": 36
+   },
+   "titulo": "Mestre Lenhador",
+   "tituloBonus": {
+    "vidaMaxPct": 0.02
+   }
+  },
+  {
+   "id": "PRIMEIRA_MINING",
+   "nome": "Primeira pedra",
+   "desc": "Minere a sua primeira pedra.",
+   "cat": "Coleta",
+   "stat": "coleta:mining",
+   "qtd": 1
+  },
+  {
+   "id": "MINING_10",
+   "nome": "Mineiro I",
+   "desc": "Minere 10 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:mining",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "MINING_50",
+   "nome": "Mineiro II",
+   "desc": "Minere 50 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:mining",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "MINING_100",
+   "nome": "Mineiro III",
+   "desc": "Minere 100 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:mining",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "MINING_500",
+   "nome": "Mineiro IV",
+   "desc": "Minere 500 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:mining",
+   "qtd": 500,
+   "recompensa": {
+    "bronze": 16
+   }
+  },
+  {
+   "id": "MINING_1000",
+   "nome": "Mineiro V",
+   "desc": "Minere 1.000 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:mining",
+   "qtd": 1000,
+   "recompensa": {
+    "bronze": 25
+   }
+  },
+  {
+   "id": "MINING_5000",
+   "nome": "Mineiro VI",
+   "desc": "Minere 5.000 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:mining",
+   "qtd": 5000,
+   "recompensa": {
+    "bronze": 36
+   },
+   "titulo": "Mestre Mineiro",
+   "tituloBonus": {
+    "armaduraPct": 0.02
+   }
+  },
+  {
+   "id": "PRIMEIRA_HERBS",
+   "nome": "Primeira erva",
+   "desc": "Colha a sua primeira erva.",
+   "cat": "Coleta",
+   "stat": "coleta:herbs",
+   "qtd": 1
+  },
+  {
+   "id": "HERBS_10",
+   "nome": "Herbalista I",
+   "desc": "Colha ervas 10 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:herbs",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "HERBS_50",
+   "nome": "Herbalista II",
+   "desc": "Colha ervas 50 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:herbs",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "HERBS_100",
+   "nome": "Herbalista III",
+   "desc": "Colha ervas 100 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:herbs",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "HERBS_500",
+   "nome": "Herbalista IV",
+   "desc": "Colha ervas 500 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:herbs",
+   "qtd": 500,
+   "recompensa": {
+    "bronze": 16
+   }
+  },
+  {
+   "id": "HERBS_1000",
+   "nome": "Herbalista V",
+   "desc": "Colha ervas 1.000 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:herbs",
+   "qtd": 1000,
+   "recompensa": {
+    "bronze": 25
+   }
+  },
+  {
+   "id": "HERBS_5000",
+   "nome": "Herbalista VI",
+   "desc": "Colha ervas 5.000 vezes.",
+   "cat": "Coleta",
+   "stat": "coleta:herbs",
+   "qtd": 5000,
+   "recompensa": {
+    "bronze": 36
+   },
+   "titulo": "Mestre Herbalista",
+   "tituloBonus": {
+    "curaRecebida": 0.03
+   }
+  },
+  {
+   "id": "PRIMEIRO_PEIXE",
+   "nome": "Primeiro peixe",
+   "desc": "Pesque o seu primeiro peixe.",
+   "cat": "Pesca",
+   "stat": "peixes",
+   "qtd": 1
+  },
+  {
+   "id": "PEIXES_10",
+   "nome": "Pescador I",
+   "desc": "Pesque 10 peixes.",
+   "cat": "Pesca",
+   "stat": "peixes",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "PEIXES_50",
+   "nome": "Pescador II",
+   "desc": "Pesque 50 peixes.",
+   "cat": "Pesca",
+   "stat": "peixes",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "PEIXES_100",
+   "nome": "Pescador III",
+   "desc": "Pesque 100 peixes.",
+   "cat": "Pesca",
+   "stat": "peixes",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "PEIXES_500",
+   "nome": "Pescador IV",
+   "desc": "Pesque 500 peixes.",
+   "cat": "Pesca",
+   "stat": "peixes",
+   "qtd": 500,
+   "recompensa": {
+    "bronze": 16
+   }
+  },
+  {
+   "id": "PEIXES_1000",
+   "nome": "Pescador V",
+   "desc": "Pesque 1.000 peixes.",
+   "cat": "Pesca",
+   "stat": "peixes",
+   "qtd": 1000,
+   "recompensa": {
+    "bronze": 25
+   },
+   "titulo": "Mestre Pescador",
+   "tituloBonus": {
+    "resistenciaPct": 0.02
+   }
+  },
+  {
+   "id": "PEIXE_RARO",
+   "nome": "Peixe raro",
+   "desc": "Pesque um peixe raro.",
+   "cat": "Pesca",
+   "stat": "peixes:Raro",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PEIXE_EPICO",
+   "nome": "Peixe épico",
+   "desc": "Pesque um peixe épico.",
+   "cat": "Pesca",
+   "stat": "peixes:Épico",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 5
+   }
+  },
+  {
+   "id": "PEIXE_LENDARIO",
+   "nome": "Peixe lendário",
+   "desc": "Pesque um peixe lendário.",
+   "cat": "Pesca",
+   "stat": "peixes:Lendário",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 15
+   },
+   "oculta": true
+  },
+  {
+   "id": "PEIXE_ANCESTRAL",
+   "nome": "Peixe ancestral",
+   "desc": "Pesque um peixe ancestral.",
+   "cat": "Pesca",
+   "stat": "peixes:Ancestral",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 40
+   },
+   "oculta": true,
+   "titulo": "Senhor das Águas",
+   "tituloBonus": {
+    "evasao": 0.01
+   }
+  },
+  {
+   "id": "PRIMEIRO_TERRENO",
+   "nome": "Chão que é seu",
+   "desc": "Tenha a sua primeira fazenda pronta.",
+   "cat": "Fazenda",
+   "stat": "terrenos",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "PRIMEIRA_SEMENTE",
+   "nome": "Primeira semente",
+   "desc": "Plante pela primeira vez.",
+   "cat": "Fazenda",
+   "stat": "fazenda:plantar",
+   "qtd": 1
+  },
+  {
+   "id": "PLANTAR_50",
+   "nome": "Lavrador I",
+   "desc": "Plante 50 vezes.",
+   "cat": "Fazenda",
+   "stat": "fazenda:plantar",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "PLANTAR_500",
+   "nome": "Lavrador II",
+   "desc": "Plante 500 vezes.",
+   "cat": "Fazenda",
+   "stat": "fazenda:plantar",
+   "qtd": 500,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "PLANTAR_2000",
+   "nome": "Lavrador III",
+   "desc": "Plante 2.000 vezes.",
+   "cat": "Fazenda",
+   "stat": "fazenda:plantar",
+   "qtd": 2000,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "COLHER_10",
+   "nome": "Mão cheia I",
+   "desc": "Colha 10 unidades na fazenda.",
+   "cat": "Fazenda",
+   "stat": "fazenda:colher",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "COLHER_100",
+   "nome": "Mão cheia II",
+   "desc": "Colha 100 unidades na fazenda.",
+   "cat": "Fazenda",
+   "stat": "fazenda:colher",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "COLHER_1000",
+   "nome": "Mão cheia III",
+   "desc": "Colha 1.000 unidades na fazenda.",
+   "cat": "Fazenda",
+   "stat": "fazenda:colher",
+   "qtd": 1000,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "COLHER_5000",
+   "nome": "Mão cheia IV",
+   "desc": "Colha 5.000 unidades na fazenda.",
+   "cat": "Fazenda",
+   "stat": "fazenda:colher",
+   "qtd": 5000,
+   "recompensa": {
+    "bronze": 16
+   },
+   "titulo": "Fazendeiro Lendário",
+   "tituloBonus": {
+    "vidaMaxPct": 0.02
+   }
+  },
+  {
+   "id": "REGAR_100",
+   "nome": "Regador incansável",
+   "desc": "Regue 100 vezes.",
+   "cat": "Fazenda",
+   "stat": "fazenda:regar",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "ARVORE_1",
+   "nome": "Sombra para depois",
+   "desc": "Plante uma árvore na fazenda.",
+   "cat": "Fazenda",
+   "stat": "arvores",
+   "qtd": 1
+  },
+  {
+   "id": "ARVORE_20",
+   "nome": "Pomar",
+   "desc": "Plante 20 árvores na fazenda.",
+   "cat": "Fazenda",
+   "stat": "arvores",
+   "qtd": 20,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "ANIMAL_1",
+   "nome": "Bicho de casa",
+   "desc": "Recolha o primeiro produto de um animal da fazenda.",
+   "cat": "Fazenda",
+   "stat": "produtos_animais",
+   "qtd": 1
+  },
+  {
+   "id": "ANIMAL_100",
+   "nome": "Criador",
+   "desc": "Recolha 100 produtos dos animais.",
+   "cat": "Fazenda",
+   "stat": "produtos_animais",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 5
+   }
+  },
+  {
+   "id": "PRIMEIRO_BARCO",
+   "nome": "Marinheiro de primeira viagem",
+   "desc": "Construa o seu primeiro barco.",
+   "cat": "Navegação",
+   "stat": "barcos",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "BARCO_BARCO_DE_PESCA",
+   "nome": "Barco de Pesca",
+   "desc": "Construa um Barco de Pesca.",
+   "cat": "Navegação",
+   "stat": "barco:ITM_PERGAMINHO_NAVIO_PESCA_v01",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 3
+   }
+  },
+  {
+   "id": "BARCO_BARCO_DE_EXPLORACAO",
+   "nome": "Barco de Exploração",
+   "desc": "Construa um Barco de Exploração.",
+   "cat": "Navegação",
+   "stat": "barco:ITM_PERGAMINHO_NAVIO_EXPLORACAO_v01",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 3
+   }
+  },
+  {
+   "id": "BARCO_GALEAO",
+   "nome": "Galeão",
+   "desc": "Construa um Galeão.",
+   "cat": "Navegação",
+   "stat": "barco:ITM_PERGAMINHO_NAVIO_GALEAO_v01",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 3
+   }
+  },
+  {
+   "id": "BARCO_NAVIO_MERCANTE",
+   "nome": "Navio Mercante",
+   "desc": "Construa um Navio Mercante.",
+   "cat": "Navegação",
+   "stat": "barco:ITM_PERGAMINHO_NAVIO_MERCANTE_v01",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 3
+   }
+  },
+  {
+   "id": "EMBARQUES_50",
+   "nome": "Pé de marinheiro",
+   "desc": "Embarque 50 vezes.",
+   "cat": "Navegação",
+   "stat": "embarques",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PRIMEIRO_CRAFT",
+   "nome": "Feito à mão",
+   "desc": "Crie ou transforme o seu primeiro material ou item.",
+   "cat": "Ofícios e comércio",
+   "stat": "crafts",
+   "qtd": 1
+  },
+  {
+   "id": "CRAFTS_25",
+   "nome": "Artesão I",
+   "desc": "Crie ou transforme 25 vezes.",
+   "cat": "Ofícios e comércio",
+   "stat": "crafts",
+   "qtd": 25,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "CRAFTS_100",
+   "nome": "Artesão II",
+   "desc": "Crie ou transforme 100 vezes.",
+   "cat": "Ofícios e comércio",
+   "stat": "crafts",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "CRAFTS_500",
+   "nome": "Artesão III",
+   "desc": "Crie ou transforme 500 vezes.",
+   "cat": "Ofícios e comércio",
+   "stat": "crafts",
+   "qtd": 500,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "CRAFTS_2000",
+   "nome": "Artesão IV",
+   "desc": "Crie ou transforme 2.000 vezes.",
+   "cat": "Ofícios e comércio",
+   "stat": "crafts",
+   "qtd": 2000,
+   "recompensa": {
+    "bronze": 16
+   },
+   "titulo": "Grão-Artesão",
+   "tituloBonus": {
+    "poderHabPct": 0.02
+   }
+  },
+  {
+   "id": "GEMA_1",
+   "nome": "Lapidador",
+   "desc": "Encaixe a sua primeira gema.",
+   "cat": "Ofícios e comércio",
+   "stat": "gemas",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "GEMA_10",
+   "nome": "Joalheiro",
+   "desc": "Encaixe 10 gemas.",
+   "cat": "Ofícios e comércio",
+   "stat": "gemas",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 6
+   }
+  },
+  {
+   "id": "ENCANTO_1",
+   "nome": "Primeiro encantamento",
+   "desc": "Encante um item.",
+   "cat": "Ofícios e comércio",
+   "stat": "encantamentos",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "ENCANTO_10",
+   "nome": "Encantador",
+   "desc": "Encante 10 vezes.",
+   "cat": "Ofícios e comércio",
+   "stat": "encantamentos",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 6
+   }
+  },
+  {
+   "id": "PACOTE_FEITO",
+   "nome": "Embalado",
+   "desc": "Monte o seu primeiro pacote.",
+   "cat": "Ofícios e comércio",
+   "stat": "pacotes_feitos",
+   "qtd": 1
+  },
+  {
+   "id": "ENTREGAS_1",
+   "nome": "Entregador I",
+   "desc": "Entregue 1 pacotes.",
+   "cat": "Ofícios e comércio",
+   "stat": "pacotes_entregues",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "ENTREGAS_10",
+   "nome": "Entregador II",
+   "desc": "Entregue 10 pacotes.",
+   "cat": "Ofícios e comércio",
+   "stat": "pacotes_entregues",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "ENTREGAS_50",
+   "nome": "Entregador III",
+   "desc": "Entregue 50 pacotes.",
+   "cat": "Ofícios e comércio",
+   "stat": "pacotes_entregues",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "ENTREGAS_200",
+   "nome": "Entregador IV",
+   "desc": "Entregue 200 pacotes.",
+   "cat": "Ofícios e comércio",
+   "stat": "pacotes_entregues",
+   "qtd": 200,
+   "recompensa": {
+    "bronze": 16
+   }
+  },
+  {
+   "id": "TROCA_1",
+   "nome": "Um por um",
+   "desc": "Troque material com o Trocador.",
+   "cat": "Ofícios e comércio",
+   "stat": "trocas",
+   "qtd": 1
+  },
+  {
+   "id": "COMPRA_1",
+   "nome": "Freguês",
+   "desc": "Compre alguma coisa numa loja.",
+   "cat": "Ofícios e comércio",
+   "stat": "compras",
+   "qtd": 1
+  },
+  {
+   "id": "VENDAS_100",
+   "nome": "Bom de negócio",
+   "desc": "Venda 100 itens.",
+   "cat": "Ofícios e comércio",
+   "stat": "vendas",
+   "qtd": 100,
+   "recompensa": {
+    "bronze": 3
+   }
+  },
+  {
+   "id": "BANCO_1",
+   "nome": "Cofre aberto",
+   "desc": "Faça o seu primeiro depósito no banco.",
+   "cat": "Ofícios e comércio",
+   "stat": "depositos",
+   "qtd": 1
+  },
+  {
+   "id": "BRONZE_10000",
+   "nome": "Cofrinho cheio",
+   "desc": "Tenha 10.000 de ouro de uma vez.",
+   "cat": "Ofícios e comércio",
+   "stat": "bronze",
+   "qtd": 10000
+  },
+  {
+   "id": "BRONZE_100000",
+   "nome": "Bolso pesado",
+   "desc": "Tenha 100.000 de ouro de uma vez.",
+   "cat": "Ofícios e comércio",
+   "stat": "bronze",
+   "qtd": 100000
+  },
+  {
+   "id": "BRONZE_1000000",
+   "nome": "Tesouro de dragão",
+   "desc": "Tenha 1.000.000 de ouro de uma vez.",
+   "cat": "Ofícios e comércio",
+   "stat": "bronze",
+   "qtd": 1000000
+  },
+  {
+   "id": "NIVEL_5",
+   "nome": "Nível 5",
+   "desc": "Chegue ao nível 5.",
+   "cat": "Progressão",
+   "stat": "nivel",
+   "qtd": 5,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "NIVEL_10",
+   "nome": "Nível 10",
+   "desc": "Chegue ao nível 10.",
+   "cat": "Progressão",
+   "stat": "nivel",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "NIVEL_20",
+   "nome": "Nível 20",
+   "desc": "Chegue ao nível 20.",
+   "cat": "Progressão",
+   "stat": "nivel",
+   "qtd": 20,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "NIVEL_30",
+   "nome": "Nível 30",
+   "desc": "Chegue ao nível 30.",
+   "cat": "Progressão",
+   "stat": "nivel",
+   "qtd": 30,
+   "recompensa": {
+    "bronze": 6
+   }
+  },
+  {
+   "id": "NIVEL_40",
+   "nome": "Nível 40",
+   "desc": "Chegue ao nível 40.",
+   "cat": "Progressão",
+   "stat": "nivel",
+   "qtd": 40,
+   "recompensa": {
+    "bronze": 8
+   }
+  },
+  {
+   "id": "NIVEL_50",
+   "nome": "Nível 50",
+   "desc": "Chegue ao nível 50.",
+   "cat": "Progressão",
+   "stat": "nivel",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 10
+   }
+  },
+  {
+   "id": "NIVEL_60",
+   "nome": "Nível 60",
+   "desc": "Chegue ao nível 60.",
+   "cat": "Progressão",
+   "stat": "nivel",
+   "qtd": 60,
+   "recompensa": {
+    "bronze": 12
+   }
+  },
+  {
+   "id": "PROF_LENHADOR_10",
+   "nome": "Lenhador nível 10",
+   "desc": "Leve a profissão Lenhador ao nível 10.",
+   "cat": "Profissões",
+   "stat": "prof:lenhador",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PROF_LENHADOR_30",
+   "nome": "Lenhador nível 30",
+   "desc": "Leve a profissão Lenhador ao nível 30.",
+   "cat": "Profissões",
+   "stat": "prof:lenhador",
+   "qtd": 30,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "PROF_LENHADOR_60",
+   "nome": "Lenhador nível 60",
+   "desc": "Leve a profissão Lenhador ao nível 60.",
+   "cat": "Profissões",
+   "stat": "prof:lenhador",
+   "qtd": 60,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "PROF_MINERACAO_10",
+   "nome": "Mineração nível 10",
+   "desc": "Leve a profissão Mineração ao nível 10.",
+   "cat": "Profissões",
+   "stat": "prof:mineracao",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PROF_MINERACAO_30",
+   "nome": "Mineração nível 30",
+   "desc": "Leve a profissão Mineração ao nível 30.",
+   "cat": "Profissões",
+   "stat": "prof:mineracao",
+   "qtd": 30,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "PROF_MINERACAO_60",
+   "nome": "Mineração nível 60",
+   "desc": "Leve a profissão Mineração ao nível 60.",
+   "cat": "Profissões",
+   "stat": "prof:mineracao",
+   "qtd": 60,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "PROF_HERBALISMO_10",
+   "nome": "Herbalismo nível 10",
+   "desc": "Leve a profissão Herbalismo ao nível 10.",
+   "cat": "Profissões",
+   "stat": "prof:herbalismo",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PROF_HERBALISMO_30",
+   "nome": "Herbalismo nível 30",
+   "desc": "Leve a profissão Herbalismo ao nível 30.",
+   "cat": "Profissões",
+   "stat": "prof:herbalismo",
+   "qtd": 30,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "PROF_HERBALISMO_60",
+   "nome": "Herbalismo nível 60",
+   "desc": "Leve a profissão Herbalismo ao nível 60.",
+   "cat": "Profissões",
+   "stat": "prof:herbalismo",
+   "qtd": 60,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "PROF_PESCA_10",
+   "nome": "Pesca nível 10",
+   "desc": "Leve a profissão Pesca ao nível 10.",
+   "cat": "Profissões",
+   "stat": "prof:pesca",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PROF_PESCA_30",
+   "nome": "Pesca nível 30",
+   "desc": "Leve a profissão Pesca ao nível 30.",
+   "cat": "Profissões",
+   "stat": "prof:pesca",
+   "qtd": 30,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "PROF_PESCA_60",
+   "nome": "Pesca nível 60",
+   "desc": "Leve a profissão Pesca ao nível 60.",
+   "cat": "Profissões",
+   "stat": "prof:pesca",
+   "qtd": 60,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "PROF_AGRICULTURA_10",
+   "nome": "Agricultura nível 10",
+   "desc": "Leve a profissão Agricultura ao nível 10.",
+   "cat": "Profissões",
+   "stat": "prof:agricultura",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PROF_AGRICULTURA_30",
+   "nome": "Agricultura nível 30",
+   "desc": "Leve a profissão Agricultura ao nível 30.",
+   "cat": "Profissões",
+   "stat": "prof:agricultura",
+   "qtd": 30,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "PROF_AGRICULTURA_60",
+   "nome": "Agricultura nível 60",
+   "desc": "Leve a profissão Agricultura ao nível 60.",
+   "cat": "Profissões",
+   "stat": "prof:agricultura",
+   "qtd": 60,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "PROF_CRIACAO_10",
+   "nome": "Criação nível 10",
+   "desc": "Leve a profissão Criação ao nível 10.",
+   "cat": "Profissões",
+   "stat": "prof:criacao",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 2
+   }
+  },
+  {
+   "id": "PROF_CRIACAO_30",
+   "nome": "Criação nível 30",
+   "desc": "Leve a profissão Criação ao nível 30.",
+   "cat": "Profissões",
+   "stat": "prof:criacao",
+   "qtd": 30,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "PROF_CRIACAO_60",
+   "nome": "Criação nível 60",
+   "desc": "Leve a profissão Criação ao nível 60.",
+   "cat": "Profissões",
+   "stat": "prof:criacao",
+   "qtd": 60,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "MISSAO_1",
+   "nome": "Primeira missão",
+   "desc": "Conclua a sua primeira missão.",
+   "cat": "Missões",
+   "stat": "missoes",
+   "qtd": 1
+  },
+  {
+   "id": "MISSOES_10",
+   "nome": "Aventureiro I",
+   "desc": "Conclua 10 missões.",
+   "cat": "Missões",
+   "stat": "missoes",
+   "qtd": 10,
+   "recompensa": {
+    "bronze": 1
+   }
+  },
+  {
+   "id": "MISSOES_25",
+   "nome": "Aventureiro II",
+   "desc": "Conclua 25 missões.",
+   "cat": "Missões",
+   "stat": "missoes",
+   "qtd": 25,
+   "recompensa": {
+    "bronze": 4
+   }
+  },
+  {
+   "id": "MISSOES_50",
+   "nome": "Aventureiro III",
+   "desc": "Conclua 50 missões.",
+   "cat": "Missões",
+   "stat": "missoes",
+   "qtd": 50,
+   "recompensa": {
+    "bronze": 9
+   }
+  },
+  {
+   "id": "MISSOES_75",
+   "nome": "Aventureiro IV",
+   "desc": "Conclua 75 missões.",
+   "cat": "Missões",
+   "stat": "missoes",
+   "qtd": 75,
+   "recompensa": {
+    "bronze": 16
+   }
+  },
+  {
+   "id": "MISSAO_BOTE",
+   "nome": "Dono de barco",
+   "desc": "Conclua a missão “Seu primeiro bote”.",
+   "cat": "Missões",
+   "stat": "missao:AER_05_BOTE",
+   "qtd": 1
+  },
+  {
+   "id": "MISSAO_NORTE",
+   "nome": "Veterano do sul",
+   "desc": "Conclua “O norte gelado chama”.",
+   "cat": "Missões",
+   "stat": "missao:AER_32_NORTE",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 10
+   }
+  },
+  {
+   "id": "MISSAO_LENDA",
+   "nome": "Lenda de Elyndra",
+   "desc": "Conclua a missão “Lenda de Elyndra”.",
+   "cat": "Missões",
+   "stat": "missao:T10_LENDA",
+   "qtd": 1,
+   "recompensa": {
+    "bronze": 50
+   },
+   "oculta": true
+  },
+  {
+   "id": "CONQUISTAS_25",
+   "nome": "Colecionador",
+   "desc": "Tenha 25 conquistas.",
+   "cat": "Missões",
+   "stat": "conquistas",
+   "qtd": 25,
+   "recompensa": {
+    "bronze": 5
+   }
+  },
+  {
+   "id": "CONQUISTAS_75",
+   "nome": "Colecionador obstinado",
+   "desc": "Tenha 75 conquistas.",
+   "cat": "Missões",
+   "stat": "conquistas",
+   "qtd": 75,
+   "recompensa": {
+    "bronze": 20
+   }
+  }
+ ]
+}

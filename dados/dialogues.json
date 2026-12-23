@@ -1,0 +1,102 @@
+{
+ "_note": "Falas dos NPCs (V5: cada NPC tem diálogo). shops = por loja; npcs = por personagem (tem prioridade); generic = quem não tem fala própria. {regiao} vira o nome da região, {nome} o nome do jogador. Na 1ª conversa com cada tipo de NPC (por sessão) abre o diálogo; depois vai direto pra loja — o botão \"Conversar\" na loja reabre.",
+ "shops": {
+  "teleporteRegiao": [
+   "Tem um Teleportador como eu em cada região de Elyndra. Escolha para onde e eu te levo, por pouco ouro.",
+   "Pacote na carga ou montado num transporte não passa pelo portal."
+  ],
+  "porto": [
+   "Bem-vindo ao porto, {nome}. Peixe só se vende aqui — no inventário cabe um, no barco mais seis.",
+   "Quer navegar? Os pergaminhos invocam o barco perto da água. O mar aberto é onde os piratas caçam.",
+   "Peixe mais pesado vale mais. Um exemplar enorme pode valer o dobro do pequeno."
+  ],
+  "obras": [
+   "Terra boa pede trabalho, {nome}. Aqui tem semente, ferramenta e ração.",
+   "Cada cultura pede um tanto de rega. Regou em dia, a semente costuma voltar.",
+   "Uma cerca em volta da fazenda segura os bichos. O portão só abre pra você."
+  ],
+  "ferreiro": [
+   "O fogo da forja não apaga, e eu também não. Precisa de arma nova?",
+   "A arma cresce com você, do T1 ao T10. Traga os materiais e os núcleos que eu faço o resto.",
+   "Drop de Elite? Guarde. A partir do T8 não se evolui sem eles."
+  ],
+  "armas": [
+   "Lâmina, arco, cajado... tem pra todo gosto em {regiao}.",
+   "Comprar do vendedor é rápido. Evoluir no ferreiro é o que dura."
+  ],
+  "magia": [
+   "Poções, pós e frascos. Cuidado com o que mistura, {nome}.",
+   "Vida e mana na hora certa ganham qualquer luta."
+  ],
+  "feira": [
+   "Fruta fresca de {regiao}! Colhida hoje de manhã."
+  ],
+  "padaria": [
+   "Pão quentinho pra aguentar a estrada."
+  ],
+  "materiais": [
+   "Compro e vendo matéria-prima. Madeira, minério, erva — o que você trouxer.",
+   "Coleta e drop de monstro são coisas diferentes: um lobo não dá minério, dá pelo e garra."
+  ],
+  "pacotes": [
+   "A máquina produz os pacotes desta região. Cada um tem destino certo.",
+   "Quanto mais longe o destino, maior o pagamento. Desvio no caminho não conta.",
+   "Com pacote na carga, nada de teleporte."
+  ],
+  "entrega": [
+   "Guilda de Transportes. Trouxe carga? Entrega aqui se o destino for este.",
+   "Burro leva um, caminhão leva doze. O valor de cada pacote não muda."
+  ],
+  "cura": [
+   "Deite um pouco, {nome}. Eu cuido das feridas.",
+   "Descanso também resolve — sua casa tem uma cama."
+  ],
+  "joalheiro": [
+   "Anéis, colares, brincos e capas. Pequenos, mas fazem diferença no crítico e na evasão.",
+   "Gemas brutas eu lapido. Traga as melhores."
+  ],
+  "encantador": [
+   "Um encantamento certo transforma uma boa arma numa lenda."
+  ],
+  "leiloeiro": [
+   "A casa de leilões está aberta. Os lances entre aventureiros começam quando o mundo se encher de gente."
+  ],
+  "estabulo": [
+   "Montaria ou carroça? Pra carga pesada, veículo. Pra correr, cavalo.",
+   "Veículo gasta com a estrada. Traga aqui que eu conserto."
+  ],
+  "estaleiro": [
+   "Casco, leme, velas e canhões. Navio machucado volta novo daqui.",
+   "Canhão só em Galeão e Mercante. Munição eu vendo — um tiro, uma bala."
+  ],
+  "teleporte": [
+   "Posso te levar longe num piscar de olhos. Só não com pacote na carga."
+  ],
+  "banco": [
+   "Bem-vindo ao banco. Moeda e item guardados aqui ficam seguros.",
+   "O cofre começa com 20 espaços. Dá pra aumentar pagando a taxa."
+  ],
+  "carpintaria": [
+   "Madeira bem tratada vira móvel, arco e casco de navio."
+  ],
+  "tecelagem": [
+   "Linho, algodão e seda. Daqui sai roupa e vela de barco."
+  ],
+  "troca": [
+   "Viajante! Eu levo e trago materiais entre Aerith e Karun.",
+   "Me dê o material de um monstro daqui e eu te dou, na mesma quantidade, o do monstro do mesmo nível do outro continente.",
+   "Assim você faz qualquer receita sem precisar atravessar o mar."
+  ],
+  "guildaMestre": [
+   "Bem-vindo ao salão da Guilda, {nome}! Aqui se funda uma guilda — o nome dela vai em cima do nome de cada membro.",
+   "Tudo o que vocês fazem conta: monstros, missões, coleta, craft… A guilda sobe de nível e ganha talentos para todos.",
+   "Contribuiu? Ganhou Moedas da Guilda. Troque aqui na Loja da Guilda."
+  ]
+ },
+ "npcs": {},
+ "generic": [
+  "Bom dia, {nome}. Cuidado nas estradas de {regiao}.",
+  "Dizem que no mar aberto aparecem navios piratas.",
+  "Já visitou a capital? A muralha dela dá a volta na cidade inteira."
+ ]
+}

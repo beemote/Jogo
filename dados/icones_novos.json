@@ -1,0 +1,1132 @@
+{
+ "_note": "Ícones novos das habilidades (dono 14/10: \"mais pincel, mais estilo do jogo\"). Cada habilidade aponta para um ícone dos pacotes craftpix enviados pelo dono (assets_src/<pacote>/PNG/IconN.png). O ícone antigo fica guardado em classes.json → iconAntigo e em data/icones_antigos.json. Aplicar: python3 tools/aplicar_icones_habilidades.py ; voltar aos antigos: --voltar",
+ "habilidades": {
+  "SKL_ICE_MAGE_01": {
+   "pacote": "icones_piromante_690559",
+   "arquivo": "PNG/Icon16.png",
+   "escolha": "bola de fogo"
+  },
+  "SKL_ICE_MAGE_02": {
+   "pacote": "icones_criomante_324431",
+   "arquivo": "PNG/Icon16.png",
+   "escolha": "orbe de gelo"
+  },
+  "SKL_ICE_MAGE_03": {
+   "pacote": "icones_mortovivo_523115",
+   "arquivo": "PNG/Icon26.png",
+   "escolha": "explosão"
+  },
+  "SKL_ICE_MAGE_04": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon37.png",
+   "escolha": "vulto espelhado"
+  },
+  "SKL_ICE_MAGE_05": {
+   "pacote": "icones_aeromante_706695",
+   "arquivo": "PNG/Icon27.png",
+   "escolha": "vórtice roxo"
+  },
+  "SKL_ICE_MAGE_06": {
+   "pacote": "icones_piromante_690559",
+   "arquivo": "PNG/Icon9.png",
+   "escolha": "sopro de fogo"
+  },
+  "SKL_ICE_MAGE_07": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon13.png",
+   "escolha": "espiral de energia"
+  },
+  "SKL_ICE_MAGE_08": {
+   "pacote": "icones_raio_278855",
+   "arquivo": "PNG/Icon8.png",
+   "escolha": "vulto teleportando"
+  },
+  "SKL_ICE_MAGE_09": {
+   "pacote": "icones_criomante_324431",
+   "arquivo": "PNG/Icon25.png",
+   "escolha": "chuva de gelo"
+  },
+  "SKL_ICE_MAGE_10": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon18.png",
+   "escolha": "figura alada (sacrifício)"
+  },
+  "SKL_ICE_MAGE_11": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon36.png",
+   "escolha": "portal"
+  },
+  "SKL_ICE_MAGE_12": {
+   "pacote": "icones_raio_278855",
+   "arquivo": "PNG/Icon1.png",
+   "escolha": "raio"
+  },
+  "PAS_ICE_MAGE_01": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "vulto sumindo"
+  },
+  "PAS_ICE_MAGE_02": {
+   "pacote": "icones_arqueiro_679249",
+   "arquivo": "PNG/Icon48.png",
+   "escolha": "coração na mira"
+  },
+  "PAS_ICE_MAGE_03": {
+   "pacote": "icones_piromante_690559",
+   "arquivo": "PNG/Icon36.png",
+   "escolha": "manto de fogo"
+  },
+  "PAS_ICE_MAGE_04": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon38.png",
+   "escolha": "mente com +"
+  },
+  "PAS_ICE_MAGE_05": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon35.png",
+   "escolha": "ilusões"
+  },
+  "PAS_ICE_MAGE_06": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon29.png",
+   "escolha": "escudo roxo"
+  },
+  "PAS_ICE_MAGE_07": {
+   "pacote": "icones_sacerdote_475448",
+   "arquivo": "PNG/Icon26.png",
+   "escolha": "figura sozinha na luz"
+  },
+  "PAS_ICE_MAGE_08": {
+   "pacote": "icones_criomante_324431",
+   "arquivo": "PNG/Icon21.png",
+   "escolha": "alvo congelado"
+  },
+  "PAS_ICE_MAGE_09": {
+   "pacote": "icones_criomante_324431",
+   "arquivo": "PNG/Icon24.png",
+   "escolha": "couraça de gelo"
+  },
+  "PAS_ICE_MAGE_10": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon11.png",
+   "escolha": "alma nas mãos"
+  },
+  "SKL_TANK_01": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon3.png",
+   "escolha": "martelo"
+  },
+  "SKL_TANK_02": {
+   "pacote": "icones_raio_278855",
+   "arquivo": "PNG/Icon36.png",
+   "escolha": "investida com raio"
+  },
+  "SKL_TANK_03": {
+   "pacote": "icones_espadachim_495817",
+   "arquivo": "PNG/Icon10.png",
+   "escolha": "escudo"
+  },
+  "SKL_TANK_04": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon18.png",
+   "escolha": "grito"
+  },
+  "SKL_TANK_05": {
+   "pacote": "icones_raio_278855",
+   "arquivo": "PNG/Icon25.png",
+   "escolha": "punho com raio"
+  },
+  "SKL_TANK_06": {
+   "pacote": "icones_espadachim_495817",
+   "arquivo": "PNG/Icon9.png",
+   "escolha": "escudo arremessado"
+  },
+  "SKL_TANK_07": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon11.png",
+   "escolha": "escudo e maça"
+  },
+  "SKL_TANK_08": {
+   "pacote": "icones_terra_254985",
+   "arquivo": "PNG/Icon16.png",
+   "escolha": "redemoinho de pedras"
+  },
+  "SKL_TANK_09": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon19.png",
+   "escolha": "fúria"
+  },
+  "SKL_TANK_10": {
+   "pacote": "icones_sacerdote_475448",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "couraça"
+  },
+  "SKL_TANK_11": {
+   "pacote": "icones_espadachim_495817",
+   "arquivo": "PNG/Icon43.png",
+   "escolha": "guardiões"
+  },
+  "SKL_TANK_12": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon22.png",
+   "escolha": "chuva de espadas"
+  },
+  "PAS_TANK_01": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon41.png",
+   "escolha": "escudo vermelho"
+  },
+  "PAS_TANK_02": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon17.png",
+   "escolha": "sangue +"
+  },
+  "PAS_TANK_03": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon43.png",
+   "escolha": "grupo de guerreiros"
+  },
+  "PAS_TANK_04": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon41.png",
+   "escolha": "escudos dourados"
+  },
+  "PAS_TANK_05": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon16.png",
+   "escolha": "escudo com cruz"
+  },
+  "PAS_TANK_06": {
+   "pacote": "icones_lanceiro_259354",
+   "arquivo": "PNG/Icon15.png",
+   "escolha": "escudo revidando"
+  },
+  "PAS_TANK_07": {
+   "pacote": "icones_espadachim_495817",
+   "arquivo": "PNG/Icon14.png",
+   "escolha": "espadas cruzadas"
+  },
+  "PAS_TANK_08": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon37.png",
+   "escolha": "armadura +"
+  },
+  "PAS_TANK_09": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon3.png",
+   "escolha": "mão com luz de cura"
+  },
+  "PAS_TANK_10": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon30.png",
+   "escolha": "coração +"
+  },
+  "SKL_ROGUE_01": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon3.png",
+   "escolha": "adaga"
+  },
+  "SKL_ROGUE_02": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon5.png",
+   "escolha": "faca do entardecer"
+  },
+  "SKL_ROGUE_03": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon17.png",
+   "escolha": "noite"
+  },
+  "SKL_ROGUE_04": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon14.png",
+   "escolha": "bote"
+  },
+  "SKL_ROGUE_05": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon11.png",
+   "escolha": "facas"
+  },
+  "SKL_ROGUE_06": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "adaga envenenada"
+  },
+  "SKL_ROGUE_07": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon15.png",
+   "escolha": "boca faminta"
+  },
+  "SKL_ROGUE_08": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon28.png",
+   "escolha": "ceifador"
+  },
+  "SKL_ROGUE_09": {
+   "pacote": "icones_mortovivo_523115",
+   "arquivo": "PNG/Icon35.png",
+   "escolha": "matilha de sombras"
+  },
+  "PAS_ROGUE_01": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon21.png",
+   "escolha": "escudo da raposa"
+  },
+  "PAS_ROGUE_02": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon2.png",
+   "escolha": "encapuzado"
+  },
+  "PAS_ROGUE_03": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon37.png",
+   "escolha": "agachado"
+  },
+  "PAS_ROGUE_04": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon40.png",
+   "escolha": "frasco de veneno"
+  },
+  "PAS_ROGUE_05": {
+   "pacote": "icones_bruxo_260333",
+   "arquivo": "PNG/Icon34.png",
+   "escolha": "escuridão"
+  },
+  "PAS_ROGUE_06": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon24.png",
+   "escolha": "vulto na porta"
+  },
+  "PAS_ROGUE_07": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "serpente"
+  },
+  "PAS_ROGUE_08": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon19.png",
+   "escolha": "fantasma encapuzado"
+  },
+  "SKL_ARCHER_01": {
+   "pacote": "icones_invocador_648931",
+   "arquivo": "PNG/Icon7.png",
+   "escolha": "lobo"
+  },
+  "SKL_ARCHER_02": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon6.png",
+   "escolha": "leque de flechas"
+  },
+  "SKL_ARCHER_03": {
+   "pacote": "icones_invocador_648931",
+   "arquivo": "PNG/Icon2.png",
+   "escolha": "chamado do espírito"
+  },
+  "SKL_ARCHER_04": {
+   "pacote": "icones_arqueiro_679249",
+   "arquivo": "PNG/Icon18.png",
+   "escolha": "salto"
+  },
+  "SKL_ARCHER_05": {
+   "pacote": "icones_arqueiro_679249",
+   "arquivo": "PNG/Icon47.png",
+   "escolha": "olho"
+  },
+  "SKL_ARCHER_06": {
+   "pacote": "icones_bruxo_260333",
+   "arquivo": "PNG/Icon21.png",
+   "escolha": "gotas ácidas"
+  },
+  "SKL_ARCHER_07": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon39.png",
+   "escolha": "fera rugindo"
+  },
+  "SKL_ARCHER_08": {
+   "pacote": "icones_invocador_648931",
+   "arquivo": "PNG/Icon22.png",
+   "escolha": "dragão"
+  },
+  "SKL_ARCHER_09": {
+   "pacote": "icones_invocador_648931",
+   "arquivo": "PNG/Icon29.png",
+   "escolha": "aves"
+  },
+  "PAS_ARQUEIRO_01": {
+   "pacote": "icones_arqueiro_679249",
+   "arquivo": "PNG/Icon14.png",
+   "escolha": "alvo"
+  },
+  "PAS_ARQUEIRO_02": {
+   "pacote": "icones_arqueiro_679249",
+   "arquivo": "PNG/Icon38.png",
+   "escolha": "arqueiro sereno"
+  },
+  "PAS_ARQUEIRO_03": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon48.png",
+   "escolha": "anjo"
+  },
+  "PAS_ARQUEIRO_04": {
+   "pacote": "icones_arqueiro_679249",
+   "arquivo": "PNG/Icon23.png",
+   "escolha": "esquiva"
+  },
+  "PAS_ARQUEIRO_05": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon42.png",
+   "escolha": "espírito ave"
+  },
+  "PAS_ARQUEIRO_06": {
+   "pacote": "icones_invocador_648931",
+   "arquivo": "PNG/Icon20.png",
+   "escolha": "pegadas"
+  },
+  "PAS_ARQUEIRO_07": {
+   "pacote": "icones_arqueiro_679249",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "flecha sangrando"
+  },
+  "PAS_ARQUEIRO_08": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon38.png",
+   "escolha": "olho de fera"
+  },
+  "SKL_ALQ_01": {
+   "pacote": "icones_bruxo_260333",
+   "arquivo": "PNG/Icon6.png",
+   "escolha": "cristal entre as mãos"
+  },
+  "SKL_ALQ_02": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon48.png",
+   "escolha": "círculo"
+  },
+  "SKL_ALQ_03": {
+   "pacote": "icones_piromante_690559",
+   "arquivo": "PNG/Icon25.png",
+   "escolha": "frasco"
+  },
+  "SKL_ALQ_04": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon42.png",
+   "escolha": "runa vermelha"
+  },
+  "SKL_ALQ_05": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon7.png",
+   "escolha": "poção vermelha"
+  },
+  "SKL_ALQ_06": {
+   "pacote": "icones_bruxo_260333",
+   "arquivo": "PNG/Icon37.png",
+   "escolha": "frasco ácido"
+  },
+  "SKL_ALQ_07": {
+   "pacote": "icones_paladino_909691",
+   "arquivo": "PNG/Icon8.png",
+   "escolha": "redoma dourada"
+  },
+  "SKL_ALQ_08": {
+   "pacote": "icones_mortovivo_523115",
+   "arquivo": "PNG/Icon39.png",
+   "escolha": "frasco verde"
+  },
+  "SKL_ALQ_09": {
+   "pacote": "icones_criomante_324431",
+   "arquivo": "PNG/Icon29.png",
+   "escolha": "frasco gelado"
+  },
+  "SKL_ALQ_10": {
+   "pacote": "icones_mortovivo_523115",
+   "arquivo": "PNG/Icon14.png",
+   "escolha": "coração oferecido"
+  },
+  "SKL_ALQ_11": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon48.png",
+   "escolha": "frasco azul"
+  },
+  "SKL_ALQ_12": {
+   "pacote": "icones_bruxo_260333",
+   "arquivo": "PNG/Icon42.png",
+   "escolha": "selo no chão"
+  },
+  "PAS_ALQ_01": {
+   "pacote": "icones_sacerdote_475448",
+   "arquivo": "PNG/Icon3.png",
+   "escolha": "mãos curando"
+  },
+  "PAS_ALQ_02": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon31.png",
+   "escolha": "coração com cruzes"
+  },
+  "PAS_ALQ_03": {
+   "pacote": "icones_criomante_324431",
+   "arquivo": "PNG/Icon47.png",
+   "escolha": "gelo e fogo"
+  },
+  "PAS_ALQ_04": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon34.png",
+   "escolha": "engrenagens"
+  },
+  "PAS_ALQ_05": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon2.png",
+   "escolha": "mão com folha"
+  },
+  "PAS_ALQ_06": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon19.png",
+   "escolha": "folha +"
+  },
+  "PAS_ALQ_07": {
+   "pacote": "icones_mortovivo_523115",
+   "arquivo": "PNG/Icon5.png",
+   "escolha": "frasco de caveira"
+  },
+  "PAS_ALQ_08": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon9.png",
+   "escolha": "mão com antídoto"
+  },
+  "PAS_ALQ_09": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon40.png",
+   "escolha": "bomba de pavio"
+  },
+  "PAS_ALQ_10": {
+   "pacote": "icones_mortovivo_523115",
+   "arquivo": "PNG/Icon28.png",
+   "escolha": "equilíbrio"
+  },
+  "SKL_BRUXO_01": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon11.png",
+   "escolha": "espinho roxo"
+  },
+  "SKL_BRUXO_02": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon6.png",
+   "escolha": "mão roxa"
+  },
+  "SKL_BRUXO_03": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon40.png",
+   "escolha": "coração"
+  },
+  "SKL_BRUXO_04": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon22.png",
+   "escolha": "amarrado"
+  },
+  "SKL_BRUXO_05": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon28.png",
+   "escolha": "gotas de sangue"
+  },
+  "SKL_BRUXO_06": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon25.png",
+   "escolha": "boca gritando"
+  },
+  "SKL_BRUXO_07": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon38.png",
+   "escolha": "olho"
+  },
+  "SKL_BRUXO_08": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon24.png",
+   "escolha": "figura com teia"
+  },
+  "SKL_BRUXO_09": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon34.png",
+   "escolha": "fantasma"
+  },
+  "SKL_BRUXO_10": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon40.png",
+   "escolha": "demônio roxo"
+  },
+  "SKL_BRUXO_11": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon26.png",
+   "escolha": "espiral roxa"
+  },
+  "SKL_BRUXO_12": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon20.png",
+   "escolha": "caveira com estrelas"
+  },
+  "PAS_BRUXO_01": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon24.png",
+   "escolha": "onda vermelha"
+  },
+  "PAS_BRUXO_02": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon9.png",
+   "escolha": "espinhos vermelhos"
+  },
+  "PAS_BRUXO_03": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon32.png",
+   "escolha": "vulto no raio"
+  },
+  "PAS_BRUXO_04": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon38.png",
+   "escolha": "espírito azul"
+  },
+  "PAS_BRUXO_05": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon21.png",
+   "escolha": "rosto pálido"
+  },
+  "PAS_BRUXO_06": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon13.png",
+   "escolha": "veias azuis"
+  },
+  "PAS_BRUXO_07": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon16.png",
+   "escolha": "boca de dentes"
+  },
+  "PAS_BRUXO_08": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon39.png",
+   "escolha": "caveira na teia"
+  },
+  "PAS_BRUXO_09": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon43.png",
+   "escolha": "alma encapuzada"
+  },
+  "PAS_BRUXO_10": {
+   "pacote": "icones_necromante_363615",
+   "arquivo": "PNG/Icon46.png",
+   "escolha": "demônio com coroa"
+  },
+  "SKL_BERSERK_01": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon4.png",
+   "escolha": "machado no fundo vermelho"
+  },
+  "SKL_BERSERK_02": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "machado com sangue"
+  },
+  "SKL_BERSERK_03": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon1.png",
+   "escolha": "punho erguido"
+  },
+  "SKL_BERSERK_04": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon35.png",
+   "escolha": "machado batendo no chão"
+  },
+  "SKL_BERSERK_05": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon45.png",
+   "escolha": "machado girando"
+  },
+  "SKL_BERSERK_06": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon30.png",
+   "escolha": "machado ensanguentado"
+  },
+  "SKL_BERSERK_07": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon28.png",
+   "escolha": "machado voando"
+  },
+  "SKL_BERSERK_08": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon39.png",
+   "escolha": "machado em corte"
+  },
+  "SKL_BERSERK_09": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon34.png",
+   "escolha": "machado rachando o chão"
+  },
+  "SKL_BERSERK_10": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon24.png",
+   "escolha": "músculos"
+  },
+  "SKL_BERSERK_11": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon37.png",
+   "escolha": "bárbaro avançando"
+  },
+  "SKL_BERSERK_12": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon7.png",
+   "escolha": "machado brilhando"
+  },
+  "PAS_BERSERK_01": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon16.png",
+   "escolha": "escudo redondo"
+  },
+  "PAS_BERSERK_02": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon12.png",
+   "escolha": "golpe com sangue"
+  },
+  "PAS_BERSERK_03": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon13.png",
+   "escolha": "bota"
+  },
+  "PAS_BERSERK_04": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon40.png",
+   "escolha": "braços cruzados"
+  },
+  "PAS_BERSERK_05": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon20.png",
+   "escolha": "machado rosa"
+  },
+  "PAS_BERSERK_06": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon14.png",
+   "escolha": "bárbaro com escudo"
+  },
+  "PAS_BERSERK_07": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon5.png",
+   "escolha": "machado no rosa"
+  },
+  "PAS_BERSERK_08": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon2.png",
+   "escolha": "elmo de chifres"
+  },
+  "PAS_BERSERK_09": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon25.png",
+   "escolha": "machado no rosa claro"
+  },
+  "PAS_BERSERK_10": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon26.png",
+   "escolha": "elmo com machados"
+  },
+  "SKL_VIBORA_01": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon1.png",
+   "escolha": "garra verde"
+  },
+  "SKL_VIBORA_02": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "cobra verde"
+  },
+  "SKL_VIBORA_03": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon10.png",
+   "escolha": "bolhas e névoa roxa"
+  },
+  "SKL_VIBORA_04": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon11.png",
+   "escolha": "presas verdes"
+  },
+  "SKL_VIBORA_05": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon3.png",
+   "escolha": "mão acorrentada"
+  },
+  "SKL_VIBORA_06": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon8.png",
+   "escolha": "aranha negra"
+  },
+  "SKL_VIBORA_07": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon14.png",
+   "escolha": "armadura com seta para baixo"
+  },
+  "SKL_VIBORA_08": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon46.png",
+   "escolha": "bota no verde"
+  },
+  "SKL_VIBORA_09": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon15.png",
+   "escolha": "bombas de veneno"
+  },
+  "SKL_VIBORA_10": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon34.png",
+   "escolha": "lâmina pingando sangue"
+  },
+  "SKL_VIBORA_11": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon21.png",
+   "escolha": "mão presa por tentáculos"
+  },
+  "SKL_VIBORA_12": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon46.png",
+   "escolha": "cabeça de réptil com olhos amarelos"
+  },
+  "PAS_VIBORA_01": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "adaga com gotas verdes"
+  },
+  "PAS_VIBORA_02": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon12.png",
+   "escolha": "escamas rachadas"
+  },
+  "PAS_VIBORA_03": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon38.png",
+   "escolha": "olho amarelo"
+  },
+  "PAS_VIBORA_04": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon40.png",
+   "escolha": "ampulheta de veneno"
+  },
+  "PAS_VIBORA_05": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon27.png",
+   "escolha": "garra no verde"
+  },
+  "PAS_VIBORA_06": {
+   "pacote": "icones_ladrao_744160",
+   "arquivo": "PNG/Icon20.png",
+   "escolha": "dardos verdes"
+  },
+  "PAS_VIBORA_07": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon35.png",
+   "escolha": "figura de cristal"
+  },
+  "PAS_VIBORA_08": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon2.png",
+   "escolha": "sangue verde"
+  },
+  "PAS_VIBORA_09": {
+   "pacote": "icones_debuff_333034",
+   "arquivo": "PNG/Icon13.png",
+   "escolha": "bota acorrentada"
+  },
+  "PAS_VIBORA_10": {
+   "pacote": "icones_maldicao_632269",
+   "arquivo": "PNG/Icon45.png",
+   "escolha": "caveira coroada"
+  },
+  "SKL_SOBREV_01": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon16.png",
+   "escolha": "virote de ponta grossa"
+  },
+  "SKL_SOBREV_02": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon32.png",
+   "escolha": "armadilha de dentes na grama"
+  },
+  "SKL_SOBREV_03": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon38.png",
+   "escolha": "vulto rolando"
+  },
+  "SKL_SOBREV_04": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon23.png",
+   "escolha": "virote estourando"
+  },
+  "SKL_SOBREV_05": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon40.png",
+   "escolha": "bomba com pavio"
+  },
+  "SKL_SOBREV_06": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon33.png",
+   "escolha": "rede de corda"
+  },
+  "SKL_SOBREV_07": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon17.png",
+   "escolha": "virote de ponta rombuda"
+  },
+  "SKL_SOBREV_08": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon44.png",
+   "escolha": "minas espalhadas"
+  },
+  "SKL_SOBREV_09": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon47.png",
+   "escolha": "chapéu na sombra"
+  },
+  "SKL_SOBREV_10": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon42.png",
+   "escolha": "virote atravessando"
+  },
+  "SKL_SOBREV_11": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon24.png",
+   "escolha": "vulto vermelho"
+  },
+  "SKL_SOBREV_12": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon36.png",
+   "escolha": "chuva de virotes"
+  },
+  "PAS_SOBREV_01": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon4.png",
+   "escolha": "bota na grama"
+  },
+  "PAS_SOBREV_02": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon34.png",
+   "escolha": "engrenagens"
+  },
+  "PAS_SOBREV_03": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon10.png",
+   "escolha": "olho verde"
+  },
+  "PAS_SOBREV_04": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon14.png",
+   "escolha": "virote na folhagem"
+  },
+  "PAS_SOBREV_05": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon27.png",
+   "escolha": "besta engatilhada"
+  },
+  "PAS_SOBREV_06": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon45.png",
+   "escolha": "aljava de virotes"
+  },
+  "PAS_SOBREV_07": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon9.png",
+   "escolha": "corda com virote"
+  },
+  "PAS_SOBREV_08": {
+   "pacote": "icones_arqueiro_679249",
+   "arquivo": "PNG/Icon31.png",
+   "escolha": "cantil"
+  },
+  "PAS_SOBREV_09": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon21.png",
+   "escolha": "alvo acertado"
+  },
+  "PAS_SOBREV_10": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon39.png",
+   "escolha": "besteiro atirando"
+  },
+  "SKL_DRUIDA_01": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon18.png",
+   "escolha": "vinhas com espinhos"
+  },
+  "SKL_DRUIDA_02": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon2.png",
+   "escolha": "mão com folhas"
+  },
+  "SKL_DRUIDA_03": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon8.png",
+   "escolha": "árvore"
+  },
+  "SKL_DRUIDA_04": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon44.png",
+   "escolha": "raízes azuis"
+  },
+  "SKL_DRUIDA_05": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon7.png",
+   "escolha": "globo com folhas"
+  },
+  "SKL_DRUIDA_06": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon32.png",
+   "escolha": "urso"
+  },
+  "SKL_DRUIDA_07": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon26.png",
+   "escolha": "casca de fibras"
+  },
+  "SKL_DRUIDA_08": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon20.png",
+   "escolha": "bicho nas folhas"
+  },
+  "SKL_DRUIDA_09": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon39.png",
+   "escolha": "fera rugindo"
+  },
+  "SKL_DRUIDA_10": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon17.png",
+   "escolha": "flor vermelha"
+  },
+  "SKL_DRUIDA_11": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon29.png",
+   "escolha": "semente com espiral"
+  },
+  "SKL_DRUIDA_12": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon45.png",
+   "escolha": "árvore com raios"
+  },
+  "PAS_DRUIDA_01": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon48.png",
+   "escolha": "pedra de seiva"
+  },
+  "PAS_DRUIDA_02": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon6.png",
+   "escolha": "mão verde"
+  },
+  "PAS_DRUIDA_03": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon12.png",
+   "escolha": "garras verdes"
+  },
+  "PAS_DRUIDA_04": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon4.png",
+   "escolha": "mão com flores"
+  },
+  "PAS_DRUIDA_05": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon16.png",
+   "escolha": "couraça"
+  },
+  "PAS_DRUIDA_06": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon14.png",
+   "escolha": "pata de urso"
+  },
+  "PAS_DRUIDA_07": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon3.png",
+   "escolha": "mão na luz"
+  },
+  "PAS_DRUIDA_08": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon28.png",
+   "escolha": "rosto nas folhas"
+  },
+  "PAS_DRUIDA_09": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon43.png",
+   "escolha": "árvore com rosto"
+  },
+  "PAS_DRUIDA_10": {
+   "pacote": "icones_druida_513491",
+   "arquivo": "PNG/Icon41.png",
+   "escolha": "totem guardião"
+  }
+ },
+ "runas": {
+  "_note": "Gemas (runas) de cada tipo: família de 6 runas de pedra do pacote 421986, do nível mais baixo (simples) ao mais alto (brilhando). Número = primeiro ícone da família.",
+  "pacote": "icones_runas_421986",
+  "pasta": "PNG/Transperent/runes+bricks+effects",
+  "familias": {
+   "MAGIAFOGO": 1,
+   "RESFOGO": 7,
+   "RESSANGUE": 13,
+   "ARTESVENENOSAS": 19,
+   "RESVENENO": 25,
+   "MAGIASANGUE": 31,
+   "MAGIAGELO": 37,
+   "RESGELO": 43
+  }
+ },
+ "pergaminhos": {
+  "_note": "Pergaminhos e encantamentos: cada um com um pergaminho diferente do pacote 675655 (número do ícone).",
+  "pacote": "icones_pergaminhos_675655",
+  "pasta": "PNG/Transperent",
+  "itens": {
+   "ITM_PERGAMINHO_BARCO_v01": 13,
+   "ITM_PERGAMINHO_NAVIO_PESCA_v01": 14,
+   "ITM_PERGAMINHO_NAVIO_EXPLORACAO_v01": 28,
+   "ITM_PERGAMINHO_NAVIO_GALEAO_v01": 6,
+   "ITM_PERGAMINHO_NAVIO_MERCANTE_v01": 15,
+   "ITM_PERGAMINHO_CASA_P_v01": 1,
+   "ITM_PERGAMINHO_CASA_M_v01": 4,
+   "ITM_PERGAMINHO_CASA_G_v01": 5,
+   "ITM_PERGAMINHO_FAZENDA_GUILDA_v01": 12,
+   "ITM_PERGAMINHO_REDENCAO_v01": 8,
+   "ITM_PERGAMINHO_XP_v01": 23,
+   "ITM_PERGAMINHO_DROP_v01": 22,
+   "ITM_PERGAMINHO_ATAQUE_v01": 21,
+   "ITM_PERGAMINHO_DEFESA_v01": 9,
+   "ITM_PERGAMINHO_VIDA_v01": 7,
+   "ITM_PERGAMINHO_MANA_v01": 41,
+   "ITM_PERGAMINHO_ESQUIVA_v01": 40,
+   "ITM_PERGAMINHO_CRITICO_v01": 20
+  },
+  "encantamentos": {
+   "FURIA": 18,
+   "PROTECAO": 26,
+   "VITALIDADE": 42,
+   "MAGIAFOGO": 37,
+   "MAGIAGELO": 38,
+   "MAGIASANGUE": 30,
+   "ARTESVENENOSAS": 17
+  }
+ },
+ "extras": {
+  "_note": "Ícones de habilidades e itens novos que não substituem nada (registrados com este ID em assets_catalog.props / caminho do item).",
+  "ICO_HAB_VEIC_CANHAO_v01": {
+   "pacote": "icones_barbaro_678289",
+   "arquivo": "PNG/Icon31.png",
+   "escolha": "bala de canhão (Galeão: atirar)"
+  },
+  "ICO_HAB_VEIC_COMANDO_v01": {
+   "pacote": "icones_besteiro_620991",
+   "arquivo": "PNG/Icon47.png",
+   "escolha": "capitão de chapéu (no comando do veículo)"
+  },
+  "ICO_HAB_VEIC_ACELERAR_v01": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon40.png",
+   "escolha": "bota alada (aceleração do veículo)"
+  },
+  "ICO_HAB_VEIC_PASSAGEIRO_v01": {
+   "pacote": "icones_raio_278855",
+   "arquivo": "PNG/Icon15.png",
+   "escolha": "passageiro a bordo"
+  },
+  "ICO_ITEM_POCAO_ACELERACAO_v01": {
+   "pacote": "icones_buff_797648",
+   "arquivo": "PNG/Icon46.png",
+   "escolha": "seta verde para cima (poção de aceleração de veículos)"
+  }
+ }
+}
