@@ -24,7 +24,7 @@ static func material(nome:String)->Material:
 		_:
 			var p=P.get(b,P.linho); if not P.has(b): b="linho"
 			m.shader=load("res://cliente/real/pano.gdshader"); for k in["c","n","r"]: m.set_shader_parameter(k,t("mat/%s_%s.jpg"%[DE.get(b,b),k]))
-			m.set_shader_parameter("vezes",p[0]); m.set_shader_parameter("claro",p[1]); m.set_shader_parameter("relevo",p[2]); m.set_shader_parameter("penugem",p[3])
+			m.set_shader_parameter("metal",1.0 if b in["aco","ouro"] else (.5 if b=="malha" else 0.0)); m.set_shader_parameter("vezes",p[0]); m.set_shader_parameter("claro",p[1]); m.set_shader_parameter("relevo",p[2]); m.set_shader_parameter("penugem",p[3])
 	_m[nome]=m; return m
 static func vestir(mi:MeshInstance3D)->void:
 	for i in mi.mesh.get_surface_count():

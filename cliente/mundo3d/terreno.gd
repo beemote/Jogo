@@ -13,6 +13,7 @@ static var _imgs:Array=[]; static var _cores:Array=[]   # por conjunto: imagem r
 static var _nomes:Dictionary={}         # gid → nome (só cercas, muros…)
 static var _kit:Dictionary={}           # gid do relevo → [altura do kit, cor do paredão, gid do meio]
 static var _est:Dictionary={}
+static var _ids:Array=[]; static var _est_id:Dictionary={}   # as mesmas folhas, mas com o número da pintura (assets/pintado/id_*.png)
 enum {NADA,AGUA,LAVA,TERRA,GRAMA,ALTO,PAREDE,PE,ESCADA,PONTE,CERCA,MURO}
 
 static func preparar(indice:Dictionary)->void:
@@ -38,7 +39,7 @@ static func preparar(indice:Dictionary)->void:
 		var im:Image=null
 		if not agua and ResourceLoader.exists("res://assets/chao/%s.png"%p): im=(load("res://assets/chao/%s.png"%p) as Texture2D).get_image(); if im.is_compressed(): im.decompress()
 		if im: im.convert(Image.FORMAT_RGBA8)
-		_imgs.append(im); var cols:=int(ts.columns)
+		_imgs.append(im); _ids.append(_id_de(str(p)) if im else null); var cols:=int(ts.columns)
 		for t in int(ts.tilecount):
 			var g:=o+t; _src[g]=i; _lx[g]=(t%cols)*8; _ly[g]=(t/cols)*8
 			var n:String=inv.get(t,""); var tp:=NADA
@@ -53,8 +54,10 @@ static func preparar(indice:Dictionary)->void:
 			elif "GRAMA" in n or "BORDA_TERRA" in n: tp=GRAMA
 			_tipo[g]=tp
 	for q in _kit: var k=_kit[q]; if k[2] is String: k[2]=o_gid(cat,off,k[2])
-	for f in c3.estrada: _est[f]=(load("res://assets/chao/est_%s.png"%f) as Texture2D).get_image(); (_est[f] as Image).convert(Image.FORMAT_RGBA8)
+	for f in c3.estrada: _est[f]=(load("res://assets/chao/est_%s.png"%f) as Texture2D).get_image(); (_est[f] as Image).convert(Image.FORMAT_RGBA8); _est_id[f]=_id_de("est_"+str(f))
 
+static func _id_de(n:String)->Image:
+	var i:=(load("res://assets/pintado/id_%s.png"%n) as Texture2D).get_image(); i.convert(Image.FORMAT_RGBA8); return i
 static func o_gid(cat:Dictionary,off:Dictionary,n:String)->int:
 	var G:Dictionary=cat.tilesets.relevo.gid; return int(off.relevo)+int(G.get("TIL_REL_%s_v01"%n,G.get("REL_%s"%n,1)))-1
 static func _folhas(a)->Array:
@@ -102,7 +105,8 @@ static func _tem_rel(a:PackedInt32Array)->bool:
 	return false
 
 # ---------------------------------------------------------------- textura do chão (8 pontos por ladrilho)
-static func pintura(d:Dictionary)->Image:
+static func pintura(d:Dictionary,num:=false)->Image:   # num = em vez da cor, o número da pintura
+	var fo:=_ids if num else _imgs; var fe:=_est_id if num else _est
 	var im:=Image.create(CH*8,CH*8,false,Image.FORMAT_RGBA8); var q8:=Vector2i(8,8)
 	var areia:=Color("b9a06c")
 	for cam in ["G","G2","D","BR"]:
@@ -111,8 +115,8 @@ static func pintura(d:Dictionary)->Image:
 		for i in A.size():
 			var g:=A[i]
 			if g<=0 or g>=_src.size() or _src[g]<0: continue
-			var t:=_tipo[g]; var pos:=Vector2i((i%CH)*8,(i/CH)*8); var at:Image=_imgs[_src[g]]
-			if at==null: im.fill_rect(Rect2i(pos,q8),(_cores[_src[g]] as Color).lerp(areia,.45).darkened(.12)); continue
+			var t:=_tipo[g]; var pos:=Vector2i((i%CH)*8,(i/CH)*8); var at:Image=fo[_src[g]]
+			if at==null: im.fill_rect(Rect2i(pos,q8),Color8(3*16+8,0,0) if num else (_cores[_src[g]] as Color).lerp(areia,.45).darkened(.12)); continue
 			if t>=PONTE or (cam=="BR" and _kit.has(g) and t!=ALTO): continue
 			if t==ALTO: g=_kit[g][2]
 			if cam=="G": im.blit_rect(at,Rect2i(_lx[g],_ly[g],8,8),pos)
@@ -123,11 +127,11 @@ static func pintura(d:Dictionary)->Image:
 			var g:=A[i]
 			if g<=0 or not _kit.has(g): continue
 			var t:=_tipo[g]
-			if t==ALTO: g=_kit[g][2]; im.blend_rect(_imgs[_src[g]],Rect2i(_lx[g],_ly[g],8,8),Vector2i((i%CH)*8,(i/CH)*8))
-			elif t==ESCADA: im.fill_rect(Rect2i((i%CH)*8,(i/CH)*8,8,8),(_kit[g][1] as Color).lightened(.12))
+			if t==ALTO: g=_kit[g][2]; im.blend_rect(fo[_src[g]],Rect2i(_lx[g],_ly[g],8,8),Vector2i((i%CH)*8,(i/CH)*8))
+			elif t==ESCADA: im.fill_rect(Rect2i((i%CH)*8,(i/CH)*8,8,8),Color8(12*16+8,0,0) if num else (_kit[g][1] as Color).lightened(.12))
 	var M:={"":[0,0,8,8],"N":[0,4,8,4],"S":[0,0,8,4],"O":[4,0,4,8],"L":[0,0,4,8]}
 	for e in d.est.get("estrada",[]):
-		var f=_est.get(e[0]); if f==null: continue
+		var f=fe.get(e[0]); if f==null: continue
 		var m:Array=M.get(str(e[5]),M[""]); im.blend_rect(f,Rect2i(int(e[1])*8+m[0],int(e[2])*8+m[1],m[2],m[3]),Vector2i(int(e[3])*8+m[0],int(e[4])*8+m[1]))
 	return im
 
@@ -151,7 +155,7 @@ static func fazer(mapa:Mapa,d:Dictionary)->Dictionary:
 				var k2:=(j*CH+f-1)*4
 				_quad(st,Vector3(i,h0,j),Vector3(f,alt[k2+1],j),Vector3(i,alt[k+2],j+1),Vector3(f,alt[k2+3],j+1),Vector2(i,j)/CH,Vector2(f,j)/CH,Vector2(i,j+1)/CH,Vector2(f,j+1)/CH); i=f
 	var mi:=MeshInstance3D.new(); mi.mesh=st.commit(); mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var mt:=ShaderMaterial.new(); mt.shader=load("res://cliente/mundo3d/chao.gdshader")
-	mt.set_shader_parameter("tex",ImageTexture.create_from_image(img)); mt.set_shader_parameter("grao",Pecas3D.grao()); if is_instance_valid(Vista.riscos): mt.set_shader_parameter("riscos",Vista.riscos.get_texture())
+	mt.set_shader_parameter("tex",ImageTexture.create_from_image(img)); var idm:=pintura(d,true); idm.convert(Image.FORMAT_R8); mt.set_shader_parameter("ids",ImageTexture.create_from_image(idm)); mt.set_shader_parameter("tinta",load("res://assets/pintado/chao_c.jpg")); mt.set_shader_parameter("grao",Pecas3D.grao()); if is_instance_valid(Vista.riscos): mt.set_shader_parameter("riscos",Vista.riscos.get_texture())
 	mt.set_shader_parameter("vivo",float(Dados.obter("mundo3d").get("corVida",1.1))); mi.material_override=mt; no.add_child(mi)
 	_agua(no,d); var inst:={}   # nome da peça → [[Transform3D, cor], …]
 	if not alt.is_empty() and (d.R1.size() or d.BR.size()): _morros(mapa,d,alt,inst)
@@ -263,7 +267,7 @@ static func _capim(d:Dictionary,alt:PackedFloat32Array,img:Image,inst:Dictionary
 		var s:=r.randf_range(.5,.95); var T:=Transform3D(Basis(Vector3.UP,r.randf()*TAU).scaled(Vector3(s,s*r.randf_range(.8,1.2),s)),Vector3(x,y,z)); var f:=r.randf()
 		if f<pfl: _por(inst,"florzinha_"+fl[(tom+r.randi()%2)%5],T)
 		elif f<pfl+.025: _por(inst,"pedrinha_%d"%(n%2),T,Color(.72,.72,.7))
-		else: var c:=img.get_pixel(int(x*8),int(z*8)); c.s=minf(1,c.s*1.12); _por(inst,"capim_%d"%(n%3),T,c.lightened(.10))
+		else: var c:=img.get_pixel(int(x*8),int(z*8)); c.s=minf(.62,c.s); c.v=maxf(c.v,.5); _por(inst,"capim_%d"%(n%3),T,c.lerp(Color("a9b45a"),.55).lightened(.06))   # puxa para a cor da pintura do chão
 
 # altura do chão num ponto (metros, dentro do pedaço)
 static func altura_em(alt:PackedFloat32Array,x:float,z:float)->float:

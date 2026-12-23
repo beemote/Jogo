@@ -2,14 +2,14 @@
  "_nota": "Tudo do visual 3D: câmera, luz do dia e da noite, neblina, morros, capim, distância dos objetos. 1 ladrilho do mapa = 1 metro.",
  "camera": {
   "distancias": {
-   "perto": 10.5,
-   "medio": 15,
-   "longe": 21
+   "perto": 15,
+   "medio": 20,
+   "longe": 27
   },
-  "inclina": 46,
-  "inclinaMin": 18,
+  "inclina": 52,
+  "inclinaMin": 24,
   "inclinaMax": 72,
-  "campo": 46,
+  "campo": 34,
   "giroMouse": 0.35,
   "giroDedo": 0.32,
   "tecla": [
@@ -21,17 +21,17 @@
   "suave": 14
  },
  "sol": {
-  "cor": "#fff0d8",
-  "energia": 0.8,
+  "cor": "#ffdca8",
+  "energia": 1.32,
   "angulo": [
-   -50,
-   34
+   -42,
+   38
   ],
-  "sombraDist": 42
+  "sombraDist": 48
  },
  "ambiente": {
-  "cor": "#c8d4f0",
-  "energia": 0.54
+  "cor": "#a4a0dc",
+  "energia": 0.55
  },
  "ceu": {
   "cima": "#5b9fe0",
@@ -39,10 +39,10 @@
   "chao": "#a9c8a4"
  },
  "noite": {
-  "sol": "#8fa8ff",
-  "solEnergia": 0.24,
-  "ambiente": "#5468b4",
-  "ambienteEnergia": 0.42,
+  "sol": "#7f9cff",
+  "solEnergia": 0.45,
+  "ambiente": "#4a55b0",
+  "ambienteEnergia": 0.55,
   "cima": "#0a1030",
   "horizonte": "#27356a"
  },
@@ -51,8 +51,8 @@
   "horizonte": "#ffb37a"
  },
  "neblina": {
-  "inicio": 42,
-  "fim": 82,
+  "inicio": 30,
+  "fim": 95,
   "chuva": 0.75,
   "areia": 0.45
  },
@@ -128,7 +128,7 @@
    "cozinheiro": "lisa"
   }
  },
- "corVida": 1.0,
+ "corVida": 0.82,
  "masm": {
   "lucida": {
    "tipo": "rocha",

@@ -13,7 +13,7 @@ static func info(id:String)->Array: return Dados.obter("modelos3d").get(id,Dados
 static func altura(id:String)->float: var i:=info(id); return float(i[1]) if i.size()>1 else 1.0
 
 static func material()->ShaderMaterial:   # um só material para tudo que é parado (a cor vem do vértice)
-	if _mat==null: _mat=ShaderMaterial.new(); _mat.shader=load("res://cliente/mundo3d/modelo.gdshader")
+	if _mat==null: _mat=ShaderMaterial.new(); _mat.shader=load("res://cliente/mundo3d/modelo.gdshader"); _mat.set_shader_parameter("pincel",load("res://assets/pintado/peca_c.jpg"))
 	return _mat
 static func vazado()->ShaderMaterial:     # o que está na frente do herói fica pontilhado
 	if _vaz==null: _vaz=material().duplicate(); _vaz.set_shader_parameter("tinta",Color(1,1,1,.32))

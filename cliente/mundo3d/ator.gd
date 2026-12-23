@@ -26,7 +26,10 @@ func montar(id:String,extra:=1.0)->bool:
 	if c==null: return false
 	corpo=c.instantiate(); add_child(corpo); corpo.scale=Vector3.ONE*float(p.esc)*extra; alt=float(p.alt)*extra; raio=float(p.raio)*extra; fam=str(p.fam); troca=p.get("anim",{})
 	var cc:Dictionary=_esq.corpo(corpo); esq=cc.esq; malha=cc.malha
-	if malha: malha.material_override=Pecas3D.material(); malha.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if _sombra else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; malha.extra_cull_margin=1.5; malha.layers=2
+	if malha:
+		if fam=="gente": Real3D.vestir(malha)
+		else: malha.material_override=Pecas3D.material()
+		malha.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if _sombra else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; malha.extra_cull_margin=1.5; malha.layers=2
 	if esq:
 		ap=AnimationPlayer.new(); esq.get_parent().add_child(ap); ap.root_node=ap.get_path_to(esq.get_parent()); var l:=biblioteca(fam)
 		if l: ap.add_animation_library("",l)
@@ -51,6 +54,7 @@ func tocar(nome:String,vel:=1.0,de_novo:=false)->void:
 
 func tinta(c:Color,pisca:=0.0)->void:
 	if malha==null: return
+	if fam=="gente": malha.set_instance_shader_parameter("tinta",c); malha.set_instance_shader_parameter("pisca",pisca); return
 	if c==Color.WHITE and pisca<=0 and _mat==null: return
 	if _mat==null: _mat=Pecas3D.material().duplicate(); malha.material_override=_mat
 	_mat.set_shader_parameter("tinta",c); _mat.set_shader_parameter("pisca",Color(1,1,1,pisca))

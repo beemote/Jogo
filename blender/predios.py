@@ -18,13 +18,19 @@ def paredes(m,w,d,z,h,cor,base=None,hb=.7,viga=VIGA,y0=0,vaos=None,cruz=True):  
     if viga:
         zz=z+(hb if base else 0); hh=h-(hb if base else 0); n=vaos or max(2,int(w/1.5))
         for y in(y0,y0+d):
-            s=-1 if y==y0 else 1; m.caixa(0,y+s*.03,zz,w+.12,.12,.14,viga); m.caixa(0,y+s*.03,z+h-.16,w+.16,.12,.18,viga)
-            for i in range(n+1): m.caixa(-w/2+w*i/n,y+s*.03,zz,.15,.12,hh,viga)
+            s=-1 if y==y0 else 1; m.caixa(0,y+s*.03,zz,w+.26,.24,.24,viga); m.caixa(0,y+s*.03,z+h-.16,w+.40,.28,.28,viga)
+            for i in range(n+1): m.caixa(-w/2+w*i/n,y+s*.03,zz,.25,.20,hh,viga)
         for x in(-w/2,w/2):
-            for i in range(3): m.caixa(x,y0+d*i/2,zz,.14,.15,hh,viga)
-            m.caixa(x,cy,zz,.14,d,.14,viga); m.caixa(x,cy,z+h-.16,.14,d,.16,viga)
+            for i in range(3): m.caixa(x,y0+d*i/2,zz,.20,.25,hh,viga)
+            m.caixa(x,cy,zz,.22,d,.22,viga); m.caixa(x,cy,z+h-.16,.26,d+.3,.26,viga)
         if cruz:
-            for x in(-w/2-.04,w/2+.04): m.tubo([(x,y0+.1,zz+.1),(x,cy-.1,z+h-.2)],.06,viga,4); m.tubo([(x,cy+.1,z+h-.2),(x,y0+d-.1,zz+.1)],.06,viga,4)
+            for x in(-w/2-.04,w/2+.04): m.tubo([(x,y0+.1,zz+.1),(x,cy-.1,z+h-.2)],.09,viga,4); m.tubo([(x,cy+.1,z+h-.2),(x,y0+d-.1,zz+.1)],.09,viga,4)
+    if h>1.6:   # pedras do muro aparecendo no reboco
+        for i in range(int((w+d)*.9)):
+            q=R(m,0,1)<w/(w+d); zz=z+h*R(m,.30,.86); b_=R(m,.32,.58); a_=R(m,.18,.30); c_=mix(cor,'#b89a6c',R(m,.35,.8)); m.mat='rocha'
+            if q: m.caixa(R(m,-.46,.46)*w,y0-.03,zz,b_,.14,a_,c_)
+            else: sx=1 if R(m,0,1)<.5 else -1; m.caixa(sx*(w/2+.02),y0+d*R(m,.08,.92),zz,.14,b_,a_,c_)
+        m.mat=None
 def chamine(m,x,y,z0,z1,r=.38,cor=PEDRA,fumaca=False):
     z=z0; i=0
     while z<z1: m.caixa(x,y,z,r*2,r*2,.3,esc(cor,.88+.12*(i%3)/2)); z+=.3; i+=1
@@ -35,9 +41,9 @@ def casa(m,w,h,d=None,parede=CREME,telha=TELHA,base=PEDRA,viga=VIGA,frente=True,
     if frente:   # empena virada para a frente + corpo lateral
         m.telhado(0,d/2,H,W,d,ht*.82,telha,.4,'x',parede); fw=W*.5; fx=-W*.12; fd=.9
         m.entra(fx,0,0); m.caixa(0,-fd/2+.2,0,fw,fd+.4,H+.05,parede); m.caixa(0,-fd/2+.18,0,fw+.1,fd+.46,min(.9,H*.33),base)
-        for x in(-fw/2,0,fw/2): m.caixa(x,-fd-.02,.6,.14,.12,H-.5,viga)
-        m.caixa(0,-fd-.02,H-.1,fw+.2,.14,.18,viga); m.telhado(0,d*.18-fd/2+.1,H,fw,d*.36+fd+.2,ht,telha,.38,'y',parede)
-        m.tubo([(-fw*.4,-fd-.04,H+.1),(0,-fd-.04,H+ht*.8)],.07,viga,4); m.tubo([(fw*.4,-fd-.04,H+.1),(0,-fd-.04,H+ht*.8)],.07,viga,4); janela(m,0,-fd-.03,H+ht*.18,.62,.7,viga,luz); janela(m,fw*.25,-fd-.02,H*.42,.55,.65,viga,luz); porta(m,-fw*.2,-fd-.02,1.0,min(1.7,H*.72),cor_porta); m.sai()
+        for x in(-fw/2,0,fw/2): m.caixa(x,-fd-.02,.6,.24,.20,H-.5,viga)
+        m.caixa(0,-fd-.02,H-.14,fw+.44,.28,.28,viga); m.telhado(0,d*.18-fd/2+.1,H,fw,d*.36+fd+.2,ht,telha,.38,'y',parede)
+        m.tubo([(-fw*.4,-fd-.04,H+.1),(0,-fd-.04,H+ht*.8)],.11,viga,4); m.tubo([(fw*.4,-fd-.04,H+.1),(0,-fd-.04,H+ht*.8)],.11,viga,4); janela(m,0,-fd-.03,H+ht*.18,.62,.7,viga,luz); janela(m,fw*.25,-fd-.02,H*.42,.55,.65,viga,luz); porta(m,-fw*.2,-fd-.02,1.0,min(1.7,H*.72),cor_porta); m.sai()
         janela(m,W*.33,-.02,H*.42,.6,.7,viga,luz)
     else:
         m.telhado(0,d/2,H,W,d,ht,telha,.42,'x',parede); porta(m,0,-.02,1.1,min(1.8,H*.72),cor_porta); [janela(m,s*W*.31,-.02,H*.42,.62,.72,viga,luz) for s in(-1,1)]

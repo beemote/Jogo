@@ -7,7 +7,7 @@ R=lambda m,a,b: m.r.uniform(a,b)
 VERDE=lambda h,s,v:.17<h<.5 and s>.2 and v>.18
 def neve_frac(p): return p.frac(lambda h,s,v:v>.75 and s<.25)
 
-def galho(m,p0,ang,inc,comp,r,cor,niv=2,curva=.3,n=5,ramos=3):
+def _galho(m,p0,ang,inc,comp,r,cor,niv=2,curva=.3,n=5,ramos=3):
     p=Vector(p0); pts=[p.copy()]; a,i=ang,inc
     for _ in range(4):
         a+=R(m,-curva,curva); i=max(-.4,min(1.5,i+R(m,-curva,curva)*.7)); p=p+Vector((math.cos(a)*math.cos(i),math.sin(a)*math.cos(i),math.sin(i)))*comp/4; pts.append(p.copy())
@@ -15,22 +15,34 @@ def galho(m,p0,ang,inc,comp,r,cor,niv=2,curva=.3,n=5,ramos=3):
     if niv>0:
         for q in range(ramos): galho(m,pts[1+q%3],a+R(m,-1.4,1.4),i+R(m,-.5,.6),comp*R(m,.45,.65),r*.5,cor,niv-1,curva,max(3,n-1),2)
     return pts[-1]
+def galho(m,*a,**k): v=m.mat; m.mat='casca'; r=_galho(m,*a,**k); m.mat=v; return r
 def raizes(m,r,cor,n=5,comp=2.2):
     for i in range(n):
         a=2*math.pi*i/n+R(m,-.3,.3); m.tubo([(0,0,r*1.3),(math.cos(a)*r*1.1,math.sin(a)*r*1.1,r*.5),(math.cos(a)*r*comp,math.sin(a)*r*comp,-.02)],[r*.5,r*.42,r*.1],cor,5,False)
-def tronco(m,h,r,cor,torce=.12,n=8,lisa=False):
+def _tronco(m,h,r,cor,torce=.12,n=8,lisa=False):
     pts=[];rs=[]; x=y=0
     for i in range(5):
         t=i/4; pts.append((x,y,h*t)); rs.append(r*(1.25-.75*t) if i else r*1.5); x+=R(m,-torce,torce)*h*.25; y+=R(m,-torce,torce)*h*.25
     m.tubo(pts,rs,cor,n,False); 
     if not lisa: raizes(m,r,cor)
     return Vector(pts[-1])
-def copa(m,c,rx,rz,cor,claro,n=7,jit=.35,vento=.35,sub=1):
-    m.vento=vento; m.bola(c[0],c[1],c[2],rx*.72,esc(cor,.86),rz=rz*.72,jit=jit*.6,sub=sub,cima=cor)
+def tronco(m,*a,**k): v=m.mat; m.mat='casca'; r=_tronco(m,*a,**k); m.mat=v; return r
+def folhas(m,c,rx,ry,rz,cor,claro,n,tam,vento=.4,baixo=-.35):   # folhas recortadas por cima de uma moita: escuras embaixo, claras em cima
+    v0,m0=m.vento,m.mat; m.mat='folha'; c=Vector(c); escuro=mix(esc(cor,.62),'#27405a',.22)
     for i in range(n):
-        a=2*math.pi*i/n+R(m,-.3,.3); z=R(m,-.45,.55); k=math.sqrt(max(0,1-z*z))*.62
-        rr=R(m,.38,.52)*rx; m.bola(c[0]+math.cos(a)*rx*k,c[1]+math.sin(a)*rx*k,c[2]+z*rz*.75,rr,esc(cor,R(m,.88,1.05)),rz=rr*.9,jit=jit*.6,sub=sub,cima=claro)
-    m.bola(c[0],c[1],c[2]+rz*.62,rx*.45,cor,rz=rz*.42,jit=jit*.6,sub=sub,cima=claro); m.vento=0
+        z=1-(i+.5)/n*(1-baixo); a=i*2.39996+R(m,-.25,.25); k=math.sqrt(max(0,1-z*z)); N=Vector((math.cos(a)*k,math.sin(a)*k,z)); p=c+Vector((N.x*rx,N.y*ry,N.z*rz))*R(m,.88,1.08)
+        t=Vector((-math.sin(a),math.cos(a),0)); q=(N.cross(t)*-1 if z>.2 else N.cross(t)*-1); q=(q*R(m,.5,1)*(-1)+N*R(m,.15,.6)+t*R(m,-.7,.7)); q=Vector((q.x,q.y,q.z)).normalized(); l=(N.cross(q)).normalized() if N.cross(q).length>.05 else t; s_=tam*R(m,.75,1.25); w=s_*.34
+        cc=mix(mix(escuro,cor,min(1,max(0,(z+.55)*1.3))),claro,max(0,min(1,(z-.15)*1.3))*R(m,.55,1)); m.vento=vento
+        o=p-q*s_*.35; B=[o,o+q*s_*.38+l*w,o+q*s_*.62+l*w*.9+N*s_*.05,o+q*s_*1.05-N*s_*.10,o+q*s_*.62-l*w*.9+N*s_*.05,o+q*s_*.38-l*w]; I=[m.P(x) for x in B]; m.F((I[0],I[1],I[2],I[3]),cc); m.F((I[0],I[3],I[4],I[5]),esc(cc,.90))
+    m.vento,m.mat=v0,m0
+def copa(m,c,rx,rz,cor,claro,n=7,jit=.35,vento=.35,sub=1):   # várias moitas de folhas; o miolo escuro só tapa os vãos
+    v0,m0=m.vento,m.mat; m.mat='folha'; esq=mix(esc(cor,.60),'#27405a',.20); f=max(.24,min(.62,rx*.30)); L=[(c[0],c[1],c[2],rx*.66,rz*.70)]
+    for i in range(n):
+        a=2*math.pi*i/n+R(m,-.3,.3); z=R(m,-.45,.55); k=math.sqrt(max(0,1-z*z))*.62; rr=R(m,.38,.50)*rx; L.append((c[0]+math.cos(a)*rx*k,c[1]+math.sin(a)*rx*k,c[2]+z*rz*.75,rr,rr*.86))
+    L.append((c[0],c[1],c[2]+rz*.62,rx*.46,rz*.44))
+    for x,y,z,r1,r2 in L:
+        m.vento=vento*.7; m.bola(x,y,z,r1*.86,esq,rz=r2*.84,jit=jit*.4,sub=0,cima=cor); folhas(m,(x,y,z),r1,r1,r2,cor,claro,max(12,min(34,int(r1*r1*60))),f,vento)
+    m.vento,m.mat=0,m0
 def frutas(m,c,rx,rz,cor,n=12,r=.09,brilho=0):
     m.brilho=brilho; m.vento=.35
     for i in range(n):
@@ -89,9 +101,10 @@ def torta(m,w,h,cor,espiral=False,pernas=0,claro=None):   # tronco grosso retorc
     for i in range(5): galho(m,pts[6+i%5],R(m,0,6.28),R(m,.4,1.2),h*R(m,.25,.42),w*.035,esc(cor,1.06),1,.55)
 def arbusto(m,w,h,verde,claro,fr=None,n=6):
     m.vento=.3
-    for i in range(n):
-        a=2*math.pi*i/n+R(m,-.4,.4); r=w*.27; rr=w*R(m,.2,.28); m.bola(math.cos(a)*r,math.sin(a)*r*.8,rr*.6*h/w,rr,esc(verde,R(m,.88,1.05)),rz=rr*h/w*.9,jit=.25,cima=claro,corte=-.6)
-    m.bola(0,0,h*.45,w*.32,verde,rz=h*.45,jit=.25,cima=claro,corte=-.9)
+    v0=m.mat; m.mat='folha'; esq=mix(esc(verde,.60),'#27405a',.2); L=[(0,0,h*.46,w*.33,h*.48)]; tam=max(.13,min(.46,w*.26))
+    for i in range(n): a=2*math.pi*i/n+R(m,-.4,.4); rr=w*R(m,.19,.26); L.append((math.cos(a)*w*.27,math.sin(a)*w*.22,rr*.75*h/w,rr,rr*h/w*.95))
+    for x,y,z,r1,r2 in L: m.bola(x,y,z,r1*.84,esq,rz=r2*.84,jit=.2,sub=0,cima=verde,corte=-.9); folhas(m,(x,y,z),r1,r1,r2,verde,claro,max(9,min(26,int(r1*r1*90)+7)),tam,.3,-.15)
+    m.mat=v0
     if fr: frutas(m,(0,0,h*.42),w*.42,h*.42,fr,9,.05)
     m.vento=0
 def pedra(m,w,h,cor,claro=None,n=1,jit=.42,musgo=None):
@@ -224,7 +237,11 @@ def parede_ruina(m,w,h,cor,claro,forma='muro',hera=None,neve=False,arvores=None)
         for i in range(3): x=(-.36,.38,.05)[i]*w; hh=h*(.55,.75,.95)[i]; m.tubo([(x,.2,0),(x*.95,.1,hh*.8)],[.09,.05],'#6b3e26',5); copa(m,(x*.95,.1,hh),w*.17,h*.12,arvores,esc(arvores,1.25),4)
 def heras(m,w,h,cor,y=-.3,n=26):
     m.vento=.15
-    for i in range(n): x=R(m,-.5,.5)*w; z=h*R(m,.15,1); m.bola(x,y+R(m,-.05,.05),z,R(m,.08,.17),mix(cor,'#9ccc4a',R(m,0,.5)),ry=.06,sub=0)
+    m.mat='folha'
+    for i in range(int(n*2.2)):   # folhas de hera grudadas na parede, mais juntas embaixo
+        z=h*R(m,.02,1)**1.3; x=R(m,-.5,.5)*w*(1-.5*z/max(h,.01))+math.sin(z*1.7)*w*.12; t=R(m,.16,.30); a=R(m,-1.2,1.2); cc=mix(esc(cor,R(m,.75,1)),'#b5c04a',R(m,0,.5)); q=[(-.5,.35),(0,.95),(.5,.35),(.32,-.35),(-.32,-.35)]
+        m.F([m.P((x+t*(u*math.cos(a)-v*math.sin(a)),y-R(m,.0,.05)-.10*t*(1+v),z+t*(u*math.sin(a)+v*math.cos(a)))) for u,v in q[::-1]],cc)
+    m.mat=None
     m.vento=0
 def bonecao(m,w,h,k):   # boneco de neve
     r=w*.3; m.bola(0,0,h*.24,r*1.15,'#dfeaf5',rz=h*.27,sub=2,cima='#ffffff'); m.bola(0,0,h*.62,r*.82,'#e6f0fa',rz=h*.19,sub=2,cima='#ffffff')

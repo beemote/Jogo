@@ -11,3 +11,4 @@ for a in glob.glob('indice_partes/*.json'):
 json.dump(d,open(o,'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True); print(len(d['personagens']),'personagens',len(d['familias']),'famílias')
 P
 rm -rf indice_partes
+$B enxugar.py ../assets/modelos/chars/*.glb ../assets/modelos/anim/*.glb   # arquivos menores (só mexe nos que ainda não passaram por aqui)

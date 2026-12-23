@@ -184,3 +184,60 @@ def animar(ob,fam):   # grava todas as animações da família no esqueleto (30 
         for p in pb: p.scale=(1,1,1); p.location=(0,0,0); p.rotation_quaternion=(1,0,0,0)
     ob.animation_data.action=None
     return {n:[a[0],a[1]] for n,a in ANIM[fam].items()}
+
+# ---------- GENTE (corpo real, ~1,8 m): aproveita os gestos da família "humano" e acrescenta peito, pescoço, tornozelo, passo de verdade e pé no chão
+def ossos_gente(p):
+    l=[('raiz',None,(0,0,0)),('quadril','raiz',(0,0,.95)),('tronco','quadril',(0,0,1.03)),('peito','tronco',(0,0,1.2)),('pescoco','peito',(0,0,1.5)),('cabeca','pescoco',(0,0,1.6)),('mandibula','cabeca',(0,-.02,1.62)),('capa','peito',(0,.12,1.42)),('capa2','capa',(0,.16,.9)),('cauda','quadril',(0,.12,.95)),('cauda2','cauda',(0,.4,.8))]
+    for k,s in(('d',-1),('e',1)): l+=[('braco_'+k,'peito',(s*.18,0,1.42)),('mao_'+k,'braco_'+k,(s*.22,0,1.14)),('punho_'+k,'mao_'+k,(s*.25,-.02,.9)),('arma_'+k,'punho_'+k,(s*.25,-.03,.82)),('perna_'+k,'quadril',(s*.1,0,.93)),('pe_'+k,'perna_'+k,(s*.1,0,.5)),('tornozelo_'+k,'pe_'+k,(s*.1,0,.08)),('asa_'+k,'peito',(s*.1,.13,1.35)),('ponta_'+k,'asa_'+k,(s*.9,.16,1.5))]
+    return l
+OSSOS['gente']=ossos_gente
+def _chao(d):   # quanto o quadril sobe ou desce para o pé de apoio ficar no chão
+    m=9; r=math.radians
+    for k in 'de':
+        a1=d.get('quadril',(0,))[0]+d.get('perna_'+k,(0,))[0]; a2=a1+d.get('pe_'+k,(0,))[0]; a3=a2+d.get('tornozelo_'+k,(0,))[0]; z=-.43*math.cos(r(a1))-.42*math.cos(r(a2))
+        for y,h in((.06,-.08),(-.17,-.08)): m=min(m,z+y*math.sin(r(a3))+h*math.cos(r(a3)))
+    return -.93-m
+def _gente(f,solta=False,arma=True):
+    def g(t):
+        d=dict(f(t)); o={}
+        for k,v in d.items():
+            if k=='tronco': o['tronco']=tuple(x*.45 for x in v); o['peito']=tuple(x*.55 for x in v)
+            elif k=='cabeca': o['pescoco']=tuple(x*.4 for x in v); o['cabeca']=tuple(x*.6 for x in v)
+            elif k=='braco_d': o[k]=(v[0]+4,v[1]+9,v[2])
+            elif k=='braco_e': o[k]=(v[0]+2,v[1]-9,v[2])
+            elif k=='@': o[k]=(v[0],v[1]*1.3,v[2]*.9) if 'raiz' in d and solta else tuple(x*1.9 for x in v)
+            elif k=='capa': o['capa']=tuple(x*.55 for x in v); o['capa2']=tuple(x*.45 for x in v)
+            else: o[k]=v
+        if not solta:
+            for k in 'de':
+                if 'tornozelo_'+k not in o: o['tornozelo_'+k]=(max(-28,min(40,-(o.get('perna_'+k,(0,))[0]+o.get('pe_'+k,(0,))[0]+o.get('quadril',(0,))[0]))),0,0)
+            a=o.get('@',(0,0,0)); o['@']=(a[0],a[1],_chao(o)+o.pop('pula',0))
+        return o
+    return g
+def _curva(t,*k):   # curva suave e circular que passa pelos pontos
+    t%=1; n=len(k)
+    for i in range(n):
+        a=k[i]; b=k[i+1] if i+1<n else (k[0][0]+1,k[0][1])
+        if a[0]<=t<=b[0]:
+            p=k[i-1] if i else (k[-1][0]-1,k[-1][1]); q=k[(i+2)%n]; q=(q[0]+(1 if i+2>=n else 0),q[1]); u=(t-a[0])/(b[0]-a[0]); w=b[0]-a[0]; ma=(b[1]-p[1])/(b[0]-p[0])*w; mb=(q[1]-a[1])/(q[0]-a[0])*w
+            return (2*u**3-3*u*u+1)*a[1]+(u**3-2*u*u+u)*ma+(-2*u**3+3*u*u)*b[1]+(u**3-u*u)*mb
+    return k[0][1]
+def _perna(t,corre):
+    if corre: q=_curva(t,(0,34),(.14,20),(.34,-16),(.45,-6),(.62,36),(.78,54),(.9,46)); j=_curva(t,(0,14),(.13,40),(.32,14),(.48,72),(.62,104),(.78,68),(.92,20)); p=_curva(t,(0,-6),(.1,0),(.24,4),(.35,48),(.5,86),(.66,58),(.86,2))
+    else: q=_curva(t,(0,28),(.12,24),(.3,7),(.5,-13),(.6,-4),(.74,23),(.87,32)); j=_curva(t,(0,4),(.12,17),(.3,7),(.42,5),(.52,16),(.62,42),(.73,60),(.86,26),(.95,4)); p=_curva(t,(0,-18),(.09,0),(.36,0),(.5,22),(.61,56),(.72,48),(.86,0),(.95,-16))
+    return -q,j,max(-26,min(44,p+q-j))
+def g_passo(t,corre=False):
+    o={}; k=1.6 if corre else 1
+    for l,f in(('d',.5),('e',0)): a,j,p=_perna(t+f,corre); o['perna_'+l]=(a,0,0); o['pe_'+l]=(j,0,0); o['tornozelo_'+l]=(p,0,0)
+    c=math.cos(2*math.pi*t); s=s_(t); o['quadril']=(3 if not corre else 8,3*k*s_(t,-.05),-5*k*c); o['tronco']=(2 if not corre else 5,-2*k*s,4*k*c); o['peito']=(2 if not corre else 6,-1*k*s,7*k*c); o['pescoco']=(-2*k,0,-3*k*c); o['cabeca']=(-2*k,0,-3*k*c)
+    A=22 if not corre else 42; e=(-14,-10) if not corre else (-84,-22)   # braço contrário à perna
+    o['braco_d']=(-A*c+(0 if not corre else 14),4,0); o['braco_e']=(A*c+(0 if not corre else 14),-4,0); o['mao_d']=(e[0]+e[1]*c,0,0); o['mao_e']=(e[0]-e[1]*c,0,0); o['arma_d']=(0,0,0)
+    o['capa']=((9 if not corre else 26)+3*s_(2*t),0,2*c); o['capa2']=((7 if not corre else 18)+6*s_(2*t,-.2),0,3*s); o['cauda']=(-6,0,14*s); o['cauda2']=(0,0,14*s_(t,-.2)); o.update(asas(t,1,10))
+    o['@']=(.018*s_(t,.25) if not corre else 0,0,_chao(o)+(.055*max(0,-math.cos(4*math.pi*(t-.02))) if corre else 0)); return o
+def g_parado(t):   # respira, passa o peso de uma perna para a outra, olha em volta
+    r=s_(2*t); s=s_(t); o={'quadril':(0,1.6*s,2),'tronco':(1.0*r,-1.5*s,-1),'peito':(-1.6*r,-.6*s,-2),'pescoco':(1,0,3*s_(t,.2)),'cabeca':(.8*r,1.2*s,6*s_(t,.2)),'braco_d':(3+1.2*r,2,0),'braco_e':(2+1.2*r,-2,0),'mao_d':(-13-1.5*r,0,0),'mao_e':(-11-1.5*r,0,0),'perna_d':(-3,-1.6*s,6),'pe_d':(4,0,0),'perna_e':(1,-1.6*s,-8),'pe_e':(3,0,0),'capa':(2+1.5*s,0,0),'capa2':(2*s_(t,-.2),0,1.5*s),'cauda':(0,0,12*s),'cauda2':(0,0,14*s_(t,-.15)),**asas(t,2,7)}
+    for k in 'de': o['tornozelo_'+k]=(-(o['perna_'+k][0]+o['pe_'+k][0]),0,0)
+    o['@']=(.012*s,0,_chao(o)); return o
+_SOLTA={'sentado','dormindo','rezando','montado','remando','voando','voando_anda','death','pescando','preso','lendo','bebendo','colhendo'}
+ANIM['gente']={n:(a[0],a[1],max(a[2],13),_gente(a[3],n in _SOLTA)) for n,a in ANIM['humano'].items()}
+ANIM['gente'].update(idle=(5.2,1,27,g_parado),walk=(.95,1,25,g_passo),run=(.62,1,25,lambda t:g_passo(t,True)))

@@ -69,8 +69,8 @@ ob('degrau',lambda m:([m.caixa(-.5+.5*i,0,-.3,.47,.98,.42,esc('#dcdcdc',random.u
 ob('degrau_lado',lambda m:(m.caixa(0,0,-.3,.26,1.02,.75,'#c4c4c4'),m.caixa(0,0,.45,.32,1.02,.1,'#f0f0f0')),0)
 # ---- capim, flores e pedrinhas espalhados (branco: a cor vem do chão)
 def tufo(m,n,h):
-    m.vento=1
-    for i in range(n): a=random.uniform(0,6.28); r=random.uniform(0,.13); m.folha((math.cos(a)*r,math.sin(a)*r,0),a,random.uniform(.6,1)*h*.75,.06,esc('#ffffff',random.uniform(.8,1)),ergue=1.35,cai=.35,seg=2,vento=.8)
+    m.vento=1; m.mat='folha'; m.quina=0
+    for i in range(n): a=random.uniform(0,6.28); r=random.uniform(0,.13); m.folha((math.cos(a)*r,math.sin(a)*r,0),a,random.uniform(.6,1)*h*.75,.085,esc('#ffffff',random.uniform(.8,1)),ergue=1.35,cai=.35,seg=2,vento=.8)
 for i,(n,h) in enumerate(((7,.42),(5,.3),(9,.55))): ob(f'capim_{i}',lambda m:tufo(m,n,h),0)
 for n,c in(('branca','#ffffff'),('amarela','#ffd84a'),('rosa','#ff9ac0'),('azul','#8ab4ff'),('vermelha','#f0584a')): ob('florzinha_'+n,lambda m:flor(m,.5,.42,c,'#f7d24a' if n!='amarela' else '#c8782a','#5c9c44',3,5,.09),0)
 for i in range(2): ob(f'pedrinha_{i}',lambda m:[m.bola(random.uniform(-.2,.2),random.uniform(-.2,.2),.03,random.uniform(.05,.13),'#e8e8e8',rz=.07,jit=.5,sub=0) for _ in range(3)],0)

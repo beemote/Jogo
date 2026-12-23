@@ -5,8 +5,8 @@ def fio(c):   # cor de cabelo que existe
     r,g,b=[x/255 for x in C(c)]; h,S,V=colorsys.rgb_to_hsv(r,g,b)
     if h>.93 or h<.035: h=.04; S*=.75
     if not .02<h<.16 and S>.3: S*=.45
-    r,g,b=colorsys.hsv_to_rgb(h,min(.7,S*.85),V*.62); return '#%02x%02x%02x'%tuple(int(255*x) for x in(r,g,b))
-def cor(c,s=.60,v=.74):   # as cores vivas das fichas viram tinta de tecido de verdade
+    r,g,b=colorsys.hsv_to_rgb(h,min(.8,S*.95),V*.82); return '#%02x%02x%02x'%tuple(int(255*x) for x in(r,g,b))
+def cor(c,s=.86,v=.92):   # as cores vivas das fichas viram tinta de tecido de verdade
     r,g,b=[x/255 for x in C(c)]; h,S,V=colorsys.rgb_to_hsv(r,g,b); r,g,b=colorsys.hsv_to_rgb(h,min(.82,S*s),max(.05,V*v)); return '#%02x%02x%02x'%tuple(int(255*x) for x in(r,g,b))
 FEM=re.compile(r'LAVRADORA|PESCADORA|ARTESA_v|HEALER|DANCER|HERBAL|GUEST2|PARISHIONER|CIDADAO_0[24]|READER4|PUPIL16|ICE_MAGE|HOST|MORPHEIA|THALASSA|VIBORA_v|CURANDEIRO')
 VELHO=re.compile(r'VELHO|OLD_MAN|LIBRARIAN|LIDER|CAP_MON1|TRADER_MAGIC|MAGO_MERCADOR|DRUID'); CRI=re.compile(r'MENINO|PUPIL')
@@ -212,7 +212,7 @@ def humano_real(i,p):
         if not saia: g.casca('couro',bo,.013,perna=(1.28 if hero else 1.5,2.28),alisa=5,dobra=.004); g.casca('couro',cor(esc(bo,.8),1,1),.018,perna=(1.28 if hero else 1.5,1.36 if hero else 1.56),alisa=3,cobre=False)
         if metal: g.casca(metal_de(p['ombreira'])[0],metal_de(p['ombreira'])[1],.024,perna=(1.12,1.84),alisa=9,cobre=False); j=0
     elif p.get('tanga'):
-        tc=p['tanga'] if isinstance(p['tanga'],str) else p['tanga'][0]; g.casca('couro',cor(tc),.012,perna=(None,.16),tronco=(None,zc-.03),alisa=3,dobra=.004); g.casca('couro',cor(esc(tc,.85)),.02,grupo='helper-skirt',tudo=True,tronco=(zq-.24,zc-.03),dobra=.012,cobre=False)
+        tc=p['tanga'] if isinstance(p['tanga'],str) or isinstance(p['tanga'][0],(int,float)) else p['tanga'][0]; g.casca('couro',cor(tc),.012,perna=(None,.16),tronco=(None,zc-.03),alisa=3,dobra=.004); g.casca('couro',cor(esc(tc,.85)),.02,grupo='helper-skirt',tudo=True,tronco=(zq-.24,zc-.03),dobra=.012,cobre=False)
     # ---- tronco e braços
     if not nu:
         mg=p.get('manga'); lar=p.get('manga_larga'); longa=p.get('manga_longa',1); t1=1.93 if longa else .62
@@ -222,7 +222,7 @@ def humano_real(i,p):
         if mg: g.casca(tec,cor(mg),.018,braco=(.2,t1-.01),alisa=5,dobra=.007,cobre=False)
         g.casca(tec,cs,.016,grupo='helper-skirt',tudo=True,tronco=(z_aba,zc+.03),dobra=.020 if saia else .012,infla=.4,cobre=False,semente=r.random()*50)
         if saia: b=cor(p.get('barra') or esc(saia,.75)); g.casca('seda',b,.021,grupo='helper-skirt',tudo=True,tronco=(z_aba,z_aba+.055),dobra=.020,infla=.4,cobre=False,semente=0) if p.get('barra') else 0; cl=g.classe; zc_=g.V[:,2]; ok=((cl==3)|(cl==4)|(cl==0))&(zc_>z_aba+.08)&(zc_<zc); g.cobre|=np.array([y=='body' and ok[q].all() for q,y in zip(base()[2],base()[4])])
-        if p.get('cinto',1): g.casca('couro',cor(p.get('corcinto','#4a3020')),.029 if not arm else .034,tronco=(zc-.035,zc+.012),alisa=14,cobre=False); f=Peca(g,'tronco',(0,g.frente(zc-.012)-.034,zc-.036)); f.entra(rx=0); f.caixa(0,0,.0,.052,.008,.048,'ouro',OURO,.2); f.caixa(0,-.004,.010,.030,.008,.028,'couro','#2a1a10',.2); f.sai(); (f.entra(.11,.045,-.055,rz=35),f.caixa(0,0,0,.065,.035,.075,'couro',cor(COURO),.22),f.caixa(0,-.004,.045,.070,.036,.036,'couro',cor(esc(COURO,.8)),.25),f.sai()) if not saia else 0
+        if p.get('cinto',1): fr_=g.anel('couro',cor(p.get('corcinto','#4a3020')),zc-.036,zc+.012,folga=.010 if arm else 0); f=Peca(g,'tronco',(0,fr_-.004,zc-.036)); f.entra(rx=0); f.caixa(0,0,.0,.052,.008,.048,'ouro',OURO,.2); f.caixa(0,-.004,.010,.030,.008,.028,'couro','#2a1a10',.2); f.sai(); (f.entra(.11,.045,-.055,rz=35),f.caixa(0,0,0,.065,.035,.075,'couro',cor(COURO),.22),f.caixa(0,-.004,.045,.070,.036,.036,'couro',cor(esc(COURO,.8)),.25),f.sai()) if not saia else 0
         if p.get('luva'): g.casca('couro',cor(p['luva']),.0035,grupo='body',braco=(1.55,None),mao=True,alisa=0); g.casca('couro',cor(esc(p['luva'],.85)),.021,braco=(1.45,1.93),alisa=4,cobre=False)
         elif hero and not lar and longa: g.casca('couro',cor(COURO),.019,braco=(1.30,1.9),alisa=5,cobre=False)
         if p.get('colete'): g.casca('couro',cor(p['colete']),.022,tronco=(zc-.02,zp-.055),alisa=6,cobre=False,braco=(None,.10))
@@ -263,7 +263,7 @@ def humano_real(i,p):
     if p.get('tapaolho'): m=Peca(g,'cabeca',(J['eye.L'][0]+d[0],J['eye.L'][1]+d[1]-.014,J['eye.L'][2]+d[2])); m.bola(0,0,0,.022,'couro','#15100c',ry=.008,rz=.019); m=Peca(g,'cabeca',H['c']); m.torno([(1.0,-.012),(1.012,-.006),(1.0,.0)],'couro','#15100c',28,H['rx'],H['ry'])
     if cab in('orc','demonio','goblin','vampiro'): k={'orc':1.5,'demonio':1.2,'goblin':.9,'vampiro':.6}[cab]; o=np.mean([g.JP[b] for b in('oris01','oris05')],0); y0=g.J['oris05'][1]; m=Peca(g,'mandibula' if cab!='vampiro' else 'cabeca',(0,g.frente_boca()+d[1]+.004,o[2])); sg=1 if cab!='vampiro' else -1; [m.tubo([(sx*.017*k,0,-.004*sg),(sx*.020*k,-.006*k,.008*k*sg),(sx*.019*k,-.007*k,.020*k*sg)],[.0036*k,.003*k,.0004],'dentefosco','#e4d8b8',8) for sx in(-1,1)]
     for k,mao in(('arma','d'),('arma2','e')):
-        if p.get(k): a=p[k]; arma(g,a[0],a[1] if len(a)>1 else FERRO,a[2] if len(a)>2 else OURO,p,mao)
+        if p.get(k): a=p[k]; arma(g,a[0],(a[1] or FERRO) if len(a)>1 else FERRO,a[2] if len(a)>2 else OURO,p,mao)
     return g
 def g_ult(g): return int(re.search(r'(\d{3})',_ult[0]).group(1))
 _ult=['']
@@ -286,6 +286,19 @@ def avental(s,c,zc,zo,zq,larg=.15,z1=None,mat='linho'):
     z0=zo-.09 if mat=='linho' else zc+.0; z1=z1 if z1 is not None else zq-.36; from mathutils import noise
     def f(u,v): z=z0+(z1-z0)*v; x=(u-.5)*2*larg*(1 if z<zc else .72+.28*max(0,min(1,(z0-z)/max(.01,z0-zc)))); y=(s.frente(z) if z>zq else s.frente(zq)-.05*min(1,(zq-z)/.5))-.036-.02*(z<zc)*min(1,(zc-z)*8)+x*x*1.6; return (x,y-.006*noise.noise(Vector((x*12,0,z*4))),z)
     s.solta(mat,c,f,10,22,lambda v,p:{'spine03':1.} if p[2]>zc else (lambda k:{'root':1-k*.8,'upperleg01.L':k*(.4+(p[0]>0)*.0),'upperleg01.R':k*.4})(min(1,(zc-p[2])/.3)),(larg*2,z0-z1))
+def anel(s,mat,c,z0,z1,n=56,folga=0.):   # cinto: volta que passa por fora de toda a roupa já vestida naquela altura; devolve o y da frente
+    P=[]
+    br=[j for j,b in enumerate(s.B) if any(x in b for x in('arm','wrist','hand','finger','metacarpal','clavicle','shoulder'))]
+    for q in s.partes:
+        v=q['v']; k=(v[:,2]>z0-.03)&(v[:,2]<z1+.03)
+        if k.any(): k&=q['w'][:,br].sum(1)<.3; P.append(v[k])
+    P=np.concatenate(P); cy=float((P[:,1].min()+P[:,1].max())/2); an=np.arctan2(P[:,1]-cy,P[:,0]); r=np.hypot(P[:,0],P[:,1]-cy); A=np.linspace(-math.pi,math.pi,n,endpoint=False); R_=np.zeros(n)
+    for i,a in enumerate(A): d=np.abs((an-a+math.pi)%(2*math.pi)-math.pi); R_[i]=(r*(d<.16)).max()
+    R_=np.where(R_<.05,np.median(R_),R_)
+    for _ in range(6): R_=np.maximum(R_*.995,(np.roll(R_,1)+2*R_+np.roll(R_,-1))/4)
+    R_+=.0035+folga; fr=int(np.argmin(np.abs(A+math.pi/2)))
+    def f(u,v): u=1-u; i=u*n; j=int(i)%n; t=i-int(i); rr=R_[j]*(1-t)+R_[(j+1)%n]*t; e=(0,.004,.004,0)[min(3,int(v*3+.01))]; a=-math.pi+u*2*math.pi; return ((rr+e)*math.cos(a),cy+(rr+e)*math.sin(a),(z0,z0+.003,z1-.003,z1)[min(3,int(v*3+.01))])
+    s.solta(mat,c,f,n,3,lambda v,p:{'spine05':.5,'root':.5},(.9,.05),False); return cy-R_[fr]-.004
 def manto(s,H,c,esp,mat):   # cachecol / gola em volta do pescoço
     n=s.J['neck01']; b=s.J['neck02']; from mathutils import noise
     def f(u,v): a=6.2832*u; k=6.2832*v; r=.078+esp*.45*math.cos(k)+.006*noise.noise(Vector((math.cos(a)*2,math.sin(a)*2,v*6))); return (r*math.cos(a)*1.05,n[1]+.005+r*math.sin(a),n[2]+.035+esp*.75*math.sin(k)-.02*math.sin(a)*-1*.8)
@@ -316,7 +329,7 @@ def capuz(s,H,c,mat):
         for k in range(len(L)-1):
             for m in range(6): q=[k*7+m,(k+1)*7+m,(k+1)*7+m+1,k*7+m+1]; BF+=[q,q[::-1]]; BU+=[[(x%7*.006,x//7*.02) for x in q],[(x%7*.006,x//7*.02) for x in q[::-1]]]
         s.parte('couro',B,BF,BU,np.array(BW),esc(c,.6))
-Gente.solta=solta; Gente.avental=avental; Gente.manto=manto; Gente.capuz=capuz
+Gente.anel=anel; Gente.solta=solta; Gente.avental=avental; Gente.manto=manto; Gente.capuz=capuz
 def ombreiras(g,p):
     M,mc=metal_de(p['ombreira']); j=g.juntas()
     for l,sx in(('d',-1),('e',1)):

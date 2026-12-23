@@ -59,6 +59,33 @@ OSSOS=[('raiz',None),('quadril','raiz'),('tronco','quadril'),('peito','tronco'),
 NM=[o for o,_ in OSSOS]
 def bl(v): v=np.asarray(v); return np.stack([v[...,0],-v[...,2],v[...,1]],-1)*.1   # dm, Y para cima → m, Z para cima, olhando para −Y
 
+# ESTILO: proporção heroica (cabeça pequena, ombro largo, antebraço, mão, canela e pé grandes), com luz pintada na cor do vértice
+ESTILO={'quadril':(1.06,1.08,1),'tronco':(1.08,1.08,1.0),'peito':(1.24,1.18,1.02),'pescoco':(1.3,1.3,.62),'cabeca':(1.13,1.12,1.08),'mandibula':(1.13,1.12,1.08),**{f'{b}_{l}':v for l in 'de' for b,v in dict(braco=(1.22,1.22,1.0),mao=(1.42,1.42,.98),punho=(1.42,1.42,1.3),arma=(1.3,1.3,1.2),perna=(1.12,1.12,.93),pe=(1.30,1.30,.93),tornozelo=(1.36,1.26,1.25),asa=(1,1,1),ponta=(1,1,1)).items()},'capa':(1.3,1.1,.95),'capa2':(1.4,1.1,.94),'cauda':(1,1,1),'cauda2':(1,1,1)}
+def estilizar(V,W,j):
+    H={};N={}
+    for n,p in OSSOS:
+        o=np.array(j[n],float); H[n]=o if p is None else H[p]+np.array(ESTILO.get(p,(1,1,1)))*(o-np.array(j[p],float))
+    Q=np.zeros_like(V); T=W.sum(1,keepdims=True)
+    for i,n in enumerate(NM):
+        k=W[:,i]>0
+        if k.any(): Q[k]+=W[k,i:i+1]*(H[n]+np.array(ESTILO.get(n,(1,1,1)))*(V[k]-np.array(j[n],float)))
+    Q/=T; b=Q[:,2].min(); Q[:,2]-=b; H={n:tuple(float(x) for x in(h-np.array([0,0,b if n!='raiz' else 0]))) for n,h in H.items()}; return Q,H
+def pintar(V,F,CO,forca=1.):   # claro nas quinas, escuro nos vãos e embaixo: a pintura à mão das peças
+    from collections import defaultdict
+    ch={};ig=np.zeros(len(V),int)
+    for i,v in enumerate(np.round(V,4)): ig[i]=ch.setdefault(tuple(v),len(ch))
+    n=len(ch); P=np.zeros((n,3)); P[ig]=V; S_=np.zeros((n,3)); K=np.zeros(n); N=np.zeros((n,3))
+    for f in F:
+        q=ig[f]; nn=np.cross(P[q[2]]-P[q[0]],P[q[-1]]-P[q[1]] if len(q)>3 else P[q[2]]-P[q[1]]); N[q]+=nn
+        for a,b in zip(q,np.roll(q,-1)): S_[a]+=P[b]; S_[b]+=P[a]; K[a]+=1; K[b]+=1
+    K[K==0]=1; l=np.linalg.norm(N,axis=1,keepdims=True); N/=np.where(l<1e-12,1,l); c=((P-S_/K[:,None])*N).sum(1)
+    for _ in range(2):
+        A=np.zeros(n);
+        for f in F: q=ig[f]; A[q]+=c[q].mean()*len(q)
+        c=.5*c+.5*A/np.maximum(1,K*1.)*1.
+    s_=np.percentile(np.abs(c),85)+1e-9; c=np.clip(c/s_,-1.2,1.2)[ig]; z=V[:,2]/max(.1,V[:,2].max()); up=N[ig][:,2]
+    k=1+forca*(.24*c*(c>0)+.34*c*(c<0)+.10*up+.34*(z-.65)); return np.clip(CO*k[:,None],0,1)
+
 class Gente:
     def __init__(s,sem,fem=False,idade='young',musc=0.,peso=0.,alt=0.,raca=(('caucasian',1.),),rosto=1.,extra=()):
         s.r=random.Random(sem); V=base()[0].copy(); g='female' if fem else 'male'; s.fem=fem; s.idade=idade
@@ -239,17 +266,20 @@ class Gente:
             sx=-1 if l=='d' else 1; o=c('spine01'); j['asa_'+l]=o+np.array([sx*.07,.11,0]); j['ponta_'+l]=o+np.array([sx*.8,.2,.25])
         o=c('spine01'); j['capa']=o+np.array([0,.1,.06]); j['capa2']=j['capa']+np.array([0,.06,-.55]); j['cauda']=j['quadril']+np.array([0,.1,.02]); j['cauda2']=j['cauda']+np.array([0,.42,-.2]); return {k:tuple(float(x) for x in v) for k,v in j.items()}
     def objeto(s,nome='M',escala=1.0):
-        j=s.juntas(); ad=bpy.data.armatures.new('R'); ob=bpy.data.objects.new('R',ad); bpy.context.scene.collection.objects.link(ob); bpy.context.view_layer.objects.active=ob; bpy.ops.object.mode_set(mode='EDIT'); eb={}
+        j=s.juntas(); s.zmax=0
+        def pesos(p):
+            n=len(p['v']); w=np.zeros((n,len(NM)),np.float32)
+            if isinstance(p['w'],str): w[:,NM.index(p['w'])]=1; return w
+            return p['w'] if p['w'].shape[1]==len(NM) and p['livre'] else p['w']@s.meu
+        VV,j2=estilizar(np.concatenate([p['v'] for p in s.partes]),np.concatenate([pesos(p) for p in s.partes]),j); k=0
+        for p in s.partes: p['w2']=pesos(p); n=len(p['v']); p['v']=VV[k:k+n]; k+=n; p['cor']=pintar(p['v'],p['f'],p['cor'],.35 if p['mat'][:4] in('pele','olho','sobr','cili','dent') else 1.)
+        j=j2; ad=bpy.data.armatures.new('R'); ob=bpy.data.objects.new('R',ad); bpy.context.scene.collection.objects.link(ob); bpy.context.view_layer.objects.active=ob; bpy.ops.object.mode_set(mode='EDIT'); eb={}
         for n,p in OSSOS: b=ad.edit_bones.new(n); b.head=[x*escala for x in j[n]]; b.tail=(b.head[0],b.head[1],b.head[2]+.1); b.roll=0; b.parent=eb[p] if p else None; eb[n]=b
         bpy.ops.object.mode_set(mode='OBJECT'); mats=[]; V=[];F=[];U=[];MI=[];CO=[];WW=[]; k=0
         for p in s.partes:
             if p['mat'] not in mats: mats.append(p['mat'])
             mi=mats.index(p['mat']); V.append(p['v']); F+=[[i+k for i in q] for q in p['f']]; U+=[t for q in p['uv'] for t in q]; MI+=[mi]*len(p['f']); CO.append(p['cor']); n=len(p['v'])
-            w=np.zeros((n,len(NM)),np.float32)
-            if isinstance(p['w'],str): w[:,NM.index(p['w'])]=1
-            elif p['w'].shape[1]==len(NM) and p['livre']: w=p['w']
-            else: w=p['w']@s.meu
-            WW.append(w); k+=n
+            WW.append(p['w2']); k+=n
         V=np.concatenate(V)*escala; W=np.concatenate(WW); CO=np.concatenate(CO); me=bpy.data.meshes.new(nome); me.from_pydata(V.tolist(),[],F); 
         for m in mats: q=bpy.data.materials.get(m) or bpy.data.materials.new(m); me.materials.append(q)
         me.polygons.foreach_set('material_index',MI); me.polygons.foreach_set('use_smooth',[True]*len(F)); uv=me.uv_layers.new(name='UV'); uv.data.foreach_set('uv',np.array(U,np.float32).ravel()); cl=me.color_attributes.new('Col','FLOAT_COLOR','POINT'); cl.data.foreach_set('color',np.c_[CO,np.ones(len(CO))].astype(np.float32).ravel()); me.validate(); o=bpy.data.objects.new(nome,me); bpy.context.scene.collection.objects.link(o); o.parent=ob
@@ -258,4 +288,17 @@ class Gente:
             t=W[i,o4[i]]; t=t/t.sum()
             for a,x in zip(o4[i],t):
                 if x>.01: g[a].add([i],float(x),'REPLACE')
+        a_=len(me.polygons); bpy.context.view_layer.objects.active=o; o.select_set(True); L0=set();L1=set(); k=0   # menos polígonos: roupa e corpo bem menos, cabeça só um pouco, olhos e barba não mexe
+        for p in s.partes:
+            n=len(p['v']); hd=p['w2'][:,[NM.index('cabeca'),NM.index('mandibula')]].sum(1)
+            if not(p['mat'][:4] in('olho','sobr','cili','dent','barb') or n<150):
+                for i in range(n): (L0 if hd[i]<.3 else L1).add(k+i)
+            k+=n
+        gs=[]
+        for nm,L in(('_a',L0),('_b',L1)): gr=o.vertex_groups.new(name=nm); gr.add(list(L),1.0,'REPLACE'); gs.append(gr.index)
+        for nm,gi,corta in(('_a',gs[0],.80),('_b',gs[1],.62)):
+            li={v.index for v in o.data.vertices for x in v.groups if x.group==gi and x.weight>.5}; tt=[len(q.vertices)-2 for q in o.data.polygons]; so=sum(t for t,q in zip(tt,o.data.polygons) if all(v in li for v in q.vertices))
+            if so: dc=o.modifiers.new('D','DECIMATE'); dc.ratio=1-corta*so/sum(tt); dc.vertex_group=nm; bpy.ops.object.modifier_apply(modifier='D')
+        for nm in('_a','_b'): o.vertex_groups.remove(o.vertex_groups[nm])
+        s.tris=(a_,sum(len(q.vertices)-2 for q in o.data.polygons))
         md=o.modifiers.new('A','ARMATURE'); md.object=ob; s.alto=float(V[:,2].max()); return ob,o

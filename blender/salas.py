@@ -17,7 +17,7 @@ def nada(nomes):
         sala,ns=g.split('/'); [VAZIO.add(f"{sala}/{'s'+n if n[0].isdigit() else n}") for n in ns.split()]
 # ---- peças que faltavam
 def arvinha(m,h=2.4,r=.95,c='#3f8a3c'): tronco(m,h*.45,.16,'#7a4a2c',.1); [m.bola(x*r,y*r,h*z,r*q,c,rz=r*q*.85,jit=.3,sub=2,cima='#8ad05a') for x,y,z,q in((0,0,.72,.8),(-.5,.05,.56,.55),(.5,.1,.58,.55),(0,-.4,.52,.5))]
-def moita(m,r=.7,c='#3f8f3c',cc='#8ad05a'): [m.bola(math.cos(a)*r*.5,math.sin(a)*r*.4,r*.45,r*.62,esc(c,R(m,.9,1.1)),rz=r*.6,jit=.35,sub=1,cima=cc) for a in(0,2.1,4.2)]
+def moita(m,r=.7,c='#3f8f3c',cc='#8ad05a'): arbusto(m,r*2,r*1.15,c,cc,None,4)
 def florz(m,cor,n=1,h=.5):
     for i in range(n): x,y=(i-(n-1)/2)*.22,.05*(i%2); m.vento=.4; m.tubo([(x,y,0),(x+.02,y,h*(.7+.15*(i%3)))],.018,'#3f7d3a',4); m.torno(x+.02,y,h*(.7+.15*(i%3))-.02,[(.02,0),(.11,.07),(.12,.13),(.03,.16)],6,cor); m.folha((x,y,.02),1+i,.22,.08,'#4c9a44',1,.5,3,.2); m.vento=0
 def pedras_(m,w=1.0,n=4): [m.bola(R(m,-.3,.3)*w,R(m,-.18,.18)*w,.1*w,w*R(m,.18,.32),esc('#a89668',R(m,.88,1.1)),rz=w*.22,jit=.35,sub=1) for _ in range(n)]

@@ -11,3 +11,4 @@ for a in glob.glob('indice_partes/*.json'):
 json.dump(i,open('../dados/modelos3d.json','w'),separators=(',',':'),sort_keys=True); json.dump(c,open('cores.json','w')); json.dump(x,open('caixas.json','w')); print(len(i),'modelos no índice')
 P
 rm -rf indice_partes
+$B enxugar.py ../assets/modelos/props/*.glb   # arquivos menores (só mexe nos que ainda não passaram por aqui)

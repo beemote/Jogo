@@ -1,0 +1,27 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://c4a7m0ss1rpij"
+path.s3tc="res://.godot/imported/chao_c.jpg-affb8c7c6f8efc2714fdd0465a38f0a5.s3tc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/pintado/chao_c.jpg"
+dest_files=["res://.godot/imported/chao_c.jpg-affb8c7c6f8efc2714fdd0465a38f0a5.s3tc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/channel_pack=1
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=4
+slices/vertical=4
