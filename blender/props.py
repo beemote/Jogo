@@ -3,7 +3,7 @@
 import sys,re,os,json,time
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from predios import *
-import cores
+import cores, salas
 RAIZ=os.path.dirname(cores.AQUI)
 CAT=json.load(open(RAIZ+'/dados/assets_catalog.json'))['props']
 MB='#6b4028'; TER='#9a6c44'
@@ -448,7 +448,10 @@ if __name__=='__main__':
         limpar(); n=tt=0
         for k in l:
             if isinstance(k,list):
-                nome,img,fw,fh=k; m=Malha(nome); recorte(m,fw/32,fh/32,img,(0,0,fw,fh)); m.ao(.2)
+                nome,img,fw,fh=k   # peça própria de uma sala: receita em salas.py
+                try: m,q=salas.fazer(img,fw,fh)
+                except Exception as e: print('ERRO',img,repr(e)[:150]); import traceback; traceback.print_exc(limit=-2); continue
+                if q=='FALTA': print('SEM RECEITA',img)
             else:
                 nome=k
                 try: m=fazer(k)

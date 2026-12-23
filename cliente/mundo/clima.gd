@@ -163,6 +163,7 @@ func _process(d: float) -> void:
 	_t += d
 	var c := cfg()
 	var L := {"escuro": 0.0, "tarde": 0.0} if masmorra else luz(hora())
+	Vista.dentro(masmorra)
 	escuro = float(L.escuro)
 	Vista.luz_dia(escuro, float(L.tarde), atual, sala_fundo)
 	_tarde.color.a = float(c.tarde.alpha) * float(L.tarde) * 0.35   # (o sol 3D já alaranja)

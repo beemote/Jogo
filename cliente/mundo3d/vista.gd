@@ -105,6 +105,12 @@ func luz_dia(escuro:float,tarde:float,clima:String,fundo=null)->void:
 	var m:=float(F.get(clima,1.0)); env.fog_light_color=hz; env.fog_depth_begin=float(F.inicio)*m+_dist; env.fog_depth_end=float(F.fim)*m+_dist*.6
 	if fundo is Color: env.background_mode=Environment.BG_COLOR; env.background_color=fundo; env.fog_enabled=false
 	else: env.background_mode=Environment.BG_SKY; env.fog_enabled=true
+func dentro(on:bool)->void:   # num prédio ou masmorra: o mundo de fora some
+	for k in terrenos: terrenos[k].no.visible=not on
+	if raiz and raiz.has_meta("dentro")!=on:
+		if on: raiz.set_meta("dentro",1)
+		else: raiz.remove_meta("dentro")
+		for n in raiz.get_children(): if n.has_meta("peca"): n.visible=not on and n.get_meta("peca").visible
 func _postes(d:float)->void:
 	_t_luz-=d
 	if _t_luz>0 or mundo==null or _luzes.is_empty(): return
@@ -130,7 +136,7 @@ func peca(no:Node2D,id:String,px:Vector2,esc:=1.0)->Node3D:   # a peça do mapa 
 	var n:=Pecas3D.criar(id)
 	if n==null: return null
 	n.position=p3(px); n.scale=Vector3.ONE*esc; var O:=cfg("objetos"); var h:=Pecas3D.altura(id)*esc
-	n.visibility_range_end=float(O.get("distancia",78)) if h>1.3 else float(O.get("pequenos",40)); raiz.add_child(n); no.set_meta("alt3d",h); no.set_meta("n3d",n)
+	n.visibility_range_end=float(O.get("distancia",78)) if h>1.3 else float(O.get("pequenos",40)); raiz.add_child(n); no.set_meta("alt3d",h); no.set_meta("n3d",n); n.set_meta("peca",no)
 	no.visibility_changed.connect(_ver.bind(n.get_instance_id(),no.get_instance_id())); no.tree_exiting.connect(_sumir.bind(n.get_instance_id()))
 	return n
 func _ver(n:int,no:int)->void:

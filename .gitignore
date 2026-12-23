@@ -12,3 +12,5 @@ build/*
 *.db-shm
 # os arquivos .import do Godot ficam fora por enquanto (25 mil desenhos; o Godot gera de novo ao abrir — ver docs/DECISOES.md)
 *.import
+# compilados do Python
+__pycache__/

@@ -33,4 +33,19 @@ E_=C['estradasPacote']
 for n,f in E_['folhas'].items(): im=Image.open(f"{O}/{f['image']}"); vivo(reduz(im,2)).save(f'{D}/assets/chao/est_{n}.png'); out['estrada'][n]=media(im)[:3]
 for n,f in {**E_.get('pontes',{}),'VERTICAL':E_.get('ponteV')}.items():
     if f: out['ponte'][n]=media(Image.open(f"{O}/{f['image']}"))[:3]
+# pisos das salas (16 pontos por ladrilho) e a cor da parede de cada uma
+os.makedirs(D+'/assets/chao/salas',exist_ok=True); out['sala']={}
+for k,r in json.load(open(D+'/dados/interiors.json'))['rooms'].items():
+    if r.get('base'):
+        im=Image.open(f"{O}/{r['base']}").convert('RGBA'); w,h=r['w']*32,r['h']*32
+        if r.get('baseScale',1)!=1: im=im.resize((int(im.width*r['baseScale']),int(im.height*r['baseScale'])),0)
+        t=Image.new('RGBA',(w,h)); t.paste(im,(0,0)); S_=r['solid']; W=[]; n=lambda i,j:not(0<=j<len(S_) and 0<=i<len(S_[j])) or S_[j][i]=='#'
+        for j in range(r['h']):
+            for i in range(r['w']):
+                if n(i,j) and (not n(i,j+1) or (n(i,j+1) and not n(i,j+2))): W+=list(t.crop((i*32,j*32,i*32+32,j*32+32)).resize((4,4),Image.BOX).getdata())
+        W=[q for q in W if q[3]>200 and sum(q[:3])>150]; c=[sum(q[i] for q in W)//max(1,len(W)) for i in range(3)] if W else [150,140,130]; reduz(t,2).save(f'{D}/assets/chao/salas/{k}.png'); out['sala'][k]=c
+    else:
+        for q in('floor','wall'):
+            c=C['props'].get(r.get(q)); 
+            if c: out['sala'][k+'_'+q]=media(Image.open(f"{O}/{c['image']}"))[:3]
 json.dump(out,open(D+'/dados/chao3d.json','w'),separators=(',',':')); print(out['ponte'],len(out['cor'])); os.system(f'du -sh {D}/assets/chao; ls {D}/assets/chao | head -40')

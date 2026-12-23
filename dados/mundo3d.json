@@ -13,5 +13,7 @@
  "capim": {"porPedaco": 1300, "distancia": 34, "biomas": {"floresta": 1, "campo": 1, "pantano": 0.9, "praia": 0.08, "neve": 0.12, "mortos": 0.35, "amaldicoada": 0.25, "deserto": 0.05, "rochoso": 0.08, "vulcao": 0}, "flores": 0.05},
  "objetos": {"distancia": 78, "pequenos": 40},
  "personagens": {"distancia": 62, "nomes": 38},
+ "salas": {"inclina": 52, "margem": 1.12, "altura": 2.7, "luz": 1.0, "vitral": ["capela", "mansao"], "fora": ["arena", "acampamento"],
+  "estilo": {"ferraria": "pedra", "mansao": "nobre", "guilda": "pedra", "vidraria": "pedra", "capela": "nobre", "cabana_cacador": "madeira", "taverna": "lisa", "biblioteca": "pedra", "prisao": "tijolo", "cela": "tijolo", "torre_magos": "magica", "pescador": "madeira", "casa": "lisa", "moinho": "madeira", "julgamento": "tijolo", "cozinheiro": "lisa"}},
  "corVida": 1.0
 }

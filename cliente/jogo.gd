@@ -1029,7 +1029,7 @@ func _trocar_sala(qual: String, via: String) -> void:
 		de.via = via
 	add_child(sala)
 	sala.montar(qual, de)
-	RenderingServer.set_default_clear_color(sala.fundo)
+	clima.sala_fundo = sala.fundo
 	heroi.dentro = true
 	heroi.z_index = 1   # personagem sempre na frente dos móveis (PERS do HTML); o topo das paredes (z 99) fica por cima
 	sala.pecas.add_child(heroi)
@@ -1073,7 +1073,7 @@ func sair() -> void:
 	_soltar_da_sala()
 	sala.queue_free()
 	sala = null
-	RenderingServer.set_default_clear_color(ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color"))
+	clima.sala_fundo = null
 	heroi.dentro = false
 	heroi.z_index = 0
 	mundo.visible = true

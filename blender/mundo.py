@@ -60,7 +60,7 @@ def penhasco(m,k,topo=False):
     x=-.55
     while x<.5:
         w=random.uniform(.26,.44); 
-        for z in(0,.5): m.bola(x+w/2,.0,z+.25,w*.72,esc('#d6d6d6',random.uniform(.82,1.12)),ry=random.uniform(.2,.36),rz=.36,jit=.5,sub=0,cima='#ffffff' if topo and z else '#e6e6e6')
+        for z in(0,.5): m.bola(x+w/2,.0,z+.25,w*.72,esc('#d6d6d6',random.uniform(.82,1.12)),ry=random.uniform(.34,.6),rz=random.uniform(.34,.5),jit=.6,sub=0,cima='#ffffff' if topo and z else '#e6e6e6')
         x+=w
     m.caixa(0,.22,0,1.02,.3,1.0,'#b8b8b8')
 for i in range(3): ob(f'penhasco_{i}',lambda m:penhasco(m,i),0)
@@ -80,4 +80,40 @@ def porta_(m):
     m.brilho=.6; m.perfil([(-.16,0),(-.16,.2),(-.26,.2),(0,.48),(.26,.2),(.16,.2),(.16,0)],-.05,.05,'#ffe9a8'); m.brilho=0
 ob('casinha',porta_,0)
 ob('saco',lambda m:(m.torno(0,0,0,[(.22,0),(.3,.14),(.24,.32),(.09,.42),(.15,.5)],9,'#b8824a'),m.torno(0,0,.39,[(.11,0),(.11,.05)],8,'#f0d080')),.2)
+# ---- paredes das salas (1 ladrilho; a frente olha para y-). Tons claros: a cor da sala entra no jogo
+HP=2.7
+def par(m,est,var=''):
+    f=-.5
+    if est!='madeira': m.caixa(0,0,0,1,1,HP,'#c9c9c9')
+    if est=='pedra':
+        z=0; n=0
+        while z<HP-.1:
+            h=random.choice((.34,.42,.3)); x=-.5-(.2 if n%2 else 0)
+            while x<.48:
+                w=random.uniform(.32,.55); a,b=max(x,-.5),min(x+w,.5)
+                if b-a>.06: m.caixa((a+b)/2,f,z+.015,b-a-.03,random.uniform(.1,.2),min(h,HP-z)-.03,esc('#e2e2e2',random.uniform(.8,1.12)),tx=.94,ty=.9)
+                x+=w
+            z+=h; n+=1
+    elif est=='tijolo': pedras_muro(m,-.5,.5,f-.02,0,HP,'#dedede')
+    elif est=='madeira': [m.entra(0,f+.22,.17+.32*i,ry=90) and m.cil(0,0,-.5,.17,1.0,esc('#d8d8d8',random.uniform(.85,1.1)),8,topo='#f0e0c0') and m.sai() or m.sai() if False else m.tubo([(-.5,f+.2,.17+.31*i),(.5,f+.2,.17+.31*i)],.17,esc('#d8d8d8',random.uniform(.82,1.1)),8) for i in range(9)]; m.caixa(0,.1,0,1,.8,HP,'#a8a8a8')
+    elif est=='lisa': m.caixa(0,f,0,1,.1,.62,'#b4a898'); m.caixa(0,f-.02,.62,1,.16,.1,'#8f7f70'); [m.caixa(x,f-.03,.72,.11,.12,HP-.72,'#7f6a58') for x in(-.5,.5)]; [m.bola(random.uniform(-.35,.35),f,random.uniform(.9,2.3),.12,'#eeeeee',ry=.03,rz=.08,jit=.4,sub=0) for _ in range(3)]
+    elif est=='magica': m.caixa(0,f,0,1,.14,.8,'#ffffff'); m.caixa(0,f-.03,.8,1,.2,.1,'#c8d8f0'); m.brilho=.9; [m.bola(random.uniform(-.45,.45),f-.01,random.uniform(1.0,2.6),random.uniform(.015,.035),'#fff8d0',sub=0) for _ in range(5)]; m.brilho=0
+    elif est=='nobre': m.caixa(0,f,0,1,.12,.5,'#f0e6d0'); m.caixa(0,f-.02,.5,1,.18,.08,'#e0c878'); m.torno(-.5,f-.02,0,[(.16,0),(.16,.2),(.1,.26),(.1,HP-.4),(.17,HP-.25),(.17,HP)],10,'#fff6e4')
+    m.caixa(0,f+.05,HP-.02,1.0,.34,.16,'#efefef'); m.caixa(0,.2,HP-.02,1,.6,.1,'#8a8a8a')
+for e in('pedra','tijolo','madeira','lisa','magica','nobre'):
+    for i in range(2): ob(f'parede_{e}_{i}',lambda m:par(m,e),.4)
+ob('parede_baixa',lambda m:(m.caixa(0,0,0,1,1,.3,'#c0c0c0'),m.caixa(0,0,.3,1.0,1.0,.09,'#e8e8e8')),0)
+def jan(m,vit=False):
+    y=-.6; m.caixa(0,y,.95,.74,.1,1.2,'#7a5638'); m.brilho=.75; m.caixa(0,y-.03,1.03,.56,.08,1.04,'#bfe4ff' if not vit else '#5a8af0')
+    if vit: [m.placa([(x,y-.085,z),(x+.26,y-.085,z),(x+.26,y-.085,z+.24),(x,y-.085,z+.24)],c) for (x,z),c in zip([(-.27,1.05),(.01,1.05),(-.27,1.3),(.01,1.3),(-.27,1.56),(.01,1.56),(-.27,1.8),(.01,1.8)],['#f05a4a','#ffd050','#5ac878','#f05a4a','#ffd050','#5a78f0','#c86af0','#5ac878'])]
+    m.brilho=0; m.caixa(0,y-.05,1.03,.05,.08,1.04,'#7a5638'); m.caixa(0,y-.05,1.52,.56,.08,.05,'#7a5638'); m.caixa(0,y-.05,.87,.86,.2,.09,'#96704c')
+ob('janela_sala',jan,0); ob('vitral_sala',lambda m:jan(m,True),0)
+def port(m,aberta=False):
+    y=-.6; m.caixa(0,y,0,1.12,.14,2.05,'#6a4a30'); m.caixa(0,y-.06,0,.9,.08,1.9,'#1c1512' if aberta else '#a06a3c')
+    if not aberta: [m.caixa(x,y-.11,0,.02,.02,1.9,'#6a4426') for x in(-.22,0,.22)]; [m.caixa(0,y-.12,z,.9,.03,.1,'#4a4a58') for z in(.35,1.4)]; m.bola(.32,y-.15,.95,.06,'#ffd050',sub=1)
+ob('porta_sala',port,0); ob('porta_aberta',lambda m:port(m,True),0)
+ob('escada_sala',lambda m:([m.caixa(0,.35-.28*i,0,1.1,.3,1.6-.3*i,esc('#a87a4c',1+.04*(i%2))) for i in range(5)],[m.caixa(s*.6,-.2,0,.1,1.4,.2,'#6a4a30') for s in(-1,1)],[m.tubo([(s*.6,.45,2.3),(s*.6,-.8,1.0)],.05,'#6a4a30',6) for s in(-1,1)]),.3)
+ob('escada_desce',lambda m:(m.caixa(0,0,.0,1.3,1.5,.03,'#0c0a10'),[m.caixa(0,.55-.3*i,.02,1.1,.26,.06,esc('#a87a4c',.4+.16*i)) for i in range(5)],[m.caixa(s*.68,0,0,.12,1.6,.22,'#8a6a48') for s in(-1,1)],m.caixa(0,.78,0,1.5,.12,.22,'#8a6a48')),0)
+ob('tapete_saida',lambda m:(m.caixa(0,0,.0,1.6,.8,.05,'#9a3a34'),m.caixa(0,0,.05,1.36,.58,.012,'#c85a4a'),m.caixa(0,0,.062,.9,.2,.01,'#f0c860')),0)
+ob('moita_sala',lambda m:[m.bola(random.uniform(-.3,.3),random.uniform(-.3,.3),.35,random.uniform(.35,.55),esc('#4f9a3c',random.uniform(.85,1.2)),rz=.5,jit=.35,sub=1,cima='#8ad05a') for _ in range(3)],.3)
 exportar(os.path.dirname(os.path.abspath(__file__))+'/../assets/modelos/props/mundo.glb'); print(len(L),'peças',L)

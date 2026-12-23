@@ -2,16 +2,11 @@ extends Node2D
 class_name Sala
 # INTERIOR DE UM PRÉDIO (como src/scenes/InteriorScene.js do HTML): cada prédio tem a SUA sala (dados/interiors.json → rooms) mais as edições
 # publicadas no editor de mapa (dados/map_edits.json → interiors.<sala>, aplicadas por cima — applyInteriorEdits do HTML, portado inteiro).
-# Dois tipos de sala:
-#   • "mapa": imagem do chão (base) + imagem do topo das paredes (top, por cima de TODOS) + peças (móveis do catálogo, peças animadas do pacote)
-#     + grade de colisão (solid: '#' = parede) + colisão no pé dos móveis (blocks) + escadas (links), saída (exit), usos (cama, baú…)
-#   • antiga ("sala"): chão e parede de ladrilho (floor/wall), porta de 2 ladrilhos no meio de baixo, itens com colisão própria (coll)
-# Com o que o Godot tem pronto: peças com Y-SORT (quem está mais embaixo na frente), animação com AnimatedSprite2D, paredes e pés dos
-# móveis como StaticBody2D com retângulos (o personagem da Etapa 4 bate sozinho). Camadas como no HTML: chão/tapete < móveis e NPCs (pela
-# altura) < topo da parede. Os PERSONAGENS da sala (NPC do prédio, personagens do pacote, NPCs do editor) são desenhados com Boneco (Etapa 4).
+# Dois tipos de sala: "mapa" (grade de colisão "solid", móveis em sprites, escadas em links, saída em exit, usos: cama, baú…) e a antiga
+# (chão e parede de ladrilho, porta no meio de baixo, itens com colisão própria). ELYNDRA 3D: aqui ficam as regras (colisão, saída, NPCs, usos);
+# o desenho — piso, paredes e móveis do Blender — é o Sala3D (cliente/mundo3d/sala3d.gd). Personagens = Boneco (Ator3D).
 
 const T := 32
-const PAREDE := 9000
 
 var chave := ""                  # a sala (ex.: "ferraria")
 var sala: Dictionary             # a sala com as edições aplicadas
@@ -27,12 +22,7 @@ var pecas: Node2D                # Y-sort: móveis + (depois) personagens
 var fundo := Color.BLACK         # em volta da sala (dono 30/10: preto) — dados/game.json → interiorFundo
 var _cat: Dictionary
 var _corpo: StaticBody2D
-var _tex := {}
-
-func textura(caminho: String) -> Texture2D:
-	if not _tex.has(caminho):
-		_tex[caminho] = load("res://" + caminho) if caminho != "" and ResourceLoader.exists("res://" + caminho) else null
-	return _tex[caminho]
+var cena3d: Node3D               # a sala em 3D (cliente/mundo3d/sala3d.gd)
 
 func montar(qual: String, de_onde := {}) -> bool:
 	var rooms: Dictionary = Dados.obter("interiors").get("rooms", {})
@@ -42,6 +32,7 @@ func montar(qual: String, de_onde := {}) -> bool:
 	sala = Sala.aplicar_edicoes(rooms[chave], Dados.obter("map_edits").get("interiors", {}).get(chave, []))
 	W = int(sala.get("w", 10)) * T
 	H = int(sala.get("h", 10)) * T
+	tree_exiting.connect(func(): if is_instance_valid(cena3d): cena3d.queue_free())
 	pecas = Node2D.new()
 	pecas.name = "Pecas"
 	pecas.y_sort_enabled = true
@@ -49,11 +40,13 @@ func montar(qual: String, de_onde := {}) -> bool:
 	_corpo = StaticBody2D.new()
 	_corpo.name = "Paredes"
 	add_child(_corpo)
+	saida = sala.get("exit") if sala.get("type") == "mapa" else null
+	cena3d = Sala3D.fazer(self)
 	if sala.get("type") == "mapa":
 		_montar_mapa()
 	else:
 		_montar_antiga()
-	_pisos()
+	Sala3D.arrumar(cena3d)
 	_personagens()
 	for r in paredes:
 		var f := CollisionShape2D.new()
@@ -200,93 +193,11 @@ static func aplicar_edicoes(base: Dictionary, ops: Array) -> Dictionary:
 func _parede(x: float, y: float, w: float, h: float) -> void:
 	paredes.append([x, y, x + w, y + h])
 
-# um nó na "altura" da profundidade (o Y-sort usa ela) com o desenho no lugar certo; profundidades especiais: chão (-500) e parede (9000)
-func _por(no: Node2D, x: float, y: float, prof: float, ref = null) -> void:
-	var q = _achar_ref(ref)
-	if q != null and q.get("dabs") != null:
-		prof = float(q.dabs)
-	elif q != null and q.get("dz"):
-		prof += float(q.dz)
+func _por(no: Node2D, x: float, y: float) -> void:   # um personagem da sala no lugar dele
 	var base := Node2D.new()
-	if prof >= PAREDE:
-		base.z_index = 99
-		base.position = Vector2(x, y)
-		no.position = Vector2.ZERO
-	elif prof <= -500:
-		base.z_index = -50
-		base.position = Vector2(x, y)
-		no.position = Vector2.ZERO
-	else:
-		base.position = Vector2(x, prof)
-		no.position = Vector2(0, y - prof)
+	base.position = Vector2(x, y)
 	base.add_child(no)
 	pecas.add_child(base)
-
-func _achar_ref(ref) -> Variant:
-	if ref == null:
-		return null
-	for q in sala.get("sprites", sala.get("items", [])):
-		if q.get("ref") == ref:
-			return q
-	return null
-
-# desenho com a âncora em (ax, ay) da imagem (0,5 / 1 = pé no meio), animado se tiver quadros
-func _desenho(tex: Texture2D, quadros: SpriteFrames, ax: float, ay: float, esc: float, w: float, h: float, inicio := 0) -> Node2D:
-	var s: Node2D
-	if quadros:
-		var a := AnimatedSprite2D.new()
-		a.sprite_frames = quadros
-		a.centered = false
-		a.play("anda")
-		a.frame = inicio
-		s = a
-	else:
-		var sp := Sprite2D.new()
-		sp.texture = tex
-		sp.centered = false
-		s = sp
-	s.scale = Vector2(esc, esc)
-	s.position = Vector2(-ax * w * esc, -ay * h * esc)
-	var no := Node2D.new()
-	no.add_child(s)
-	return no
-
-var _anims := {}
-func _quadros_prop(c: Dictionary) -> SpriteFrames:
-	var a = c.get("anim")
-	if not a is Dictionary or a.get("frames", []).size() < 2:
-		return null
-	var k := "prop:" + str(a.frames[0])
-	if not _anims.has(k):
-		var sf := SpriteFrames.new()
-		sf.add_animation("anda")
-		sf.set_animation_speed("anda", float(a.get("fps", 7)))
-		for f in a.frames:
-			var t := textura(str(_cat.props.get(f, {}).get("image", "")))
-			if t:
-				sf.add_frame("anda", t)
-		_anims[k] = sf if sf.get_frame_count("anda") >= 2 else null
-	return _anims[k]
-
-func _quadros_folha(sp: Dictionary, tex: Texture2D) -> SpriteFrames:   # folha de quadros do pacote (fw×fh, da esquerda para a direita)
-	var k := "folha:%s:%s:%s" % [sp.image, sp.get("quadros"), sp.get("pausaMs")]
-	if not _anims.has(k):
-		var sf := SpriteFrames.new()
-		sf.add_animation("anda")
-		var fps := float(sp.get("fps", 7))
-		sf.set_animation_speed("anda", fps)
-		var fw := int(sp.fw)
-		var fh := int(sp.fh)
-		var cols := maxi(1, tex.get_width() / fw)
-		var ini := int(sp.quadros[0]) if sp.get("quadros") is Array else 0   # HTML 8.443: quadros [ini, fim] e a pausa entre as voltas (pausaMs)
-		var fim := int(sp.quadros[1]) if sp.get("quadros") is Array else int(sp.frames) - 1
-		for f in range(ini, fim + 1):
-			var at := AtlasTexture.new()
-			at.atlas = tex
-			at.region = Rect2((f % cols) * fw, (f / cols) * fh, fw, fh)
-			sf.add_frame("anda", at, 1.0 + (float(sp.get("pausaMs", 0)) / 1000.0 * fps if f == fim else 0.0))
-		_anims[k] = sf
-	return _anims[k]
 
 func _tem_pe(x: float, y: float, hw: float) -> bool:
 	for b in sala.get("blocks", []):
@@ -298,7 +209,8 @@ func _rotulo(texto: String, x: float, y: float, cor := Nome.COR) -> void:
 	var l := Nome.criar(texto, 11, cor)
 	l.position = Vector2(x, y)
 	l.z_index = 100
-	add_child(l)
+	l.set_meta("alto3d", 0.0)
+	pecas.add_child(l)
 
 # marcas desenhadas (sem depender de fonte com emoji): casinha da saída, porta e setas da escada
 func _marca(tipo: String, x: float, y: float) -> void:
@@ -313,30 +225,19 @@ func _marca(tipo: String, x: float, y: float) -> void:
 	p.color = Color8(0xff, 0xe9, 0xa8)
 	p.position = Vector2(x, y - 4)
 	p.z_index = 100
+	p.set_meta("alto3d", 1.9 if tipo != "saida" else 0.5)
 	var borda := Line2D.new()
 	borda.points = p.polygon
 	borda.closed = true
 	borda.width = 2
 	borda.default_color = Color8(0x2a, 0x16, 0x0b)
 	p.add_child(borda)
-	add_child(p)
+	pecas.add_child(p)
 
 # ---------------------------------------------------------------- sala "mapa"
 func _montar_mapa() -> void:
 	var r := sala
 	fundo = Color.html(str(Dados.obter("game").get("interiorFundo", "#000000")))
-	var base := Sprite2D.new()
-	base.texture = textura(str(r.get("base", "")))
-	base.centered = false
-	base.scale = Vector2.ONE * float(r.get("baseScale", 1))
-	base.z_index = -100
-	add_child(base)
-	if r.get("top"):
-		var top := Sprite2D.new()
-		top.texture = textura(str(r.top))
-		top.centered = false
-		top.z_index = 100   # topo das paredes: por cima de todo mundo
-		add_child(top)
 	var linhas: Array = r.get("solid", [])
 	for j in linhas.size():
 		var row := str(linhas[j])
@@ -354,14 +255,7 @@ func _montar_mapa() -> void:
 	var bn_posto := false
 	for sp in r.get("sprites", []):
 		if sp.get("prop"):   # móvel do catálogo (velas, relógio, lareira… animados)
-			var c = _cat.props.get(sp.prop)
-			var tex := textura(str(c.image)) if c != null else null
-			if tex == null:
-				continue
-			var esc := float(c.get("scale", 1))
-			var quadros := _quadros_prop(c)
-			var ini := maxi(0, c.anim.frames.find(sp.prop)) if quadros else 0
-			_por(_desenho(tex, quadros, 0.5, 1.0, esc, tex.get_width(), tex.get_height(), ini), float(sp.x), float(sp.y), _prof_plana(sp, float(c.width) * esc, float(c.height) * esc), sp.get("ref"))
+			Sala3D.movel(cena3d, str(sp.prop), float(sp.x), float(sp.y))
 			continue
 		if sp.get("cid"):   # personagem do pacote (NPC, morador, bicho): desenhado na Etapa 4
 			var e := {"cid": sp.cid, "x": sp.x, "y": sp.y, "row": sp.get("row", 0), "talk": sp.get("talk"), "loja": sp.get("loja"), "bicho": sp.get("bicho"), "escala": sp.get("escala", 1), "ref": sp.get("ref")}
@@ -378,18 +272,14 @@ func _montar_mapa() -> void:
 					_rotulo(str(bn.label), float(sp.x), float(sp.y) - 70)
 			interativos.append({"role": "npc", "x": sp.x, "y": sp.y, "npc": bn if loja else {"cid": sp.cid, "shop": null}})
 			continue
-		var tex := textura(str(sp.get("image", "")))   # peça do próprio pacote (forja, bigorna, guarda…), animada pela folha
-		if tex == null:
+		var img := str(sp.get("image", ""))   # peça do próprio pacote (forja, bigorna, guarda…)
+		if img == "":
 			continue
-		var fw := float(sp.get("fw", tex.get_width()))
-		var fh := float(sp.get("fh", tex.get_height()))
-		var q := _quadros_folha(sp, tex) if int(sp.get("frames", 1)) > 1 else null
-		var no: Node2D
-		if q:
-			no = _desenho(null, q, 0.5, 1.0, 1.0, fw, fh)
-		else:
-			no = _desenho(tex, null, 0.5, 1.0, 1.0, fw, fh)
-		_por(no, float(sp.x), float(sp.y), _prof_plana(sp, fw, fh), sp.get("ref"))
+		var fh := float(sp.get("fh", 32))
+		Sala3D.movel(cena3d, "S:" + img, float(sp.x), float(sp.y))
+		for g in Dados.obter("salas3d").get("gente", {}).get(img, []):   # quem estava pintado no desenho (guarda, juiz, freguês…): personagem de verdade
+			if Boneco.existe(str(g[0])):
+				npcs.append({"cid": g[0], "x": float(sp.x) - float(sp.get("fw", 32)) / 2 + (float(g[1]) if g[1] != null else float(sp.get("fw", 32)) / 2), "y": float(sp.y) - fh + (float(g[2]) if g[2] != null else fh), "row": g[3], "pose": g[4]})
 		if sp.get("talk"):   # guardas, carcereiro, morador com loja: F conversa
 			if not _tem_pe(float(sp.x), float(sp.y), 11):
 				_parede(float(sp.x) - 11, float(sp.y) - 12, 22, 12)
@@ -432,14 +322,6 @@ func _montar_mapa() -> void:
 		_rotulo("Saída", sx, sy - 16)
 		interativos.append({"role": "saida", "x": sx, "y": sy})
 
-# profundidade do HTML (flatDepth): depth fixa do pacote, ou "no chão" (tapete, coisa baixa sem pé), ou pela altura do pé
-func _prof_plana(sp: Dictionary, fw: float, fh: float) -> float:
-	if sp.get("depth") != null:
-		return float(PAREDE) if float(sp.depth) >= 900 else float(sp.depth)
-	if sp.get("flat") or (not sp.get("talk") and not _tem_pe(float(sp.x), float(sp.y), maxf(10, fw / 2)) and fh <= 56):
-		return -500.0
-	return float(sp.y)
-
 # ---------------------------------------------------------------- sala antiga (ladrilhos)
 func _montar_antiga() -> void:
 	var r := sala
@@ -447,29 +329,6 @@ func _montar_antiga() -> void:
 	var linhas := int(r.get("wallRows", 0))
 	var porta0 := W / 2 - T
 	var porta1 := W / 2 + T
-	var piso = _cat.props.get(str(r.get("floor", "")))
-	var muro = _cat.props.get(str(r.get("wall", "")))
-	var tp := textura(str(piso.image)) if piso != null else null
-	var tm := textura(str(muro.image)) if muro != null else null
-	for y in range(0, H, T):
-		for x in range(0, W, T):
-			var borda: bool = x == 0 or x >= W - T or y >= H - T or ((y == 0) if r.get("outdoor") else (y < linhas * T))
-			var porta: bool = y >= H - T and x >= porta0 and x < porta1
-			var t := tm if borda and not porta else tp
-			if t:
-				var s := Sprite2D.new()
-				s.texture = t
-				s.centered = false
-				s.position = Vector2(x, y)
-				s.z_index = -100
-				add_child(s)
-	if not r.get("outdoor"):
-		var so := ColorRect.new()   # soleira da porta
-		so.color = Color8(0x2a, 0x1c, 0x12)
-		so.position = Vector2(W / 2.0 - T, H - T)
-		so.size = Vector2(2 * T, T)
-		so.z_index = -99
-		add_child(so)
 	_rotulo("Saída", W / 2.0, H - 4)
 	_parede(0, 0, W, maxi(T, linhas * T))
 	_parede(0, 0, T, H)
@@ -477,12 +336,7 @@ func _montar_antiga() -> void:
 	_parede(0, H - T, porta0, T)
 	_parede(porta1, H - T, W - porta1, T)
 	for it in r.get("items", []):
-		var c = _cat.props.get(it.get("id", ""))
-		var tex := textura(str(c.image)) if c != null else null
-		if tex == null:
-			continue
-		var esc := float(it.get("scale", 1)) * float(c.get("scale", 1))
-		_por(_desenho(tex, _quadros_prop(c), 0.5, 1.0, esc, tex.get_width(), tex.get_height()), float(it.x), float(it.y), -500.0 if it.get("flat") else float(it.y), it.get("ref"))
+		Sala3D.movel(cena3d, str(it.get("id", "")), float(it.x), float(it.y), float(it.get("scale", 1)))
 		if it.get("coll") and not it.get("flat"):
 			_parede(float(it.coll[0]), float(it.coll[1]), float(it.coll[2]) - float(it.coll[0]), float(it.coll[3]) - float(it.coll[1]))
 		if it.get("role"):
@@ -500,37 +354,18 @@ func _montar_antiga() -> void:
 		interativos.append({"role": "npc", "x": r.npc.x, "y": r.npc.y, "npc": n})
 	spawn = Vector2(W / 2.0, H - T - 14)
 
-# tiles pintados no editor (chão novo, parede, tapete de tile…): camada 'chao' embaixo de tudo, 'cima' por cima de tudo
-func _pisos() -> void:
-	for p in sala.get("pisos", {}).values():
-		if p == null:
-			continue
-		var ts = _cat.tilesets.get(str(p.pack))
-		var tex := textura(str(ts.image)) if ts != null else null
-		if tex == null:
-			continue
-		var cols := int(ts.get("columns", tex.get_width() / T))
-		var i := int(p.n) - 1
-		var s := Sprite2D.new()
-		s.texture = tex
-		s.centered = false
-		s.region_enabled = true
-		s.region_rect = Rect2((i % cols) * T, (i / cols) * T, T, T)
-		s.position = Vector2(int(p.i) * T, int(p.j) * T)
-		s.z_index = 101 if p.get("cam") == "cima" else -90
-		add_child(s)
-
-# ---------------------------------------------------------------- câmera: a sala inteira ocupando a tela toda, SEMPRE centralizada, preto em volta (dono 29/10 e 30/10)
-# zoom arredondado para cada ladrilho de 32 px ocupar um número inteiro de pontos (como o HTML: sem fresta entre ladrilhos)
-# (a tela do jogo pode estar esticada pelo stretch "canvas_items": a conta é feita nos pontos de verdade e desfeita no fim)
-func enquadrar(cam: Camera2D) -> void:
-	var vp := get_viewport()
-	var estica: float = vp.get_final_transform().get_scale().x
-	var tela: Vector2 = vp.get_visible_rect().size * estica
-	var z := minf(tela.x / W, tela.y / H)
-	z = maxf(1.0 / 16.0, roundf(z * 16.0) / 16.0) / estica
-	cam.zoom = Vector2(z, z)
-	cam.position = global_position + Vector2(W / 2.0, H / 2.0)
+# ---------------------------------------------------------------- câmera: a sala inteira na tela, centralizada (Vista.travar)
+func enquadrar(_cam = null) -> void:
+	if not Vista.pronto():
+		return
+	var C := Terreno3D.cfg("salas")
+	var tela := get_viewport().get_visible_rect().size
+	var fov := deg_to_rad(Vista.cam.fov)
+	var inc := float(C.get("inclina", 52))
+	var larg := float(W) / T
+	var alt := float(H) / T * sin(deg_to_rad(inc)) + 1.6
+	var dist := maxf(alt, larg * tela.y / tela.x) * float(C.get("margem", 1.1)) / (2.0 * tan(fov / 2.0)) + float(H) / T * 0.25
+	Vista.travar = [Vector3((global_position.x + W / 2.0) / T, 0.4, (global_position.y + H / 2.0) / T), dist, inc]
 
 # ---------------------------------------------------------------- personagens da sala (Etapa 4)
 # como InteriorScene.js: Boneco parado na linha `row` (0 baixo, 1 esquerda, 2 direita, 3 cima), na altura do pé; o NPC do prédio tem nome
@@ -542,7 +377,9 @@ func _personagens() -> void:
 		var b := Boneco.new()
 		b.dir = Boneco.DIRS[clampi(int(e.get("row", 0)), 0, 3)]
 		b.montar(str(e.cid), float(e.get("escala", 1)))
-		_por(b, float(e.x), float(e.y), float(e.y), e.get("ref") if e.get("ref") != "npc" else null)
+		_por(b, float(e.x), float(e.y))
+		b.pose = str(e.get("pose", "")) if e.get("pose") else ""
+		b.posar(b.pose)
 		e.no = b
 		if e.get("ref") == "npc":
 			var c := Boneco.dados(str(e.cid))
