@@ -73,6 +73,11 @@ def planta(d, t):
         for x, y in G[::2]:
             for k in range(20): a, r, z = d.rng.uniform(0, T2), d.rng.uniform(.05, .24), d.rng.uniform(.3, .95); _folha(d, (x + C(a) * r, y + S(a) * r, z), a, .22, .06, '#2f6a35', .3, .5); (k % 2) and d.pedra((x + C(a) * (r + .06), y + S(a) * (r + .06), z), .038, '#d02a2a', det=1)
             d.cil((x, y, .1), (x, y, .9), .035, .02, MAD, n=5)
+    if t == 7:
+        for x, y in G[::2]:
+            d.cil((x, y, .1), (x, y, .8), .03, .02, '#4a6a30', n=5); [_folha(d, (x, y, .3 + .1 * k), k * 2.4 + x, .30, .07, '#3f7a35', .5, .4) for k in range(6)]; [d.torno([(.01, -.16), (.035, -.08), (.03, .02), (.01, .04)], '#ff3a1e', c=(x + C(k * 1.6) * .15, y + S(k * 1.6) * .15, .5 + .1 * k), n=6, brilho=.35) for k in range(4)]
+    if t == 8:
+        for x, y in G[::3]: d.cil((x, y, .1), (x, y, .95), .07, .05, '#6a8a6a', n=6); [d.cil((x, y, .85), (x + C(a) * .3, y + S(a) * .3, .75 + .2 * (k % 2)), .05, .03, '#7aa07a', n=5) for k, a in enumerate((0, 1.2, 2.5, 3.8, 5.1))]; [d.pedra((x + C(a) * .3, y + S(a) * .3, .85), (.10, .10, .13), '#d07aff', achata=1, det=2, brilho=.5) for a in (0, 2.5, 5.1)]
     if t == 6:
         for x, y in ((-.45, -.45), (.5, -.3), (-.3, .55), (.5, .6)):
             d.cil((x, y, .1), (x, y, 1.35), .06, .045, '#7a5a40', n=7); [_folha(d, (x + C(a) * .1, y + S(a) * .1, 1.25 + .1 * (k % 3)), a, .5, .12, ['#5a8a3a', '#8a6a3a'][k % 4 == 0], .4, .6) for k in range(11) for a in [k * 2.4]]
@@ -104,7 +109,7 @@ def trono(d):
     for i in range(9): x = -1.2 + i * .3; h = 1.5 - abs(x) * .7; d.cristal((x, 1.05, 3.4), (x * 1.5, 1.15, 4.4 + h), .16, '#5a5a68', metal=.9)
     [d.caixa((s * .95, .2, 1.9), (.16, .7, .14), '#4a4a56', ch=.03, metal=.8) for s in (-1, 1)]; d.cristal((0, .72, 3.2), (0, .60, 3.75), .2, '#ff4a2a', brilho=1.)
 F = {k: globals()[k] for k in 'm_piso m_parede m_nicho m_mureta m_pilar m_braseiro entrada arquibancada canteiro broto galinha colmeia cocho placa_venda cardume boia coroa trono'.split()}
-F |= {f'planta_{t}': (lambda d, t=t: planta(d, t)) for t in range(2, 7)}; F['arma_vara'] = vara; F['ema'] = lambda d: galinha(d, '#ffd76a', '#fff2c0', '#8a5aff', 1.9)
+F |= {f'planta_{t}': (lambda d, t=t: planta(d, t)) for t in range(2, 9)}; F['arma_vara'] = vara; F['ema'] = lambda d: galinha(d, '#ffd76a', '#fff2c0', '#8a5aff', 1.9)
 construcoes.FAZ = F
 if __name__ == '__main__':
     for n in (sys.argv[3].split(',') if sys.argv[3] != 'tudo' else F): _f(n, sys.argv[1], sys.argv[2])

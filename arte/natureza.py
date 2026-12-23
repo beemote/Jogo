@@ -34,6 +34,14 @@ def araucaria(d, h=5.6, cor='#3f6b45'):
     tronco(d, [(0, 0, -.1), (.03, 0, h * .5), (0, 0, h * .9)], .22, .11, '#6b5242')
     for k, (z, R, n) in enumerate(((.74, 1.5, 9), (.83, 1.75, 10), (.92, 1.25, 8))):
         for j in range(n): a = (j + .5 * k) * T2 / n; L = R * d.rng.uniform(.9, 1.1); e = np.array([C(a) * L, S(a) * L, h * z + L * .28]); d.cil((0, 0, h * z - .1), tuple(e), .05, .025, '#6b5242', n=5, tampa=False); copa(d, e, (.42, .42, .26), cor, 14, .32, '#5a8a4e')
+def buriti(d, h=5.2):
+    tronco(d, [(0, 0, -.1), (.15, 0, h * .45), (.05, .05, h * .86)], .17, .12, '#8a7458')
+    for i in range(15):
+        a = i * 2.4; el = .75 - .085 * i; L = d.rng.uniform(1.35, 1.75); u = np.array([C(a), S(a), 0]); v = np.array([-S(a), C(a), 0]); b = np.array([.05, .05, h * .86]); P = [b + u * L * t + np.array([0, 0, el * L * t - .75 * L * t * t]) for t in np.linspace(0, 1, 7)]
+        for k in range(6):
+            w0, w1 = [.05, .20, .30, .32, .26, .15, .02][k:k + 2]; c = hexa('#5f9a48') * d.rng.uniform(.75, 1.2) * (.8 + .06 * k)
+            for s in (1, -1): d._por([P[k], P[k + 1], P[k + 1] + v * s * w1 - (0, 0, w1 * .55), P[k] + v * s * w0 - (0, 0, w0 * .55)], [(0, 1, 2, 3), (3, 2, 1, 0)], c, var=0)
+    copa(d, (.05, .05, h * .84), (.24, .24, .2), '#8a5a2a', 10, .2, '#a8703a')
 def morta(d, h=3.6, cor='#5c5148', musgo=True):
     tronco(d, [(0, 0, -.1), (.12, .05, h * .3), (-.05, .12, h * .6), (.18, .0, h * .85)], .24, .08, cor, ruido=.1)
     for i in range(6):
@@ -57,12 +65,12 @@ def pedreira(d, cor, cor2, br=0., alto=1.):
     """Afloramento de pedra: blocos facetados."""
     for c, r in (((0, .1, .42), (.62, .55, .72)), ((.55, -.1, .25), (.42, .40, .46)), ((-.52, -.12, .24), (.44, .40, .42)), ((.12, -.52, .16), (.38, .30, .28)), ((-.2, .5, .3), (.4, .35, .5)), ((.75, .4, .1), (.24, .2, .2)), ((-.85, .3, .1), (.2, .22, .18))): d.pedra((c[0], c[1], c[2] * alto), (r[0], r[1], r[2] * alto), cor, achata=1, irr=.09, det=3, var=.06)
     for i in range(6): a = i * 1.05 + .3; p = np.array([C(a) * .55, S(a) * .5, .55 + .25 * (i % 3)]); d.pedra(p, (.16, .14, .16), cor2, achata=1, irr=.1, var=.05, brilho=br)
-MIN = {2: ('#8a7a6c', '#e2824a', 0.), 3: ('#7c7672', '#b9563c', 0.), 4: ('#7f858c', '#cfe0dc', .1), 5: ('#5f6478', '#4f7dff', .5), 6: ('#6b5a4c', '#ffd04a', .85)}
-PED = {1: ('#9a9488', '#b3ac9e', 0), 2: ('#8b958e', '#aebbb0', 0), 3: ('#a08a7c', '#cdb7a5', 0), 4: ('#c9bfae', '#f0e8d8', 0), 5: ('#3c3a48', '#6d6890', .1), 6: ('#a9b8d6', '#e6f2ff', .55)}
+MIN = {2: ('#8a7a6c', '#e2824a', 0.), 3: ('#7c7672', '#b9563c', 0.), 4: ('#7f858c', '#cfe0dc', .1), 5: ('#5f6478', '#4f7dff', .5), 6: ('#6b5a4c', '#ffd04a', .85), 7: ('#4a3438', '#ff3a3a', .8), 8: ('#8088b0', '#f4f0ff', 1.)}
+PED = {1: ('#9a9488', '#b3ac9e', 0), 2: ('#8b958e', '#aebbb0', 0), 3: ('#a08a7c', '#cdb7a5', 0), 4: ('#c9bfae', '#f0e8d8', 0), 5: ('#3c3a48', '#6d6890', .1), 6: ('#a9b8d6', '#e6f2ff', .55), 7: ('#8a3a3a', '#e0705a', .15), 8: ('#d8d4f0', '#9fd8ff', .8)}
 def minerio(d, t):
     r, m, b = MIN[t]; pedreira(d, r, r)
     for i in range(9): a = i * 2.4; z = .30 + .11 * i; q = .60 - .04 * i; p = np.array([C(a) * q, S(a) * q + .05, z]); u = np.array([C(a), S(a), .75]); u /= np.linalg.norm(u); (d.cristal(p - u * .08, p + u * (.34 + .05 * (i % 3)), .10, m, brilho=b, metal=.6 if b < .3 else 0) if t >= 4 else d.pedra(p, .14, m, achata=1, irr=.15, metal=.7))
-FIB = {1: ('#8a9a4a', '#c9c07a', 0), 2: ('#7a9a3e', '#e8d9a0', 0), 3: ('#5f8a5a', '#f4f0e0', 0), 4: ('#4f8a6a', '#f08ab0', 0), 5: ('#4a7a4a', '#b06aff', .3), 6: ('#5a7a9a', '#dff6ff', .9)}
+FIB = {1: ('#8a9a4a', '#c9c07a', 0), 2: ('#7a9a3e', '#e8d9a0', 0), 3: ('#5f8a5a', '#f4f0e0', 0), 4: ('#4f8a6a', '#f08ab0', 0), 5: ('#4a7a4a', '#b06aff', .3), 6: ('#5a7a9a', '#dff6ff', .9), 7: ('#7a4a32', '#ff5a2a', .8), 8: ('#8a86c8', '#fff0ff', 1.)}
 def fibra(d, t):
     f, fl, b = FIB[t]; r = d.rng
     for i in range(16):
@@ -133,8 +141,11 @@ FAZ = dict(
  madeira_1=lambda d: (tronco(d, [(0, 0, -.1), (.1, 0, .7), (.0, .05, 1.3)], .12, .06, '#7a6248'), arbusto(d, '#7a9a45', '#9ab458'), [d.cil((0, 0, .8), (C(i * 2.1) * .5, S(i * 2.1) * .5, 1.5), .05, .015, '#7a6248', n=5) for i in range(5)]),
  madeira_2=lambda d: frondosa(d, 3.7, '#6f9f3a', '#9cc04c', '#8a6a4c', 1.1), madeira_3=lambda d: frondosa(d, 4.4, '#46853a', '#6aa644', '#6b4a32', 1.35),
  madeira_4=lambda d: araucaria(d), madeira_5=lambda d: frondosa(d, 4.8, '#7a55b8', '#a884e0', '#4a3228', 1.45), madeira_6=lambda d: frondosa(d, 5.2, '#e8a91e', '#ffd84a', '#5a3a2a', 1.55, br=.12),
+ madeira_7=lambda d: frondosa(d, 5.0, '#c0302a', '#ff6a4a', '#4a2020', 1.5, br=.08), madeira_8=lambda d: frondosa(d, 5.6, '#b8b0f0', '#ffffff', '#6a6090', 1.6, br=.30),
  carvalho=lambda d: frondosa(d, 4.2, '#4f8a38', '#76a83e', '#6b4a32', 1.35), carvalho_b=lambda d: frondosa(d, 3.4, '#639a3a', '#8bb748', '#7a5a40', 1.15), pinheiro=lambda d: conifera(d, 4.8, '#4f8f58', '#5a4232'), pinheiro_neve=lambda d: conifera(d, 5.0, '#4f8574', '#5a4232', True),
  morta=lambda d: morta(d), morta_b=lambda d: morta(d, 2.7, '#4a463e'), salgueiro=lambda d: (tronco(d, [(0, 0, -.1), (.15, 0, 1.1), (0, .1, 2.2)], .3, .18, '#4f463a'), [copa(d, c, r, '#5a7a3c', 34, .42, '#7a9448') for c, r in (((0, 0, 2.9), 1.15), ((.9, .3, 2.5), .8), ((-.8, -.4, 2.55), .85))], [d._por([p + (-.07, 0, 0), p + (.07, 0, 0), p + (0, .03, -d.rng.uniform(.8, 1.6))], [(0, 1, 2), (2, 1, 0)], hexa('#6a8a42') * d.rng.uniform(.75, 1.2)) for p in [np.array([C(i * .4) * 1.35, S(i * .4) * 1.2, 2.5]) for i in range(16)]]),
+ ipe_amarelo=lambda d: frondosa(d, 4.4, '#e6a81a', '#ffd84a', '#5a4232', 1.4, br=.05), ipe_rosa=lambda d: frondosa(d, 4.6, '#cf5a9c', '#f2a0cc', '#5a4238', 1.45, br=.05), ipe_branco=lambda d: frondosa(d, 4.0, '#d8d0dc', '#fff6fa', '#6a5a50', 1.25, br=.05), buriti=lambda d: buriti(d), morta_c=lambda d: morta(d, 3.3, '#2a2528', False), pinheiro_luz=lambda d: conifera(d, 5.0, '#5a4aa8', '#3f3654'),
+ rocha_cinza=lambda d: rocha(d, '#4a4448', 0), rocha_cinza_grande=lambda d: (rocha(d, '#4a4448', 1), [d.cristal((C(i * 2.1) * .5, S(i * 2.1) * .5, .05), (C(i * 2.1) * .62, S(i * 2.1) * .62, .30), .10, '#ff6a2a', brilho=1.) for i in range(3)]), rocha_luz=lambda d: (rocha(d, '#6a6a94', 0), [d.cristal((C(i * 1.7) * .3, S(i * 1.7) * .3, .2), (C(i * 1.7) * .55, S(i * 1.7) * .55, .75), .09, '#9fd8ff', brilho=.8) for i in range(4)]), cristal_luz=lambda d: cristal_grande(d, '#c79bff'),
  acacia=lambda d: acacia(d), mandacaru=mandacaru, toco=toco, pedra_vazia=lambda d: [d.pedra((C(i * 1.3) * .4 * (i > 0), S(i * 1.3) * .4 * (i > 0), .06), (.32 - .03 * i, .28, .16), '#8b857a') for i in range(6)], fibra_vazia=lambda d: tufo(d, '#9a8f5a', 8, .16),
  **{f'pedra_{t}': (lambda d, t=t: pedreira(d, *PED[t])) for t in PED}, **{f'minerio_{t}': (lambda d, t=t: minerio(d, t)) for t in MIN}, **{f'fibra_{t}': (lambda d, t=t: fibra(d, t)) for t in FIB},
  tufo=lambda d: tufo(d, '#ffffff', 9, .42), tufo_alto=lambda d: tufo(d, '#ffffff', 11, .75, .055), flor_a=lambda d: flor(d, '#f2f2f2'), flor_b=lambda d: flor(d, '#e86a8a'), flor_c=lambda d: flor(d, '#f0b030'), samambaia=samambaia, junco=junco, cogumelos=cogumelos, cogumelos_azul=lambda d: cogumelos(d, '#4fd0e8', .7),

@@ -4,17 +4,18 @@ uniform sampler2D altura : filter_linear, repeat_disable;
 uniform sampler2D ruido : filter_linear_mipmap, repeat_enable;
 uniform sampler2D regiao : filter_linear, repeat_disable;
 uniform float agua = 0.35;
+uniform float lado = 640.0;
 global uniform float vento_t;
 global uniform float noite;
 varying vec2 pos;
 void vertex() { pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz; }
 void fragment() {
-	float f = agua - texture(altura, (pos + 320.5) / 641.0).r;
+	float f = agua - texture(altura, (pos + lado * 0.5 + 0.5) / (lado + 1.0)).r;
 	if (f < -0.05) discard;
 	float n1 = texture(ruido, pos / 17.0 + vec2(vento_t * 0.012, vento_t * 0.008)).g;
 	float n2 = texture(ruido, pos / 9.0 - vec2(vento_t * 0.016, -vento_t * 0.006)).b;
 	float n = n1 * 0.6 + n2 * 0.4;
-	float brejo = smoothstep(0.38, 0.5, texture(regiao, (pos + 320.0) / 640.0).r) * smoothstep(0.56, 0.5, texture(regiao, (pos + 320.0) / 640.0).r);
+	float brejo = smoothstep(0.38, 0.5, texture(regiao, (pos + lado * 0.5) / lado).r) * smoothstep(0.56, 0.5, texture(regiao, (pos + lado * 0.5) / lado).r);
 	vec3 raso = mix(vec3(0.16, 0.50, 0.50), vec3(0.24, 0.33, 0.13), brejo);
 	vec3 fundo = mix(vec3(0.03, 0.16, 0.27), vec3(0.06, 0.11, 0.06), brejo);
 	vec3 c = mix(raso, fundo, smoothstep(0.1, 1.9, f));

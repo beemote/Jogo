@@ -104,15 +104,15 @@ def anima_quad(arm, m, pes=1.):
     for n, d, f in (('parado', 2.4, par), ('andar', 1.0 * pes, anda), ('correr', .52 * pes, cor), ('golpe1', .6 * pes, chaves([(0, Z), (.35, b0), (.55, b1), (.7, b2), (1, Z)])), ('golpe2', .9 * pes, chaves([(0, Z), (.45, em), (.55, em), (.72, b2), (1, Z)])), ('invocar', 1.2, chaves([(0, Z), (.3, u), (.75, u), (1, Z)])), ('dano', .3, chaves([(0, Z), (.35, dn), (1, Z)])), ('morrer', .9, chaves([(0, Z), (.25, dn), (.75, mo(w, 84)), (1, mo(w * .9, 88))]))):
         animar(arm, n, d, f, qps=20 if d < 1.1 else 10)
 # ------- aranha
-def aranha():
-    O = {'raiz': (None, (0, 0, 0), (0, 0, .2)), 'corpo': ('raiz', (0, 0, .5), (0, -.3, .5)), 'abdome': ('corpo', (0, .12, .52), (0, .7, .62)), 'cabeca': ('corpo', (0, -.25, .5), (0, -.5, .45))}; c = '#3b2f3f'
+def aranha(c='#3b2f3f', pe='#5b4560'):
+    O = {'raiz': (None, (0, 0, 0), (0, 0, .2)), 'corpo': ('raiz', (0, 0, .5), (0, -.3, .5)), 'abdome': ('corpo', (0, .12, .52), (0, .7, .62)), 'cabeca': ('corpo', (0, -.25, .5), (0, -.5, .45))}
     g = Grupo(c, k=.03, res=.02, dec=.32); g.elip((0, -.06, .50), (.23, .27, .16), osso='corpo'); g.elip((0, -.30, .47), (.15, .13, .12), osso='cabeca'); a = Grupo('#4a3350', k=.03, res=.024, dec=.32); a.elip((0, .50, .66), (.34, .42, .32), osso='abdome')
     m = Grupo('#c94f3d', k=.004, res=.016, dec=.4, brilho=.25); [m.esp('elip', (.10 + .02 * i, .30 + .17 * i, .955 - .015 * i * i), (.055, .05, .03), osso='abdome') for i in range(3)]; m.elip((0, .38, .97), (.03, .10, .025), osso='abdome')
     L = Grupo(c, k=.012, res=.0165, dec=.33); P = {}
     for i, an in enumerate((-58, -22, 18, 52)):
         r = math.radians(an); dx, dy = C(r), S(r); a0 = (.17 * dx, -.06 + .2 * dy, .5); b = (a0[0] + .42 * dx, a0[1] + .42 * dy, .92); d = (a0[0] + .92 * dx, a0[1] + .92 * dy, .30); e = (a0[0] + 1.06 * dx, a0[1] + 1.06 * dy, .0)
         for s, x in (('L', 1), ('R', -1)): f = lambda v: (v[0] * x, v[1], v[2]); O |= {f'p{i}a.{s}': ('corpo', f(a0), f(b)), f'p{i}b.{s}': (f'p{i}a.{s}', f(b), f(e))}
-        L.esp('cap', a0, b, .055, .042, osso=f'p{i}a.L'); L.esp('cap', b, d, .05, .03, osso=f'p{i}b.L', cor='#5b4560'); L.esp('cap', d, e, .03, .008, osso=f'p{i}b.L')
+        L.esp('cap', a0, b, .055, .042, osso=f'p{i}a.L'); L.esp('cap', b, d, .05, .03, osso=f'p{i}b.L', cor=pe); L.esp('cap', d, e, .03, .008, osso=f'p{i}b.L')
     q = Grupo('#1d1620', k=.006, res=.012, dec=.4); q.esp('cap', (.06, -.40, .44), (.08, -.50, .38), .04, .03, osso='cabeca'); q.esp('cap', (.08, -.50, .38), (.04, -.52, .26), .022, .004, osso='cabeca')
     ol = Grupo('#ff4a4a', k=0, res=.008, dec=.5, brilho=.9); [ol.esp('elip', p, r, osso='cabeca') for p, r in (((.035, -.425, .52), .025), ((.09, -.40, .53), .02), ((.05, -.39, .575), .015))]
     def par(t): s = S(T2 * t); r = {'corpo': ((0, 0, 0), (0, 0, .02 * s)), 'abdome': (3 * s, 0, 0)}; return r

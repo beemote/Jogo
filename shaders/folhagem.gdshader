@@ -4,6 +4,7 @@ global uniform vec3 jogador_pos;
 global uniform float vento_t;
 uniform float balanco = 1.0;
 uniform float fura = 0.0;
+global uniform vec3 tom;
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float f = clamp(VERTEX.y, 0.0, 1.2);
@@ -29,6 +30,7 @@ void fragment() {
 	if (!FRONT_FACING) NORMAL = -NORMAL;
 	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, fura > 0.5 ? 0.15 : 0.6));
 	vec3 c = pow(COLOR.rgb, vec3(0.62)) * 0.92;
+	if (fura < 0.5) c *= tom;
 	ALBEDO = c;
 	EMISSION = c * clamp(1.0 - UV.y, 0.0, 1.0);
 	ROUGHNESS = 1.0;

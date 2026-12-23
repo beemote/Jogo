@@ -3,16 +3,17 @@ class_name Pecas
 static var _mat := {}
 static var _malha := {}
 static var _cena := {}
-const FURA := ["carvalho", "carvalho_b", "pinheiro", "pinheiro_neve", "morta", "morta_b", "salgueiro", "acacia", "casa_a", "casa_b", "casa_c", "casa_torre", "prefeitura", "forja", "fornalha", "serraria", "curtume", "tear", "cantaria", "mercado", "banco", "estabulo", "muralha", "torre", "portao", "tenda", "tenda_b", "arco_ruina", "madeira_1", "madeira_2", "madeira_3", "madeira_4", "madeira_5", "madeira_6", "barraca", "barraca_b", "mandacaru", "coluna_inteira"]
-const VENTO := ["carvalho", "carvalho_b", "pinheiro", "pinheiro_neve", "salgueiro", "acacia", "arbusto", "madeira_1", "madeira_2", "madeira_3", "madeira_4", "madeira_5", "madeira_6"]
-const FOLHA := ["tufo", "tufo_alto", "flor_a", "flor_b", "flor_c", "samambaia", "junco", "fibra_1", "fibra_2", "fibra_3", "fibra_4", "fibra_5", "fibra_6", "fibra_vazia", "arbusto_seco"]
+const FURA := ["carvalho", "carvalho_b", "pinheiro", "pinheiro_neve", "morta", "morta_b", "salgueiro", "acacia", "casa_a", "casa_b", "casa_c", "casa_torre", "prefeitura", "forja", "fornalha", "serraria", "curtume", "tear", "cantaria", "mercado", "banco", "estabulo", "muralha", "torre", "portao", "tenda", "tenda_b", "arco_ruina", "madeira_1", "madeira_2", "madeira_3", "madeira_4", "madeira_5", "madeira_6", "barraca", "barraca_b", "mandacaru", "coluna_inteira", "madeira_7", "madeira_8", "ipe_amarelo", "ipe_rosa", "ipe_branco", "buriti", "morta_c", "pinheiro_luz"]
+const TELHA := ["casa_a", "casa_b", "casa_c", "casa_torre", "prefeitura", "forja", "fornalha", "serraria", "curtume", "tear", "cantaria", "mercado", "banco", "estabulo", "torre", "portao", "barraca", "barraca_b"]
+const VENTO := ["carvalho", "carvalho_b", "pinheiro", "pinheiro_neve", "salgueiro", "acacia", "arbusto", "madeira_1", "madeira_2", "madeira_3", "madeira_4", "madeira_5", "madeira_6", "madeira_7", "madeira_8", "ipe_amarelo", "ipe_rosa", "ipe_branco", "buriti"]
+const FOLHA := ["tufo", "tufo_alto", "flor_a", "flor_b", "flor_c", "samambaia", "junco", "fibra_1", "fibra_2", "fibra_3", "fibra_4", "fibra_5", "fibra_6", "fibra_7", "fibra_8", "fibra_vazia", "arbusto_seco"]
 
-static func pintado(tinta := Color.WHITE, balanco := 0.0, fura := false) -> ShaderMaterial:
-	var k := "%s|%s|%s" % [tinta.to_html(), balanco, fura]
+static func pintado(tinta := Color.WHITE, balanco := 0.0, fura := false, telha := false) -> ShaderMaterial:
+	var k := "%s|%s|%s|%s" % [tinta.to_html(), balanco, fura, telha]
 	if not _mat.has(k):
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/pintado.gdshader")
-		m.set_shader_parameter("tinta", tinta); m.set_shader_parameter("balanco", balanco); m.set_shader_parameter("fura", 1.0 if fura else 0.0); m.set_shader_parameter("brilho_noite", 1.0 if fura else 0.0)
+		m.set_shader_parameter("tinta", tinta); m.set_shader_parameter("balanco", balanco); m.set_shader_parameter("fura", 1.0 if fura else 0.0); m.set_shader_parameter("telhado", 1.0 if telha else 0.0); m.set_shader_parameter("brilho_noite", 1.0 if fura else 0.0)
 		_mat[k] = m
 	return _mat[k]
 static func folhagem(b := 1.0, fura := false) -> ShaderMaterial:
@@ -33,7 +34,7 @@ static func malha(n: String, tinta := Color.WHITE) -> Mesh:
 	if not _malha.has(k):
 		var c := cena(n).instantiate()
 		var m: Mesh = _acha(c).mesh.duplicate()
-		for s in m.get_surface_count(): m.surface_set_material(s, folhagem() if n in FOLHA else folhagem(0.8, true) if n.begins_with("pinheiro") or n == "madeira_4" else pintado(tinta, 1.0 if n in VENTO else 0.0, n in FURA))
+		for s in m.get_surface_count(): m.surface_set_material(s, folhagem() if n in FOLHA else folhagem(0.8, true) if n.begins_with("pinheiro") or n == "madeira_4" else pintado(tinta, 1.0 if n in VENTO else 0.0, n in FURA, n in TELHA))
 		_malha[k] = m; c.free()
 	return _malha[k]
 static func inst(n: String, tinta := Color.WHITE) -> MeshInstance3D:

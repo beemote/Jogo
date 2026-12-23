@@ -7,6 +7,8 @@ global uniform float noite;
 uniform vec3 tinta : source_color = vec3(1.0);
 uniform float balanco = 0.0;
 uniform float fura = 0.0;
+global uniform vec3 telha;
+uniform float telhado = 0.0;
 uniform float brilho_noite = 0.0;
 uniform float clarao = 0.0;
 uniform vec4 estado : source_color = vec4(0.0);
@@ -38,6 +40,7 @@ void fragment() {
 	}
 	float l = dot(c, vec3(0.3, 0.6, 0.1));
 	c = mix(c, tinta * (0.35 + 1.5 * l), clamp(UV2.x, 0.0, 1.0));
+	if (telhado > 0.5 && dot(telha, vec3(1.0)) < 2.95) { float v = smoothstep(1.35, 1.7, c.r / max(c.g, 0.01)) * smoothstep(1.4, 1.8, c.r / max(c.b, 0.01)) * step(0.12, c.r); c = mix(c, telha * (0.25 + 1.55 * l), v); }
 	float metal = clamp(UV.x, 0.0, 1.0);
 	float br = clamp(1.0 - UV.y, 0.0, 1.0);
 	c = mix(c, estado.rgb * (0.5 + l), estado.a);
