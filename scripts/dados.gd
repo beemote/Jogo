@@ -6,14 +6,14 @@ const QUALIDADE := ["Comum", "Boa", "Notável", "Excelente", "Obra-prima"]
 const COR_NIVEL := [Color.WHITE, Color("a39b92"), Color("c98a55"), Color("5fae5a"), Color("4f8fe8"), Color("a862e8"), Color("f0a830"), Color("e8483a"), Color("d8d0ff")]
 ## cor que pinta as partes de metal/tecido marcadas nos modelos
 const TINTA := [Color.WHITE, Color("8d8a86"), Color("c07c4a"), Color("8fa3b8"), Color("4c86c6"), Color("7a4fc4"), Color("e8b03a"), Color("c23a30"), Color("d4ccff")]
-const EL := {
+var EL := {
 	"aco": [Color("cfe0ff"), Color.WHITE], "fogo": [Color("ff6a1a"), Color("fff0b0")], "gelo": [Color("4fb8ff"), Color("f0fbff")],
 	"raio": [Color("8f6bff"), Color("f4efff")], "vida": [Color("58d860"), Color("f4ffd0")], "sangue": [Color("e8323c"), Color("ffd8c8")],
 	"terra": [Color("d99a4a"), Color("fff0d0")], "vento": [Color("4fe0c0"), Color("f0fff8")], "sombra": [Color("8a3fd0"), Color("e8c0ff")],
-	"luz": [Color("ffc84a"), Color("fffbe8")], "veneno": [Color("8fd020"), Color("f0ffb0")]}
+	"luz": [Color("ffc84a"), Color("fffbe8")], "veneno": [Color("8fd020"), Color("f0ffb0")], "arcano": [Color("ff5ac8"), Color("ffe6fa")]}
 
 ## matéria-prima: nome por nível
-const MAT := {
+var MAT := {
 	"madeira": ["Madeira", ["", "Galho Seco", "Tora de Cambará", "Tora de Canela", "Tora de Araucária", "Tora de Jacarandá", "Tora de Ipê-áureo", "Tora de Pau-brasa", "Tora de Luar"]],
 	"pedra": ["Pedra", ["", "Cascalho", "Pedra-sabão", "Gnaisse", "Quartzito", "Ônix", "Pedra-da-lua", "Pedra-sangue", "Pedra-estrela"]],
 	"minerio": ["Minério", ["", "Sucata", "Minério de Cobre", "Minério de Ferro", "Minério de Níquel", "Minério de Cobalto", "Solarita Bruta", "Rubrita Bruta", "Lumita Bruta"]],
@@ -28,11 +28,12 @@ const MAT := {
 	"peixe": ["Peixe", ["", "Lambari", "Traíra", "Tucunaré", "Dourado", "Pirarucu", "Peixe-da-lua", "Peixe-brasa", "Peixe-estrela"]],
 	"colheita": ["Colheita", ["", "", "Milho", "Mandioca", "Abóbora", "Café", "Cacau-áureo", "Pimenta-brasa", "Pitaia-lunar"]],
 	"criacao": ["Produto de Criação", ["", "", "Ovos", "Leite de Cabra", "Leite de Vaca", "Mel", "Ovos de Ema-áurea", "Queijo de Búfala", "Ovos de Ema-lunar"]],
-	"reliquia": ["Relíquia", ["", "", "Relíquia Partida", "Relíquia Fosca", "Relíquia Acesa", "Relíquia Profunda", "Relíquia Solar", "Relíquia Rubra", "Relíquia Estelar"]]}
+	"reliquia": ["Relíquia", ["", "", "Relíquia Partida", "Relíquia Fosca", "Relíquia Acesa", "Relíquia Profunda", "Relíquia Solar", "Relíquia Rubra", "Relíquia Estelar"]],
+	"carga": ["Carga", ["", "Farinha do Ipê", "Cerâmica Rubra", "Peixe Defumado", "Queijo da Serra", "Erva-mate", "Mel de Ipê", "Pólvora Negra", "Vidro de Luar"]]}
 const REFINO := {"madeira": "tabua", "pedra": "bloco", "minerio": "barra", "fibra": "tecido", "couro": "curtido"}
 
 ## linhas de arma: nome, elemento, alcance, som, animações, habilidades (Q, W, E) e modelos
-const ARMAS := {
+var ARMAS := {
 	"espada": {"n": ["Espada", "Lâmina do Vendaval", "Quebra-coroas"], "alc": 2.3, "anim": ["golpe1", "golpe2"], "vel": 1.0, "q": ["esp_corte", "esp_estocada"], "w": ["esp_brado", "esp_giro"], "e": ["esp_luz", "esp_vendaval", "esp_coroa"], "maos": [1, 1, 1], "of": "forja", "mat": {"barra": 12, "curtido": 6}},
 	"machado": {"n": ["Machado", "Machado Rubro", "Machado Faminto"], "alc": 2.3, "anim": ["golpe1", "golpe2"], "vel": 1.12, "q": ["mac_corte", "mac_giro"], "w": ["mac_salto", "mac_sede"], "e": ["mac_tornado", "mac_execucao", "mac_fome"], "maos": [1, 2, 2], "of": "forja", "mat": {"barra": 12, "tabua": 6}},
 	"martelo": {"n": ["Martelo", "Martelo do Trovão", "Marreta da Forja Velha"], "alc": 2.4, "anim": ["golpe2", "golpe1"], "vel": 1.25, "q": ["mar_golpe", "mar_onda"], "w": ["mar_salto", "mar_puxar"], "e": ["mar_terremoto", "mar_juizo", "mar_vulcao"], "maos": [2, 2, 2], "of": "forja", "mat": {"barra": 14, "tabua": 4}},
@@ -44,12 +45,12 @@ const ARMAS := {
 	"vida": {"n": ["Cajado da Vida", "Cajado Florido", "Cajado da Mata Antiga"], "alc": 9.0, "anim": ["conjurar"], "vel": 1.05, "tiro": "vida", "q": ["vid_folha", "vid_toque"], "w": ["vid_raizes", "vid_renovar"], "e": ["vid_florescer", "vid_espiritos", "vid_mata"], "maos": [2, 2, 2], "of": "serraria", "mat": {"tabua": 12, "tecido": 6}}}
 const TIPOS_ARM := {"placa": ["de Placa", "barra", "forja", 0.105, 1.25], "couro": ["de Couro", "curtido", "curtume", 0.092, 1.25], "pano": ["de Pano", "tecido", "tear", 0.078, 1.15]}
 const PARTES := {"cabeca": ["Elmo", "Capuz", "Chapéu"], "peito": ["Armadura", "Casaco", "Túnica"], "pes": ["Grevas", "Botas", "Sapatos"]}
-const HAB_ARM := {"cabeca_placa": "cab_escudo", "cabeca_couro": "cab_olho", "cabeca_pano": "cab_purifica", "peito_placa": "pei_reflete", "peito_couro": "pei_furia", "peito_pano": "pei_foco", "pes_placa": "pes_investida", "pes_couro": "pes_vento", "pes_pano": "pes_piscar"}
-const MONTARIAS := {"cavalo": ["Cavalo", 3, 1.55, 0, 900], "capivara": ["Capivara Cargueira", 3, 1.30, 16, 1200], "cavalo_negro": ["Corcel Negro", 4, 1.75, 0, 4200], "onca_selada": ["Onça de Sela", 5, 1.95, 0, 15000], "cavalo_guerra": ["Cavalo de Guerra", 6, 1.85, 8, 42000]}
+var HAB_ARM := {"cabeca_placa": "cab_escudo", "cabeca_couro": "cab_olho", "cabeca_pano": "cab_purifica", "peito_placa": "pei_reflete", "peito_couro": "pei_furia", "peito_pano": "pei_foco", "pes_placa": "pes_investida", "pes_couro": "pes_vento", "pes_pano": "pes_piscar"}
+var MONTARIAS := Itens.MONTARIAS
 
 ## Habilidades. t: golpe, volta, area, tiro, investida, piscar, buff, cura, zona, corrente, tufao
 ## dano = vezes o ataque; alc = alcance; r = raio; c = preparo (s); cd = recarga; en = energia; est = [estado, segundos, valor]
-const HAB := {
+var HAB := {
 	"esp_coroa": {"n": "Tributo de Aço", "ic": "giro_vento", "el": "vento", "t": "volta", "dano": 3.9, "r": 5.6, "puxa": 4.5, "c": 0.3, "cd": 17, "en": 30, "est": ["lento", 2.5, 0.4], "anim": "girar", "som": "explosao", "d": "Suga todos em volta para perto e corta tudo de uma vez."},
 	"mac_fome": {"n": "Banquete", "ic": "salto_sangue", "el": "sangue", "t": "investida", "dano": 3.6, "alc": 9, "r": 3.8, "c": 0.1, "cd": 16, "en": 30, "suga": 0.3, "est": ["sangra", 5, 0.35], "anim": "saltar", "som": "urro", "salto": true, "d": "Salta sobre o alvo, abre feridas e bebe parte do dano como vida."},
 	"mar_vulcao": {"n": "Boca da Forja", "ic": "meteoro_terra", "el": "fogo", "t": "zona", "dano": 1.0, "alc": 6, "r": 4.4, "dur": 4, "passo": 0.5, "c": 0.45, "cd": 19, "en": 32, "est": ["queima", 3, 0.25], "anim": "golpe2", "som": "fogo", "fx": "chamas", "d": "Racha o chão e deixa a terra queimando por 4 segundos."},
@@ -147,7 +148,7 @@ const HAB := {
 	"c_gelo": {"n": "Avalanche", "el": "gelo", "t": "area", "dano": 2.4, "alc": 14, "r": 5.0, "c": 1.4, "cd": 9, "est": ["lento", 3, 0.5], "anim": "invocar", "som": "gelo", "fx": "espinhos", "grande": true}}
 
 ## criaturas: nome, vida x, dano x, velocidade, alcance, raio do corpo, habilidades, couro (0-1), som, bravo?
-const BICHOS := {
+var BICHOS := {
 	"cervo": ["Cervo-do-campo", 0.8, 0.7, 4.6, 1.8, 0.5, [], 1.0, "", false], "capivara": ["Capivara", 1.0, 0.6, 3.6, 1.6, 0.5, [], 1.0, "", false],
 	"javali": ["Javali", 1.0, 1.0, 4.4, 1.7, 0.55, ["m_investida"], 1.0, "rosnado", true], "lobo": ["Lobo-guará Sombrio", 0.9, 1.05, 5.4, 1.8, 0.5, ["m_bote"], 1.0, "uivo", true],
 	"lobo_neve": ["Lobo da Serra", 0.95, 1.1, 5.4, 1.8, 0.5, ["m_bote"], 1.0, "uivo", true], "onca": ["Onça-pintada", 1.1, 1.2, 5.8, 1.9, 0.55, ["m_bote"], 1.0, "rosnado", true],
@@ -158,7 +159,7 @@ const BICHOS := {
 	"golem_gelo": ["Golem de Gelo", 1.8, 1.3, 3.3, 2.5, 0.85, ["m_gelo"], 0.0, "terra", true],
 	"golem_brasa": ["Golem de Brasa", 1.7, 1.35, 3.4, 2.5, 0.85, ["m_brasa"], 0.0, "terra", true], "rainha_raiz": ["Rainha-Raiz", 1.0, 1.0, 3.2, 3.4, 1.4, ["c_espinhos", "c_sementes"], 0.0, "madeira_2", true],
 	"rival": ["Rival", 1.0, 1.0, 5.0, 2.3, 0.45, [], 0.0, "", true], "cacador": ["Caçador de Recompensa", 1.0, 1.0, 5.2, 2.3, 0.45, [], 0.0, "", true], "rei_ferro": ["Rei de Ferro", 1.25, 1.05, 4.0, 3.2, 1.0, ["c_ferro"], 0.0, "urro", true]}
-const HAB_CHEFE := {"rainha_raiz": ["c_espinhos", "c_sementes"], "golem_brasa": ["c_esmaga", "c_brasas"], "sapo": ["c_salto", "c_bafo"], "golem_gelo": ["c_esmaga", "c_gelo"], "ente": ["c_espinhos", "c_sementes"], "rei_ferro": ["c_ferro", "c_laminas", "c_vento", "c_esmaga"]}
+var HAB_CHEFE := {"rainha_raiz": ["c_espinhos", "c_sementes"], "golem_brasa": ["c_esmaga", "c_brasas"], "sapo": ["c_salto", "c_bafo"], "golem_gelo": ["c_esmaga", "c_gelo"], "ente": ["c_espinhos", "c_sementes"], "rei_ferro": ["c_ferro", "c_laminas", "c_vento", "c_esmaga"]}
 
 ## ---- continente: 8 biomas, 8 cidades
 const BIOMAS := ["Mata do Cambará", "Chapada Rubra", "Brejo Fundo", "Serra Branca", "Campina Dourada", "Ipezal", "Cinzal", "Lumeeira"]
@@ -270,11 +271,20 @@ const FALAS := {
 	"rei": ["Prefeita Helena", ["Quatro colossos, e você ainda está de pé. Mas ouça lá fora: o vento continua com gosto de ferro.", "Minha avó contava de um rei que trocou o coração por uma forja. Chamavam o sopro dele de Ferrovento. Os colossos eram só os pregos da porta.", "Agora a porta abriu. O Trono de Ferro fica no canto sudoeste, entre a serra e o brejo. Vá com a melhor arma que tiver, e volte."]],
 	"fim": ["Prefeita Helena", ["O vento parou. Pela primeira vez na minha vida, a serra está quieta.", "Você chegou aqui sem bota nem tostão, e hoje não há nome maior em Porto Ipê.", "A estrada é sua. As masmorras voltam a se encher, a arena tem sempre um desafiante e o seu sítio espera. Fique o quanto quiser, lenda."]]}
 
-const TALENTOS := {
+var TALENTOS := {
 	"Combate": {"espada": "Espadas", "machado": "Machados", "martelo": "Martelos", "adagas": "Adagas", "arco": "Arcos", "fogo": "Fogo", "gelo": "Gelo", "raio": "Raio", "vida": "Vida", "placa": "Placa", "couro_a": "Couro", "pano": "Pano"},
 	"Coleta": {"c_madeira": "Lenhador", "c_pedra": "Pedreiro", "c_minerio": "Minerador", "c_fibra": "Colhedor", "c_couro": "Coureiro", "c_peixe": "Pescador", "c_sitio": "Lavrador"},
 	"Ofício": {"o_refino": "Refino", "o_forja": "Forja", "o_serraria": "Carpintaria", "o_curtume": "Couraria", "o_tear": "Costura", "o_cantaria": "Ferramentas", "o_casa_c": "Cozinha"}}
 const PEDE := [0, 0, 0, 4, 10, 18, 28, 33, 38]  ## talento mínimo por nível de item
+
+func _init() -> void:   ## junta as tabelas da 2.0
+	HAB.merge(Itens.habilidades()); HAB.merge(Itens.HAB_BICHO); BICHOS.merge(Itens.BICHOS); HAB_CHEFE.merge(Itens.HAB_CHEFE)
+	for l in Itens.NOMES:
+		var velha: bool = ARMAS.has(l); var de := 3 if velha else 0; var ms: String = Itens.MAOS.get(l, "")
+		if not velha: ARMAS[l] = Itens.LINHAS[l].merged({"n": [], "e": [], "maos": [], "q": [l + "_q1", l + "_q2"], "w": [l + "_w1", l + "_w2"]})
+		for k in range(de, 8): ARMAS[l].n.append(Itens.NOMES[l][k - de]); ARMAS[l].e.append("%s_%s" % [l, Itens.FORMAS[k]]); ARMAS[l].maos.append(int(ms[k - de]) if ms != "" else 2)
+	for p in PARTES: for m in TIPOS_ARM: for k in range(1, 6): var id: String = "%s_%s_%s" % [p, m, Itens.FORMAS[k]]; HAB_ARM[id] = id
+	TALENTOS.Combate = Itens.ordena(TALENTOS.Combate)
 
 func xp_para(n: int) -> int: return int(60.0 * pow(1.16, mini(n, 28)) * (1.0 + n * 0.25))   ## depois do 28 a subida fica reta
 
@@ -282,15 +292,28 @@ func taxa(t: int) -> int: return 0 if t == 1 else 6 * t * t
 
 func linha(id: String) -> String: return id.substr(0, id.length() - 2)
 
-func var_de(id: String) -> int: return maxi(0, "abc".find(id.right(1)))   ## forma da arma: comum, nobre, relíquia
-func nivel_min(id: String) -> int: return 2 if id in ["moqueca", "bolo"] or (id.ends_with("_c") and ARMAS.has(linha(id))) else 1
+func var_de(id: String) -> int: return maxi(0, Itens.FORMAS.find(id.right(1)))   ## forma da arma, de a até h
+func nivel_min(id: String) -> int:
+	match tipo(id):
+		"arma": return Itens.MIN_FORMA[var_de(id)]
+		"cabeca", "peito", "pes": return Itens.MIN_CONJ[Itens.conj(id)]
+		"capa": return 1 if id == "capa" else 2
+		"mao2": return 2 if id.begins_with("mao_") else 1
+		"consumo": return 1 if id in ["comida", "pocao_vida", "pocao_energia"] else 2
+		"montaria": return MONTARIAS[id][1]
+	return 1
 
+var _tipos := {}
 func tipo(id: String) -> String:
+	if not _tipos.has(id): _tipos[id] = _tipo(id)
+	return _tipos[id]
+func _tipo(id: String) -> String:
 	if MAT.has(id): return "material"
 	if MONTARIAS.has(id): return "montaria"
-	if id in ["comida", "moqueca", "bolo", "pocao_vida", "pocao_energia"]: return "consumo"
-	if id in ["capa", "bolsa", "kit"]: return id
-	if id.begins_with("escudo"): return "mao2"
+	if id == "comida" or Itens.COMIDAS.has(id) or Itens.POCOES.has(id): return "consumo"
+	if Itens.CAPAS.has(id): return "capa"
+	if id in ["bolsa", "kit"]: return id
+	if Itens.MAO2.has(id): return "mao2"
 	for p in PARTES: if id.begins_with(p): return p
 	return "arma"
 
@@ -301,14 +324,14 @@ func nome(i: Dictionary) -> String:
 		"material": n = MAT[i.id][1][t]; return n
 		"montaria": return MONTARIAS[i.id][0]
 		"arma": n = ARMAS[linha(i.id)].n[var_de(i.id)]
-		"mao2": n = "Escudo" if i.id == "escudo_a" else "Escudo Rubro"
-		"capa": n = "Capa"
+		"mao2": n = Itens.MAO2[i.id][0]
+		"capa": n = Itens.CAPAS[i.id][0]
 		"bolsa": n = "Bolsa"
 		"kit": n = "Ferramentas"
-		"consumo": n = {"comida": "Fruta fatiada" if t < 3 else "Cozido", "pocao_vida": "Poção de Vida", "pocao_energia": "Poção de Energia", "moqueca": "Moqueca", "bolo": "Bolo da Roça"}[i.id]
+		"consumo": n = ("Fruta fatiada" if t < 3 else "Cozido") if i.id == "comida" else (Itens.COMIDAS[i.id][0] if Itens.COMIDAS.has(i.id) else Itens.POCOES[i.id][0])
 		_:
 			var p: PackedStringArray = i.id.split("_")
-			n = PARTES[p[0]][["placa", "couro", "pano"].find(p[1])]
+			n = PARTES[p[0]][["placa", "couro", "pano"].find(p[1])]; if Itens.conj(i.id) > 0: n += " " + Itens.CONJ[p[1]][Itens.conj(i.id)]
 	return "%s %s%s" % [n, NIVEIS[t], "" if i.get("e", 0) == 0 else " ·%d" % i.e]
 
 func icone(i: Dictionary) -> Texture2D:
@@ -318,7 +341,7 @@ func icone(i: Dictionary) -> Texture2D:
 	elif tipo(id) in ["arma", "mao2"]: id = "arma_" + id
 	return Estilo.tex("res://icones/%s.png" % id)
 
-func empilha(id: String) -> bool: return tipo(id) in ["material", "consumo"]
+func empilha(id: String) -> bool: return tipo(id) in ["material", "consumo"] and id != "carga"
 
 ## força do item: nível, encantamento e qualidade
 func forca(i: Dictionary) -> float: return 100.0 * i.get("t", 1) + 34.0 * i.get("e", 0) + [0, 14, 30, 50, 75][i.get("q", 0)]
@@ -343,23 +366,27 @@ func receita(id: String, t: int) -> Dictionary:
 		if not r.is_empty(): return r
 	match tipo(id):
 		"arma":
-			r = ARMAS[linha(id)].mat.duplicate()
-			if id.ends_with("b"): r["essencia"] = 4 + 2 * t
-			if id.ends_with("c"): r["essencia"] = 6 + 2 * t; r["reliquia"] = 3
-		"mao2": r = {"barra": 6, "tabua": 6}; if id == "escudo_b": r["essencia"] = 3 + t
-		"capa": r = {"tecido": 8, "curtido": 4}
+			var k := var_de(id); r = ARMAS[linha(id)].mat.duplicate()
+			if k > 0: r["essencia"] = [0, 4, 6, 4, 5, 6, 9, 12][k] + 2 * t
+			if k in [2, 4, 5, 7]: r["reliquia"] = 5 if k == 7 else 3
+		"mao2":
+			r = {"barra": 6, "tabua": 6} if id.begins_with("escudo") else {"tabua": 4, "bloco": 4, "tecido": 4}
+			if id != "escudo_a": r["essencia"] = 3 + t
+		"capa": r = {"tecido": 8, "curtido": 4}; if id != "capa": r["essencia"] = 4 + 2 * t
 		"bolsa": r = {"curtido": 8, "tecido": 8}
 		"kit": r = {"tabua": 6, "barra": 6, "bloco": 4}
-		"consumo": r = {"comida": {"fibra": 4, "couro": 1}, "pocao_vida": {"fibra": 6, "essencia": 1}, "pocao_energia": {"fibra": 6, "pedra": 4}, "moqueca": {"peixe": 3, "colheita": 2}, "bolo": {"colheita": 3, "criacao": 2}}[id]
-		"montaria": r = {"curtido": 12 + 4 * t, "tecido": 6 + 2 * t}
-		"cabeca", "pes": r = {TIPOS_ARM[id.get_slice("_", 1)][1]: 8}
-		"peito": r = {TIPOS_ARM[id.get_slice("_", 1)][1]: 16}
+		"consumo": r = {"fibra": 4, "couro": 1} if id == "comida" else (Itens.COMIDAS[id][5] if Itens.COMIDAS.has(id) else Itens.POCOES[id][2]).duplicate()
+		"montaria": r = {"curtido": 12 + 4 * t, "tecido": 6 + 2 * t}; if t > 5: r["essencia"] = 10 * (t - 5)
+		"cabeca", "pes", "peito":
+			var p := 2 if tipo(id) == "peito" else 1; var k := Itens.conj(id); r = {TIPOS_ARM[id.get_slice("_", 1)][1]: 8 * p}
+			if k > 0: r["essencia"] = (1 + t + (2 if k == 5 else 0)) * p
+			if k in [3, 4]: r["reliquia"] = p
 	return r
 
 func oficina_de(id: String) -> String:
 	match tipo(id):
 		"arma": return ARMAS[linha(id)].of
-		"mao2": return "forja"
+		"mao2": return "forja" if id.begins_with("escudo") else {"mao_broquel": "forja", "mao_espelho": "forja", "mao_orbe": "forja", "mao_grimorio": "tear", "mao_amuleto": "tear", "mao_chifre": "curtume"}.get(id, "serraria")
 		"capa": return "tear"
 		"bolsa": return "curtume"
 		"kit": return "cantaria"
@@ -374,10 +401,23 @@ func criaveis(of: String) -> Array:
 		r = ["kit"]; for l in ARMAS: r.append(l + "_a")
 		for m in ["couro", "pano", "placa"]: for p in ["peito", "pes", "cabeca"]: r.append(p + "_" + m)
 		return r + ["escudo_a", "capa", "bolsa", "comida", "pocao_energia"]
-	for l in ARMAS: for v in ["_a", "_b", "_c"]: r.append(l + v)
-	for p in PARTES: for m in TIPOS_ARM: r.append(p + "_" + m)
-	r += ["escudo_a", "escudo_b", "capa", "bolsa", "kit", "comida", "moqueca", "bolo", "pocao_vida", "pocao_energia"] + MONTARIAS.keys()
-	return r.filter(func(i): return oficina_de(i) == of)
+	for l in ARMAS: if ARMAS[l].of == of: for v in 8: r.append("%s_%s" % [l, Itens.FORMAS[v]])
+	for m in TIPOS_ARM: if TIPOS_ARM[m][2] == of: for p in PARTES: r += conjunto(p, m)
+	for i in Itens.MAO2.keys() + ["capa", "capa_" + Jogo.cidade_aqui(), "bolsa", "kit", "comida"] + Itens.COMIDAS.keys() + Itens.POCOES.keys() + MONTARIAS.keys(): if oficina_de(i) == of: r.append(i)
+	return r
+func conjunto(p: String, m: String) -> Array: return range(6).map(func(k): return "%s_%s" % [p, m] + ("_" + Itens.FORMAS[k] if k > 0 else ""))
+func grupo_de(id: String) -> String:   ## agrupa a lista da oficina e do mercado: linha de arma, tipo de roupa ou o resto
+	match tipo(id):
+		"arma": return linha(id)
+		"cabeca", "peito", "pes": return id.get_slice("_", 1)
+	return "outros"
+func bonus(id: String, t: int) -> Array:   ## escudos, capas e afins: [vida x, defesa, dano, energia, velocidade, recarga, cura]
+	if tipo(id) == "mao2": var m: Array = Itens.MAO2[id]; return [m[2], m[1], m[3], m[4], m[5], m[6], m[7]]
+	var c: Array = Itens.CAPAS[id][3].duplicate(); c[3] = 6 * t + (c[3] - 6) * 3; return c
+func bonus_txt(id: String, t: int, f: float) -> Array:
+	var b := bonus(id, t); var L := ["Vida +%d" % (corpo(f) * b[0])]; var N := ["", "Defesa +%d%%", "Dano +%d%%", "Energia +%d", "Velocidade +%d%%", "Recarga -%d%%", "Curas +%d%%"]
+	for k in range(1, 7): if b[k] > 0: L.append(N[k] % roundi(b[k] * (1 if k == 3 else 100)))
+	return L
 
 ## preço de referência em réis
 func valor(i: Dictionary) -> float:
@@ -385,16 +425,17 @@ func valor(i: Dictionary) -> float:
 	var b := pow(2.15, t - 1)
 	match tipo(i.id):
 		"material":
+			if i.id == "carga": return 400.0
 			if i.id == "essencia": return 30.0 * b
 			if i.id == "reliquia": return 170.0 * b
 			if i.id in ["peixe", "colheita", "criacao"]: return {"peixe": 5.0, "colheita": 5.0, "criacao": 10.0}[i.id] * b
 			return (3.0 if REFINO.has(i.id) else 8.5) * b
 		"montaria": return MONTARIAS[i.id][4]
-		"consumo": return {"comida": 9.0, "pocao_vida": 25.0, "pocao_energia": 17.0, "moqueca": 15.0, "bolo": 21.0}[i.id] * pow(1.8, t - 1)
+		"consumo": return (9.0 if i.id == "comida" else (Itens.CO[i.id] if Itens.CO.has(i.id) else Itens.POCOES[i.id][3])) * pow(1.8, t - 1)
 	var s := 0.0
 	var r := receita(i.id, t)
 	for k in r: s += valor({"id": k, "t": t}) * r[k]
-	return s * 1.15 * [1.0, 1.12, 1.3, 1.6, 2.2][i.get("q", 0)] * [1.0, 1.7, 2.8, 4.6][i.get("e", 0)]
+	return s * 1.15 * [1.0, 1.12, 1.3, 1.6, 2.2][i.get("q", 0)] * [1.0, 1.7, 2.8, 4.6, 8.0][i.get("e", 0)]
 
 func talento_de(id: String) -> String:
 	match tipo(id):

@@ -328,8 +328,8 @@ const CAPAS := {"capa": ["Capa", Color.WHITE, "", [0.6, 0.0, 0.0, 6, 0.0, 0.0, 0
 ## comidas longas: nome, estado, valor base, por nível, o que diz, receita
 const COMIDAS := {"moqueca": ["Moqueca", "forte", 0.06, 0.02, "+%d%% de dano", {"peixe": 3, "colheita": 2}], "bolo": ["Bolo da Roça", "farto", 0.15, 0.04, "coleta %d%% mais rápida e rende mais", {"colheita": 3, "criacao": 2}], "feijoada": ["Feijoada", "robusto", 0.03, 0.01, "-%d%% de dano recebido", {"colheita": 3, "couro": 2}], "churrasco": ["Churrasco", "agil", 0.06, 0.02, "+%d%% de velocidade de ataque", {"couro": 4, "colheita": 1}],
 	"pamonha": ["Pamonha", "veloz", 0.04, 0.01, "+%d%% de velocidade", {"colheita": 5}], "canjica": ["Canjica", "vigor", 0.20, 0.06, "energia volta %d%% mais rápido", {"colheita": 2, "criacao": 2}], "acaraje": ["Acarajé", "sanguineo", 0.02, 0.01, "%d%% do dano vira vida", {"colheita": 3, "peixe": 2}]}
-const POCOES := {"pocao_vida": ["Poção de Vida", "Recupera muita vida na hora.", {"fibra": 6, "essencia": 1}, 25.0], "pocao_energia": ["Poção de Energia", "Recupera energia na hora.", {"fibra": 6, "pedra": 4}, 17.0], "pocao_furia": ["Poção de Fúria", "Por 10 segundos, muito mais dano.", {"fibra": 6, "essencia": 2}, 55.0], "pocao_ferro": ["Poção de Ferro", "Por 10 segundos, recebe bem menos dano.", {"fibra": 6, "minerio": 4, "essencia": 1}, 40.0], "pocao_vento": ["Poção de Vento", "Por 10 segundos, corre muito mais.", {"fibra": 8, "colheita": 1}, 25.0], "pocao_sombra": ["Poção de Sombra", "Por 7 segundos, as criaturas não veem você.", {"fibra": 6, "essencia": 2}, 55.0], "pocao_antidoto": ["Antídoto", "Tira todos os males e cura um pouco.", {"fibra": 8}, 25.0]}
-const CO := {"feijoada": 24.0, "churrasco": 20.0, "pamonha": 22.0, "canjica": 26.0, "acaraje": 22.0, "moqueca": 15.0, "bolo": 21.0}
+const POCOES := {"pocao_vida": ["Poção de Vida", "Recupera muita vida na hora.", {"fibra": 6, "essencia": 1}, 25.0], "pocao_energia": ["Poção de Energia", "Recupera energia na hora.", {"fibra": 6, "pedra": 4}, 17.0], "pocao_furia": ["Poção de Fúria", "Por 10 segundos, muito mais dano.", {"fibra": 6, "essencia": 2}, 55.0], "pocao_ferro": ["Poção de Ferro", "Por 10 segundos, recebe bem menos dano.", {"fibra": 6, "minerio": 4, "essencia": 1}, 40.0], "pocao_vento": ["Poção de Vento", "Por 10 segundos, corre muito mais.", {"fibra": 8, "colheita": 1}, 17.0], "pocao_sombra": ["Poção de Sombra", "Por 7 segundos, as criaturas não veem você.", {"fibra": 6, "essencia": 2}, 55.0], "pocao_antidoto": ["Antídoto", "Tira todos os males e cura um pouco.", {"fibra": 8}, 16.0]}
+const CO := {"feijoada": 12.5, "churrasco": 11.0, "pamonha": 16.5, "canjica": 20.0, "acaraje": 17.0, "moqueca": 15.0, "bolo": 21.0}
 
 ## montarias: nome, nível, velocidade, espaços, preço, modelo, cor, assento [y, z]
 const MONTARIAS := {
@@ -340,3 +340,36 @@ const MONTARIAS := {
 	"touro_rubro": ["Touro Rubro", 7, 1.60, 44, 95000, "touro_sela", Color(1.45, 0.45, 0.38)], "urso_negro": ["Urso Negro de Guerra", 7, 1.88, 18, 98000, "urso_sela", Color(0.34, 0.30, 0.34)], "jacare_brasa": ["Jacaré de Brasa", 7, 1.95, 12, 105000, "jacare_sela", Color(1.55, 0.55, 0.35)], "tatu_ferro": ["Tatu de Ferro", 7, 1.66, 30, 99000, "tatu_sela", Color(0.62, 0.68, 0.80)], "javali_brasa": ["Queixada em Brasa", 7, 2.06, 4, 110000, "javali_sela", Color(1.6, 0.5, 0.3)],
 	"cavalo_estelar": ["Corcel Estelar", 8, 2.20, 6, 260000, "cavalo_negro", Color(1.6, 1.7, 3.2)], "onca_dourada": ["Onça Dourada", 8, 2.25, 0, 290000, "onca_selada", Color(1.7, 1.35, 0.55)], "cervo_estelar": ["Cervo das Estrelas", 8, 2.22, 4, 280000, "cervo_sela", Color(0.75, 0.95, 1.9)], "touro_estelar": ["Touro das Estrelas", 8, 1.75, 60, 300000, "touro_sela", Color(0.85, 0.8, 1.9)], "sapo_estelar": ["Sapo-rei de Sela", 8, 2.08, 24, 270000, "sapo_sela", Color(1.4, 1.3, 0.4)]}
 const ASSENTO := {"capivara": [-0.02, 0.0], "onca_selada": [0.02, -0.02], "tatu_sela": [0.05, 0.0], "jacare_sela": [-0.12, 0.0], "touro_sela": [0.42, 0.0], "ema_sela": [0.36, 0.0], "lobo_sela": [0.12, 0.0], "javali_sela": [0.05, 0.0], "urso_sela": [0.38, 0.0], "cervo_sela": [0.38, 0.0], "sapo_sela": [0.10, 0.0]}
+
+static func ordena(c: Dictionary) -> Dictionary:   ## talentos de combate: armas primeiro, roupas no fim
+	var r := {}
+	for k in c: if not k in ["placa", "couro_a", "pano"]: r[k] = c[k]
+	r.merge(TALENTOS)
+	for k in ["placa", "couro_a", "pano"]: r[k] = c[k]
+	return r
+
+# ------------------------------------------------------------------ criaturas da 2.0
+const HAB_BICHO := {
+	"m_rola": {"n": "Bola", "el": "terra", "t": "investida", "dano": 1.6, "alc": 9, "r": 1.8, "c": 0.7, "cd": 8, "est": ["lento", 2, 0.4], "anim": "correr", "som": "terra", "caminho": true},
+	"m_abocanha": {"n": "Bocarra", "el": "sangue", "t": "golpe", "dano": 2.1, "alc": 4.2, "ang": 40, "c": 0.8, "cd": 7, "est": ["sangra", 5, 0.3], "anim": "golpe2", "som": "rosnado"},
+	"m_aperta": {"n": "Aperto", "el": "veneno", "t": "area", "dano": 1.4, "alc": 6, "r": 2.2, "c": 0.8, "cd": 9, "est": ["preso", 1.8, 0], "anim": "golpe2", "som": "coaxo"},
+	"m_ferrao": {"n": "Ferroada", "el": "veneno", "t": "golpe", "dano": 1.4, "alc": 3.8, "ang": 25, "c": 0.55, "cd": 6, "est": ["veneno", 5, 0.32], "anim": "golpe2", "som": "golpe_2"},
+	"m_fogo": {"n": "Sopro de Brasa", "el": "fogo", "t": "golpe", "dano": 1.8, "alc": 7.5, "ang": 30, "c": 0.9, "cd": 8, "est": ["queima", 4, 0.25], "anim": "invocar", "som": "fogo", "fx": "cone"},
+	"c_urro": {"n": "Urro da Serra", "el": "gelo", "t": "volta", "dano": 2.2, "r": 8.0, "c": 1.5, "cd": 11, "est": ["lento", 3, 0.5], "empurra": 5.0, "anim": "golpe2", "som": "urro"},
+	"c_estouro": {"n": "Estouro", "el": "terra", "t": "investida", "dano": 2.5, "alc": 15, "r": 4.0, "c": 1.1, "cd": 8, "est": ["atordoado", 0.8, 0], "anim": "correr", "som": "mugido", "caminho": true},
+	"c_bote": {"n": "Bote da Pajé", "el": "sangue", "t": "investida", "dano": 2.4, "alc": 15, "r": 3.8, "c": 0.8, "cd": 7, "est": ["sangra", 5, 0.35], "anim": "golpe2", "som": "rosnado", "salto": true},
+	"c_vultos": {"n": "Vultos", "el": "sombra", "t": "tiro", "dano": 1.1, "alc": 17, "vel": 9, "qtd": 8, "abre": 300, "guia": true, "c": 1.0, "cd": 10, "anim": "invocar", "som": "sombra", "fx": "orbe"},
+	"c_fogaceu": {"n": "Fogaréu", "el": "fogo", "t": "tiro", "dano": 1.5, "alc": 17, "vel": 11, "qtd": 11, "abre": 160, "c": 1.1, "cd": 8, "est": ["queima", 4, 0.3], "anim": "invocar", "som": "fogo", "fx": "bola"},
+	"c_chifrada": {"n": "Chifrada de Bronze", "el": "luz", "t": "golpe", "dano": 2.7, "alc": 8, "ang": 45, "c": 1.2, "cd": 7, "est": ["atordoado", 0.9, 0], "anim": "golpe2", "som": "urro"},
+	"c_marezao": {"n": "Marezão", "el": "gelo", "t": "zona", "dano": 0.8, "alc": 14, "r": 5.5, "dur": 4, "passo": 0.5, "c": 1.2, "cd": 12, "est": ["lento", 1.5, 0.5], "anim": "invocar", "som": "agua", "fx": "neve"},
+	"c_couraca": {"n": "Couraça de Pedra", "el": "terra", "t": "buff", "cd": 20, "est": [["defesa", 6, 0.35], ["reflete", 6, 0.15]], "anim": "invocar", "som": "escudo"},
+	"c_foice": {"n": "Talho sem Rosto", "el": "sombra", "t": "volta", "dano": 2.5, "r": 6.5, "c": 1.2, "cd": 8, "est": ["silencio", 2.5, 0], "anim": "girar", "som": "golpe_0"},
+	"c_raio": {"n": "Trovão Antigo", "el": "raio", "t": "zona", "dano": 0.85, "alc": 15, "r": 5.0, "dur": 4, "passo": 0.5, "c": 1.2, "cd": 11, "anim": "invocar", "som": "raio", "fx": "raios"}}
+const BICHOS := {
+	"tatu": ["Tatu-canastra", 1.45, 0.85, 3.7, 1.7, 0.6, ["m_rola"], 1.0, "", true], "ema_brava": ["Ema Brava", 0.85, 1.0, 6.0, 1.9, 0.5, ["m_investida"], 0.8, "pio", true], "jacare": ["Jacaré-açu", 1.35, 1.2, 3.9, 2.2, 0.75, ["m_abocanha"], 1.2, "rosnado", true],
+	"sucuri": ["Sucuri", 1.35, 1.15, 3.6, 2.4, 0.7, ["m_aperta"], 1.0, "", true], "touro": ["Touro Bravo", 1.5, 1.2, 4.8, 2.2, 0.8, ["m_investida", "m_patada"], 1.3, "mugido", true], "vespa": ["Vespa Gigante", 0.75, 1.15, 5.6, 2.0, 0.5, ["m_ferrao"], 0.0, "", true],
+	"escorpiao": ["Escorpião-rubro", 1.15, 1.2, 4.2, 2.2, 0.75, ["m_ferrao"], 0.3, "", true], "boitata": ["Boitatá", 1.4, 1.25, 4.0, 2.6, 0.7, ["m_fogo", "m_brasa"], 0.0, "fogo", true],
+	"monge": ["Monge da Névoa", 1.05, 1.05, 4.5, 2.2, 0.45, [], 0.0, "", true], "druida": ["Druida da Raiz", 0.95, 1.05, 4.4, 2.2, 0.45, [], 0.0, "", true], "cavaleiro": ["Cavaleiro do Ferro", 1.35, 1.15, 4.4, 2.3, 0.45, [], 0.0, "", true], "encantado": ["Encantado", 1.0, 1.15, 4.8, 2.2, 0.45, [], 0.0, "", true]}
+const HAB_CHEFE := {"urso_neve": ["c_urro", "c_gelo", "m_patada"], "boitata": ["c_fogaceu", "c_brasas", "m_fogo"], "onca": ["c_bote", "c_vultos", "m_bote"], "golem": ["c_esmaga", "c_couraca", "m_tremor"], "sucuri": ["c_bafo", "c_marezao", "m_aperta"], "touro": ["c_estouro", "c_chifrada", "c_raio"],
+	"monge": ["c_ferro", "c_foice", "c_couraca"], "druida": ["c_espinhos", "c_sementes"], "cavaleiro": ["c_laminas", "c_foice", "c_esmaga"], "encantado": ["c_vultos", "c_raio", "c_gelo"], "bandido": ["c_laminas", "m_corte", "c_esmaga"], "esqueleto": ["c_foice", "m_corte", "c_laminas"], "esqueleto_mago": ["c_vultos", "m_cova", "c_raio"],
+	"vespa": ["c_sementes", "m_ferrao"], "escorpiao": ["c_bafo", "m_ferrao", "c_esmaga"], "aranha": ["c_sementes", "m_teia", "c_bote"], "tatu": ["c_estouro", "c_couraca"], "jacare": ["m_abocanha", "c_marezao", "c_bote"], "lobo_neve": ["c_bote", "c_urro"], "lobo": ["c_bote", "m_bote"], "ema_brava": ["c_estouro", "m_investida"], "javali": ["c_estouro", "m_investida"]}

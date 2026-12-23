@@ -122,7 +122,7 @@ func pode_usar(i: Dictionary) -> bool:
 # ---------------------------------------------------------------- equipamento
 func vaga_de(id: String) -> String:
 	var t := Dados.tipo(id)
-	return {"consumo": "comida" if id in ["comida", "moqueca", "bolo"] else "pocao"}.get(t, t)
+	return {"consumo": "comida" if id == "comida" or Itens.COMIDAS.has(id) else "pocao"}.get(t, t)
 
 func equipar(k: int) -> bool:
 	if k < 0 or k >= mochila.size(): return false
@@ -175,22 +175,31 @@ func numeros() -> Dictionary:
 		vida += Dados.corpo(f) * p * Dados.TIPOS_ARM[tp][4]; defesa += Dados.TIPOS_ARM[tp][3] * p * (0.75 + f / 1600.0)
 		if tp == "pano": en += 14 * p; dano += 0.035 * p
 		if tp == "couro": vel += 0.012 * p; dano += 0.02 * p
-	if equip.has("mao2"): defesa += 0.05; vida += Dados.corpo(forca_de(equip.mao2)) * 0.9; dano += 0.05 if equip.mao2.id == "escudo_b" else 0.0
+	var rec := 0.0; var cura := 0.0
+	for s in ["mao2", "capa"]:
+		if equip.has(s): var b := Dados.bonus(equip[s].id, int(equip[s].t)); vida += Dados.corpo(forca_de(equip[s])) * b[0]; defesa += b[1]; dano += b[2]; en += b[3]; vel += b[4]; rec += b[5]; cura += b[6]
 	if equip.has("arma") and duas_maos(equip.arma): dano += 0.08
-	if equip.has("capa"): vida += Dados.corpo(forca_de(equip.capa)) * 0.6; en += 6 * int(equip.capa.t)
 	var fm := fa
 	var n := 1
 	for s in ["cabeca", "peito", "pes"]: if equip.has(s): fm += forca_de(equip[s]); n += 1
-	return {"vida": vida, "ataque": Dados.ataque(fa) * (1.0 + dano), "defesa": minf(defesa, 0.62), "energia": en, "vel": vel, "forca": fm / n if n > 0 else 0.0}
+	return {"vida": vida, "ataque": Dados.ataque(fa) * (1.0 + dano), "defesa": minf(defesa, 0.62), "energia": en, "vel": vel, "recarga": rec, "cura": cura, "forca": fm / n if n > 0 else 0.0}
 
 # ---------------------------------------------------------------- mercado, oficina
-func chave(i: Dictionary) -> String: return "%s|%d|%d|%d" % [i.id, i.t, i.get("e", 0), i.get("q", 0)]
+func chave(i: Dictionary) -> String: return "%s|%s|%d|%d|%d" % [cidade_aqui(), i.id, i.t, i.get("e", 0), i.get("q", 0)]
+## cada cidade tem o seu preço: o que ela produz sai barato, o resto varia um pouco
+func fator_cidade(i: Dictionary, cid := "") -> float:
+	if cid == "": cid = cidade_aqui()
+	if i.id == "carga":
+		var de: String = Dados.CIDADES.keys()[int(i.t) - 1]
+		return 0.8 if de == cid else (1.0 + 0.13 * (Mundo.caminho_zonas(de, cid).size() - 1)) * (1.0 + 0.02 * nivel_renome(cid)) / 0.72
+	var esp: String = Dados.CIDADES[cid].esp
+	return (0.8 if i.id == esp else (0.86 if i.id == Dados.REFINO[esp] else 1.0)) * (0.92 + 0.16 * float(absi(hash(cid + i.id)) % 100) / 100.0)
 func preco(i: Dictionary, compra: bool) -> int:
-	var f: float = mercado.get(chave(i), 1.0)
+	var f: float = mercado.get(chave(i), 1.0) * fator_cidade(i)
 	return maxi(1, int(round(Dados.valor(i) * f * (1.22 if compra else 0.72))))
 func mexe_preco(i: Dictionary, n: int, compra: bool) -> void:
 	var k := chave(i)
-	var passo := 0.004 if Dados.empilha(i.id) else 0.05
+	var passo := 0.004 if Dados.empilha(i.id) else (0.012 if i.id == "carga" else 0.05)
 	mercado[k] = clampf(float(mercado.get(k, 1.0)) * pow(1.0 + passo, n if compra else -n), 0.45, 2.4)
 func vender(k: int, n: int) -> void:
 	var i: Dictionary = mochila[k]
@@ -228,7 +237,7 @@ func pede_oficio(id: String) -> String:
 	var o := Dados.oficina_de(id)
 	return "" if o == "estabulo" else "o_" + o
 func pode_criar(id: String, t: int) -> String:
-	if t < Dados.nivel_min(id): return "Só do nível II em diante"
+	if t < Dados.nivel_min(id): return "Só do nível %s em diante" % Dados.NIVEIS[Dados.nivel_min(id)]
 	var o := pede_oficio(id)
 	if o != "" and niv(o) < int(Dados.PEDE[t] * 0.8): return "Pede %s nível %d" % [Dados.TALENTOS["Ofício"].get(o, o), int(Dados.PEDE[t] * 0.8)]
 	if reis < Dados.taxa(t): return "Taxa: %d réis" % Dados.taxa(t)
@@ -251,13 +260,14 @@ func criar(id: String, t: int) -> Dictionary:
 		q = 4 if s > 1.25 else (3 if s > 1.02 else (2 if s > 0.86 else (1 if s > 0.55 else 0)))
 	var n := 3 if Dados.empilha(id) else 1
 	por(id, t, n, 0, q); xp(o, 14.0 * pow(1.8, t - 1)); Som.toca("forjar"); conta("criar", id, 1, t)
-	if Dados.tipo(id) == "arma" and id.ends_with("_c"): conta("reliquia", id, 1, t)
+	if Dados.tipo(id) == "arma" and r.has("reliquia"): conta("reliquia", id, 1, t)
 	if Dados.tipo(id) == "montaria": confere_missao()
 	return {"id": id, "t": t, "e": 0, "q": q, "n": n}
+const ENC := [6, 14, 30, 60, 0]   ## essências por encanto
 func encantar(i: Dictionary) -> bool:
 	var e := int(i.get("e", 0))
-	var c: int = [6, 14, 30, 0][mini(e, 3)]
-	if e >= 3 or tem("essencia", int(i.t)) < c: aviso.emit("Precisa de %d %s" % [c, Dados.MAT.essencia[1][int(i.t)]] if e < 3 else "Já está no máximo", Color("ff8a6a")); Som.toca("erro"); return false
+	var c: int = ENC[mini(e, 4)]
+	if e >= 4 or tem("essencia", int(i.t)) < c: aviso.emit("Precisa de %d %s" % [c, Dados.MAT.essencia[1][int(i.t)]] if e < 4 else "Já está no máximo", Color("ff8a6a")); Som.toca("erro"); return false
 	tira("essencia", int(i.t), c); i.e = e + 1; Som.toca("nivel"); conta("encantar", i.id, 1, int(i.t)); mudou.emit(); return true
 
 # ---------------------------------------------------------------- missões
@@ -399,6 +409,7 @@ func carregar(v: int) -> bool:
 	arena = 0; feitos = []; chefes = {}; visto_fim = false; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
 	bancos = {}; zona = "porto_ipe"; cidade = "porto_ipe"; visitadas = ["porto_ipe"]; vistas = {"porto_ipe": 1}; chega = ""; rumo = ""; renome = {}; avisou_mortal = false; leva = {}
 	for c in CAMPOS: if d.has(c): set(c, d[c])
+	if int(d.get("versao", 1)) < 4: var m := {}; for k in mercado: m["porto_ipe|" + k] = mercado[k]; mercado = m; missao_n = 0
 	if d.has("banco"): bancos["porto_ipe"] = d.banco   # até a 1.0 havia um cofre só
 	contagem = zero.merged(contagem, true); arena = int(arena); sitio.nv = int(sitio.nv)
 	if int(d.get("versao", 1)) < 2: missao = Dados.M_ANTIGA[clampi(int(missao), 0, 17)]; missao_n = 0; no_pouso = false

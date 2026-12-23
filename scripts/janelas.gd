@@ -53,19 +53,19 @@ func grade(L: Array, col: int, tam: float, alt: float, f: Callable, dup: Callabl
 		g.add_child(c)
 func ficha(i: Dictionary, larg := 300.0) -> VBoxContainer:
 	var v = Estilo.v(5); v.custom_minimum_size.x = larg; var h = Estilo.h(10); h.add_child(Estilo.Casa.new(i, 74)); var n = Estilo.v(0); var l = Estilo.texto(Dados.nome(i), larg - 90, 19, Dados.COR_NIVEL[int(i.t)].lightened(0.3)); n.add_child(l); var tp = Dados.tipo(i.id)
-	n.add_child(Estilo.rot("Nível %s%s" % [Dados.NIVEIS[int(i.t)], " · " + Dados.QUALIDADE[int(i.get("q", 0))] if not Dados.empilha(i.id) and tp != "montaria" else ""], 15, Estilo.FRACO)); h.add_child(n); v.add_child(h); var L = []
+	n.add_child(Estilo.rot("Mercadoria" if i.id == "carga" else "Nível %s%s" % [Dados.NIVEIS[int(i.t)], " · " + Dados.QUALIDADE[int(i.get("q", 0))] if not Dados.empilha(i.id) and tp != "montaria" else ""], 15, Estilo.FRACO)); h.add_child(n); v.add_child(h); var L = []
 	var f = Jogo.forca_de(i)
 	match tp:
 		"arma":
 			L = ["Força %d" % f, "Ataque %d" % Dados.ataque(f), "Uma mão" if not Jogo.duas_maos(i) else "Duas mãos (+8% de dano)"]; var a: Dictionary = Dados.ARMAS[Dados.linha(i.id)]; L.append("Q: %s ou %s" % [Dados.HAB[a.q[0]].n, Dados.HAB[a.q[1]].n]); L.append("W: %s ou %s" % [Dados.HAB[a.w[0]].n, Dados.HAB[a.w[1]].n]); L.append("E: %s" % Dados.HAB[a.e[Dados.var_de(i.id)]].n)
 		"cabeca", "peito", "pes": var tt: Array = Dados.TIPOS_ARM[i.id.get_slice("_", 1)]; var p = 2 if tp == "peito" else 1; L = ["Força %d" % f, "Vida +%d" % (Dados.corpo(f) * p * tt[4]), "Defesa +%.1f%%" % (tt[3] * p * (0.75 + f / 1600.0) * 100), Dados.HAB[Dados.HAB_ARM[i.id]].n + ": " + Dados.HAB[Dados.HAB_ARM[i.id]].d]
-		"mao2": L = ["Força %d" % f, "Vida +%d" % (Dados.corpo(f) * 0.9), "Defesa +5%"]
-		"capa": L = ["Vida +%d" % (Dados.corpo(f) * 0.6), "Energia +%d" % (6 * int(i.t))]
+		"mao2", "capa": L = ["Força %d" % f] + Dados.bonus_txt(i.id, int(i.t), f)
 		"bolsa": L = ["+%d espaços na mochila" % (4 * int(i.t))]
 		"kit": L = ["Coleta até o nível %s" % Dados.NIVEIS[mini(8, int(i.t) + 1)], "Trabalha mais rápido no mesmo nível"]
 		"montaria": var m: Array = Dados.MONTARIAS[i.id]; L = ["Velocidade +%d%%" % ((m[2] - 1) * 100), "+%d espaços" % m[3] if m[3] > 0 else "Aperte G para montar"]
-		"consumo": L = [{"moqueca": "Por 7 minutos, +%d%% de dano. Também recupera vida." % (6 + 2 * int(i.t)), "bolo": "Por 7 minutos, coleta %d%% mais rápida e rende mais. Também recupera vida." % (15 + 4 * int(i.t)), "comida": "Recupera vida e energia por 12 segundos.", "pocao_vida": "Recupera muita vida na hora.", "pocao_energia": "Recupera energia na hora."}[i.id]]
-		"material": L = ["Refine nas oficinas da cidade." if Dados.REFINO.has(i.id) else {"essencia": "Usada para encantar e para armas raras.", "reliquia": "Forja armas de relíquia. Vem dos guardiões de masmorra e da arena.", "peixe": "Vai na moqueca, na Taverna.", "colheita": "Alimenta os animais do sítio e vai na moqueca e no bolo.", "criacao": "Vai no bolo, na Taverna."}.get(i.id, "Material de criação.")]
+		"consumo":
+			var c = Itens.COMIDAS.get(i.id); L = ["Recupera vida e energia por 12 segundos."] if i.id == "comida" else ([Itens.POCOES[i.id][1]] if c == null else ["Por 7 minutos, " + c[4] % roundi((c[2] + c[3] * int(i.t)) * 100) + ". Também recupera vida."])
+		"material": L = ["Mercadoria de %s. Vale mais quanto mais longe for vendida. Não viaja de caravana." % Mundo.zonas[Dados.CIDADES.keys()[int(i.t) - 1]].nome] if i.id == "carga" else ["Refine nas oficinas da cidade." if Dados.REFINO.has(i.id) else {"essencia": "Usada para encantar e para armas raras.", "reliquia": "Forja armas e roupas de relíquia. Vem dos guardiões de masmorra, das fendas e da arena.", "peixe": "Vai em pratos da Taverna.", "colheita": "Alimenta os animais do sítio e vai em quase todo prato.", "criacao": "Vai em pratos da Taverna."}.get(i.id, "Material de criação.")]
 	for x in L: v.add_child(Estilo.texto(x, larg, 15))
 	var k = Dados.talento_de(i.id); if k != "" and Dados.PEDE[int(i.t)] > 0: v.add_child(Estilo.rot("Pede talento %d (você: %d)" % [Dados.PEDE[int(i.t)], Jogo.niv(k)], 15, Color("a8f08a") if Jogo.pode_usar(i) else Color("ff8a6a")))
 	return v
@@ -108,8 +108,22 @@ func _refinar(m: String) -> void:
 	h.add_child(Estilo.rot("→", 40, Estilo.OURO)); var v = Estilo.v(2); v.add_child(Estilo.Casa.new({"id": out, "t": nivel, "n": 1}, 78)); h.add_child(v); v.add_child(Estilo.rot(Dados.MAT[out][1][nivel], 15, Dados.COR_NIVEL[nivel].lightened(0.3), true)); var b = Estilo.h(8); b.alignment = BoxContainer.ALIGNMENT_CENTER; cx.add_child(b); var mx = Jogo.tem(m, nivel) / 2; if nivel > 2: mx = mini(mx, Jogo.tem(out, nivel - 1))
 	for q in [1, 10]: var x = Estilo.bot("Fazer %d" % q, func(): Jogo.refinar(m, nivel, q)); x.disabled = mx < 1; b.add_child(x)
 	var x = Estilo.bot("Fazer tudo (%d)" % mx, func(): Jogo.refinar(m, nivel, 999), true); x.disabled = mx < 1; b.add_child(x); cx.add_child(Estilo.rot("Custo: %d réis cada · Refino nível %d" % [nivel, Jogo.niv("o_refino")], 15, Estilo.FRACO, true))
+var grupo := ""
+func grupos(L: Array) -> void:   ## fileira de ícones que filtra a lista
+	if L.size() < 2: return
+	var h = HFlowContainer.new(); h.custom_minimum_size.x = 700; cx.add_child(h)
+	for g in L:
+		var c = Estilo.Casa.new({"id": g + "_a" if Dados.ARMAS.has(g) else ("peito_" + g if Dados.TIPOS_ARM.has(g) else g), "t": 1, "n": 1}, 48); c.sel = g == grupo; c.tooltip_text = Dados.ARMAS[g].n[0] if Dados.ARMAS.has(g) else ""; c.toque.connect(func(): grupo = g; sel = -1; receita_sel = ""; rolagem = 0; refaz()); h.add_child(c)
 func _criar(of: String) -> void:
-	var L = Dados.criaveis(of); var mont = of == "estabulo"; var banc = of == "bancada"
+	var L = Dados.criaveis(of); var G = []
+	for id in L:
+		var g = Dados.grupo_de(id)
+		if g == "outros": g = L.filter(func(x): return Dados.grupo_de(x) == "outros")[0]
+		if not G.has(g): G.append(g)
+	if of != "bancada" and G.size() > 1:
+		if not G.has(grupo): grupo = G[0]
+		grupos(G); L = L.filter(func(x): return Dados.grupo_de(x) == grupo or (Dados.grupo_de(x) == "outros" and not Dados.ARMAS.has(grupo) and not Dados.TIPOS_ARM.has(grupo)))
+	var mont = of == "estabulo"; var banc = of == "bancada"
 	if banc: nivel = 1; cx.add_child(Estilo.texto("Aqui se faz o básico, com material bruto. Na cidade há oficinas melhores.", 620, 15, Estilo.FRACO))
 	elif not mont: niveis()
 	if receita_sel == "" or not L.has(receita_sel): receita_sel = L[0]; var mi = Dados.MISSOES[Jogo.missao] if Jogo.missao < Dados.MISSOES.size() else {}; if banc and mi.has("faz"): receita_sel = {"arma": Jogo.primeira + "_a", "peito": "peito_couro", "pes": "pes_couro"}.get(mi.faz, mi.faz)
@@ -117,17 +131,22 @@ func _criar(of: String) -> void:
 	grade(its, 4, 76, 380, func(k): receita_sel = L[k]; refaz(), func(_k): pass, 0, L.find(receita_sel)); h.add_child(_rol); var v = Estilo.v(8); h.add_child(v); var t: int = Dados.MONTARIAS[receita_sel][1] if mont else maxi(nivel, Dados.nivel_min(receita_sel)); var i = {"id": receita_sel, "t": t, "e": 0, "q": 0, "n": 1}; v.add_child(ficha(i, 360)); v.add_child(linha_mat(Dados.receita(receita_sel, t), t)); var falta = Jogo.pode_criar(receita_sel, t)
 	var b = Estilo.bot(("Criar  (%d réis)" % Dados.taxa(t) if t > 1 else "Criar") if falta == "" else falta, func(): var r = Jogo.criar(receita_sel, t); if not r.is_empty(): H.avisa("Criado: %s · %s" % [Dados.nome(r), Dados.QUALIDADE[r.q]], Color("ffe08a")); Jogo.ganhou.emit(r, r.n), true); b.disabled = falta != ""; v.add_child(b)
 	if mont: var pr = int(Dados.valor(i)); var c = Estilo.bot("Comprar pronto por %s" % Dados.dinheiro(pr), func(): if Jogo.reis >= pr and Jogo.por(receita_sel, t, 1) > 0: Jogo.reis -= pr; Som.toca("moeda"); Jogo.confere_missao(); Jogo.mudou.emit()); c.disabled = Jogo.reis < pr; v.add_child(c)
-const CATS := [["vender", "Vender"], ["material", "Materiais"], ["arma", "Armas"], ["arm", "Armaduras"], ["resto", "Outros"]]
+const CATS := [["vender", "Vender"], ["material", "Materiais"], ["arma", "Armas"], ["arm", "Armaduras"], ["resto", "Outros"], ["carga", "Comércio"]]
 func _mercado() -> void:
 	if filtro == "material" and aba == "criar": filtro = "vender"; aba = "m"
 	abas(CATS, filtro, func(a): filtro = a; sel = -1; qtd = 1); var L = []
+	if filtro == "carga": _comercio(); return
 	if filtro != "vender": niveis()
+	if filtro == "arma": if not Dados.ARMAS.has(grupo): grupo = Jogo.primeira
+	if filtro == "arm": if not Dados.TIPOS_ARM.has(grupo): grupo = "couro"
+	if filtro == "arma": grupos(Dados.ARMAS.keys())
+	if filtro == "arm": grupos(Dados.TIPOS_ARM.keys())
 	match filtro:
 		"vender": L = Jogo.mochila
-		"material": for k in Dados.MAT: if Dados.MAT[k][1][nivel] != "" and k != "reliquia" and not (nivel == 1 and (k == "minerio" or Dados.REFINO.values().has(k))): L.append({"id": k, "t": nivel, "n": 1, "e": 0, "q": 0})
-		"arma": for l in Dados.ARMAS: for e in 2: L.append({"id": l + "_a", "t": nivel, "e": e, "q": 1, "n": 1})
-		"arm": for p in Dados.PARTES: for m in Dados.TIPOS_ARM: L.append({"id": p + "_" + m, "t": nivel, "e": 0, "q": 1, "n": 1})
-		_: for k in ["escudo_a", "capa", "bolsa", "kit", "comida", "pocao_vida", "pocao_energia"]: L.append({"id": k, "t": nivel, "e": 0, "q": 0, "n": 1})
+		"material": for k in Dados.MAT: if Dados.MAT[k][1][nivel] != "" and not k in ["reliquia", "carga"] and not (nivel == 1 and (k == "minerio" or Dados.REFINO.values().has(k))): L.append({"id": k, "t": nivel, "n": 1, "e": 0, "q": 0})
+		"arma": for e in 3: for v in 8: var id = "%s_%s" % [grupo, Itens.FORMAS[v]]; if nivel >= Dados.nivel_min(id): L.append({"id": id, "t": nivel, "e": e, "q": 1, "n": 1})
+		"arm": for e in 2: for p in Dados.PARTES: for id in Dados.conjunto(p, grupo): if nivel >= Dados.nivel_min(id): L.append({"id": id, "t": nivel, "e": e, "q": 1, "n": 1})
+		_: for k in Itens.MAO2.keys() + ["capa", "capa_" + Jogo.cidade_aqui(), "bolsa", "kit", "comida"] + Itens.COMIDAS.keys() + Itens.POCOES.keys(): if nivel >= Dados.nivel_min(k): L.append({"id": k, "t": nivel, "e": 0, "q": 0, "n": 1})
 	var h = Estilo.h(16); cx.add_child(h); grade(L, 6, 66, 330, func(k): sel = k; qtd = 1; refaz(), func(_k): pass, 24, sel); h.add_child(_rol); var v = Estilo.v(8); v.custom_minimum_size.x = 320; h.add_child(v)
 	if sel < 0 or sel >= L.size(): v.add_child(Estilo.texto("Os preços mudam: cada venda baixa um pouco o preço e cada compra sobe. Com os dias eles voltam ao normal.", 320, 16, Estilo.FRACO)); return
 	var i: Dictionary = L[sel]; var venda = filtro == "vender"; v.add_child(ficha(i, 320)); var p = Jogo.preco(i, not venda); var f: float = Jogo.mercado.get(Jogo.chave(i), 1.0); v.add_child(Estilo.rot("%s réis cada  %s" % [Dados.dinheiro(p), "▲ em alta" if f > 1.08 else ("▼ em baixa" if f < 0.92 else "")], 18, Color("ffd76a")))
@@ -136,6 +155,14 @@ func _mercado() -> void:
 		for q in [1, 10, 50, 999]:
 			if q < 999 or venda: b.add_child(Estilo.bot("Tudo" if q == 999 else str(q), func(): qtd = q; refaz(), qtd == q))
 	var q = mini(qtd, int(i.n)) if venda else qtd; v.add_child(Estilo.bot("%s %d por %s" % ["Vender" if venda else "Comprar", q, Dados.dinheiro(p * q)], func(): Jogo.vender(sel, q) if venda else Jogo.comprar(i, q); if venda and sel >= Jogo.mochila.size(): sel = -1, true))
+func _comercio() -> void:   ## compra a mercadoria daqui e mostra quanto ela vale nas outras cidades
+	var cid = Jogo.cidade_aqui(); var t: int = Dados.CIDADES.keys().find(cid) + 1; var i = {"id": "carga", "t": t, "e": 0, "q": 0, "n": 1}; var h = Estilo.h(18); cx.add_child(h); var v = Estilo.v(8); v.custom_minimum_size.x = 330; h.add_child(v); v.add_child(ficha(i, 330)); var p = Jogo.preco(i, true); v.add_child(Estilo.rot("%s réis cada" % Dados.dinheiro(p), 20, Color("ffd76a")))
+	for q in [1, 5, 10]: var b = Estilo.bot("Comprar %d por %s" % [q, Dados.dinheiro(p * q)], func(): Jogo.comprar(i, q), true); b.disabled = Jogo.reis < p * q; v.add_child(b)
+	v.add_child(Estilo.texto("Cada mercadoria ocupa um espaço da mochila. Quem cai em terra mortal perde a carga.", 330, 15, Estilo.FRACO)); var w = Estilo.v(5); h.add_child(w); w.add_child(Estilo.rot("Quanto pagam por ela", 19, Estilo.OURO, false, true)); var L = Dados.CIDADES.keys().filter(func(c): return c != cid)
+	var vende = func(c): return int(Dados.valor(i) * Jogo.mercado.get("%s|carga|%d|0|0" % [c, t], 1.0) * Jogo.fator_cidade(i, c) * 0.72)
+	L.sort_custom(func(a, b): return vende.call(a) > vende.call(b))
+	for c in L: var l = Estilo.h(10); w.add_child(l); var n = Estilo.rot(Mundo.zonas[c].nome, 17); n.custom_minimum_size.x = 190; l.add_child(n); var d = Estilo.rot("%d mapas" % (Mundo.caminho_zonas(cid, c).size() - 1), 15, Estilo.FRACO); d.custom_minimum_size.x = 80; l.add_child(d); l.add_child(Estilo.rot(Dados.dinheiro(vende.call(c)) + " réis", 17, Color("a8f08a") if vende.call(c) > p else Color("ff8a6a")))
+	w.add_child(Estilo.texto("Venda na aba Vender do mercado de lá. Muita venda seguida derruba o preço.", 340, 15, Estilo.FRACO))
 func _banco() -> void:
 	cx.add_child(Estilo.rot("Toque duas vezes para guardar ou retirar. O que está no banco nunca se perde.", 15, Estilo.FRACO)); var h = Estilo.h(18); cx.add_child(h)
 	for lado in 2:
@@ -157,10 +184,10 @@ func _guarda_mats() -> void:
 			if i.n <= 0: Jogo.mochila.remove_at(k)
 	Som.toca("item"); Jogo.mudou.emit()
 func _encanto() -> void:
-	cx.add_child(Estilo.texto("Essências dão magia ao equipamento (até 3 vezes): +34 de força por encanto. Elas caem de líderes, chefes e baús. A essência precisa ser do mesmo nível do item.", 700, 15, Estilo.FRACO)); var L = Jogo.equip.values().filter(func(i): return Dados.talento_de(i.id) != "" or i.id == "capa") + Jogo.mochila.filter(func(i): return Dados.talento_de(i.id) != "" or i.id == "capa"); var h = Estilo.h(16); cx.add_child(h); grade(L, 5, 70, 330, func(k): sel = k; refaz(), func(_k): pass, 20, sel); h.add_child(_rol); var v = Estilo.v(8); v.custom_minimum_size.x = 320; h.add_child(v)
+	cx.add_child(Estilo.texto("Essências dão magia ao equipamento (até 4 vezes): +34 de força por encanto. Elas caem de líderes, chefes e baús. A essência precisa ser do mesmo nível do item.", 700, 15, Estilo.FRACO)); var L = Jogo.equip.values().filter(func(i): return Dados.talento_de(i.id) != "" or Dados.tipo(i.id) == "capa") + Jogo.mochila.filter(func(i): return Dados.talento_de(i.id) != "" or Dados.tipo(i.id) == "capa"); var h = Estilo.h(16); cx.add_child(h); grade(L, 5, 70, 330, func(k): sel = k; refaz(), func(_k): pass, 20, sel); h.add_child(_rol); var v = Estilo.v(8); v.custom_minimum_size.x = 320; h.add_child(v)
 	if sel < 0 or sel >= L.size(): v.add_child(Estilo.texto("Escolha um equipamento.", 320, 16, Estilo.FRACO)); return
-	var i: Dictionary = L[sel]; v.add_child(ficha(i, 320)); var c: int = [6, 14, 30, 0][mini(int(i.e), 3)]
-	if i.e >= 3: v.add_child(Estilo.rot("Encanto no máximo", 17, Color("8affc8")))
+	var i: Dictionary = L[sel]; v.add_child(ficha(i, 320)); var c: int = Jogo.ENC[mini(int(i.e), 4)]
+	if i.e >= 4: v.add_child(Estilo.rot("Encanto no máximo", 17, Color("8affc8")))
 	else: v.add_child(linha_mat({"essencia": c}, int(i.t))); var b = Estilo.bot("Encantar para +%d" % (i.e + 1), func(): if Jogo.encantar(i): H.avisa("Encanto feito!", Color("8affc8")), true); b.disabled = Jogo.tem("essencia", int(i.t)) < c; v.add_child(b)
 func _contratos() -> void:
 	cx.add_child(Estilo.texto("A cidade paga por trabalho feito. Quando terminar os três, a Prefeita prepara outros.", 640, 15, Estilo.FRACO))

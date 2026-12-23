@@ -27,12 +27,12 @@ def barra(n, c):
 def pecas():
     painel('painel', 160, 160, '#2b2530'); painel('painel_claro', 128, 128, '#3b323c', 3, 10); painel('faixa', 200, 56, '#3a2a2c', 4, 14); painel('dica', 96, 96, '#17151d', 2, 8, .97); painel('caixa_txt', 96, 64, '#141219', 2, 6, .9)
     for n, c in (('botao', '#5a4030'), ('botao_foco', '#7d5a3a'), ('botao_press', '#3c2a22'), ('botao_verde', '#3f7a45'), ('botao_verde_foco', '#55995a'), ('botao_off', '#3a3840')): botao(n, c)
-    for i, c in enumerate(('#6b6572', '#8a8078', '#5fae5a', '#4f8fe8', '#a862e8', '#f0a830', '#e85a48')): casa(f'casa_{i}', c, i > 0)
+    for i, c in enumerate(('#6b6572', '#8a8078', '#c98a55', '#5fae5a', '#4f8fe8', '#a862e8', '#f0a830', '#e02c24', '#d8d0ff')): casa(f'casa_{i}', c, i > 0)
     redondo('aro', 160, 11); redondo('aro_fino', 128, 6); redondo('fundo_red', 128, 6, furo=False); redondo('mini', 320, 13)
     for n, c in (('b_vida', '#d8383c'), ('b_energia', '#3b83e0'), ('b_xp', '#e0a92e'), ('b_verde', '#4faf4a'), ('b_cast', '#b06af0')): barra(n, c)
     y, x = np.mgrid[0:128, 0:128] + .5 - 64; r = np.hypot(x, y) / 64; monta(np.ones((128, 128, 3)) * 255, np.clip(1 - r, 0, 1) ** 2).save(f'{SAI}/brilho.png'); monta(np.ones((128, 128, 3)) * 255, np.clip(1 - abs(r - .86) / .1, 0, 1) ** 1.5 + .16 * (r < .86)).save(f'{SAI}/mira.png'); d = rr(128, 128, 40, 2); monta(np.zeros((128, 128, 3)), np.clip(d / 38, 0, 1) * .6).save(f'{SAI}/sombra.png')
 # ------------------------------------------------ símbolos das habilidades
-T = 288; EL = dict(aco=('#5b6470', '#e9f2ff'), fogo=('#a8320f', '#ffd76a'), gelo=('#1d5f9e', '#d6f6ff'), raio=('#4a3aa8', '#e6dcff'), vida=('#2c7a3c', '#e2ffb8'), sangue=('#8a1f2a', '#ffc2b0'), terra=('#77502a', '#ffe0a8'), vento=('#2f7f7a', '#dcfff2'), sombra=('#432a63', '#e3b8ff'), luz=('#a8792a', '#fff6cf'), veneno=('#4d6b1c', '#e2ff7a'))
+T = 288; EL = dict(aco=('#5b6470', '#e9f2ff'), fogo=('#a8320f', '#ffd76a'), gelo=('#1d5f9e', '#d6f6ff'), raio=('#4a3aa8', '#e6dcff'), vida=('#2c7a3c', '#e2ffb8'), sangue=('#8a1f2a', '#ffc2b0'), terra=('#77502a', '#ffe0a8'), vento=('#2f7f7a', '#dcfff2'), sombra=('#432a63', '#e3b8ff'), luz=('#a8792a', '#fff6cf'), veneno=('#4d6b1c', '#e2ff7a'), arcano=('#a02a86', '#ffd6f6'))
 class D:
     def __init__(s): s.i = Image.new('L', (T, T), 0); s.d = ImageDraw.Draw(s.i)
     def p(s, L, v=255): s.d.polygon([(T / 2 + x * T / 2, T / 2 - y * T / 2) for x, y in L], fill=v); return s

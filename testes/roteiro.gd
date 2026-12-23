@@ -126,3 +126,25 @@ func pz() -> void:   # um mapa do continente: praça/centro, saída e mapas
 	if Mundo.zona.tipo != "cidade": var r = P.mundo.recursos[P.mundo.recursos.size() / 2]; vai(r.p.x + 2, r.p.z + 2); await espera(1.2); await foto(z + "_mato")
 	if "--janelas" in OS.get_cmdline_user_args(): P.hud.janela("mapa"); await espera(0.5); await foto(z + "_mapa"); P.hud.janela("mapa", "continente"); await espera(0.5); await foto(z + "_cont")
 	fim()
+func _boneco(arma: String, conj: String, t: int, p: Vector3, capa := "capa") -> void:
+	var c = Pecas.cena("gente").instantiate(); P.add_child(c); p.y = P.mundo.chao(p.x, p.z); c.position = p; c.rotation.y = PI * 0.25; var eq = {"arma": {"id": arma, "t": t, "e": 0}, "capa": {"id": capa, "t": t}}
+	for q in ["cabeca", "peito", "pes"]: eq[q] = {"id": q + "_" + conj, "t": t}
+	Jogador.pinta(c, {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": false, "pele": 1}, eq); Jogador.arma(c.find_children("*", "Skeleton3D", true, false)[0], eq, {}); Pecas.anima(c).play("parado")
+func _fila(L: Array, col: int, d: float) -> void:   ## põe em grade virada para a câmera
+	for k in L.size():
+		var u = (k % col - (col - 1) / 2.0) * d; var w = (k / col) * d * 1.25; L[k].call(Vector3(100 + (u + w) * 0.707, 0, 60 + (-u + w) * 0.707))
+func p22() -> void:   # todas as linhas e conjuntos em fila
+	await arena("espada_a", 5, "placa"); limpa_(); P.hud.visible = false; P.jogador.visible = false; P.zoom = 13.0; P.zoom_v = 13.0; var L = []; var A = Dados.ARMAS.keys(); var C = []; for m in ["placa", "couro", "pano"]: for v in ["", "_b", "_c", "_d", "_e", "_f"]: C.append(m + v)
+	var capas = Itens.CAPAS.keys(); for k in 20: L.append(_boneco.bind([], []) if false else (func(p): _boneco(A[k] + "_" + "abcdefgh"[(k * 3) % 8], C[k % 18], 3 + k % 6, p, capas[k % 9])))
+	_fila(L, 7, 1.5); vai(102, 62); await espera(1.0); await foto("22fila"); fim()
+func p23() -> void:   # montarias
+	await arena("espada_a", 5, "placa"); limpa_(); P.hud.visible = false; P.jogador.visible = false; P.zoom = 22.0; P.zoom_v = 22.0; var L = []
+	for id in Dados.MONTARIAS: L.append(func(p):
+		var M = Dados.MONTARIAS[id]; var m = Pecas.cena(M[5]).instantiate(); P.add_child(m); p.y = P.mundo.chao(p.x, p.z); m.position = p; m.rotation.y = PI * 0.6; for x in Pecas.veste(m): if M[6] != null: x.set_shader_parameter("geral", M[6])
+		Pecas.anima(m).play("parado"); var c = Pecas.cena("gente").instantiate(); m.add_child(c); var s = Itens.ASSENTO.get(M[5], [0.36, -0.02]); c.position = Vector3(0, s[0], s[1]); var eq = {"peito": {"id": "peito_couro", "t": 3}, "pes": {"id": "pes_couro", "t": 3}}; Jogador.pinta(c, {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": false, "pele": 1}, eq); Pecas.anima(c).play("montado"))
+	_fila(L, 7, 2.5); vai(104, 64); await espera(1.0); await foto("23montarias"); fim()
+func p24() -> void:   # janelas da 2.0
+	comeca("lanca_b", 5, "placa"); await espera(0.3); Jogo.missao = 99; Jogo.reis = 250000.0; Jogo.talentos["o_forja"] = [30, 0.0]; for k in ["lanca_c", "luvas_h", "capa_lumiar", "mao_orbe", "peito_placa_f", "cabeca_pano_e", "luz_g", "besta_f"]: Jogo.por(k, 6, 1, randi() % 5)
+	for k in 8: Jogo.por("carga", k + 1, 1); Jogo.por(["feijoada", "churrasco", "pamonha", "canjica", "acaraje", "pocao_furia", "pocao_sombra", "pocao_vento"][k], 3, 4)
+	P.hud.janela("mochila"); await espera(0.5); P.hud.jan.sel = 1; P.hud.jan.refaz(); await espera(0.3); await foto("24mochila"); P.hud.abre_oficina("forja"); await espera(0.4); P.hud.jan.nivel = 7; P.hud.jan.grupo = "lanca"; P.hud.jan.refaz(); await espera(0.3); await foto("24forja")
+	P.hud.abre_oficina("mercado"); await espera(0.4); P.hud.jan.filtro = "carga"; P.hud.jan.aba = "m"; P.hud.jan.refaz(); await espera(0.3); await foto("24comercio"); P.hud.jan.filtro = "arma"; P.hud.jan.refaz(); await espera(0.3); await foto("24armas"); P.hud.janela("habilidades"); await espera(0.4); await foto("24hab"); P.hud.janela("talentos"); await espera(0.4); await foto("24tal"); fim()

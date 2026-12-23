@@ -150,15 +150,18 @@ func criatura_caiu(c: Criatura) -> void:
 	if randf() < 0.07: ganha(["comida", "pocao_vida"].pick_random(), t, 1)
 	if c.tipo == "cacador" and randf() < 0.4: _peca(t, 1 if randf() < 0.3 else 0)
 	if c.chefe != "" and not mini:
-		Jogo.conta("chefe", c.tipo, 1, t); ganha("essencia", 6, 12); for k in 2: _peca(5 + (randi() % 2), randi_range(1, 2)); 
+		Jogo.conta("chefe", c.tipo if Mundo.eh_porto() else "g_" + c.tipo, 1, t); var tp = 6 if Mundo.eh_porto() else t; ganha("essencia", tp, 12); if not Mundo.eh_porto(): ganha("reliquia", tp, randi_range(2, 4))
+		for k in 2: _peca(tp - (randi() % 2), randi_range(1, 2))
 		Som.toca("missao"); treme(1.0); Jogo.aviso.emit("%s foi derrotado!" % c.chefe, Color("ffd76a"))
 	if J.ordem.get("alvo") is Criatura and J.ordem.alvo == c:
 		J.ordem = {}; var pr: Criatura = null; for o in criaturas: if not o.morto and o.alvo == J and (pr == null or J.dist(o) < J.dist(pr)) and J.dist(o) < 12: pr = o
 		if pr: mira(pr); J.mandar({"tipo": "bater", "alvo": pr})
 func ganha(id: String, t: int, n: int) -> void: var k = Jogo.por(id, t, n); if k > 0: Jogo.ganhou.emit({"id": id, "t": t}, k)
 func _peca(t: int, e: int) -> void:
-	var L = []; for l in Dados.ARMAS: L.append(l + "_a")
-	for p in Dados.PARTES: for m in Dados.TIPOS_ARM: L.append(p + "_" + m)
+	var L = []; var rara = randf() < 0.22 + 0.12 * e
+	for l in Dados.ARMAS: for v in 8: var x = "%s_%s" % [l, Itens.FORMAS[v]]; if (v > 0) == rara and Dados.nivel_min(x) <= t: L.append(x)
+	for p in Dados.PARTES: for m in Dados.TIPOS_ARM: for x in Dados.conjunto(p, m): if (Itens.conj(x) > 0) == rara and Dados.nivel_min(x) <= t: L.append(x)
+	if L.is_empty(): L = ["espada_a"]
 	var id: String = L.pick_random(); var q = 2 if randf() < 0.12 else (1 if randf() < 0.4 else 0); if Jogo.por(id, t, 1, e, q) > 0: Jogo.ganhou.emit({"id": id, "t": t, "e": e, "q": q}, 1); Som.toca("item")
 
 func jogador_caiu(de: Ator) -> void:

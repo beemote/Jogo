@@ -22,11 +22,16 @@ func montar() -> void:
 static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 	var usa = {"rosto": 0, visual.cabelo: 0}
 	if visual.barba: usa["barba"] = 0
-	for s in ["cabeca", "peito", "pes"]: if eq.has(s): usa[eq[s].id] = eq[s].t
+	var cor := {}
+	for s in ["cabeca", "peito", "pes", "capa"]:
+		if not eq.has(s): continue
+		var id: String = eq[s].id; var ma := Itens.malha_de(id); usa[ma] = eq[s].t
+		if s == "capa":
+			if id != "capa": cor[ma] = Itens.CAPAS[id][1]
+		elif Itens.conj(id) > 0: cor[ma] = Itens.COR_CONJ[id.get_slice("_", 1)][Itens.conj(id)]
 	if not eq.has("peito"): usa["peito_nu"] = 0
 	if not eq.has("pes"): usa["pes_nu"] = 0
-	if eq.has("capa"): usa["capa"] = eq.capa.t
-	if eq.has("cabeca"): usa.erase(visual.cabelo) if eq.cabeca.id != "cabeca_pano" else null
+	if eq.has("cabeca"): usa.erase(visual.cabelo) if not eq.cabeca.id.begins_with("cabeca_pano") else null
 	if visual.has("extra"): for x in visual.extra: usa[x] = visual.get("t", 1)
 	var r = []
 	for m in raiz.find_children("*", "MeshInstance3D", true, false):
@@ -36,13 +41,14 @@ static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 		var b = m.mesh.surface_get_material(0); var s = ShaderMaterial.new(); s.shader = load("res://shaders/gente.gdshader"); s.set_shader_parameter("tex", b.albedo_texture)
 		s.set_shader_parameter("tinta", Dados.TINTA[int(usa[n])]); s.set_shader_parameter("pele", PELES[int(visual.pele)]); s.set_shader_parameter("tem_pele", 0.0 if String(n).begins_with("cabelo") or n in ["barba", "capa"] else 1.0)
 		if n.begins_with("cabelo") or n == "barba": s.set_shader_parameter("geral", _cab(int(visual.cor_cabelo)))
+		if cor.has(n): s.set_shader_parameter("geral", cor[n]); s.set_shader_parameter("forca_tinta", 0.55 if n != "capa" else 0.12)
 		if visual.has("roupa") and (n.begins_with("peito") or n.begins_with("cabeca")): s.set_shader_parameter("geral", visual.roupa)
 		m.material_override = s; r.append(s)
 	return r
 static func _cab(k: int) -> Color: var c: Color = CABELO[k]; return Color(c.r / 0.29, c.g / 0.196, c.b / 0.149)
 func vestir() -> void:
 	mats = Jogador.pinta(corpo, Jogo.visual, Jogo.equip); _est_cor = Color(0, 0, 0, 0)
-	num = Jogo.numeros(); var f = vida / maxf(vida_max, 1); vida_max = num.vida; vida = vida_max * f; energia_max = num.energia; energia = minf(energia, energia_max); atk = num.ataque; defesa = num.defesa; vel_base = 5.0 * (1.0 + num.vel)
+	num = Jogo.numeros(); var f = vida / maxf(vida_max, 1); vida_max = num.vida; vida = vida_max * f; energia_max = num.energia; energia = minf(energia, energia_max); atk = num.ataque; defesa = num.defesa; b_recarga = num.recarga; b_cura = num.cura; vel_base = 5.0 * (1.0 + num.vel)
 	segura(""); if Jogo.montado and not Jogo.equip.has("montaria"): desmontar()
 static func anexa(e: Skeleton3D, osso: String) -> BoneAttachment3D: var b = BoneAttachment3D.new(); b.bone_name = osso; e.add_child(b); return b
 func segura(ferramenta: String) -> void:
@@ -52,11 +58,17 @@ func segura(ferramenta: String) -> void:
 	Jogador.arma(esq, Jogo.equip, mao)
 static func arma(e: Skeleton3D, eq: Dictionary, m: Dictionary) -> void:
 	if eq.has("arma"):
-		var id: String = eq.arma.id; var t: Color = Dados.TINTA[int(eq.arma.t)]; var osso = "L" if id.begins_with("arco") else "R"
-		m[osso] = anexa(e, "arma." + osso); m[osso].add_child(Pecas.inst("arma_" + id, t))
-		if id.begins_with("adagas"): m["L"] = anexa(e, "arma.L"); m.L.add_child(Pecas.inst("arma_" + id, t))
+		var id: String = eq.arma.id; var t: Color = Dados.TINTA[int(eq.arma.t)]; var osso = "L" if id.begins_with("arco") or id.begins_with("besta") else "R"
+		m[osso] = anexa(e, "arma." + osso); var no = Pecas.inst("arma_" + id, t); m[osso].add_child(no); if id.begins_with("besta"): no.rotation.x = -PI / 2
+		if id.begins_with("adagas") or id.begins_with("luvas"): m["L"] = anexa(e, "arma.L"); m.L.add_child(Pecas.inst("arma_" + id, t))
 		if int(eq.arma.get("e", 0)) > 0:
-			var l = Pecas.efeito("esfera"); var g = MeshInstance3D.new(); g.mesh = l; var s = ShaderMaterial.new(); s.shader = Efeitos.EN; s.set_shader_parameter("ruido", Efeitos.RU); s.set_shader_parameter("modo", 3); s.set_shader_parameter("prog", 0.4); s.set_shader_parameter("forca", 0.35 + 0.35 * eq.arma.e); s.set_shader_parameter("cor", [Color.WHITE, Color("5affa0"), Color("5ab4ff"), Color("d070ff")][eq.arma.e]); g.material_override = s; g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; g.scale = Vector3(0.16, 0.55, 0.16); g.position.y = 0.75 if not id.begins_with("adagas") else 0.3; m[osso].add_child(g)
+			var l = Pecas.efeito("esfera"); var g = MeshInstance3D.new(); g.mesh = l; var s = ShaderMaterial.new(); s.shader = Efeitos.EN; s.set_shader_parameter("ruido", Efeitos.RU); s.set_shader_parameter("modo", 3); s.set_shader_parameter("prog", 0.4); s.set_shader_parameter("forca", 0.35 + 0.35 * eq.arma.e); s.set_shader_parameter("cor", [Color.WHITE, Color("5affa0"), Color("5ab4ff"), Color("d070ff"), Color("ffc84a")][eq.arma.e]); g.material_override = s; g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; g.scale = Vector3(0.16, 0.55, 0.16); g.position.y = 0.75 if not id.begins_with("adagas") else 0.3; m[osso].add_child(g)
+	for q in [["cabeca", ["cabeca"]], ["peito", ["braco.L", "braco.R"]]]:   # enfeites dos conjuntos: chifres, penas, ombreiras
+		if not eq.has(q[0]) or Itens.conj(eq[q[0]].id) == 0: continue
+		for o in q[1]:
+			var b = anexa(e, o); m["_" + o] = b; var x = Pecas.inst("enf_%s_%s" % [eq[q[0]].id.get_slice("_", 0), eq[q[0]].id.right(1)], Dados.TINTA[int(eq[q[0]].t)]); b.add_child(x)
+			if q[0] == "cabeca": x.position.y = {"placa": 0.02, "couro": 0.0, "pano": 0.05}[eq.cabeca.id.get_slice("_", 1)]
+			elif o == "braco.R": x.scale.x = -1
 	if eq.has("mao2"): m["L"] = anexa(e, "arma.L"); var i = Pecas.inst("arma_" + eq.mao2.id, Dados.TINTA[int(eq.mao2.t)]); m.L.add_child(i)
 
 func linha() -> Dictionary: return Dados.ARMAS[Dados.linha(Jogo.equip.arma.id)] if Jogo.equip.has("arma") else {"alc": 1.6, "anim": ["golpe1", "golpe2"], "vel": 0.9}
@@ -76,7 +88,8 @@ func montar_animal() -> void:
 	if fora_combate < 4: Jogo.aviso.emit("Em combate!", Color("ff8a6a")); return
 	parar(); colhendo_para(); volta = -1; montando = 1.4; toca("invocar", 0.8, 1.3); Som.toca("salto", 0.6)
 func _monta_ja() -> void:
-	Jogo.montado = true; var id: String = Jogo.equip.montaria.id; montaria = Pecas.cena(id).instantiate(); add_child(montaria); Pecas.veste(montaria); montaria.set_meta("anim", Pecas.anima(montaria)); corpo.position = Vector3(0, {"capivara": -0.02, "onca_selada": 0.02}.get(id, 0.36), {"capivara": 0.0}.get(id, -0.02)); for k in mao: mao[k].visible = false
+	Jogo.montado = true; var id: String = Jogo.equip.montaria.id; var M: Array = Dados.MONTARIAS[id]; montaria = Pecas.cena(M[5]).instantiate(); add_child(montaria); var ms: Array = Pecas.veste(montaria); if M[6] != null: for x in ms: x.set_shader_parameter("geral", M[6])
+	montaria.set_meta("anim", Pecas.anima(montaria)); corpo.position = Vector3(0, Itens.ASSENTO.get(M[5], [0.36, -0.02])[0], Itens.ASSENTO.get(M[5], [0.36, -0.02])[1]); for k in mao: mao[k].visible = false
 	P.efe.poeira(position, 10); Som.toca("galope")
 func desmontar() -> void:
 	Jogo.montado = false; if is_instance_valid(montaria): montaria.queue_free()
@@ -98,10 +111,22 @@ func gastou(_id: String) -> void: fora_combate = minf(fora_combate, 3.0)
 func consumir(s: String) -> void:
 	if morto or not Jogo.equip.has(s) or recarga.has(s): return
 	var i: Dictionary = Jogo.equip[s]; var t: int = i.t
-	if i.id in ["moqueca", "bolo"]: estado("forte" if i.id == "moqueca" else "farto", 420, (0.06 + 0.02 * t) if i.id == "moqueca" else (0.15 + 0.04 * t)); estado("regen", 12, vida_max * (0.022 + 0.003 * t) / atk); recarga[s] = 25.0; P.efe.cura(position, 0.8)
-	elif i.id == "comida": estado("regen", 12, vida_max * (0.022 + 0.003 * t) / atk); estado("energia", 12, 2.0 + t); recarga[s] = 25.0; P.efe.cura(position, 0.8)
-	elif i.id == "pocao_vida": curar(vida_max * 0.25 + 60 * pow(1.4, t)); recarga[s] = 40.0; P.efe.cura(position)
-	else: energia = minf(energia_max, energia + 40 + 12 * t); recarga[s] = 40.0; P.efe.aura(self, "gelo")
+	if s == "comida":
+		if Itens.COMIDAS.has(i.id): for q in Itens.COMIDAS: estados.erase(Itens.COMIDAS[q][1])
+		if Itens.COMIDAS.has(i.id): estado(Itens.COMIDAS[i.id][1], 420, Itens.COMIDAS[i.id][2] + Itens.COMIDAS[i.id][3] * t)
+		else: estado("energia", 12, 2.0 + t)
+		estado("regen", 12, vida_max * (0.022 + 0.003 * t) / atk); recarga[s] = 25.0; P.efe.cura(position, 0.8)
+	else:
+		recarga[s] = 40.0
+		match i.id:
+			"pocao_vida": curar(vida_max * 0.25 + 60 * pow(1.4, t)); P.efe.cura(position)
+			"pocao_energia": energia = minf(energia_max, energia + 40 + 12 * t); P.efe.aura(self, "gelo")
+			"pocao_furia": estado("furia", 10, 0.30 + 0.02 * t); P.efe.aura(self, "sangue")
+			"pocao_ferro": estado("defesa", 10, 0.22 + 0.02 * t); P.efe.aura(self, "aco")
+			"pocao_vento": estado("pressa", 10, 0.35 + 0.02 * t); P.efe.aura(self, "vento")
+			"pocao_sombra": estado("oculto", 7, 0); P.efe.aura(self, "sombra")
+			"pocao_antidoto": for k in ["lento", "preso", "sangra", "veneno", "queima", "silencio"]: estados.erase(k)
+		if i.id == "pocao_antidoto": curar(vida_max * 0.12); P.efe.aura(self, "vida")
 	Som.toca("vida", 0.8); i.n = int(i.n) - 1
 	if i.n <= 0:
 		Jogo.equip.erase(s)
@@ -112,7 +137,7 @@ func _process(d: float) -> void:
 	if P == null: return
 	base(d); position.y = lerpf(position.y, P.mundo.chao(position.x, position.z), 1.0 - exp(-18 * d)) if pulo.is_empty() else position.y
 	if morto: return
-	fora_combate += d; energia = minf(energia_max, energia + d * (3.2 + energia_max * 0.018) * (2.0 if fora_combate > 6 else 1.0))
+	fora_combate += d; energia = minf(energia_max, energia + d * (3.2 + energia_max * 0.018) * (2.0 if fora_combate > 6 else 1.0) * (1.0 + (estados.vigor[1] if estados.has("vigor") else 0.0)))
 	if fora_combate > 6 and vida < vida_max: vida = minf(vida_max, vida + vida_max * 0.035 * d)
 	if travado(): return
 	if volta > 0:

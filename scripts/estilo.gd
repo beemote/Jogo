@@ -73,10 +73,10 @@ class Casa extends Control:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT: duplo.emit(); accept_event()
 	func _get_minimum_size() -> Vector2: return custom_minimum_size
 	func _draw() -> void:
-		var r = Rect2(Vector2.ZERO, size); draw_texture_rect(Estilo.tex("res://hud/casa_%d.png" % (int(item.t) if item else 0)), r, false)
+		var r = Rect2(Vector2.ZERO, size); draw_texture_rect(Estilo.tex("res://hud/casa_%d.png" % (int(item.t) if item and item.id != "carga" else 0)), r, false)
 		if item:
 			draw_texture_rect(Dados.icone(item), r.grow(-size.x * 0.11), false, Color(0.45, 0.42, 0.45) if apagado else Color.WHITE); var fo = get_theme_default_font(); var fs = int(size.x * 0.235)
-			_t(fo, Vector2(6, fs + 1), Dados.NIVEIS[int(item.t)], fs, Dados.COR_NIVEL[int(item.t)].lightened(0.35))
+			if item.id != "carga": _t(fo, Vector2(6, fs + 1), Dados.NIVEIS[int(item.t)], fs, Dados.COR_NIVEL[int(item.t)].lightened(0.35))
 			if int(item.get("n", 1)) > 1: var s = str(int(item.n)); _t(fo, Vector2(size.x - 6 - fo.get_string_size(s, 0, -1, fs).x, size.y - 6), s, fs, Color.WHITE)
 			if int(item.get("e", 0)) > 0: for k in int(item.e): var c = Vector2(size.x - 10 - k * 9, 11); draw_colored_polygon([c + Vector2(0, -5), c + Vector2(4, 0), c + Vector2(0, 5), c + Vector2(-4, 0)], Color("8affc8"))
 			if int(item.get("q", 0)) > 0: for k in int(item.q): draw_circle(Vector2(9 + k * 7, size.y - 9), 2.6, Color("ffd76a"))

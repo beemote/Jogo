@@ -26,10 +26,13 @@ var _clarao = 0.0
 var tufao = {}
 var alt_corpo = 1.8
 var _est_cor = Color(0, 0, 0, 0)
+var b_recarga = 0.0    ## recarga mais curta (capas, grimório)
+var b_cura = 0.0
 
 func velocidade() -> float:
 	var v = vel_base
 	if estados.has("pressa"): v *= 1.0 + estados.pressa[1]
+	if estados.has("veloz"): v *= 1.0 + estados.veloz[1]
 	if estados.has("lento"): v *= 1.0 - estados.lento[1]
 	return v
 func travado() -> bool: return morto or estados.has("atordoado") or not pulo.is_empty()
@@ -62,7 +65,7 @@ func _cor_estado() -> void:
 	if c != _est_cor: _est_cor = c; for m in mats: m.set_shader_parameter("estado", c)
 
 func base(d: float) -> void:
-	tr_anim = maxf(0, tr_anim - d); espera_atk = maxf(0, espera_atk - d * (1.0 + (estados.ligeiro[1] if estados.has("ligeiro") else 0.0)))
+	tr_anim = maxf(0, tr_anim - d); espera_atk = maxf(0, espera_atk - d * (1.0 + (estados.ligeiro[1] if estados.has("ligeiro") else 0.0) + (estados.agil[1] if estados.has("agil") else 0.0)))
 	for k in recarga.keys():
 		recarga[k] -= d
 		if recarga[k] <= 0: recarga.erase(k)
@@ -119,7 +122,7 @@ func pode_lancar(id: String) -> String:
 func lancar(id: String, p: Vector3) -> bool:
 	if pode_lancar(id) != "": return false
 	var h: Dictionary = Dados.HAB[id]
-	energia -= h.get("en", 0); recarga[id] = h.cd; caminho.clear()
+	energia -= h.get("en", 0); recarga[id] = h.cd * (1.0 - b_recarga); caminho.clear()
 	var alc: float = h.get("alc", 0.0); var v = Vector3(p.x - position.x, 0, p.z - position.z)
 	if h.t != "buff" and h.t != "tufao" and v.length() > 0.1: rotation.y = atan2(v.x, v.z)
 	if h.get("re", false): v = -v.normalized() * alc
@@ -191,7 +194,7 @@ func _pular(d: float) -> void:
 # ------------------------------------------------------------------- vida
 func curar(v: float, mostra := true) -> void:
 	if morto: return
-	v = minf(v, vida_max - vida); vida += v
+	v = minf(v * (1.0 + b_cura), vida_max - vida); vida += v
 	if mostra and v >= 1: P.hud.numero(position + Vector3(0, alt_corpo, 0), "+%d" % v, Color("7dff7a"), 1.0)
 func bater(o: Ator, mult: float, h := {}) -> void:  ## calcula e aplica dano em outro
 	if o.morto: return
@@ -205,11 +208,12 @@ func bater(o: Ator, mult: float, h := {}) -> void:  ## calcula e aplica dano em 
 	var f = o.ferir(v, self, {"crit": crit, "el": h.get("el", "aco")})
 	if h.has("suga"): curar(f * h.suga)
 	if estados.has("sede"): curar(f * estados.sede[1])
+	if estados.has("sanguineo"): curar(f * estados.sanguineo[1], false)
 	if h.has("est") and not o.morto and h.est[0] is String: o.estado(h.est[0], h.est[1], h.est[2], self)
 	if o.estados.has("reflete") and is_instance_valid(o): ferir(f * o.estados.reflete[1], null, {"mudo": true, "el": "luz"})
 func ferir(v: float, de: Ator, o := {}) -> float:
 	if morto or v <= 0: return 0.0
-	var df = defesa + (estados.defesa[1] if estados.has("defesa") else 0.0); v *= 1.0 - minf(df, 0.8)
+	var df = defesa + (estados.defesa[1] if estados.has("defesa") else 0.0) + (estados.robusto[1] if estados.has("robusto") else 0.0); v *= 1.0 - minf(df, 0.8)
 	if estados.has("escudo"):
 		var a: float = minf(v, estados.escudo[1]); estados.escudo[1] -= a; v -= a
 		if a > 0 and v <= 0: P.hud.numero(position + Vector3(0, alt_corpo, 0), "bloqueou", Color("a8d8ff"), 0.8); return 0.0

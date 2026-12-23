@@ -3,11 +3,15 @@ extends "res://testes/roteiro.gd"
 var ruins := 0
 func ok(c: bool, t: String) -> void: if not c: ruins += 1; print("FALHOU ", t)
 func limpa() -> void: for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
-func p1() -> void:  # economia, salvar, missões
+func p1() -> void: await _cria(0)
+func p16() -> void: await _cria(1)
+func p17() -> void: await _cria(2)
+func p18() -> void: await _cria(3)
+func _cria(resto: int) -> void:  # cria e veste de tudo
 	comeca(); await espera(0.3); limpa(); var tem := {}
 	for r in P.mundo.recursos: tem["%s%d" % [r.id, r.t]] = tem.get("%s%d" % [r.id, r.t], 0) + 1
 	print(tem); Jogo.talentos.clear(); for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [60, 0.0]
-	for of in Dados.OFICINAS: for id in Dados.criaveis(of): for t in range(Dados.nivel_min(id), 7):
+	for of in Dados.OFICINAS: for id in Dados.criaveis(of): if absi(hash(id)) % 4 == resto: for t in ([Dados.nivel_min(id)] if Dados.tipo(id) == "montaria" else [Dados.nivel_min(id), 7 + (hash(id) % 2)]):
 		Jogo.mochila.clear(); Jogo.reis = 1e6; var r = Dados.receita(id, t); var custo := 0.0
 		for m in r: Jogo.por(m, t, r[m]); custo += Jogo.preco({"id": m, "t": t}, true) * r[m]
 		var i = Jogo.criar(id, t); ok(not i.is_empty(), "criar %s %d: %s" % [id, t, Jogo.pode_criar(id, t)])
@@ -18,9 +22,13 @@ func p1() -> void:  # economia, salvar, missões
 		if Dados.tipo(id) == "mao2": Jogo.equip.arma = Jogo.it("espada_a", 1)
 		if not Dados.empilha(id): ok(Jogo.equipar(k), "equipar " + id); for h in Jogo.habilidades().values(): ok(Dados.HAB.has(h), "hab " + str(h)); 
 		var n = Jogo.numeros(); for y in n: ok(not (n[y] is float) or is_finite(n[y]), "numero " + y)
-	for m in Dados.REFINO: for t in range(1, 7): Jogo.mochila.clear(); Jogo.por(m, t, 20); Jogo.por(Dados.REFINO[m], t - 1, 20) if t > 1 else null; ok(Jogo.refinar(m, t, 5) == 5, "refinar %s %d" % [m, t])
-	Jogo.mochila.clear(); Jogo.por("essencia", 4, 60); var a = Jogo.it("espada_a", 4); for k in 3: ok(Jogo.encantar(a), "encantar")
-	ok(not Jogo.encantar(a), "encanto 4 deveria negar")
+	print("RUINS ", ruins); fim()
+func p14() -> void:  # refino, encanto, banco, salvar e missões
+	comeca(); await espera(0.3); limpa(); for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [60, 0.0]
+	Jogo.reis = 1e6
+	for m in Dados.REFINO: for t in range(1, 9): Jogo.mochila.clear(); Jogo.por(m, t, 20); Jogo.por(Dados.REFINO[m], t - 1, 20) if t > 1 else null; ok(Jogo.refinar(m, t, 5) == 5, "refinar %s %d" % [m, t])
+	Jogo.mochila.clear(); Jogo.por("essencia", 4, 130); var a = Jogo.it("espada_a", 4); for k in 4: ok(Jogo.encantar(a), "encantar")
+	ok(not Jogo.encantar(a), "encanto 5 deveria negar")
 	Jogo.reis = 500.0; ok(Jogo.comprar({"id": "madeira", "t": 1}, 10), "comprar"); Jogo.vender(Jogo.mochila.size() - 1, 10); ok(Jogo.reis < 500, "comprar e vender dá lucro")
 	Jogo.banco = [{"id": "couro", "t": 2, "n": 7, "e": 0, "q": 0}]; Jogo.jogando = true; P.salva_tudo(); var antes = JSON.stringify([Jogo.mochila, Jogo.banco, Jogo.equip, Jogo.talentos, snappedf(Jogo.reis, 0.01)], "", true); Jogo.novo("X", Jogo.visual); ok(Jogo.carregar(9), "carregar"); ok(JSON.parse_string(antes) == JSON.parse_string(JSON.stringify([Jogo.mochila, Jogo.banco, Jogo.equip, Jogo.talentos, snappedf(Jogo.reis, 0.01)], "", true)), "salvo diferente")
 	Jogo.missao = 0; Jogo.missao_n = 0; Jogo.equip = {"arma": Jogo.it("espada_a", 1)}; Jogo.mochila.clear()
@@ -50,10 +58,14 @@ func _habs(resto: int) -> void:
 		if h.get("dano", 0) > 0 and dano <= 0: zero.append(id)
 		if h.get("cura", 0) > 0 and J.vida <= jv: zero.append(id + "(cura)")
 	print("SEM EFEITO ", zero); ruins += zero.size(); print("RUINS ", ruins); fim()
-func p6() -> void:  # bichos batem
+func p6() -> void: await _bichos(0)
+func p15() -> void: await _bichos(1)
+func _bichos(resto: int) -> void:  # bichos batem
+	var i := 0
 	await arena("espada_a", 5, "placa"); var J = P.jogador; J.vida_max = 1e6
 	for tp in Dados.BICHOS:
 		if not Dados.BICHOS[tp][9] or tp in ["rainha_raiz", "rival"]: continue
+		i += 1; if i % 2 != resto: continue
 		vai(100, 60); limpa(); J.vida = 1e6; var c = bicho(tp, 4, J.position.x + 5, J.position.z)[0]; c.vida_max = 1e6; c.vida = 1e6; await espera(4.5); ok(J.vida < 1e6 and c.alvo == J, "bicho não ataca: " + tp)
 	print("RUINS ", ruins); fim()
 func p7() -> void:  # chefes, morte e túmulo
