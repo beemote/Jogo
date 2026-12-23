@@ -184,8 +184,23 @@ class Malha:
         for i in range(k):
             r0,r1=1-i/k,1-(i+1)/k; s.cil(0,0,h*i/k,r0,h/k+.02,esc(cor,.92+.12*(i%2)),n,r1=max(r1,0),rot=rot,fundo=i==0)
         s.sai(); return s
-    def telhado(s,*a,**k): v=s.mat; s.mat=v or tipo_telha(a[6] if len(a)>6 else k.get('cor')); s._telhado(*a,**k); s.mat=v; return s
-    def ponta4(s,*a,**k): v=s.mat; s.mat=v or tipo_telha(a[6] if len(a)>6 else k.get('cor')); s._ponta4(*a,**k); s.mat=v; return s
+    def telhado(s,*a,**k):
+        a=list(a); v=s.mat; c=a[6]; s.mat=v or tipo_telha(c)
+        if s.mat!='palha' and v is None:
+            import colorsys; h_,t_,v_=colorsys.rgb_to_hsv(*[x/255 for x in C(c)])
+            if t_>.35 and (h_<.09 or h_>.86): a[6]='#8a5136' if int(a[3]*10+a[4]*7)%4==1 else '#4f8698'   # telha azul-petróleo; uma em cada quatro casas tem telha de madeira
+        s._telhado(*a,**k); s.mat=v; cx,cy,z0,w,d,h=a[:6]; eixo=a[8] if len(a)>8 else k.get('eixo','x')
+        if w*d<7 or v: return s
+        from natureza import folhas   # musgo e trepadeira em cima da telha
+        L,D=(w,d) if eixo=='x' else (d,w); q0=s.quina
+        for i in range(int(2+L*D/9)):
+            u=s.r.uniform(-.46,.46)*L; t=s.r.uniform(-.98,.98); r=s.r.uniform(.28,.72); x,y=(u,t*D/2) if eixo=='x' else (t*D/2,u); z=z0+h*(1-abs(t))+.16; g=s.r.choice(['#7f8c34','#93983a','#6d8238'])
+            s.mat='folha'; s.bola(cx+x,cy+y,z,r,esc(g,.72),rz=.14,jit=.3,sub=1,cima=g); folhas(s,(cx+x,cy+y,z+.02),r*.9,r*.9,.13,g,'#c2bb58',int(8+r*20),.24,.1,.2)
+        s.mat=v; return s
+    def ponta4(s,*a,**k):
+        a=list(a); v=s.mat
+        if len(a)>6 and v is None: import colorsys; h_,t_,_v=colorsys.rgb_to_hsv(*[x/255 for x in C(a[6])]); a[6]='#4f8698' if t_>.35 and (h_<.09 or h_>.86) else a[6]
+        s.mat=v or tipo_telha(a[6] if len(a)>6 else k.get('cor')); s._ponta4(*a,**k); s.mat=v; return s
     # --- efeitos no conjunto
     def neve(s,limiar=.45,cor='#eef6ff',forca=.92):   # pinta de neve as faces viradas para cima
         for i,f in enumerate(s.f):
@@ -210,7 +225,7 @@ class Malha:
         for p in me.polygons:
             c=[max(0,min(1,x/255)) for x in C(s.c[p.index])]; k=s.mts[p.index]; V=[me.vertices[i].co for i in p.vertices]; n=p.normal   # cor em sRGB; o shader converte
             if k is None: k=mat_da_cor(s.c[p.index],p.area)
-            if s.mts[p.index] is None and k in(0,2,4,5) and n.z>.9 and p.area>4 and p.center.z<.3: k=14   # pátio e calçada: lajes
+            if s.mts[p.index] is None and k in(0,2,4,5) and n.z>.9 and p.area>4 and p.center.z<.3: k=14; s.c[p.index]=mix(s.c[p.index],'#cdb88f',.72)   # pátio e calçada: lajes
             if s.uv[p.index][1]<.3: c=[max(0,min(1,x/255)) for x in tom(s.c[p.index],k)]
             ed=max(((V[(i+1)%len(V)]-V[i]) for i in range(len(V))),key=lambda e:e.length)
             if k in(1,2,8,7): y=ed.normalized() if ed.length>1e-6 else Vector((0,0,1))   # o veio acompanha o comprimento da peça

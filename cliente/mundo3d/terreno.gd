@@ -155,11 +155,11 @@ static func fazer(mapa:Mapa,d:Dictionary)->Dictionary:
 				var k2:=(j*CH+f-1)*4
 				_quad(st,Vector3(i,h0,j),Vector3(f,alt[k2+1],j),Vector3(i,alt[k+2],j+1),Vector3(f,alt[k2+3],j+1),Vector2(i,j)/CH,Vector2(f,j)/CH,Vector2(i,j+1)/CH,Vector2(f,j+1)/CH); i=f
 	var mi:=MeshInstance3D.new(); mi.mesh=st.commit(); mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var mt:=ShaderMaterial.new(); mt.shader=load("res://cliente/mundo3d/chao.gdshader")
-	mt.set_shader_parameter("tex",ImageTexture.create_from_image(img)); var idm:=pintura(d,true); idm.convert(Image.FORMAT_R8); mt.set_shader_parameter("ids",ImageTexture.create_from_image(idm)); mt.set_shader_parameter("tinta",load("res://assets/pintado/chao_c.jpg")); mt.set_shader_parameter("grao",Pecas3D.grao()); if is_instance_valid(Vista.riscos): mt.set_shader_parameter("riscos",Vista.riscos.get_texture())
+	mt.set_shader_parameter("tex",ImageTexture.create_from_image(img)); var idm:=pintura(d,true); _praca(d,idm); idm.convert(Image.FORMAT_R8); mt.set_shader_parameter("ids",ImageTexture.create_from_image(idm)); mt.set_shader_parameter("tinta",load("res://assets/pintado/chao_c.jpg")); mt.set_shader_parameter("grao",Pecas3D.grao()); if is_instance_valid(Vista.riscos): mt.set_shader_parameter("riscos",Vista.riscos.get_texture())
 	mt.set_shader_parameter("vivo",float(Dados.obter("mundo3d").get("corVida",1.1))); mi.material_override=mt; no.add_child(mi)
 	_agua(no,d); var inst:={}   # nome da peça → [[Transform3D, cor], …]
 	if not alt.is_empty() and (d.R1.size() or d.BR.size()): _morros(mapa,d,alt,inst)
-	_construidos(d,inst); _capim(d,alt,img,inst)
+	_construidos(d,inst); _capim(d,alt,img,inst,idm)
 	for nome in inst: no.add_child(_multi(nome,inst[nome],nome.begins_with("capim") or nome.begins_with("flor") or nome.begins_with("pedrinha")))
 	return {"no":no,"alt":alt,"img":img}
 
@@ -249,7 +249,20 @@ static func _construidos(d:Dictionary,inst:Dictionary)->void:   # cercas, muros 
 		var o:=Vector3(i+.5,.03,j+lar/2) if hz else Vector3(i+lar/2,.03,j+.5)
 		_por(inst,"ponte_%s_%s"%[EST.get(str(e[0]),"pedra"),pt],Transform3D(Basis() if hz else Basis(Vector3.UP,PI/2),o))
 
-static func _capim(d:Dictionary,alt:PackedFloat32Array,img:Image,inst:Dictionary)->void:
+# praça das vilas: perto do centro, a terra batida vira laje de pedra, com a beirada quebrada
+static func _praca(d:Dictionary,idm:Image)->void:
+	var V:Dictionary=Dados.obter("world").get("net",{}).get("towns",{}); var raio:=float(cfg("praca").get("raio",46)); var perto:=[]
+	for k in V: var c:=Vector2(V[k][0],V[k][1])-Vector2(d.x0,d.y0); if Rect2(Vector2.ZERO,Vector2(CH,CH)).grow(raio).has_point(c): perto.append(c)
+	if perto.is_empty(): return
+	var ru:=FastNoiseLite.new(); ru.seed=7; ru.frequency=.075
+	for j in CH*2: for i in CH*2:
+		var p:=Vector2(i+.5,j+.5)/2.0; var ok:=false
+		for c in perto: if c.distance_to(p)<raio*(.72+.5*ru.get_noise_2d(p.x+d.x0,p.y+d.y0)): ok=true
+		if not ok: continue
+		if ru.get_noise_2d((p.x+d.x0)*2.1+90,(p.y+d.y0)*2.1)>.30: continue   # remendos de terra
+		for y in 4: for x in 4: if idm.get_pixel(i*4+x,j*4+y).r8>>4==2: idm.set_pixel(i*4+x,j*4+y,Color8(12*16+8,0,0))
+
+static func _capim(d:Dictionary,alt:PackedFloat32Array,img:Image,inst:Dictionary,idm:Image)->void:
 	var C:=cfg("capim"); var tot:=int(C.get("porPedaco",600)); var B:Dictionary=C.get("biomas",{}); var pfl:=float(C.get("flores",.05))
 	if tot<=0: return
 	var rua:={}; var r:=RandomNumberGenerator.new(); r.seed=hash(Vector2i(d.cx,d.cy)); var G2:PackedInt32Array=d.G2; var BR:PackedInt32Array=d.BR; var fl:=["branca","amarela","rosa","azul","vermelha"]; var tom:=r.randi()%5
@@ -264,6 +277,19 @@ static func _capim(d:Dictionary,alt:PackedFloat32Array,img:Image,inst:Dictionary
 			if alt[i*4]!=alt[i*4+3]: continue
 			y=alt[i*4]
 			if d.R1.size() and d.R1[i]>0 and _tipo[d.R1[i]]==PAREDE: continue
+		var mt:=idm.get_pixel(int(x*8),int(z*8)).r8>>4; var beira:=false
+		for v in [Vector2i(5,0),Vector2i(-5,0),Vector2i(0,5),Vector2i(0,-5)]: if idm.get_pixel(clampi(int(x*8)+v.x,0,CH*8-1),clampi(int(z*8)+v.y,0,CH*8-1)).r8>>4!=mt: beira=true
+		var verde:=mt==0 or mt==1 or mt==8
+		if beira or (verde and r.randf()<float(C.get("cheio",.10))):   # a beirada do caminho é onde mora o detalhe
+			var e:=r.randf(); var g:=r.randf_range(.75,1.25); var TT:=Transform3D(Basis(Vector3.UP,r.randf()*TAU).scaled(Vector3(g,g,g)),Vector3(x,y,z)); var tj:=Color(1,1,1).lerp(Color(.80,.95,.80),1.0 if mt==1 else r.randf()*.4)
+			if not verde: if e<.16: _por(inst,"rochinha_%d"%[1,3][n%2],TT); continue
+			if e<.50: _por(inst,"capimalto_%d"%(n%3),TT,tj)
+			elif e<.64: _por(inst,"florbuque_"+fl[(tom+int(e*100)%2)%5],TT)
+			elif e<.76: _por(inst,"capimlarga_%d"%(n%2),TT,tj)
+			elif e<.86: _por(inst,"rochinha_%d"%(n%4),TT)
+			elif e<.93: _por(inst,"capimoita_%d"%(n%2),TT,tj)
+			continue
+		if not verde and r.randf()<.85: continue
 		var s:=r.randf_range(.5,.95); var T:=Transform3D(Basis(Vector3.UP,r.randf()*TAU).scaled(Vector3(s,s*r.randf_range(.8,1.2),s)),Vector3(x,y,z)); var f:=r.randf()
 		if f<pfl: _por(inst,"florzinha_"+fl[(tom+r.randi()%2)%5],T)
 		elif f<pfl+.025: _por(inst,"pedrinha_%d"%(n%2),T,Color(.72,.72,.7))

@@ -19,7 +19,15 @@ Os números saem de `testes/tudo3d.gd`. 72 peças não têm forma própria de pr
 Javali, Leão, Vassoura, Nuvem, Pégaso, Lobo Alado, Grifo, Fênix, Dragão de Gelo e Dragão de Fogo. Dados em `dados/game.json` → `vehicles`
 (`voa` = altura em metros). As voadoras passam por cima de tudo; o servidor só deixa descer em terra firme.
 
+## Estilo visual (alvo atual)
+3D pintado à mão, câmera inclinada, sol baixo e quente, sombra azulada. Só o estilo serve de referência: nenhum modelo, textura ou marca de outro jogo.
+- Chão: `blender/pintar_chao.py` (lajes, relva e terra traço a traço) e `blender/pintado.py` → `assets/pintado/`. Praça das vilas e beiradas: `cliente/mundo3d/terreno.gd`.
+- Peças: cada face escolhe uma pincelada (`MAT` em `blender/malha.py`), quina chanfrada clara; os `.glb` não trazem normais, a luz é por face em `modelo.gdshader`.
+- Pessoas: `blender/real.py` e `gente_real.py`. Corpo e roupa de base: dados CC0 do MakeHuman e do ara3d-data. Fotos de base das pinturas: Poly Haven (CC0).
+- Não rodar `gerar.sh` enquanto os personagens são gerados: ele apaga `blender/indice_partes`.
+
 ## Falta
+- Mesmo estilo nos animais, monstros, montarias e chefes; nas salas, masmorras e efeitos; e no painel.
 - Testar em celular de verdade (aqui só há placa de vídeo simulada; a velocidade real não foi medida).
 - Gerar APK e EXE: faltam os modelos de exportação do Godot nesta máquina.
 - Os ícones de itens e habilidades nas janelas continuam os desenhos 2D do jogo original.

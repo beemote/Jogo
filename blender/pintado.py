@@ -15,7 +15,7 @@ def kuwahara(a,r):
     M=np.stack(M); W=1/(np.stack(V)+1e-5)**2; W/=W.sum(0); return (M*W[...,None]).sum(0)
 def cor(h): return np.array([int(h[i:i+2],16)/255 for i in(1,3,5)])
 def quadro(nome,rep,r,alvo,contr,croma,girar=0):   # rep: quantas vezes a foto cabe no quadro; alvo: cor média pintada
-    im=Image.open(f'{P}/{nome}/Diffuse.jpg').convert('RGB'); k=N//rep; im=im.resize((k,k),Image.LANCZOS); a=np.tile(np.asarray(im,np.float64)/255,(rep,rep,1))
+    im=Image.open(f'{P}/{nome}/Diffuse.jpg').convert('RGB'); k=N//rep; r=r*N//512; im=im.resize((k,k),Image.LANCZOS); a=np.tile(np.asarray(im,np.float64)/255,(rep,rep,1))
     if girar: a=np.rot90(a).copy()
     baixo=box(box(a,60),60); a=a-baixo+a.mean((0,1))   # tira mancha grande (não aparece a repetição)
     a=kuwahara(a,r); a=kuwahara(a,max(4,r//2)); m=a.mean((0,1)); l=a.mean(2,keepdims=True); d=(l-l.mean()); s=max(.02,d.std()); T=cor(alvo)
@@ -32,11 +32,18 @@ PECA=[('plastered_wall_04',1,20,'#808080',.03,.1),('weathered_planks',1,8,'#8080
  ('castle_brick_07',1,7,'#808080',.15,.2),('grey_roof_tiles_02',1,7,'#808080',.13,.2),('marble_01',1,10,'#808080',.09,.15),('leafy_grass',1,12,'#808080',.12,.3)]
 def folha(L,arq):
     from concurrent.futures import ProcessPoolExecutor
+    global N; N=1024 if arq=='chao_c.jpg' else 512   # o chão tem o dobro de detalhe
     W=Image.new('RGB',(4*N,4*N))
-    with ProcessPoolExecutor(2) as ex:
+    with ProcessPoolExecutor(3) as ex:
         for i,a in enumerate(ex.map(_q,L)): W.paste(Image.fromarray((a*255).astype(np.uint8)),((i%4)*N,(i//4)*N))
     W.save(f'{O}/{arq}',quality=92); print(arq)
-def _q(a): return quadro(*a)
+def _q(a):
+    import pintar_chao as T
+    M={'leafy_grass':lambda:T.relva(1024,3,'#66702e','#7f8a38','#a0a44a','#c3bd5c',9000,'#c9a85a'),'forrest_ground_01':lambda:T.relva(1024,5,'#44592c','#5a7434','#7b8e40','#9bab4c',8200,None,140),
+     'park_dirt':lambda:T.terra(1024,7,'#8f6b45','#a98357','#c39f6e','#a99a88',210),'cobblestone_floor_08':lambda:T.lajes(1024,11,9,['#c6ab7c','#b89d72','#cdb68b','#aa9474'],'#7d6242',1.,.30),
+     'monastery_stone_floor':lambda:T.lajes(1024,6,12,['#cbb184','#c2a678','#d3bc92','#b99f74'],'#80663f',1.,.45)}
+    if a[0] in M and N==1024: return M[a[0]]()
+    return quadro(*a)
 def ids():   # assets/chao/*.png (cores dos ladrilhos) → assets/pintado/id_*.png: qual pintura do chão vai em cada ponto (vermelho = número × 16)
     import glob,colorsys
     G={'floresta':1,'campo':0,'pantano':8,'relevo':0,'praia':0,'neve':0}

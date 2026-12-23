@@ -8,7 +8,8 @@ uniform float vezes=1.0; uniform float claro=1.55; uniform float relevo=1.0; uni
 instance uniform vec4 tinta:source_color=vec4(1.0); instance uniform float pisca=0.0;
 void fragment(){
 	vec2 u=UV*vezes*0.6; float g=dot(texture(c,u,2.0).rgb,vec3(0.33))/max(dot(textureLod(c,u,9.0).rgb,vec3(0.33)),0.02);
-	vec3 a=COLOR.rgb*mix(1.0,g,0.30)*tinta.rgb; vec3 w=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.0)).xyz);
+	vec2 pq=UV*vec2(5.0,1.6); float p1=dot(textureLod(c,pq*0.21,3.5).rgb,vec3(0.33))/max(dot(textureLod(c,pq,9.0).rgb,vec3(0.33)),0.02); p1=floor(clamp(p1,0.4,1.6)*7.0+0.5)/7.0;   // pincelada larga em degraus
+	vec3 a=COLOR.rgb*mix(1.0,g,0.42)*mix(1.0,p1,mix(0.55,0.35,metal))*tinta.rgb; vec3 w=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.0)).xyz);
 	a*=mix(vec3(0.80,0.82,0.96),vec3(1.08,1.04,0.96),w.y*0.5+0.5);   // sombra fria embaixo, luz quente em cima
 	a*=mix(1.0,0.50,metal); a=mix(vec3(dot(a,vec3(0.33))),a,mix(1.12,1.25,metal));
 	float risco=smoothstep(0.35,0.75,w.y*0.6+0.35*sin(w.x*5.0+UV.y*3.0)); a=mix(a,a*1.7+0.04,metal*risco); a*=1.0-metal*0.25*(1.0-risco);   // reflexo pintado do metal

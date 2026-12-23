@@ -16,12 +16,12 @@ void fragment(){
 	vec2 p=mundo.xz; vec2 t=(vec2(texture(grao,p*0.17).r,texture(grao,p*0.17+0.37).r)-0.5)*0.55+(vec2(texture(grao,p*0.7).r,texture(grao,p*0.7+0.37).r)-0.5)*0.16;
 	vec2 q=clamp((UV*32.0+t)*8.0-0.5,vec2(0.0),vec2(254.999)); ivec2 i=ivec2(q); vec2 f=smoothstep(0.0,1.0,fract(q));
 	float W[4]={(1.0-f.x)*(1.0-f.y),f.x*(1.0-f.y),(1.0-f.x)*f.y,f.x*f.y}; float d[4]; for(int k=0;k<4;k++) d[k]=floor(texelFetch(ids,i+ivec2(k&1,k>>1),0).r*15.9375);
-	vec2 gx=dFdx(p)*0.19; vec2 gy=dFdy(p)*0.19; vec3 c=vec3(0.0); float s=0.0;
+	vec2 gx=dFdx(p)*0.125; vec2 gy=dFdy(p)*0.125; vec3 c=vec3(0.0); float s=0.0;
 	for(int k=0;k<4;k++){
 		float w=W[k]; bool visto=false; for(int j=0;j<k;j++) if(d[j]==d[k]) visto=true;
 		if(visto) continue;
 		for(int j=k+1;j<4;j++) if(d[j]==d[k]) w+=W[j];
-		vec3 a=textureGrad(tinta,vec3(p*0.19,d[k]),gx,gy).rgb; w*=0.25+dot(a,vec3(0.6)); w=w*w*w; c+=a*w; s+=w;
+		vec3 a=textureGrad(tinta,vec3(p*0.125,d[k]),gx,gy).rgb; w*=0.55+dot(a,vec3(0.4)); w=w*w*w*w; c+=a*w; s+=w;
 	}
 	c/=max(s,0.0001);
 	float g=texture(grao,p*0.021).r; float m=texture(grao,p*0.063+0.4).r; c=mix(c*vec3(0.66,0.74,0.88),c*vec3(1.02,1.02,0.96),smoothstep(0.28,0.72,g*0.6+m*0.4));   // manchas largas de luz e sombra

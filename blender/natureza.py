@@ -48,26 +48,44 @@ def frutas(m,c,rx,rz,cor,n=12,r=.09,brilho=0):
     for i in range(n):
         a=R(m,0,6.28); z=R(m,-.5,.8); k=math.sqrt(1-z*z)*1.0; m.bola(c[0]+math.cos(a)*rx*k,c[1]+math.sin(a)*rx*k,c[2]+z*rz,r,cor,sub=0)
     m.brilho=m.vento=0
+def casco(m,x,y,z,rx,ry,rz,cor,claro=None,n=16,inc=0,mat='rocha'):   # pedra talhada: poucos planos grandes, topo claro e pé frio
+    import bmesh
+    bm=bmesh.new(); giro=R(m,0,6.28); claro=claro or esc(cor,1.2); frio=mix(esc(cor,.74),'#5d5a78',.30)
+    for i in range(n):
+        h=1-2*(i+.5)/n; a=i*2.39996+giro; k=math.sqrt(1-h*h); q=R(m,.80,1.10); h2=max(-.45,h*1.02)
+        if h>.55: h2=.80+R(m,-.10,.14)   # topo achatado
+        px,py=math.cos(a)*k*rx*q,math.sin(a)*k*ry*q; bm.verts.new((px+inc*h2*rz,py,h2*rz))
+    q=bmesh.ops.convex_hull(bm,input=list(bm.verts)); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS'); bmesh.ops.dissolve_limit(bm,angle_limit=.20,verts=list(bm.verts),edges=list(bm.edges)); bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces)); bm.normal_update()
+    v0=m.mat; m.mat=mat; I={v:m.P((x+v.co.x,y+v.co.y,z+v.co.z)) for v in bm.verts}
+    for f in bm.faces:
+        if f.normal.z<-.8: continue
+        t=f.normal.z*.5+.5+f.normal.x*-.16; m.F(tuple(I[v] for v in f.verts),esc(mix(frio,cor,min(1,t*1.7)) if t<.6 else mix(cor,claro,min(1,(t-.6)*2.6)),R(m,.94,1.06)))
+    bm.free(); m.mat=v0
 def redonda(m,w,h,verde,claro,marrom,fr=None,nf=12,moitas=7):
     ht=h*.42; t=tronco(m,ht,w*.062,marrom); c=(t.x,t.y,h*.64); 
     for i in range(3): a=2.1*i+R(m,0,1); m.tubo([t*.8,(math.cos(a)*w*.2,math.sin(a)*w*.2,h*.6)],[w*.04,w*.02],marrom,5,False)
     copa(m,c,w*.44,h*.34,verde,claro,moitas)
     if fr: frutas(m,c,w*.45,h*.33,fr,nf)
 def pinheiro(m,w,h,verde,claro,marrom,neve=False,and_=5):
-    m.cil(0,0,0,w*.07,h*.3,marrom,7,r1=w*.05); raizes(m,w*.06,marrom,5)
-    for i in range(and_):
-        t=i/and_; r=w*.5*(1-t*.78); z=h*(.16+.70*t); n=11; hh=h*.34*(1-t*.3); a0=R(m,0,1); m.vento=.15+.25*t
-        A=[];B=[]
-        for q in range(n*2):
-            a=a0+math.pi*q/n; rr=r*(1 if q%2==0 else .74); A.append(m.P((math.cos(a)*rr,math.sin(a)*rr,z-(.07*h if q%2==0 else 0)*(1-t*.5)))); B.append(m.P((math.cos(a)*rr*.38,math.sin(a)*rr*.38,z+hh*.55)))
-        tp=m.P((0,0,z+hh)); L=len(A)
-        for q in range(L):
-            j=(q+1)%L; m.F((A[q],A[j],B[j],B[q]),mix(verde,claro,.25*(q%3))); m.F((B[q],B[j],tp),mix(claro,'#f4faff',.9) if neve else claro); 
-        m.F(A[::-1],esc(verde,.55))
-    m.vento=0
-    if neve:
-        for i in range(14):
-            t=R(m,0,.9); a=R(m,0,6.28); r=w*.42*(1-t*.78); m.bola(math.cos(a)*r,math.sin(a)*r,h*(.2+.68*t),w*.07,'#f2f8ff',rz=w*.035,sub=0)
+    v0=m.mat; m.mat='casca'; m.cil(0,0,0,w*.075,h*.34,marrom,7,r1=w*.055); raizes(m,w*.065,marrom,5); m.mat='folha'; and_=max(5,and_+1); esq=mix(esc(verde,.55),'#22384e',.25)
+    for i in range(and_):   # saias de ramos largos, escuros por dentro e claros na ponta
+        t=i/and_; r=w*.52*(1-t*.80); z=h*(.20+.70*t); m.vento=.15+.25*t; hh=h*.26*(1-t*.3)
+        m.cil(0,0,z-.03*h,r*.72,hh,esq,9,r1=.01)
+        for k,(n,q,dz,c) in enumerate(((11,1.0,0,mix(verde,claro,.15)),(9,.76,.055,mix(verde,claro,.5)),(7,.50,.115,claro))):
+            c='#eef4fb' if neve and k>0 else c
+            for j in range(n): a=6.2832*j/n+i*.7+k*.35+R(m,-.1,.1); l=r*q*R(m,.92,1.1); m.folha((math.cos(a)*r*.10,math.sin(a)*r*.10,z+hh*(.40+dz*3)),a,l,l*.52,esc(c,R(m,.92,1.08)),ergue=.05,cai=.42,seg=3)
+    m.vento=0; m.mat=v0
+def fronde(m,p,ang,comp,larg,verde,claro,ergue):   # folha de palmeira dobrada ao meio, com a beirada recortada em dentes
+    v0,mt=m.vento,m.mat; m.mat='folha'; n=8; dx,dy=math.cos(ang),math.sin(ang); px,py=-dy,dx; E=[];A=[]
+    for i in range(n+1):
+        t=i/n; q=comp*t; z=p[2]+comp*(ergue*t-.95*t*t*.82); E.append((p[0]+dx*q,p[1]+dy*q,z)); A.append(larg*math.sin(math.pi*(.10+.88*t))**.8 if i<n else .01)
+    for i in range(n):
+        m.vento=.2+.6*i/n; a,b=E[i],E[i+1]; c=mix(mix(esc(verde,.80),verde,i/3 if i<3 else 1),claro,max(0,(i-2)/n)*R(m,.7,1.1))
+        for sg in(-1,1):
+            w0,w1=A[i],A[i+1]; ex=.10*comp   # cada dente aponta para a ponta da folha
+            u=(a[0]+px*sg*w0+dx*ex*.2,a[1]+py*sg*w0+dy*ex*.2,a[2]-w0*.42); v=(b[0]+px*sg*(w1*1.30)+dx*ex,b[1]+py*sg*(w1*1.30)+dy*ex,b[2]-w1*.62-.03*comp); x=(b[0]+px*sg*w1*.72,b[1]+py*sg*w1*.72,b[2]-w1*.30); I=[m.P(k) for k in((a,u,v,x,b) if sg<0 else (b,x,v,u,a))]
+            m.F(tuple(I),c if sg<0 else esc(c,.86))
+    m.vento=v0; m.mat='madeira'; m.tubo([tuple(k) for k in E[:6]],[.035,.03,.026,.02,.014,.006],mix(claro,'#d8c878',.4),4,False); m.mat=mt
 def palmeira(m,w,h,verde,claro,marrom,cocos=True,folhas=11,baixa=False):
     pts=[];r=w*.055; cur=R(m,-.12,.12); ht=h*(.35 if baixa else .72)
     for i in range(8): t=i/7; pts.append((cur*h*t*t,0,ht*t))
@@ -77,7 +95,7 @@ def palmeira(m,w,h,verde,claro,marrom,cocos=True,folhas=11,baixa=False):
     if cocos and not baixa:
         for i in range(4): a=1.57*i; m.bola(t[0]+math.cos(a)*r*1.6,math.sin(a)*r*1.6,t[2]-r*.6,r*1.1,'#6b4226',sub=1)
     for i in range(folhas):
-        a=2*math.pi*i/folhas+R(m,-.15,.15); m.folha((t[0],t[1],t[2]),a,w*.52*R(m,.9,1.1),w*.2,mix(verde,claro,R(m,0,1)),ergue=R(m,.45,.8),cai=R(m,.55,.75),seg=5,vento=.7)
+        a=2*math.pi*i/folhas+R(m,-.15,.15); m.folha((t[0],t[1],t[2]),a,w*.52*R(m,.9,1.1),w*.30,mix(verde,claro,R(m,0,1)),ergue=R(m,.45,.8),cai=R(m,.55,.75),seg=5,vento=.7) if False else fronde(m,t,a,w*.56*R(m,.9,1.1),w*.17,verde,claro,R(m,.35,.62))
     for i in range(folhas//2): a=6.28*i/(folhas//2)+.3; m.folha((t[0],t[1],t[2]),a,w*.36,w*.16,claro,ergue=1.1,cai=.5,seg=4,vento=.6)
 def salgueiro(m,w,h,verde,claro,marrom):
     t=tronco(m,h*.5,w*.07,marrom); c=(t.x,t.y,h*.72); copa(m,c,w*.4,h*.24,verde,claro,6)
@@ -109,7 +127,7 @@ def arbusto(m,w,h,verde,claro,fr=None,n=6):
     m.vento=0
 def pedra(m,w,h,cor,claro=None,n=1,jit=.42,musgo=None):
     claro=claro or esc(cor,1.2); tall=h/w
-    def um(x,y,rx,rz): m.bola(x,y,rz*.55,rx,cor,ry=rx*R(m,.75,.95),rz=rz*.62,jit=jit,sub=1,corte=-.85,cima=claro)
+    def um(x,y,rx,rz): casco(m,x,y,rz*.36,rx,rx*R(m,.72,.95),rz*.66,cor,claro,R(m,13,19).__int__())
     um(0,0,w*(.46 if n==1 else .36),h*.95)
     for i in range(n-1): a=R(m,3.6,5.8) if i%2 else R(m,0,6.28); rr=w*R(m,.14,.24); um(math.cos(a)*w*.3,math.sin(a)*w*.25,rr,rr*R(m,1.2,1.9))
     if musgo: 

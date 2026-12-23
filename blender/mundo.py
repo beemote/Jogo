@@ -60,7 +60,7 @@ def penhasco(m,k,topo=False):
     x=-.55
     while x<.5:
         w=random.uniform(.26,.44); 
-        for z in(0,.5): m.bola(x+w/2,.0,z+.25,w*.72,esc('#d6d6d6',random.uniform(.82,1.12)),ry=random.uniform(.34,.6),rz=random.uniform(.34,.5),jit=.6,sub=0,cima='#ffffff' if topo and z else '#e6e6e6')
+        casco(m,x+w/2,.04,.42 if topo else .5,w*.80,random.uniform(.36,.62),.72 if topo else .95,esc('#cfcfcf',random.uniform(.86,1.08)),'#ffffff',15)
         x+=w
     m.caixa(0,.22,0,1.02,.3,1.0,'#b8b8b8')
 for i in range(3): ob(f'penhasco_{i}',lambda m:penhasco(m,i),0)
@@ -72,6 +72,29 @@ def tufo(m,n,h):
     m.vento=1; m.mat='folha'; m.quina=0
     for i in range(n): a=random.uniform(0,6.28); r=random.uniform(0,.13); m.folha((math.cos(a)*r,math.sin(a)*r,0),a,random.uniform(.6,1)*h*.75,.085,esc('#ffffff',random.uniform(.8,1)),ergue=1.35,cai=.35,seg=2,vento=.8)
 for i,(n,h) in enumerate(((7,.42),(5,.3),(9,.55))): ob(f'capim_{i}',lambda m:tufo(m,n,h),0)
+# ---- beiradas: onde o mato encontra o caminho sempre há tufo alto, flor em moita, pedra facetada e planta de folha larga
+def tufao(m,n,h):
+    m.mat='folha'; m.quina=0
+    for i in range(n): a=random.uniform(0,6.28); r=random.uniform(0,.24); c=mix('#6d7a30','#cbc266',random.random()**1.3); m.folha((math.cos(a)*r,math.sin(a)*r,0),a,random.uniform(.55,1.15)*h,.075,c,ergue=1.5,cai=random.uniform(.25,.6),seg=3,vento=.9)
+for i,(n,h) in enumerate(((20,.62),(15,.48),(26,.78))): ob(f'capimalto_{i}',lambda m:tufao(m,n,h),0)
+def larga(m,n,c,c2):
+    m.mat='folha'; m.quina=0
+    for i in range(n): a=2.4*i; k=i/n; m.folha((0,0,.02),a,.52-.22*k,.20,mix(c,c2,k),ergue=.45+1.1*k,cai=.5,seg=3,vento=.4)
+for i,(c,c2) in enumerate((('#5c7a34','#a3ad4a'),('#4d7044','#8fae5c'))): ob(f'capimlarga_{i}',lambda m:larga(m,13,c,c2),0)
+def buque(m,c,mi):
+    tufao(m,9,.34); m.mat='folha'; folhas(m,(0,0,.06),.34,.30,.16,'#6f8436','#b9b654',16,.24,.4,.1)
+    for i in range(9):
+        a=2.4*i; r=.09+.036*i; x,y=math.cos(a)*r,math.sin(a)*r; z=random.uniform(.24,.40); m.vento=.7; m.mat='folha'; m.tubo([(x*.8,y*.8,0),(x,y,z)],.010,'#66803a',3); m.mat='liso'
+        for k in range(5): b=1.257*k+i; q=[(0,0,0),(math.cos(b-.5)*.052,math.sin(b-.5)*.052,.02),(math.cos(b)*.085,math.sin(b)*.085,.012),(math.cos(b+.5)*.052,math.sin(b+.5)*.052,.02)]; m.F(tuple(m.P((x+u,y+v,z+w)) for u,v,w in q),esc(c,random.uniform(.9,1.05)))
+        m.bola(x,y,z+.012,.024,mi,sub=0)
+    m.vento=0
+for n,c,mi in(('branca','#f6efe0','#e0b040'),('amarela','#eebc3a','#a8642a'),('rosa','#e0889a','#f0d080'),('azul','#8890e0','#f0e0a0'),('vermelha','#c8483a','#4a2020')): ob('florbuque_'+n,lambda m:buque(m,c,mi),0)
+def rocha(m,r,n):
+    m.mat='rocha'; m.quina=.03
+    for i in range(n): a=2.2*i; k=1 if i==0 else random.uniform(.3,.55); x,y=(0,0) if i==0 else (math.cos(a)*r*1.05,math.sin(a)*r*.9); casco(m,x,y,r*k*.25,r*k,r*k*random.uniform(.7,.95),r*k*random.uniform(.7,1.0),'#a8a09c','#d6cbb8',12 if k<1 else 16)
+for i,(r,n) in enumerate(((.34,3),(.24,4),(.5,3),(.16,3))): ob(f'rochinha_{i}',lambda m:rocha(m,r,n),.35)
+def moitinha(m,c,c2): m.vento=.3; m.mat='folha'; [ (m.bola(x,y,r*.5,r*.8,esc(c,.6),rz=r*.6,jit=.2,sub=0,cima=c),folhas(m,(x,y,r*.45),r,r,r*.85,c,c2,26,.24,.35,-.1)) for x,y,r in((0,0,.42),(.42,.1,.30),(-.34,.2,.32))]
+for i,(c,c2) in enumerate((('#7f8a30','#d0c454'),('#5f7c36','#a9b450'))): ob(f'capimoita_{i}',lambda m:moitinha(m,c,c2),0)
 for n,c in(('branca','#ffffff'),('amarela','#ffd84a'),('rosa','#ff9ac0'),('azul','#8ab4ff'),('vermelha','#f0584a')): ob('florzinha_'+n,lambda m:flor(m,.5,.42,c,'#f7d24a' if n!='amarela' else '#c8782a','#5c9c44',3,5,.09),0)
 for i in range(2): ob(f'pedrinha_{i}',lambda m:[m.bola(random.uniform(-.2,.2),random.uniform(-.2,.2),.03,random.uniform(.05,.13),'#e8e8e8',rz=.07,jit=.5,sub=0) for _ in range(3)],0)
 # ---- marcas do jogo: portal da porta, seta do objetivo, moeda/saco do chão, tocha

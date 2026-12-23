@@ -18,11 +18,11 @@ def paredes(m,w,d,z,h,cor,base=None,hb=.7,viga=VIGA,y0=0,vaos=None,cruz=True):  
     if viga:
         zz=z+(hb if base else 0); hh=h-(hb if base else 0); n=vaos or max(2,int(w/1.5))
         for y in(y0,y0+d):
-            s=-1 if y==y0 else 1; m.caixa(0,y+s*.03,zz,w+.26,.24,.24,viga); m.caixa(0,y+s*.03,z+h-.16,w+.40,.28,.28,viga)
+            s=-1 if y==y0 else 1; m.caixa(0,y+s*.03,zz,w+.26,.24,.24,viga); m.caixa(0,y+s*.03,z+h-.44,w+.40,.28,.28,viga)
             for i in range(n+1): m.caixa(-w/2+w*i/n,y+s*.03,zz,.25,.20,hh,viga)
         for x in(-w/2,w/2):
             for i in range(3): m.caixa(x,y0+d*i/2,zz,.20,.25,hh,viga)
-            m.caixa(x,cy,zz,.22,d,.22,viga); m.caixa(x,cy,z+h-.16,.26,d+.3,.26,viga)
+            m.caixa(x,cy,zz,.22,d,.22,viga); m.caixa(x,cy,z+h-.44,.26,d+.3,.26,viga)
         if cruz:
             for x in(-w/2-.04,w/2+.04): m.tubo([(x,y0+.1,zz+.1),(x,cy-.1,z+h-.2)],.09,viga,4); m.tubo([(x,cy+.1,z+h-.2),(x,y0+d-.1,zz+.1)],.09,viga,4)
     if h>1.6:   # pedras do muro aparecendo no reboco
@@ -35,6 +35,19 @@ def chamine(m,x,y,z0,z1,r=.38,cor=PEDRA,fumaca=False):
     z=z0; i=0
     while z<z1: m.caixa(x,y,z,r*2,r*2,.3,esc(cor,.88+.12*(i%3)/2)); z+=.3; i+=1
     m.caixa(x,y,z1,r*2.4,r*2.4,.18,esc(cor,.8)); m.caixa(x,y,z1+.18,r*1.2,r*1.2,.02,'#1c1a20')
+def estandarte(m,x,y,z,h=1.5,w=.55,cor='#3f6f9a',ouro='#d8b050'):   # pano pendurado com barra dourada e brasão, no braço de ferro
+    m.mat='metal'; m.tubo([(x-w*.62,y,z),(x+w*.62,y,z)],.035,'#3a3438',5); m.tubo([(x,y+.55,z+.22),(x,y,z+.04)],.03,'#3a3438',4); [m.bola(x+s*w*.64,y,z,.06,ouro,sub=0) for s in(-1,1)]
+    m.mat='pano'; v=m.vento; m.vento=.25; f=y-.02
+    def P(L,c,dy): I=[m.P((x+a,f-dy,z+b)) for a,b in L]; m.F(tuple(I),c)
+    W=w/2; P([(-W,0),(-W,-h),(0,-h-.26),(W,-h),(W,0)],ouro,0); W-=.055; P([(-W,-.05),(-W,-h+.03),(0,-h-.18),(W,-h+.03),(W,-.05)],cor,.012); P([(-W,-.05),(-W,-h*.35),(W,-h*.28),(W,-.05)],esc(cor,1.16),.018)
+    e=w*.20; zc=-h*.52; P([(-e,zc),(0,zc-e*1.5),(e,zc),(0,zc+e*1.5)],'#ead9a4',.026); P([(-e*.5,zc),(0,zc-e*.75),(e*.5,zc),(0,zc+e*.75)],esc(cor,.8),.034); m.vento=v; m.mat=None
+def tocha(m,x,y,z):
+    m.mat='madeira'; m.tubo([(x,y+.05,z),(x,y-.22,z+.42)],.055,'#6a4126',6); m.mat='metal'; m.torno(x,y-.24,z+.40,[(.07,0),(.12,.05),(.12,.12),(.09,.14)],7,'#3c363a'); m.mat=None; m.brilho=1; m.torno(x,y-.24,z+.52,[(.09,0),(.13,.10),(.06,.26),(.005,.42)],6,'#ff9a2e'); m.torno(x,y-.24,z+.54,[(.05,0),(.07,.08),(.004,.24)],5,'#ffe07a'); m.brilho=0
+def canteiro(m,x,y,w,cores=('#f4ead0','#f0c040','#8f86d8')):   # mato e flor ao pé da parede
+    n=max(2,int(w/.42))
+    for i in range(n):
+        a=x-w/2+w*(i+.5)/n+R(m,-.1,.1); r=R(m,.20,.36); g=['#7d8c36','#6f8a3c','#93973c'][i%3]; folhas(m,(a,y+R(m,-.1,.1),r*.4),r,r*.8,r*1.1,g,'#c4bd5a',int(12+r*18),.26,.35,.0)
+        if i%2: m.mat='liso'; [m.torno(a+R(m,-.22,.22),y-.12+R(m,-.14,.1),r*R(m,.9,1.4),[(.012,0),(.065,.03),(.05,.05),(.0,.035)],5,cores[(i//2)%len(cores)]) for _ in range(4)]; m.mat=None
 def casa(m,w,h,d=None,parede=CREME,telha=TELHA,base=PEDRA,viga=VIGA,frente=True,cham=True,cor_porta='#7a4a28',hera=False,andar=False,luz='#ffd98a'):
     W=w*.86; d=d or min(w*.62,h*.6); H=h*.40 if not andar else h*.55; ht=h*.86-H
     paredes(m,W,d,0,H,parede,base,min(.9,H*.33),viga)
@@ -52,6 +65,11 @@ def casa(m,w,h,d=None,parede=CREME,telha=TELHA,base=PEDRA,viga=VIGA,frente=True,
             x=s*W*.24; y=d*.16; z=H+ht*.18; m.caixa(x,y,z,.95,1.0,.8,parede); m.telhado(x,y+.1,z+.8,.95,1.2,.5,telha,.18,'y',parede); janela(m,x,y-.5,z+.12,.45,.5,viga,luz)
     if cham: chamine(m,W*.3,d*.62,H+ht*.2,h*.95,.34,base)
     if hera: heras(m,W*.45,H*1.5,hera,-.25,40)
+    pan=['#3f6f9a','#a23a30','#c99a32','#4e7a52'][int(w*3+h*5)%4]; yf=-.95 if frente else -.1   # a vida em volta da casa: canteiro, barril, caixote, estandarte e tocha
+    lado=W*.33 if frente else W*.33; canteiro(m,lado,-.32,W*.26); canteiro(m,-W*.42,-.30,W*.12)
+    [(m.entra(s*(W/2+.28),d/2,0,rz=90),canteiro(m,0,0,d*.8),m.sai()) for s in(-1,1)]
+    estandarte(m,(-W*.12+W*.13) if frente else -W*.18,yf-.42,H*.92,min(1.5,H*.5),.55,pan); tocha(m,-W*.12-W*.2 if frente else W*.16,yf-.06,H*.5)
+    barril(m,W/2-.35,-.55,0,.40,.95); caixote(m,W/2-1.15,-.55,0,.62,.62,.56); caixote(m,W/2-1.1,-.5,.56,.4,.4,.36)
     return W,d,H
 def taverna(m,w,h,neve=False,mesas=True):
     W,d,H=casa(m,min(w,11),h*.8,5.2,CREME,'#8e2740',PEDRA,VIGA,False,True,andar=True)
@@ -64,7 +82,7 @@ def ferraria(m,w,h):
     W,d,H=casa(m,w*.72,h,4.6,CREME,'#a8402c','#7f95b8',VIGA,True,True); chamine(m,W*.12,d*.7,H,h*.98,.45,'#6f7f9c')
     x=W*.5+1.1; [m.caixa(x+a,b,0,.14,.14,2.2,ESC) for a in(-1,1) for b in(-.6,1.6)]; m.placa([(x-1.3,-1.1,2.05),(x+1.3,-1.1,2.05),(x+1.3,2.0,2.8),(x-1.3,2.0,2.8)],'#8a5a34',.1); m.entra(x,.4,0); bigorna(m); m.sai(); m.entra(-W*.5-1.0,.2,0); m.placa([(-1.1,-1.0,1.5),(1.0,-1.0,1.9),(1.0,1.8,2.3),(-1.1,1.8,1.9)],MAD,.1); [m.caixa(a,b,0,.12,.12,1.7,ESC) for a in(-1,.9) for b in(-.8,1.6)]; [tora(m,1.6,.6,'#6b3f24','#c79a63') for _ in(0,)]; m.sai(); m.entra(x-.2,-1.5,0); caixote(m,0,0,0,.6,.6,.5,aberto='#2a2c3c'); m.sai()
 def capela(m,w,h):   # capela com o dragão de gelo em cima
-    P='#f1ece4'; T='#8f2338'; W=5.0; d=6.4; H=3.6; m.caixa(0,d/2,0,W,d,H,P); m.caixa(0,d/2,0,W+.3,d+.3,.5,'#b9c0d6'); m.telhado(0,d/2,H,W,d,2.7,T,.35,'y',P)
+    P='#f1ece4'; T='#4f8698'; W=5.0; d=6.4; H=3.6; m.caixa(0,d/2,0,W,d,H,P); m.caixa(0,d/2,0,W+.3,d+.3,.5,'#b9c0d6'); m.telhado(0,d/2,H,W,d,2.7,T,.35,'y',P)
     for y in(1.6,3.2,4.8):
         for s in(-1,1): m.caixa(s*(W/2+.22),y,0,.45,.4,2.8,'#d8d4d8'); m.cil(s*(W/2+.22),y,2.8,.26,.7,T,4,r1=0,rot=.785)
     for s in(-1,1): m.caixa(s*(W/2-.15),-.05,0,1.0,1.0,5.0,P); m.caixa(s*(W/2-.15),-.05,5.0,1.2,1.2,.18,'#b9c0d6'); m.cil(s*(W/2-.15),-.05,5.18,.78,2.0,T,4,r1=0,rot=.785); janela(m,s*(W/2-.15),-.56,2.6,.4,1.2,'#5b78b8','#6fb8ff',True); m.bola(s*(W/2-.15),-.05,7.25,.09,OURO)
@@ -75,7 +93,7 @@ def torre_magos(m,w,h):
     porta(m,0,.45,1.3,2.1,'#7a4a28','#5b78b8'); [janela(m,0,2.6-r,z,.5,.8,'#8a4a2c','#8fe0ff',True) for r,z in((1.42,5.2),(.98,8.6))]; [janela(m,s*1.35,1.0,1.4,.45,.8,'#8a4a2c','#8fe0ff') for s in(-1,1)]
     m.entra(-3.4,1.6,0); dragao(m,9.0,6.6,'#3a3a4c','#7a6a72',olhos='#ff6a3c'); m.sai(); [m.bola(x,y,0,R(m,.4,.7),'#6d7286',rz=.35,jit=.4) for x,y in((2.9,.4),(3.2,1.6),(-1.8,-.2),(2.6,3.9))]
 def biblioteca(m,w,h):
-    P='#e8d7b2'; T='#a02c34'; m.caixa(0,2.6,0,8.4,4.8,3.6,P); m.caixa(0,2.6,0,8.7,5.1,.5,'#b48a5c'); m.telhado(0,2.6,3.6,8.4,4.8,2.3,T,.4,'x',P); m.caixa(0,.9,0,3.8,3.2,4.7,P); m.telhado(0,.9,4.7,3.8,3.4,2.2,T,.35,'y',P)
+    P='#e8d7b2'; T='#4f8698'; m.caixa(0,2.6,0,8.4,4.8,3.6,P); m.caixa(0,2.6,0,8.7,5.1,.5,'#b48a5c'); m.telhado(0,2.6,3.6,8.4,4.8,2.3,T,.4,'x',P); m.caixa(0,.9,0,3.8,3.2,4.7,P); m.telhado(0,.9,4.7,3.8,3.4,2.2,T,.35,'y',P)
     for s in(-1,1): m.torno(s*4.2,.8,0,[(1.05,0),(1.0,4.6)],10,P); m.ponta4(s*4.2,.8,4.6,2.0,2.0,2.4,T,.3,10,0); [janela(m,s*x,.18,1.3,.6,1.4,'#8a5a34','#ffd98a',True) for x in(2.5,)]; janela(m,s*4.2,-.22,2.2,.5,1.0,'#8a5a34','#ffd98a',True)
     porta(m,0,-.72,1.5,2.4,'#7a4a28','#b48a5c'); janela(m,0,-.72,3.1,1.2,1.1,'#8a5a34','#ffd98a',True); [m.cil(s*1.2,-1.4,0,.16,2.9,'#f1ece4',8) for s in(-1,1)]; m.telhado(0,-1.2,2.9,2.8,1.1,.6,T,.1,'y',P); livro(m,0,-.85,4.95,'#2f5fa8',0,True,1.6)
     for s in(-1,1): m.entra(s*7.4,1.2,0); redonda(m,2.6,3.4,'#3f8a3c','#6cbf4e','#6b3e26'); m.sai(); m.entra(s*6,-.9,0); bancoc(m,1.8,.9,MAD,True); m.sai()
