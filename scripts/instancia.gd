@@ -2,6 +2,7 @@ class_name Instancia extends Node3D
 ## Masmorra ou arena montada na hora, longe do mapa. Tudo em quadros de 4 m; a colisão é uma grade de 1 m.
 const ORI := Vector2(1000, 1000)
 const LADO := 200          ## metros
+const NOMES := ["Capitã Rasga-Mapa", "Tonho Sem-Volta", "Lâmina Cega", "Velha Moeda", "Dois-Dedos", "Santo do Pau Oco", "Corvo de Prata", "Maria Fumaça", "O Cobrador", "Zé Ninguém"]
 const Q := 50              ## quadros por lado
 var P
 var tipo := "masmorra"
@@ -37,8 +38,10 @@ func _corredor(a: Vector2i, b: Vector2i) -> void:
 func montar(e: Dictionary) -> void:
 	tipo = e.tipo; nome = e.nome; t = int(e.t); reg = int(e.get("reg", 0)); tema = Dados.TEMAS[reg].duplicate(); tema.cor = tema.cor.lerp(Color("8a857c"), 0.3); var salas := []
 	if tipo == "trono": tema.cor = Color("66626e"); tema.luz = Color("ff8a6a"); tema.enf = ["ossada", "caixotes", "rocha", "barris"]
+	if tipo == "vendaval": tema.cor = Color("8f86c8"); tema.luz = Color("b8a8ff"); tema.enf = ["rocha", "ossada"]
+	if tipo == "fenda": tema.cor = tema.cor.lerp(Color("5a3a8a"), 0.45); tema.luz = Color("c07aff")
 	if tipo == "arena": _arena(int(e.rival), e.get("treino", false))
-	else: salas = _planta(3 if tipo == "trono" else 4 + int((t + 1) / 2.0))
+	else: salas = _planta(3 if tipo == "trono" else (4 if tipo in ["vendaval", "fenda"] else 4 + int((t + 1) / 2.0)))
 	grade.region = Rect2i(0, 0, LADO, LADO); grade.cell_size = Vector2.ONE; grade.offset = ORI + Vector2(0.5, 0.5); grade.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES; grade.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE; grade.update()
 	for j in LADO: for i in LADO: if not chao.has(Vector2i(i / 4, j / 4)): grade.set_point_solid(Vector2i(i, j))
 	_ergue()
@@ -55,7 +58,7 @@ func _planta(n: int) -> Array:
 		if not ok: L = [Vector2i(0, randi() % 3)]
 	var r := []
 	for k in L.size():
-		var c: Vector2i = L[k] * 8 + Vector2i(4, 4); var u := k == L.size() - 1; var l := 7 if u and tipo == "trono" else (6 if u else (3 if k == 0 else 4 + randi() % 2)); var a := 7 if u and tipo == "trono" else (6 if u else (3 if k == 0 else 4 + randi() % 2)); _sala(c, l, a); r.append({"c": c, "l": l, "a": a})
+		var c: Vector2i = L[k] * 8 + Vector2i(4, 4); var u := k == L.size() - 1; var l := 7 if u and tipo in ["trono", "vendaval"] else (6 if u else (3 if k == 0 else 4 + randi() % 2)); var a := 7 if u and tipo in ["trono", "vendaval"] else (6 if u else (3 if k == 0 else 4 + randi() % 2)); _sala(c, l, a); r.append({"c": c, "l": l, "a": a})
 		if k > 0: _corredor(r[k - 1].c, c)
 	return r
 
@@ -100,10 +103,14 @@ func _povoa(S: Array) -> void:
 		if not u:
 			var g := {"tipo": tema.bichos[(k + randi() % 2) % tema.bichos.size()], "t": t, "x": c.x, "z": c.z, "n": 3 + (1 if t > 3 else 0) + (k % 2), "r": 5.0, "lider": k % 2 == 0, "inst": true}
 			if tipo == "trono": g.tipo = "esqueleto" if k == 1 else "golem"; g.n = 5; g.lider = true
+			if tipo == "vendaval": g.tipo = ["encantado", "monge"][k % 2]; g.n = 4; g.lider = true
+			if tipo == "fenda": g.tipo = "cacador"; g.n = 1 + mini(k, 2); g.lider = false
 			_grupo(g)
 			if k == S.size() - 2 or randf() < 0.35: _bau(c + Vector3(mx - 1.2, 0, -mz + 1.5))
 		else:
 			fim = c; chefe = {"tipo": tema.chefe[0], "chefe": tema.chefe[1], "mini": true, "esc": tema.chefe[2], "t": t, "x": c.x, "z": c.z, "n": 1, "r": 4.0, "inst": true}
+			if tipo == "vendaval": chefe = {"tipo": "ventania", "chefe": "Ventania", "esc": 1.7, "t": 8, "x": c.x, "z": c.z, "n": 1, "r": 4.0, "inst": true}
+			if tipo == "fenda": chefe = {"tipo": "cacador", "chefe": NOMES[randi() % NOMES.size()], "mini": true, "esc": 1.18, "t": t, "x": c.x, "z": c.z, "n": 1, "r": 4.0, "inst": true}; _grupo({"tipo": "cacador", "t": t, "x": c.x, "z": c.z - 3, "n": 2, "r": 5.0, "lider": false, "inst": true}); _bau(c + Vector3(mx - 1.2, 0, -mz + 1.5))
 			if tipo == "trono":
 				chefe = {"tipo": "rei_ferro", "chefe": "Rei de Ferro", "esc": 1.75, "t": 6, "x": c.x, "z": c.z, "n": 1, "r": 4.0, "inst": true}; var i := Pecas.inst("trono"); i.position = c + Vector3(0, 0, -s.a * 2 + 3.5); add_child(i); trava(i.position, 2)
 			_grupo(chefe)
@@ -131,7 +138,9 @@ func caiu(c) -> void:  ## alguém daqui morreu
 		if rival >= 0 and rival == Jogo.arena: Jogo.arena += 1; pr *= 2; Jogo.reis += pr / 2
 		Jogo.conta("arena", "", 1, t); P.ganha("reliquia", maxi(2, t), 1); Som.toca("missao"); Jogo.aviso.emit("Vitória!  +%s réis" % Dados.dinheiro(pr), Color("ffd76a")); P.hud.lugar("Vitória", nome, Color("ffd76a")); Jogo.mudou.emit(); _saida(fim); return
 	if c.chefe == "" or venceu: return
-	venceu = true; _bau(P.mundo.perto_livre(fim + Vector3(3.5, 0, 2)), true); _saida(fim + Vector3(-3.5, 0, -1.5)); if tipo == "masmorra": Jogo.conta("masmorra", "", 1, t); P.hud.lugar("Masmorra vencida", nome, Color("ffd76a"))
+	venceu = true; _bau(P.mundo.perto_livre(fim + Vector3(3.5, 0, 2)), true); _saida(fim + Vector3(-3.5, 0, -1.5)); if tipo == "masmorra": Jogo.conta("masmorra", "", 1, t); Jogo.fama(2 + t)
+	if tipo == "fenda": Jogo.conta("fenda", "", 1, t); Jogo.fama(6 + 2 * t); P.ganha("reliquia", t, 2)
+	P.hud.lugar({"fenda": "Fenda fechada", "trono": "O trono está vazio", "vendaval": "O vento parou"}.get(tipo, "Masmorra vencida"), nome, Color("ffd76a"))
 func guia() -> Dictionary:
 	if venceu:
 		for c in coisas: if c.cheio and c.get("premio", false): return {"p": c.p, "alt": 1.8}

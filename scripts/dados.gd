@@ -196,7 +196,7 @@ const TEMAS := [
 	{"cor": Color("5f8a84"), "bichos": ["esqueleto", "esqueleto_mago", "sapo", "aranha"], "chefe": ["sapo", "Guardião do Lodo", 1.9], "enf": ["ossada", "junco", "cogumelos", "barris"], "luz": Color("7fffd0")},
 	{"cor": Color("8fb4d8"), "bichos": ["lobo_neve", "golem_gelo", "esqueleto", "esqueleto_mago"], "chefe": ["golem_gelo", "Guardião do Sincelo", 1.35], "enf": ["ossada", "cristal", "caixotes", "rocha_neve"], "luz": Color("8fd8ff")}]
 ## arena: nome, arma, armadura, nível, quantos entram junto
-const RIVAIS := [["Zé Faísca", "espada_a", "couro", 1, 1], ["Tina Flecheira", "arco_a", "couro", 1, 1], ["Bastião", "martelo_a", "placa", 2, 1], ["Irmãs Navalha", "adagas_a", "couro", 2, 2], ["Mestre Cinza", "fogo_a", "pano", 3, 1], ["Rufino Machado", "machado_b", "placa", 3, 1],
+var RIVAIS := [["Zé Faísca", "espada_a", "couro", 1, 1], ["Tina Flecheira", "arco_a", "couro", 1, 1], ["Bastião", "martelo_a", "placa", 2, 1], ["Irmãs Navalha", "adagas_a", "couro", 2, 2], ["Mestre Cinza", "fogo_a", "pano", 3, 1], ["Rufino Machado", "machado_b", "placa", 3, 1],
 	["Dama Geada", "gelo_b", "pano", 4, 1], ["Dupla do Trovão", "raio_a", "pano", 4, 2], ["Capitão Ferreira", "espada_b", "placa", 5, 1], ["Sombra de Aruanda", "adagas_c", "couro", 5, 1], ["Os Três Tições", "fogo_b", "pano", 6, 3], ["Aurora Invicta", "espada_c", "placa", 6, 1]]
 ## sítio: preço, canteiros, currais, ajudantes
 const SITIO := [[0, 0, 0, 0], [600, 4, 1, 0], [6000, 6, 2, 1], [40000, 8, 4, 3]]
@@ -206,7 +206,7 @@ const T_CRIAR := [0, 0, 360, 540, 840, 1200, 1680, 2100, 2580]
 const T_POTRO := 1800
 const T_AJUDA := 600
 ## feitos: nome, descrição, o que conta, quanto, prêmio
-const FEITOS := [["Primeiro sangue", "Derrote 25 criaturas", "abates", 25, 100], ["Caçador", "Derrote 250 criaturas", "abates", 250, 1200], ["Flagelo das feras", "Derrote 1.500 criaturas", "abates", 1500, 12000],
+var FEITOS := [["Primeiro sangue", "Derrote 25 criaturas", "abates", 25, 100], ["Caçador", "Derrote 250 criaturas", "abates", 250, 1200], ["Flagelo das feras", "Derrote 1.500 criaturas", "abates", 1500, 12000],
 	["Mãos calejadas", "Colha 200 recursos", "coletas", 200, 300], ["Braço de ferro", "Colha 2.000 recursos", "coletas", 2000, 4000], ["Pescador de domingo", "Pesque 30 peixes", "peixes", 30, 400], ["Rei do rio", "Pesque 300 peixes", "peixes", 300, 6000],
 	["Aprendiz", "Crie 20 itens", "criados", 20, 300], ["Mestre artesão", "Crie 200 itens", "criados", 200, 5000], ["Dedo verde", "Colha 20 canteiros", "lavouras", 20, 800], ["Fazendeiro", "Colha 150 canteiros", "lavouras", 150, 8000],
 	["Toca adentro", "Vença uma masmorra", "masmorras", 1, 500], ["Explorador das sombras", "Vença 15 masmorras", "masmorras", 15, 6000], ["Senhor do subsolo", "Vença 60 masmorras", "masmorras", 60, 30000],
@@ -216,7 +216,7 @@ const FEITOS := [["Primeiro sangue", "Derrote 25 criaturas", "abates", 25, 100],
 ## Trilha de missões. t: falar, ter, criar, equipar, matar, lider, ir, coletar, refinar, arma, vender, contrato, montaria, encantar, chefe.
 ## Número no fim do tipo = nível mínimo. "faz": item que a missão pede para criar (a guia leva até o que falta).
 const M_CIDADE := 14   ## até aqui o jogador mora no Pouso
-const MISSOES := [
+var MISSOES := [
 	{"n": "Depois da tempestade", "d": "Fale com o tropeiro Damião, perto da fogueira.", "t": "falar", "a": "bancada", "q": 1, "xp": 0, "r": 0},
 	{"n": "Galhos secos", "d": "Toda ferramenta começa na madeira. Junte galhos das árvores finas em volta do Pouso.", "t": "ter1", "a": "madeira", "q": 10, "xp": 0, "r": 5},
 	{"n": "Cascalho", "d": "Agora a pedra. Toque num monte de cascalho e espere.", "t": "ter1", "a": "pedra", "q": 8, "xp": 0, "r": 5},
@@ -263,7 +263,7 @@ const M_V2 := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
 ## missão da versão 0.1 -> missão de agora
 const M_ANTIGA := [13, 13, 13, 13, 16, 19, 15, 24, 19, 23, 25, 26, 27, 28, 29, 30, 31, 33]
 
-const FALAS := {
+var FALAS := {
 	"abertura": ["", ["Você viajava com uma tropa rumo a Porto Ipê. Na subida da serra, a tempestade virou as carroças e um bando de queixadas espantou os animais.", "Quando você acorda, o céu está limpo. Não sobrou nada: nem arma, nem bota, nem um tostão.", "Há uma fogueira acesa ali perto."]],
 	"bancada": ["Tropeiro Damião", ["Olha só, acordou! Achei que a serra tinha levado mais um.", "A estrada para Porto Ipê está logo ali, mas o Queixada Velho e o bando dele tomaram conta. De mãos vazias você não passa.", "Junte galho e cascalho que eu te empresto a bancada. A seta dourada mostra o caminho."]],
 	"prefeitura": ["Prefeita Helena", ["Então foi você que abriu a estrada do leste? A cidade agradece.", "Aqui cada um vale pelo que faz. Quem corta madeira fica melhor na madeira, quem luta de espada fica melhor na espada.", "Tome uns réis para começar. Quando quiser serviço, tenho sempre três contratos."]],
@@ -277,7 +277,8 @@ var TALENTOS := {
 	"Ofício": {"o_refino": "Refino", "o_forja": "Forja", "o_serraria": "Carpintaria", "o_curtume": "Couraria", "o_tear": "Costura", "o_cantaria": "Ferramentas", "o_casa_c": "Cozinha"}}
 const PEDE := [0, 0, 0, 4, 10, 18, 28, 33, 38]  ## talento mínimo por nível de item
 
-func _init() -> void:   ## junta as tabelas da 2.0
+func _init() -> void:
+	MISSOES = MISSOES + Saga.MISSOES; FALAS.merge(Saga.FALAS); RIVAIS = RIVAIS + Saga.RIVAIS; FEITOS = FEITOS + Saga.FEITOS   ## junta as tabelas da 2.0
 	HAB.merge(Itens.habilidades()); HAB.merge(Itens.HAB_BICHO); BICHOS.merge(Itens.BICHOS); HAB_CHEFE.merge(Itens.HAB_CHEFE)
 	for l in Itens.NOMES:
 		var velha: bool = ARMAS.has(l); var de := 3 if velha else 0; var ms: String = Itens.MAOS.get(l, "")

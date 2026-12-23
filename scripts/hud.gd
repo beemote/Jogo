@@ -86,7 +86,7 @@ func entrar() -> void: jogo.visible = true; (jogo.find_child("nome", true, false
 func _mudou() -> void: l_reis.text = Dados.dinheiro(Jogo.reis); l_forca.text = "Força %d" % Jogo.numeros().forca; if jan and jan.has_method("refaz") and jan.is_inside_tree(): jan.call_deferred("refaz")
 func _missao() -> void:
 	if Jogo.missao < Dados.MISSOES.size(): var m: Dictionary = Dados.MISSOES[Jogo.missao]; l_miss_t.text = m.n; l_miss.text = m.d + ("\n%d / %d" % [mini(Jogo.missao_n, m.q), m.q] if m.q > 1 and m.t != "arma" else "")
-	else: l_miss_t.text = "Lenda do Ferrovento"; l_miss.text = "Você terminou a trilha principal. Masmorras, arena, sítio e contratos continuam."
+	else: l_miss_t.text = "Lenda do Ferrovento"; l_miss.text = "Você terminou a trilha principal. Fendas, arena, comércio e contratos continuam."
 func _talento(k: String, n: int) -> void:
 	for g in Dados.TALENTOS: if Dados.TALENTOS[g].has(k): avisa("%s subiu para o nível %d" % [Dados.TALENTOS[g][k], n], Color("a8f08a")); Som.toca("nivel", 0.8); if P.jogador: P.efe.aura(P.jogador, "luz")
 func avisa(t: String, c: Color) -> void:
@@ -132,7 +132,8 @@ func abre_oficina(of: String) -> void: janela("oficina", of)
 func fechar(mudo := false) -> void:
 	if jan: jan.queue_free(); jan = null; jan_nome = ""; if not mudo: Som.toca("fechar", 0.8)
 func voltar() -> void:
-	if jan: if not jan_nome in ["morte", "fala"]: fechar()
+	if jan:
+		if not jan_nome in ["morte", "fala"]: fechar()
 	elif Jogo.jogando: janela("opcoes")
 func morreu(quem: String, perda: String) -> void: fechar(true); await get_tree().create_timer(1.6).timeout; janela("morte", [quem, perda])
 

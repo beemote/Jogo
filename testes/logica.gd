@@ -37,6 +37,8 @@ func p14() -> void:  # refino, encanto, banco, salvar e missões
 		if m.t.begins_with("ter"): Jogo.por(m.a, 1, m.q)
 		var ant = Jogo.missao; if m.t == "equipar": ant -= 1
 		elif m.t == "arma": Jogo.equip.arma = Jogo.it("espada_a", m.q); Jogo.confere_missao()
+		elif m.t == "capa": Jogo.equip.capa = Jogo.it("capa_lumiar", 4); Jogo.confere_missao()
+		elif m.t == "renome": Jogo.fama(60)
 		elif m.t == "montaria": Jogo.equip.montaria = Jogo.it("cavalo", 3); Jogo.confere_missao()
 		elif m.t == "sitio": Jogo.reis = 1e6; ok(Jogo.sitio_sobe(), "comprar sítio")
 		else: var niv = int(m.t.right(1)) if m.t.right(1).is_valid_int() else 1; Jogo.conta(m.t.rstrip("0123456789"), m.a if m.a != "" else "x", m.q, niv)
@@ -277,3 +279,47 @@ func p13() -> void:  # "Trocar personagem": sai para o menu e volta, de vários 
 	P.salva_tudo(); ok(Jogo.lugar[0] < 400 and Jogo.carregar(9), "save da volta %d" % k); print("volta ", k, " em ", Jogo.lugar)
 	if k >= 8: print("RUINS ", ruins); fim(); return
 	Jogo.set_meta("voltas", k + 1); Jogo.jogando = false; get_tree().reload_current_scene()
+
+static var et := 0
+static var maus := 0
+static var fila := []
+func _alcanca(p: Vector3, n: String, tol := 3.0) -> void:
+	var M = P.mundo; var c = M.dados.get("centro", [0, 9]); var a: Vector3 = M.perto_livre(p); ok(Vector2(a.x - p.x, a.z - p.z).length() < tol, "%s: %s tapada" % [Mundo.zona.id, n]); ok(M.grade.get_point_path(M.cel(M.perto_livre(Vector3(c[0], 0, c[1]))), M.cel(a)).size() > 1, "%s: não se chega em %s" % [Mundo.zona.id, n])
+func p19() -> void:  # viagem a pé, chegada, morte longe, caravana, carga, guia
+	maus += ruins; ruins = 0; et += 1; await espera(0.5); var J = P.jogador
+	match et:
+		1:
+			comeca("espada_b", 6, "placa"); await espera(0.4); J = P.jogador; Jogo.no_pouso = false; Jogo.visto_fim = true; Jogo.missao = Dados.MISSOES.size() - 1; for s in P.mundo.saidas: _alcanca(Vector3(s.x, 0, s.z), "saída " + s.para)
+			var s = P.mundo.saidas[0]; fila = [s.para, Mundo.OPOSTO[s.l]]; J.estado("forte", 100, 0.2); Jogo.por("madeira", 3, 9); P.hud.fechar(true); vai(s.x * 0.86, s.z * 0.86); J.mandar({"tipo": "andar", "p": Vector3(s.x, 0, s.z)}); await espera(12); ok(false, "não saiu de Porto Ipê"); fim()
+		2:
+			ok(Mundo.zona.id == fila[0], "mapa errado"); var L = P.mundo.saidas.filter(func(s): return s.l == fila[1]); ok(L.size() == 1 and J.position.distance_to(Vector3(L[0].x, J.position.y, L[0].z)) < 16, "chegou longe da saída"); ok(J.estados.has("forte"), "perdeu o efeito"); ok(Jogo.tem("madeira", 3) == 9, "perdeu a mochila"); await espera(3.0); ok(Mundo.zona.id == fila[0], "voltou sozinho")
+			J.bater(J, 9e9); await espera(0.6); ok(J.morto, "não caiu"); P.hud.fechar(true); P.renascer(); await espera(4); ok(false, "não voltou para a cidade"); fim()
+		3:
+			ok(Mundo.zona.id == "porto_ipe" and P.mundo.na_cidade(J.position), "renasceu em " + Mundo.zona.id); ok(not J.morto and J.vida > 0, "voltou caído"); Jogo.reis = 1e5; ok(Jogo.comprar({"id": "carga", "t": 1, "e": 0, "q": 0}, 5), "comprar carga"); Jogo.visitadas.append("lumiar"); P.viagem_paga("lumiar"); await espera(0.5); ok(Mundo.zona.id == "porto_ipe" and not Jogo.viajando, "caravana levou carga"); fila = [Jogo.reis]
+			P.viajar("lumiar"); await espera(4); fim()
+		4:
+			ok(Mundo.zona.id == "lumiar" and P.mundo.na_cidade(J.position), "Lumiar"); for n in 5: for x in Jogo.mochila.size(): if Jogo.mochila[x].id == "carga": Jogo.vender(x, 1); break
+			pass; ok(Jogo.reis > fila[0] + 5 * 390 * 1.6, "carga rendeu pouco: %d" % (Jogo.reis - fila[0])); ok(Jogo.contagem.get("fretes", 0) == 5, "frete"); print("lucro ", Jogo.reis - fila[0] - 5 * 390)
+			for b in P.baus: if b.tipo == "entrada": _alcanca(b.p, b.titulo)
+			var g = P._acha_guia(); ok(g.has("p"), "sem guia para Ventania"); var e = P.mundo.dados.entradas.filter(func(x): return x.tipo == "vendaval")[0]; J.vida_max = 1e7; J.vida = 1e7; P.entrar(e); var i = P.mundo.inst; await espera(0.4); J.vida_max = 1e7; J.vida = 1e7; J.position = i.fim + Vector3(0, 0, 5); J.position.y = 2; await espera(6); var c = null; for x in P.criaturas: if x.chefe == "Ventania": c = x
+			ok(c != null and J.vida < 1e7, "Ventania não fere"); print("Ventania ", c.vida_max, " tirou ", 1e7 - J.vida); c.vida = 1; J.bater(c, 9.0); await espera(0.6); ok(i.venceu and Jogo.missao == Dados.MISSOES.size(), "fim do capítulo II"); P.sair(); await espera(0.3)
+			ok(Jogo.bancos is Dictionary, "bancos"); vai(0, 9); P.viagem_paga("porto_ipe"); await espera(4); ok(false, "caravana parada"); fim()
+		5:
+			ok(Mundo.zona.id == "porto_ipe", "caravana"); for z in ["z0706", "z1105", "palafitas"]: ok(P._leva_ate(z).has("p"), "guia para " + z)
+			Jogo.missao = P.FIM1 + 1; ok(P._acha_guia().has("p"), "guia do frete"); print("feitos ", Jogo.feitos); ruins += maus; print("RUINS ", ruins); fim()
+func p20() -> void:  # abre os mapas do continente, um por um (--de=, --passo=)
+	maus += ruins; ruins = 0; await espera(0.15)
+	if et == 0:
+		comeca("espada_b", 6, "placa"); await espera(0.3); Jogo.missao = 99; Jogo.contagem.fim2 = 1; var k := 0
+		for z in Mundo.zonas: k += 1; if k % int(arg("passo", "4")) == int(arg("de", "0")): fila.append(z)
+	else:
+		var z = Mundo.zona.id; ok(z == fila[et - 1], "mapa " + z); for s in P.mundo.saidas: _alcanca(Vector3(s.x, 0, s.z), "saída " + s.para)
+		ok(P.mundo.saidas.size() == Mundo.zona.viz.size(), z + " saídas")
+		for b in P.baus: if b.tipo == "entrada": _alcanca(b.p, b.titulo)
+		for r in P.mundo.recursos: if r.id == "peixe": continue
+		for g in P.grupos: if g.has("chefe"): _alcanca(Vector3(g.x, 0, g.z), g.chefe, 6.0)
+		if z != "porto_ipe": ok(P.mundo.recursos.size() > 20 or Mundo.zona.tipo == "cidade", z + " recursos"); ok(P.grupos.size() > 5 or Mundo.zona.tipo == "cidade", z + " grupos %d" % P.grupos.size())
+		await espera(0.1)
+	et += 1; if et > fila.size(): print("mapas ", fila.size(), " RUINS ", ruins + maus); fim(); return
+	if et % 10 == 0: print(et, " ", Time.get_ticks_msec() / 1000, " s")
+	P.viajar(fila[et - 1])

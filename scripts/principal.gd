@@ -126,7 +126,10 @@ func colheu(r: Dictionary) -> void:
 	if r.id == "peixe": return
 	var t = create_tween(); t.tween_property(r.no, "scale", Vector3.ONE * r.e * 0.94, 0.06); t.tween_property(r.no, "scale", Vector3.ONE * r.e, 0.14)
 	if r.cheio <= 0: r.volta = 90.0 + 25.0 * r.t; r.no.mesh = Pecas.malha({"madeira": "toco", "fibra": "fibra_vazia"}.get(r.id, "pedra_vazia")); efe.poeira(r.p, 8, 1.0); Som.toca("madeira_2" if r.id == "madeira" else "pedra_2", 0.9)
-func _grupos() -> void: for m in mundo.dados.criaturas: grupos.append(m.merged({"vivos": 0, "volta": 0.0, "ativo": false}))
+func _grupos() -> void:
+	for m in mundo.dados.criaturas:
+		var g: Dictionary = m.merged({"vivos": 0, "volta": 0.0, "ativo": false}); if g.has("chefe") and not g.get("mini", false) and not Mundo.eh_porto(): g.t = mini(8, Mundo.zona.t + 1)   # guardiões acompanham o mapa
+		grupos.append(g)
 func _nasce(g: Dictionary) -> void:
 	g.ativo = true
 	for k in int(g.n):
@@ -152,7 +155,7 @@ func criatura_caiu(c: Criatura) -> void:
 	if c.chefe != "" and not mini:
 		Jogo.conta("chefe", c.tipo if Mundo.eh_porto() else "g_" + c.tipo, 1, t); var tp = 6 if Mundo.eh_porto() else t; ganha("essencia", tp, 12); if not Mundo.eh_porto(): ganha("reliquia", tp, randi_range(2, 4))
 		for k in 2: _peca(tp - (randi() % 2), randi_range(1, 2))
-		Som.toca("missao"); treme(1.0); Jogo.aviso.emit("%s foi derrotado!" % c.chefe, Color("ffd76a"))
+		Jogo.fama(25); Som.toca("missao"); treme(1.0); Jogo.aviso.emit("%s foi derrotado!" % c.chefe, Color("ffd76a"))
 	if J.ordem.get("alvo") is Criatura and J.ordem.alvo == c:
 		J.ordem = {}; var pr: Criatura = null; for o in criaturas: if not o.morto and o.alvo == J and (pr == null or J.dist(o) < J.dist(pr)) and J.dist(o) < 12: pr = o
 		if pr: mira(pr); J.mandar({"tipo": "bater", "alvo": pr})
@@ -184,8 +187,11 @@ func ir_cidade() -> void:
 
 # ----------------------------------------------------------------- masmorras, arena e sítio
 var sitio: Sitio
+var FIM1: int = Dados.MISSOES.size() - Saga.MISSOES.size()
+const VENDAVAL := Vector2(-52, -98)
 func _entradas() -> void:
 	if Mundo.eh_porto(): sitio = Sitio.new(); sitio.P = self; add_child(sitio)
+	if Mundo.zona.id == "lumiar" and not mundo.dados.entradas.any(func(e): return e.tipo == "vendaval"): mundo.dados.entradas.append({"tipo": "vendaval", "nome": "Olho do Vendaval", "t": 8, "reg": 3, "x": VENDAVAL.x, "z": VENDAVAL.y})
 	for e in mundo.dados.entradas:
 		var p = Vector3(e.x, mundo.h(e.x, e.z), e.z); var n: Node3D = Pecas.inst("arquibancada" if e.tipo == "arena" else "entrada", Dados.TEMAS[int(e.get("reg", 0))].cor if e.tipo != "trono" else Color("4a4654")); n.position = p + (Vector3(0, 0, -1.4) if e.tipo == "arena" else Vector3.ZERO); add_child(n)
 		if e.tipo == "arena": continue
@@ -193,7 +199,7 @@ func _entradas() -> void:
 		baus.append({"no": n, "p": p + Vector3(0, 0, 2.4), "t": int(e.t), "cheio": true, "tipo": "entrada", "r": 2.0, "e": e, "titulo": e.nome, "alt": 3.4, "rr": 1.6})
 func entrar(e: Dictionary) -> void:
 	jogador.parar(); if Jogo.montado: jogador.desmontar()
-	_fecha_inst(); var i = Instancia.new(); i.P = self; add_child(i); mundo.inst = i; Mundo.nivel_inst = int(e.t) if e.tipo != "arena" else 1; i.volta = mundo.perto_livre(Vector3(e.x, 0, e.z + 4.5)); i.montar(e); hud.escurece(); jogador.position = Vector3(i.comeco.x, 2, i.comeco.z); foco = jogador.position; Som.toca("terra", 0.7); hud.lugar(i.nome, "Arena" if e.tipo == "arena" else "Masmorra · Nível " + Dados.NIVEIS[int(e.t)], Color("ffd76a")); lugar_atual = nome_lugar(jogador.position) + Dados.PERIGO[Mundo.nivel_inst][0]; _g = 0
+	_fecha_inst(); var i = Instancia.new(); i.P = self; add_child(i); mundo.inst = i; Mundo.nivel_inst = int(e.t) if e.tipo != "arena" else 1; i.volta = mundo.perto_livre(Vector3(e.x, 0, e.z + 4.5)); i.montar(e); hud.escurece(); jogador.position = Vector3(i.comeco.x, 2, i.comeco.z); foco = jogador.position; Som.toca("terra", 0.7); hud.lugar(i.nome, "Arena" if e.tipo == "arena" else ("Fenda" if e.tipo == "fenda" else "Masmorra") + " · Nível " + Dados.NIVEIS[int(e.t)], Color("ffd76a")); lugar_atual = nome_lugar(jogador.position) + Dados.PERIGO[Mundo.nivel_inst][0]; _g = 0
 	if e.tipo == "arena": jogador.estados.clear(); jogador.vida = jogador.vida_max; jogador.energia = jogador.energia_max; jogador.recarga.clear()
 func sair() -> void:
 	if mundo.inst == null: return
@@ -420,7 +426,7 @@ func _guia_aqui(m: Dictionary, tt: String) -> Dictionary:
 	var n = int(m.t.right(1)) if m.t.right(1).is_valid_int() else 1
 	if m.has("faz"): return _onde_criar(m)
 	if m.has("onde"):
-		if m.t == "contrato" and not Jogo.contratos.any(func(c): return c.feito >= c.q and not c.pago):  # aponta para o alvo do contrato mais fácil
+		if m.t in ["contrato", "renome"] and not Jogo.contratos.any(func(c): return c.feito >= c.q and not c.pago):  # aponta para o alvo do contrato mais fácil
 			var L = Jogo.contratos.filter(func(c): return not c.pago); L.sort_custom(func(a, b): return a.niv * 100 + a.q - a.feito < b.niv * 100 + b.q - b.feito)
 			if L.is_empty(): return _npc(m.onde)
 			return _perto_bicho(int(L[0].niv)) if L[0].t == "matar" else _perto_rec(L[0].a, int(L[0].niv), true)
@@ -438,8 +444,15 @@ func _guia_aqui(m: Dictionary, tt: String) -> Dictionary:
 		"refinar": return _onde_material(m.a, n)
 		"matar": return _perto_bicho(n)
 		"lider": return _perto_bicho(1, true, m.a)
+		"fenda": return _porta(1, "fenda")
+		"frete":
+			var c = Jogo.mochila.filter(func(i): return i.id == "carga"); var aqui = Mundo.zona.id
+			if c.is_empty(): return _npc("mercado")
+			var or_: String = Dados.CIDADES.keys()[int(c[0].t) - 1]; if Mundo.eh_cidade() and or_ != aqui: return _npc("mercado")
+			var L = Dados.CIDADES.keys().filter(func(x): return x != or_); L.sort_custom(func(a, b): return Mundo.caminho_zonas(aqui, a).size() < Mundo.caminho_zonas(aqui, b).size()); return _leva_ate(L[0])
 		"chefe" when m.a == "rei_ferro": return _porta(6, "trono")
-		"chefe": for g in grupos: if g.has("chefe") and g.tipo == m.a: return {"p": Vector3(g.x, mundo.h(g.x, g.z), g.z), "alt": 5.0}
+		"chefe" when m.a == "g_ventania": return _porta(8, "vendaval")
+		"chefe": for g in grupos: if g.has("chefe") and not g.get("mini", false) and g.tipo == m.a.trim_prefix("g_"): return {"p": Vector3(g.x, mundo.h(g.x, g.z), g.z), "alt": 5.0}
 	return {}
 func perto_de_mim(r := 14.0) -> Dictionary:  ## botão de ação do celular: o que fazer com o que está mais perto
 	var m = {}; var md = r
@@ -547,12 +560,15 @@ func _perto(d: float, noite: float) -> void:
 	if mundo.inst == null and not jogador.morto:
 		for s in mundo.saidas:
 			var ds = Vector2(s.x - p.x, s.z - p.z).length()
-			if _negada == s.l: if ds > 4.5: _negada = ""
+			if _negada == s.l:
+				if ds > 4.5: _negada = ""
 			elif ds < 1.7: passa(s); return
 	for r in mundo.recursos: if r.cheio <= 0: r.volta -= 0.25; if r.volta <= 0: r.cheio = r.tot; r.no.visible = true; r.no.mesh = malha_rec(r); r.no.scale = Vector3.ONE * 0.05; create_tween().tween_property(r.no, "scale", Vector3.ONE * r.e, 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for b in baus: if not b.cheio: b.volta -= 0.25; if b.volta <= 0: b.cheio = true; b.no.mesh = Pecas.malha("bau")
 	if tumulo_no == null and Jogo.tumulo_aqui(): _tumulo()
-	_trilha_sonora(p, noite); if Jogo.missao >= Dados.MISSOES.size() and not Jogo.visto_fim and mundo.inst == null and not hud.tapado(): Jogo.visto_fim = true; hud.janela("fala", {"q": "fim", "fim": func(): salva_tudo()})
+	_trilha_sonora(p, noite); if mundo.inst == null and not hud.tapado():
+		if Jogo.missao >= FIM1 and not Jogo.visto_fim: Jogo.visto_fim = true; hud.janela("fala", {"q": "fim", "fim": func(): salva_tudo()})
+		elif Jogo.missao >= Dados.MISSOES.size() and not Jogo.contagem.get("fim2", 0): Jogo.contagem["fim2"] = 1; hud.janela("fala", {"q": "fim2", "fim": func(): salva_tudo()})
 	var c = mundo.na_cidade(p); var f = 1 if c else Mundo.faixa(p.x, p.z); var ch = nome_lugar(p) + Dados.PERIGO[f][0]
 	if ch != lugar_atual: lugar_atual = ch; hud.lugar(nome_lugar(p), "Cidade" if c else ("Arredores" if Mundo.eh_cidade() and not Mundo.eh_porto() else (Dados.BIOMAS[Mundo.zona.bio] + " · " if not Mundo.eh_porto() else "") + "Terra " + Dados.PERIGO[f][0].to_lower()) + " · Nível " + Dados.NIVEIS[f], Dados.PERIGO[f][1])
 var lugar_atual = ""

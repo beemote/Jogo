@@ -210,6 +210,7 @@ func vender(k: int, n: int) -> void:
 	reis += s; i.n = int(i.n) - n
 	if int(i.n) <= 0: mochila.remove_at(k)
 	Som.toca("moeda"); aviso.emit("+%s réis" % Dados.dinheiro(s), Color("ffd76a")); mudou.emit(); conta("vender", "", n)
+	if i.id == "carga" and Dados.CIDADES.keys()[int(i.t) - 1] != cidade_aqui(): conta("frete", "", n); fama(n)
 func comprar(i: Dictionary, n: int) -> bool:
 	var p := preco(i, true) * n
 	if reis < p: aviso.emit("Réis insuficientes", Color("ff8a6a")); Som.toca("erro"); return false
@@ -271,14 +272,20 @@ func encantar(i: Dictionary) -> bool:
 	tira("essencia", int(i.t), c); i.e = e + 1; Som.toca("nivel"); conta("encantar", i.id, 1, int(i.t)); mudou.emit(); return true
 
 # ---------------------------------------------------------------- missões
+const NOS := ["g_touro", "g_ente", "g_golem", "g_sucuri", "g_boitata", "g_onca", "g_rei_ferro", "g_urso_neve"]
+func fama(n: int) -> void:   ## renome na última cidade visitada
+	var c := cidade; var a := nivel_renome(c); renome[c] = int(renome.get(c, 0)) + n; if nivel_renome(c) > a: aviso.emit("Renome %d em %s" % [nivel_renome(c), Mundo.zonas[c].nome], Color("b8e8ff")); Som.toca("nivel")
+	contagem["renome"] = maxi(int(contagem.get("renome", 0)), nivel_renome(c)); confere_feitos(); confere_missao()
 func conta(t: String, a: String, n: int, nivel := 1) -> void:
 	if t == "matar": contagem.abates += 1
 	if t == "coletar": contagem.coletas += n
 	if t == "chefe": contagem.chefes += 1; chefes[a] = 1
-	var q: String = {"criar": "criados", "encantar": "encantos", "masmorra": "masmorras", "arena": "duelos", "lavoura": "lavouras", "bau": "baus"}.get(t, "")
+	var q: String = {"criar": "criados", "encantar": "encantos", "masmorra": "masmorras", "arena": "duelos", "lavoura": "lavouras", "bau": "baus", "fenda": "fendas", "frete": "fretes"}.get(t, "")
 	if t == "coletar" and a == "peixe": q = "peixes"
 	if q != "": contagem[q] = contagem.get(q, 0) + n
 	if a == "rei_ferro": contagem["rei"] = 1
+	if a == "g_ventania": contagem["ventania"] = 1
+	contagem["nos"] = NOS.filter(func(x): return chefes.has(x)).size(); contagem["cidades"] = visitadas.size(); contagem["mapas"] = vistas.size()
 	contagem["liga"] = arena; confere_feitos()
 	for c in contratos:
 		if c.feito < c.q and c.t == t and (c.a == a or c.a == "") and nivel >= c.niv: c.feito = mini(c.q, c.feito + n); missao_mudou.emit()
@@ -302,6 +309,8 @@ func confere_missao() -> void:
 	if m.t == "montaria": missao_n = 1 if equip.has("montaria") or mochila.any(func(i): return Dados.tipo(i.id) == "montaria") else 0
 	if m.t == "sitio": missao_n = 1 if sitio.nv > 0 else 0
 	if m.t == "arena" and arena > 0: missao_n = 1
+	if m.t == "renome": missao_n = int(contagem.get("renome", 0))
+	if m.t == "capa": missao_n = 1 if equip.has("capa") and equip.capa.id != "capa" else 0
 	if m.t == "chefe" and chefes.has(m.a) and m.a != "rei_ferro": missao_n = 1
 	if missao_n >= int(m.q):
 		if m.has("pocoes"):
@@ -326,7 +335,7 @@ func novos_contratos() -> void:
 func receber(k: int) -> void:
 	var c: Dictionary = contratos[k]
 	if c.pago or c.feito < c.q: return
-	c.pago = true; reis += c.r; Som.toca("moeda"); aviso.emit("+%s réis" % Dados.dinheiro(c.r), Color("ffd76a")); mudou.emit(); missao_mudou.emit(); conta("contrato", "", 1)
+	c.pago = true; reis += c.r; Som.toca("moeda"); aviso.emit("+%s réis" % Dados.dinheiro(c.r), Color("ffd76a")); mudou.emit(); missao_mudou.emit(); fama(8 + 3 * int(c.niv)); conta("contrato", "", 1)
 	if contratos.all(func(x): return x.pago): novos_contratos()
 
 # ---------------------------------------------------------------- sítio
@@ -423,7 +432,8 @@ func carregar(v: int) -> bool:
 func apagar(v: int) -> void: DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ % v))
 func ler_opcoes() -> void:
 	var c := ConfigFile.new()
-	if c.load("user://opcoes.cfg") == OK: for k in opcoes: opcoes[k] = c.get_value("o", k, opcoes[k])
+	if c.load("user://opcoes.cfg") == OK:
+		for k in opcoes: opcoes[k] = c.get_value("o", k, opcoes[k])
 	elif OS.has_feature("mobile"): opcoes.sombras = true; opcoes.escala = 0.8
 	aplica_opcoes()
 func guarda_opcoes() -> void:
