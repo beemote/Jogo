@@ -197,6 +197,7 @@ func bater(o: Ator, mult: float, h := {}) -> void:  ## calcula e aplica dano em 
 	if o.morto: return
 	var v = atk * mult * randf_range(0.93, 1.07)
 	if estados.has("furia"): v *= 1.0 + estados.furia[1]
+	if estados.has("forte"): v *= 1.0 + estados.forte[1]
 	if estados.has("oculto"): estados.erase("oculto")
 	if h.has("final") and o.vida < o.vida_max * 0.35: v *= 1.0 + h.final
 	var crit = randf() < 0.08

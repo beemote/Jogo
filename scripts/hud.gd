@@ -86,7 +86,7 @@ func entrar() -> void: jogo.visible = true; (jogo.find_child("nome", true, false
 func _mudou() -> void: l_reis.text = Dados.dinheiro(Jogo.reis); l_forca.text = "Força %d" % Jogo.numeros().forca; if jan and jan.has_method("refaz") and jan.is_inside_tree(): jan.call_deferred("refaz")
 func _missao() -> void:
 	if Jogo.missao < Dados.MISSOES.size(): var m: Dictionary = Dados.MISSOES[Jogo.missao]; l_miss_t.text = m.n; l_miss.text = m.d + ("\n%d / %d" % [mini(Jogo.missao_n, m.q), m.q] if m.q > 1 and m.t != "arma" else "")
-	else: l_miss_t.text = "Lenda de Porto Ipê"; l_miss.text = "Você terminou a trilha principal. Os contratos da Prefeitura continuam."
+	else: l_miss_t.text = "Lenda de Porto Ipê"; l_miss.text = "Você terminou a trilha principal. Masmorras, arena, sítio e contratos continuam."
 func _talento(k: String, n: int) -> void:
 	for g in Dados.TALENTOS: if Dados.TALENTOS[g].has(k): avisa("%s subiu para o nível %d" % [Dados.TALENTOS[g][k], n], Color("a8f08a")); Som.toca("nivel", 0.8); if P.jogador: P.efe.aura(P.jogador, "luz")
 func avisa(t: String, c: Color) -> void:
@@ -114,13 +114,13 @@ func _process(d: float) -> void:
 	if p_alvo.visible: l_alvo.text = "%s  %s" % [a.nome, Dados.NIVEIS[a.t]]; b_alvo.poe(a.vida / a.vida_max, "%s" % Dados.dinheiro(a.vida))
 	if Engine.get_process_frames() % 15 == 0:
 		for x in achados.get_children(): if x.get_meta("t") < Time.get_ticks_msec() - 3200: x.queue_free()
-		var c: bool = P.mundo.na_cidade(J.position); var f = Mundo.faixa(J.position.x, J.position.z); l_reg.text = P.nome_lugar(J.position); var hh = int(Jogo.tempo * 24); l_hora.text = "%s   %02d:%02d" % ["Cidade" if c else "Nível %s · %s" % [Dados.NIVEIS[f], Dados.PERIGO[f][0]], hh, int(fmod(Jogo.tempo * 24, 1) * 6) * 10]; l_hora.add_theme_color_override("font_color", Dados.PERIGO[1 if c else f][1]); fps.text = "%d fps" % Engine.get_frames_per_second(); _est(J)
+		var c: bool = P.mundo.na_cidade(J.position); var f = Mundo.faixa(J.position.x, J.position.z); l_reg.text = P.nome_lugar(J.position); var hh = int(Jogo.tempo * 24); l_hora.text = "%s   %02d:%02d" % ["Cidade" if c else ("Arena" if P.mundo.inst and P.mundo.inst.tipo == "arena" else "Nível %s · %s" % [Dados.NIVEIS[f], Dados.PERIGO[f][0]]), hh, int(fmod(Jogo.tempo * 24, 1) * 6) * 10]; l_hora.add_theme_color_override("font_color", Dados.PERIGO[1 if c else f][1]); fps.text = "%d fps" % Engine.get_frames_per_second(); _est(J)
 func _est(J: Ator) -> void:
 	for c in estados_v.get_children(): c.queue_free()
 	var x = 0
 	for k in J.estados:
 		if k == "firme": continue
-		var ic: String = {"furia": "punho_sangue", "pressa": "bota_vento", "escudo": "escudo_aco", "sede": "cura_sangue", "regen": "cura_vida", "defesa": "escudo_reflete_luz", "energia": "purificar_luz", "ligeiro": "corte_duplo_aco", "oculto": "sombra_sombra", "queima": "bola_fogo_fogo", "veneno": "veneno_veneno", "sangra": "sangue_sangue", "lento": "floco_gelo", "preso": "prisao_gelo", "atordoado": "raio_luz", "silencio": "corrente_raio", "reflete": "escudo_reflete_luz"}.get(k, "foco_raio"); var i = Estilo.im(Estilo.tex("res://hud/magias/%s.png" % ic), 30); i.position = Vector2(x, 0); estados_v.add_child(i); var l = Estilo.rot(str(int(ceil(J.estados[k][0]))), 13); l.position = Vector2(x + 8, 26); estados_v.add_child(l); x += 34
+		var ic: String = {"furia": "punho_sangue", "pressa": "bota_vento", "escudo": "escudo_aco", "sede": "cura_sangue", "regen": "cura_vida", "defesa": "escudo_reflete_luz", "energia": "purificar_luz", "ligeiro": "corte_duplo_aco", "forte": "punho_sangue", "farto": "folha_vida", "oculto": "sombra_sombra", "queima": "bola_fogo_fogo", "veneno": "veneno_veneno", "sangra": "sangue_sangue", "lento": "floco_gelo", "preso": "prisao_gelo", "atordoado": "raio_luz", "silencio": "corrente_raio", "reflete": "escudo_reflete_luz"}.get(k, "foco_raio"); var i = Estilo.im(Estilo.tex("res://hud/magias/%s.png" % ic), 30); i.position = Vector2(x, 0); estados_v.add_child(i); var l = Estilo.rot(str(int(ceil(J.estados[k][0]))), 13); l.position = Vector2(x + 8, 26); estados_v.add_child(l); x += 34
 
 # ------------------------------------------------------------------ janelas
 func janela(n: String, extra = null) -> void:
@@ -147,6 +147,8 @@ class Camada extends Control:
 			var s = cam.unproject_position(n.p + Vector3(0, 2.25, 0)); if not tela.has_point(s): continue
 			if n.titulo != "": _t(fo, s, n.titulo, 17, Color("ffe2a0")); _t(fo, s + Vector2(0, 16), n.nome, 13, Color("d8d0c0"))
 			else: _t(fo, s, n.nome, 14, Color("a8d0ff"))
+		for b in P.baus:
+			if b.cheio and b.get("titulo", "") != "" and b.p.distance_to(J.position) < 22: var s = cam.unproject_position(b.p + Vector3(0, b.get("alt", 0.8) + 0.5, 0)); if tela.has_point(s): _t(fo, s, b.titulo, 16, Color("ffe2a0")); if b.tipo == "entrada": _t(fo, s + Vector2(0, 17), "Nível " + Dados.NIVEIS[b.t], 13, Dados.COR_NIVEL[b.t].lightened(0.6))
 		for c in P.criaturas:
 			if c.morto: if c.couro > 0 and c.dist(J) < 9: _t(fo, cam.unproject_position(c.position + Vector3(0, 0.8, 0)), "Esfolar", 14, Color("e8c890"))
 			if c.morto: continue
@@ -181,14 +183,16 @@ class Mini extends Control:
 	func _process(_d: float) -> void:
 		if P.jogador == null: return
 		if mat.get_shader_parameter("m") == null and P.mundo.mapa_tex: mat.set_shader_parameter("m", P.mundo.mapa_tex)
-		mat.set_shader_parameter("c", Vector2((P.jogador.position.x + 320) / 640, (P.jogador.position.z + 320) / 640)); queue_redraw()
+		var i = P.mundo.inst; mat.set_shader_parameter("m", i.mapa if i else P.mundo.mapa_tex); mat.set_shader_parameter("z", 640 * 0.13 / Instancia.LADO if i else 0.13)
+		mat.set_shader_parameter("c", Vector2(P.jogador.position.x - Instancia.ORI.x, P.jogador.position.z - Instancia.ORI.y) / Instancia.LADO if i else Vector2((P.jogador.position.x + 320) / 640, (P.jogador.position.z + 320) / 640)); queue_redraw()
 	func _pt(p: Vector3) -> Vector2: var v = Vector2(p.x - P.jogador.position.x, p.z - P.jogador.position.z).rotated(PI / 4) / (640 * 0.13) * size.x; return size / 2 + v
 	func _draw() -> void:
 		if P.jogador == null: return
 		var c = size / 2; var lim = size.x * 0.44
-		for r in P.mundo.recursos: if r.cheio > 0 and absf(r.p.x - P.jogador.position.x) < 42 and absf(r.p.z - P.jogador.position.z) < 42: var q = _pt(r.p); if q.distance_to(c) < lim: draw_circle(q, 2.2, Color({"madeira": "b8804a", "pedra": "d0d0d0", "minerio": "ff9a4a", "fibra": "a8e060"}[r.id]))
+		for r in P.mundo.recursos: if r.cheio > 0 and absf(r.p.x - P.jogador.position.x) < 42 and absf(r.p.z - P.jogador.position.z) < 42: var q = _pt(r.p); if q.distance_to(c) < lim: draw_circle(q, 2.2, Color({"madeira": "b8804a", "pedra": "d0d0d0", "minerio": "ff9a4a", "fibra": "a8e060", "peixe": "6ab8ff"}[r.id]))
 		for a in P.criaturas: if not a.morto: var q = _pt(a.position); if q.distance_to(c) < lim: draw_circle(q, 5.0 if a.chefe != "" else 2.8, Color("ff4a3a") if a.bravo else Color("ffd04a"))
 		for n in P.npcs: if n.of != "": var q = _pt(n.p); if q.distance_to(c) < lim: draw_circle(q, 3.6, Color("241a10")); draw_circle(q, 2.6, Color("7fe0ff"))
+		for b in P.baus: if b.cheio and b.tipo in ["entrada", "saida"]: var q = _pt(b.p); if q.distance_to(c) < lim: draw_circle(q, 5, Color("1a1024")); draw_circle(q, 3.8, Color("b08aff"))
 		if P.guia.has("p"): var q = _pt(P.guia.p); q = c + (q - c).limit_length(lim); draw_circle(q, 6.5, Color("2a1804")); draw_circle(q, 5, Color("ffd14a"))
 		if not Jogo.tumulo.is_empty(): var q = _pt(Vector3(Jogo.tumulo.x, 0, Jogo.tumulo.z)); q = c + (q - c).limit_length(lim); draw_circle(q, 5, Color("fff0a0"))
 		var y: float = P.jogador.rotation.y - PI / 4; var f = Vector2(sin(y), cos(y)); var l = Vector2(f.y, -f.x); draw_colored_polygon([c + f * 9, c - f * 6 + l * 6, c - f * 3, c - f * 6 - l * 6], Color.WHITE); draw_texture_rect(Estilo.tex("res://hud/mini.png"), Rect2(Vector2.ZERO, size), false)

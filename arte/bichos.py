@@ -157,7 +157,22 @@ def cavalo_guerra():
     b = Grupo('#34507f', k=.02, res=.018, dec=.33)
     for i in range(13): a = (i - 6) * .30; x, y = S(a) * .275, .50 + (1 - abs(S(a))) * .30; b.cap((x, min(y, .82), 1.24), (x * 1.18, min(y, .82) + .03, .80 + .05 * (i % 2)), .045, .05, osso='quadril', cor=hexa('#34507f') * (1.15 if i % 2 else .92))
     return m, G + [p, o, b]
-QUADS = dict(onca=onca, capivara=capivara, onca_selada=onca_selada, cavalo_guerra=cavalo_guerra, lobo=lobo, lobo_neve=lambda: lobo('#cfd6df', '#f4f4f2', '#7fe6ff'), javali=javali, urso=urso, urso_neve=lambda: urso('#dfe3e6', '#7fe6ff'), cervo=cervo, cavalo=cavalo, cavalo_negro=lambda: cavalo('#35313a', '#0f0d12', '#34507f'), sapo=sapo)
+def vaca():
+    c = '#efe6d8'; m = dict(alt=1.0, comp=1.15, larg=.21, corpo=(.33, .42, .36), perna=(.105, .062, .05), cabeca=(-1.02, 1.22), cauda=.5, cor=c, barriga='#f8f2e8', costas='#e6dac8', k=.06, res=.025); g = quad_corpo(m)
+    for y, o in ((-.575, 'fi.L'), (.61, 'ti.L')): g.esp('caixa', (.21, y - .012, .05), (.052, .062, .05), .015, osso=o, cor='#2d211a')
+    for p, r in (((.24, -.22, 1.12), (.15, .24, .2)), ((-.22, .18, 1.10), (.18, .27, .22)), ((.22, .46, 1.0), (.16, .16, .22)), ((-.25, -.48, 1.02), (.13, .15, .2))): g.elip(p, r, osso='peito' if p[1] < .3 else 'quadril', cor='#5a3524')
+    g.cap((0, -.52, 1.10), (0, -.88, 1.24), .22, .14, osso='pescoco'); g.elip((0, -.98, 1.26), (.135, .17, .14), osso='cabeca', cor='#5a3524'); g.cap((0, -1.04, 1.22), (0, -1.25, 1.10), .105, .09, osso='cabeca'); g.elip((0, -1.30, 1.09), (.10, .05, .075), osso='cabeca', cor='#d8a090'); g.elip((0, .30, .66), (.13, .15, .10), osso='quadril', cor='#e8b0a0')
+    f = Grupo('#5a3524', k=.01, res=.014, dec=.35); f.esp('elip', (.20, -.92, 1.30), (.10, .035, .05), osso='cabeca'); f.cap((0, 1.05, .60), (0, 1.07, .46), .05, .02, osso='cauda2')
+    h = Grupo('#d8c4a0', k=.008, res=.013, dec=.4); h.esp('cap', (.09, -.92, 1.38), (.21, -.94, 1.44), .032, .024, osso='cabeca'); h.esp('cap', (.21, -.94, 1.44), (.24, -.98, 1.56), .024, .006, osso='cabeca')
+    return m, [g, f, h, olhos((.118, -1.06, 1.29), (.018, .025, .024), '#1a1210', 0)]
+def cabra():
+    c = '#cfc0a8'; m = dict(alt=.66, comp=.62, larg=.105, corpo=(.165, .24, .185), perna=(.055, .034, .026), cabeca=(-.58, .98), cauda=.12, cor=c, barriga='#e8dcc8', costas='#8a6a4a', k=.045, res=.017); g = quad_corpo(m)
+    for y, o in ((-.31, 'fi.L'), (.33, 'ti.L')): g.esp('caixa', (.105, y - .012, .03), (.026, .035, .03), .008, osso=o, cor='#2d211a')
+    g.cap((0, -.28, .74), (0, -.46, .94), .105, .07, osso='pescoco'); g.elip((0, -.52, .98), (.07, .09, .075), osso='cabeca'); g.cap((0, -.56, .96), (0, -.70, .88), .055, .038, osso='cabeca'); g.cap((0, -.66, .86), (0, -.67, .74), .024, .006, osso='cabeca', cor='#8a6a4a')
+    f = Grupo('#8a6a4a', k=.01, res=.011, dec=.35); f.esp('cap', (.06, -.49, .99), (.16, -.47, .95), .028, .010, osso='cabeca')
+    h = Grupo('#6b5a48', k=.008, res=.0115, dec=.4); P = [(.03, -.49, 1.04), (.05, -.42, 1.17), (.08, -.30, 1.20), (.11, -.22, 1.13)]; [h.esp('cap', a, b, r, r * .75, osso='cabeca') for a, b, r in zip(P, P[1:], (.024, .019, .014))]
+    return m, [g, f, h, olhos((.058, -.565, 1.0), (.012, .018, .016), '#e8a030', .1)]
+QUADS = dict(vaca=vaca, cabra=cabra, onca=onca, capivara=capivara, onca_selada=onca_selada, cavalo_guerra=cavalo_guerra, lobo=lobo, lobo_neve=lambda: lobo('#cfd6df', '#f4f4f2', '#7fe6ff'), javali=javali, urso=urso, urso_neve=lambda: urso('#dfe3e6', '#7fe6ff'), cervo=cervo, cavalo=cavalo, cavalo_negro=lambda: cavalo('#35313a', '#0f0d12', '#34507f'), sapo=sapo)
 # ------- duas pernas
 from gente import OSSOS, OMB, COT, PUL, MAO, QDL, JOE, TOR, tronco, PECAS
 def esqueleto_vivo():

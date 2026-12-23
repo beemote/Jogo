@@ -33,6 +33,28 @@ for t in range(1, 7):
     for n, f in (('madeira', tora), ('pedra', pedra), ('minerio', minerio), ('fibra', fibra), ('tabua', tabua), ('bloco', bloco), ('barra', barra), ('tecido', tecido), ('comida', comida), ('essencia', essencia), ('bolsa', bolsa), ('kit', kit)): F[f'{n}_{t}'] = lambda d, f=f, t=t: f(d, t)
     F[f'couro_{t}'] = lambda d, t=t: couro(d, t); F[f'curtido_{t}'] = lambda d, t=t: couro(d, t, True)
 F |= {'pocao_vida': lambda d: frasco(d, '#ff3a4a'), 'pocao_energia': lambda d: frasco(d, '#3a9aff'), 'reis': moedas}
+PX = {1: '#b9c4c8', 2: '#7a8a5a', 3: '#e0b040', 4: '#f08a2a', 5: '#b04a4a', 6: '#a8c8ff'}
+def peixe(d, t):
+    c = PX[t]; L = .55 + .05 * t; A = .17 + .02 * t; d.pedra((0, 0, .4), (L, .11, A), c, achata=1, irr=.015, det=4, brilho=.3 if t == 6 else 0); d.pedra((0, -.02, .4 - A * .45), (L * .8, .10, A * .5), '#efe6d0', achata=1, irr=.01, det=3)
+    [d._por([(L * .85, y, .4), (L * 1.45, y, .4 + A * 1.3), (L * 1.25, y, .4), (L * 1.45, y, .4 - A * 1.3)], [(0, 1, 2), (0, 2, 3)] if y > 0 else [(2, 1, 0), (3, 2, 0)], hexa(c) * .7) for y in (-.03, .03)]; [d._por([(-L * .3, y, .4 + A * .9), (L * .1, y, .4 + A * 1.75), (L * .5, y, .4 + A * .75)], [(0, 1, 2) if y > 0 else (2, 1, 0)], hexa(c) * .7) for y in (-.03, .03)]
+    d.pedra((-L * .66, -.09, .4 + A * .22), .05, '#fff8e0', det=2); d.pedra((-L * .68, -.13, .4 + A * .22), .027, '#141014', det=1); [d.caixa((-L * .1 + .14 * i, -.105, .4 + A * .1), (.02, .012, A * .5), hexa(c) * .6) for i in range(4)]
+def colheita(d, t):
+    if t == 2:
+        for x, r in ((-.2, 12), (.2, -14)): R = rot(0, r, 0); [d.pedra(tuple(np.array([x, 0, .5]) + R @ np.array([C(a) * .13, S(a) * .13, -.35 + k * .1])), .055, '#f6c838', det=1) for k in range(8) for a in np.linspace(0, T2, 9)[:-1]]; [d._por([tuple(np.array([x, 0, .5]) + R @ np.array(p)) for p in ((s * .05, -.1, -.45), (s * .30, -.05, 0), (s * .26, .02, .4), (s * .12, .1, -.1))], [(0, 1, 2, 3), (3, 2, 1, 0)], '#7aa23a') for s in (-1, 1)]
+    if t == 3: [d.torno([(.02, 0), (.12, .15), (.13, .6), (.06, .95)], '#8a5a3a', c=(x, y, 0), n=9) for x, y in ((-.25, 0), (.02, -.12), (.28, .05))]; d.cil((.02, -.12, .95), (.02, -.12, .97), .06, .06, '#f0e8d8', n=9)
+    if t == 4: [d.pedra((C(k * T2 / 8) * .26, S(k * T2 / 8) * .26, .36), (.24, .24, .34), '#ea7a22', achata=1, irr=.02, det=3) for k in range(8)]; d.cil((0, 0, .62), (.08, 0, .88), .06, .04, '#5a7a2e', n=6)
+    if t == 5: [d.pedra((d.rng.uniform(-.42, .42), d.rng.uniform(-.3, .3), .12 + .16 * (i // 8)), (.13, .10, .09), ['#5a3018', '#6e3c20', '#c02a2a'][i % 3], det=2) for i in range(22)]
+    if t == 6: [d.torno([(.02, 0), (.2, .22), (.22, .5), (.06, .85)], '#ffb52e', c=(x, y, 0), n=10, brilho=.25) for x, y in ((-.24, .05), (.24, -.05))]
+def criacao(d, t):
+    if t in (2, 6): [d.torno([(.004, 0), (.15, .08), (.19, .22), (.13, .40), (.004, .50)], '#f0dcc0' if t == 2 else '#ffd86a', c=(x, y, .1), n=14, brilho=.3 if t == 6 else 0) for x, y in ((-.24, .05), (.22, .1), (0, -.22))]; d.torno([(.3, 0), (.58, .10), (.62, .26), (.5, .20)], '#c9a25a', n=14)
+    if t in (3, 4): d.torno([(.30, 0), (.34, .1), (.34, .55), (.20, .75), (.20, .88), (.26, .92)], '#c8d0d8' if t == 4 else '#b8794a', n=14, metal=.6 if t == 4 else 0); d.cil((0, 0, .86), (0, 0, .90), .2, .2, '#fffaf0', n=14)
+    if t == 5: d.torno([(.28, 0), (.36, .12), (.36, .45), (.26, .58), (.26, .66)], '#f0a020', n=14, brilho=.3); d.cil((0, 0, .64), (0, 0, .76), .30, .30, '#c9a25a', n=14)
+def relic(d, t): c = CMe[t]; d.torno([(.42, .30), (.48, .34), (.48, .42), (.42, .46), (.30, .42), (.30, .34), (.42, .30)], '#4a4a56', n=9, metal=.9); d.cristal((0, 0, .38), (0, 0, .95), .16, c, brilho=.5); d.cristal((0, 0, .38), (0, 0, -.05), .16, c, brilho=.5); [d.cristal((C(a) * .46, S(a) * .46, .38), (C(a) * .68, S(a) * .68, .44), .06, '#5a5a68', metal=.9) for a in np.linspace(0, T2, 6)[:-1]]
+def moqueca(d): d.torno([(.3, 0), (.52, .12), (.58, .34), (.50, .36)], '#5a3020', n=16); d.cil((0, 0, .30), (0, 0, .34), .5, .5, '#e88a2a', n=16); [d.pedra((C(i * 1.4) * .26, S(i * 1.4) * .26, .37), (.12, .09, .05), ['#f4e8d8', '#d03a2a', '#5a9a3a'][i % 3], det=2) for i in range(7)]; [d.caixa((s * .62, 0, .28), (.08, .10, .04), '#5a3020') for s in (-1, 1)]
+def bolo(d): d.torno([(.004, 0), (.46, 0), (.5, .1), (.48, .36), (.004, .42)], '#d89a4a', n=18); d.torno([(.004, .40), (.42, .40), (.50, .32), (.44, .46), (.004, .52)], '#fff0d8', n=18); [d.pedra((C(i * T2 / 7) * .3, S(i * T2 / 7) * .3, .54), .06, '#d03a4a', det=2) for i in range(7)]
+for t in range(1, 7): F[f'peixe_{t}'] = lambda d, t=t: peixe(d, t)
+for t in range(2, 7): F[f'colheita_{t}'] = lambda d, t=t: colheita(d, t); F[f'criacao_{t}'] = lambda d, t=t: criacao(d, t); F[f'reliquia_{t}'] = lambda d, t=t: relic(d, t)
+F |= dict(moqueca=moqueca, bolo=bolo)
 GENTE = {'cabeca_placa': 1.72, 'peito_placa': 1.12, 'pes_placa': .45, 'cabeca_couro': 1.7, 'peito_couro': 1.14, 'pes_couro': .4, 'cabeca_pano': 1.9, 'peito_pano': .85, 'pes_pano': .3, 'capa': .95}
 MONT = ['cavalo', 'cavalo_negro', 'cavalo_guerra', 'onca_selada', 'capivara', 'lobo']
 def um(n, sai, q, mod):

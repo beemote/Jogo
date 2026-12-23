@@ -64,7 +64,9 @@ func mandar(o: Dictionary) -> void:
 	if morto: return
 	ordem = o; colhendo_para(); volta = -1; montando = -1
 	if o.get("tipo", "") == "andar": caminho = P.mundo.rota(position, o.p)
-func colhendo_para() -> void: if not colhendo.is_empty(): colhendo = {}; segura(""); tr_anim = 0; P.hud.barra_acao("", 0)
+func colhendo_para() -> void:
+	if is_instance_valid(boia_no): boia_no.queue_free()
+	if not colhendo.is_empty(): colhendo = {}; segura(""); tr_anim = 0; P.hud.barra_acao("", 0)
 func parar() -> void: caminho.clear(); ordem = {}; colhendo_para()
 func velocidade() -> float: return super.velocidade() * (Dados.MONTARIAS[Jogo.equip.montaria.id][2] if Jogo.montado and Jogo.equip.has("montaria") else 1.0)
 
@@ -96,7 +98,8 @@ func gastou(_id: String) -> void: fora_combate = minf(fora_combate, 3.0)
 func consumir(s: String) -> void:
 	if morto or not Jogo.equip.has(s) or recarga.has(s): return
 	var i: Dictionary = Jogo.equip[s]; var t: int = i.t
-	if i.id == "comida": estado("regen", 12, vida_max * (0.022 + 0.003 * t) / atk); estado("energia", 12, 2.0 + t); recarga[s] = 25.0; P.efe.cura(position, 0.8)
+	if i.id in ["moqueca", "bolo"]: estado("forte" if i.id == "moqueca" else "farto", 420, (0.06 + 0.02 * t) if i.id == "moqueca" else (0.15 + 0.04 * t)); estado("regen", 12, vida_max * (0.022 + 0.003 * t) / atk); recarga[s] = 25.0; P.efe.cura(position, 0.8)
+	elif i.id == "comida": estado("regen", 12, vida_max * (0.022 + 0.003 * t) / atk); estado("energia", 12, 2.0 + t); recarga[s] = 25.0; P.efe.cura(position, 0.8)
 	elif i.id == "pocao_vida": curar(vida_max * 0.25 + 60 * pow(1.4, t)); recarga[s] = 40.0; P.efe.cura(position)
 	else: energia = minf(energia_max, energia + 40 + 12 * t); recarga[s] = 40.0; P.efe.aura(self, "gelo")
 	Som.toca("vida", 0.8); i.n = int(i.n) - 1
@@ -159,7 +162,7 @@ func _cumpre(d: float) -> bool:
 		"coletar":
 			var r: Dictionary = a
 			if r.cheio <= 0: ordem = {}; return false
-			if Vector2(position.x - r.p.x, position.z - r.p.z).length() > 2.0: return _ate(r.p, d)
+			if Vector2(position.x - r.p.x, position.z - r.p.z).length() > (5.6 if r.id == "peixe" else 2.0): return _ate(r.p, d)
 			olha(r.p); _colhe(r, d); return false
 		"esfolar":
 			if not is_instance_valid(a) or a.couro <= 0: ordem = {}; return false
@@ -179,24 +182,46 @@ func _bate(a: Ator) -> void:
 	var l = linha(); espera_atk = l.vel; fora_combate = 0; golpe_n += 1; var an: String = l.anim[golpe_n % l.anim.size()]; toca(an, 1.0 if l.vel > 0.9 else 1.35, 0.5, 0.05)
 	await get_tree().create_timer(0.2 if not l.has("tiro") else 0.3).timeout
 	if morto or not is_instance_valid(a) or a.morto: return
-	if l.has("tiro"): P.atira(self, rotation.y, {"n": "", "el": "vento" if l.tiro == "flecha" else l.tiro, "t": "tiro", "dano": 1.0, "alc": 13, "vel": 24, "fx": "flecha" if l.tiro == "flecha" else "", "guia": true, "alvo": a}); Som.toca("flecha" if l.tiro == "flecha" else "golpe_2", 0.7)
+	if l.has("tiro"): P.atira(self, rotation.y, {"n": "", "el": "vento" if l.tiro == "flecha" else l.tiro, "t": "tiro", "dano": 1.0, "alc": 13, "vel": 24, "fx": "flecha" if l.tiro == "flecha" else "", "guia": true, "est": ["lento", 1.4, 0.3], "alvo": a}); Som.toca("flecha" if l.tiro == "flecha" else "golpe_2", 0.7)
 	else: Som.toca("golpe_%d" % (randi() % 3), 0.7); P.efe.en("corte", "aco", position + Vector3(0, 1.0, 0), Vector3((1 if golpe_n % 2 else -1) * l.alc, 1.4, l.alc), 0.24, {"rot": Vector3(0, rotation.y, randf_range(-0.3, 0.3)), "forca": 1.1}); bater(a, 1.0)
 func _colhe(r: Dictionary, d: float) -> void:
 	if Jogo.montado: desmontar()
 	var t: int = r.t; var kit: int = Jogo.equip.kit.t if Jogo.equip.has("kit") else 0; var tal = Jogo.niv("c_" + r.id)
 	if t > maxi(kit, 1) + 1 or (t > 2 and tal < Dados.PEDE[t] - 2): Jogo.aviso.emit("Precisa de ferramentas %s e talento %d" % [Dados.NIVEIS[t - 1], maxi(0, Dados.PEDE[t] - 2)], Color("ff8a6a")); Som.toca("erro"); ordem = {}; return
 	if colhendo.is_empty():
-		colhendo = {"t": 0.0, "d": maxf(0.7, 1.9 * (1.0 + 0.12 * (t - kit)) / (1.0 + 0.012 * tal)), "s": 0.0}; segura({"madeira": "machadinha", "pedra": "picareta", "minerio": "picareta", "fibra": "foice", "couro": "faca"}[r.id]); tr_anim = 0
+		colhendo = {"t": 0.0, "d": maxf(0.7, 1.9 * (1.0 + 0.12 * (t - kit)) / (1.0 + 0.012 * tal) / (1.0 + (estados.farto[1] if estados.has("farto") else 0.0))), "s": 0.0, "f": randf_range(0.4, 0.75)}; if r.id == "peixe": colhendo.d *= 2.2; _boia(r.p)
+		segura({"madeira": "machadinha", "pedra": "picareta", "minerio": "picareta", "fibra": "foice", "couro": "faca", "peixe": "vara"}[r.id]); tr_anim = 0
+	if r.id == "peixe": _pesca(r, d, kit, tal); return
 	toca({"madeira": "cortar", "pedra": "minerar", "minerio": "minerar"}.get(r.id, "colher"), 1.0 / minf(colhendo.d, 1.4) + 0.2); colhendo.t += d; colhendo.s -= d; P.hud.barra_acao(Dados.MAT[r.id][1][t], colhendo.t / colhendo.d)
 	if colhendo.s <= 0:
 		colhendo.s = 0.75; Som.toca(("madeira_%d" if r.id == "madeira" else ("fibra_%d" if r.id in ["fibra", "couro"] else "pedra_%d")) % (randi() % 3), 0.7); P.efe.faiscas(r.p + Vector3(0, 0.9 if r.id == "madeira" else 0.5, 0), Color("c8a070") if r.id == "madeira" else (Color("9acb5a") if r.id == "fibra" else Color("ffd8a0")), 7, 3.2, 0.5, 0.15)
 	if colhendo.t >= colhendo.d:
-		colhendo.t = 0.0; var n = 1 + (1 if randf() < 0.10 + tal * 0.008 + (0.15 if kit > t else 0.0) else 0); var k = Jogo.por(r.id, t, n)
+		colhendo.t = 0.0; var n = 1 + (1 if randf() < 0.10 + tal * 0.008 + (0.2 if estados.has("farto") else 0.0) + (0.15 if kit > t else 0.0) else 0); var k = Jogo.por(r.id, t, n)
 		if k == 0: Jogo.aviso.emit("Mochila cheia", Color("ff8a6a")); ordem = {}; colhendo_para(); P.hud.barra_acao("", 0); return
 		Som.toca("item", 0.7); Jogo.ganhou.emit({"id": r.id, "t": t}, k); Jogo.xp("c_" + r.id, 5.0 * pow(1.7, t - 1)); Jogo.conta("coletar", r.id, k, t)
 		if r.has("bicho"): r.bicho.couro -= 1
 		else: P.colheu(r)
 		if (r.bicho.couro if r.has("bicho") else r.cheio) <= 0: ordem = {}; colhendo_para(); P.hud.barra_acao("", 0)
+var boia_no: Node3D
+func _boia(p: Vector3) -> void:
+	if is_instance_valid(boia_no): boia_no.queue_free()
+	boia_no = Pecas.inst("boia"); P.add_child(boia_no); boia_no.position = p + Vector3(0, 0.05, 0); boia_no.scale = Vector3.ONE * 1.8; Som.toca("agua", 0.6, p)
+func _pesca(r: Dictionary, d: float, kit: int, tal: int) -> void:  ## a boia afunda num momento sorteado; tocar de novo fisga
+	var f: float = colhendo.t / colhendo.d; var antes: bool = f < colhendo.f; colhendo.t += d; f = colhendo.t / colhendo.d; toca("parado"); P.hud.barra_acao("Pescando" if f < colhendo.f else "Puxe!", f)
+	var mordeu: bool = f >= colhendo.f; if mordeu and antes: Som.toca("fisgou"); P.hud.numero(r.p + Vector3(0, 1.0, 0), "!", Color("ffe060"), 2.2); P.efe.faiscas(r.p + Vector3(0, 0.1, 0), Color("d8f4ff"), 14, 3.0, 0.5, 0.2)
+	if is_instance_valid(boia_no): boia_no.position.y = r.p.y + 0.05 + sin(Time.get_ticks_msec() * 0.004) * 0.04 - (0.28 if mordeu else 0.0)
+	if f < 1.0 and not colhendo.has("puxou"): return
+	var bom: bool = colhendo.has("puxou"); var n := (2 if randf() < 0.35 + tal * 0.01 else 1) if bom else (1 if randf() < 0.55 else 0)
+	if n > 0:
+		var k = Jogo.por("peixe", r.t, n); if k == 0: Jogo.aviso.emit("Mochila cheia", Color("ff8a6a")); ordem = {}; colhendo_para(); return
+		Som.toca("agua", 0.7); Som.toca("item", 0.7); Jogo.ganhou.emit({"id": "peixe", "t": r.t}, k); Jogo.xp("c_peixe", (9.0 if bom else 6.0) * pow(1.7, r.t - 1)); Jogo.conta("coletar", "peixe", k, r.t); P.colheu(r)
+	else: P.hud.numero(r.p + Vector3(0, 0.8, 0), "escapou", Color("c8d8e0"), 0.9)
+	if r.cheio <= 0: ordem = {}; colhendo_para(); return
+	colhendo.t = 0.0; colhendo.f = randf_range(0.4, 0.75); colhendo.erase("puxou")
+func fisgar() -> bool:  ## tocou enquanto pescava
+	if colhendo.is_empty() or not colhendo.has("f") or ordem.get("tipo", "") != "coletar" or ordem.alvo.id != "peixe": return false
+	if colhendo.t / colhendo.d >= colhendo.f: colhendo["puxou"] = 1; return true
+	return false
 func levou(de: Ator, _v: float) -> void:
 	fora_combate = 0; volta = -1; if Jogo.montado and randf() < 0.35: desmontar()
 	if colhendo.size() > 0: P.hud.barra_acao("", 0); colhendo_para(); ordem = {}

@@ -31,13 +31,19 @@ var tumulo := {}
 var opcoes := {"musica": 0.6, "sons": 0.8, "sombras": true, "grama": true, "escala": 1.0, "fps": 60, "nomes": true}
 var contagem := {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}
 var montado := false
+var sitio := {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
+var arena := 0             ## rivais vencidos em ordem
+var feitos: Array = []
+var chefes := {}
+var visto_fim := false
+signal sitio_mudou
 var jogando := false
 
 func _ready() -> void: ler_opcoes()
 
 func novo(n: String, v: Dictionary) -> void:
 	nome = n; visual = v; reis = 80.0; mochila = []; banco = []; talentos = {}; escolha = {}; missao = 0; missao_n = 0; mercado = {}; tempo = 0.32; dia = 1; lugar = [0.0, 9.0]; vida_salva = -1.0; tumulo = {}
-	contagem = {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}
+	contagem = {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}; arena = 0; feitos = []; chefes = {}; visto_fim = false; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
 	equip = {"arma": it("espada_a", 1), "peito": it("peito_couro", 1), "pes": it("pes_couro", 1)}
 	por("comida", 1, 3); por("pocao_vida", 1, 3); novos_contratos()
 
@@ -98,7 +104,7 @@ func pode_usar(i: Dictionary) -> bool:
 # ---------------------------------------------------------------- equipamento
 func vaga_de(id: String) -> String:
 	var t := Dados.tipo(id)
-	return {"consumo": "comida" if id == "comida" else "pocao"}.get(t, t)
+	return {"consumo": "comida" if id in ["comida", "moqueca", "bolo"] else "pocao"}.get(t, t)
 
 func equipar(k: int) -> bool:
 	if k < 0 or k >= mochila.size(): return false
@@ -122,14 +128,14 @@ func desequipar(s: String) -> void:
 	if mochila.size() >= vagas(): equip[s] = i; aviso.emit("Mochila cheia", Color("ff8a6a")); return
 	mochila.append(i); Som.toca("equipar"); mudou.emit()
 
-func duas_maos(i: Dictionary) -> bool: return Dados.ARMAS[Dados.linha(i.id)].maos[0 if i.id.ends_with("a") else 1] == 2
+func duas_maos(i: Dictionary) -> bool: return Dados.ARMAS[Dados.linha(i.id)].maos[Dados.var_de(i.id)] == 2
 
 func habilidades() -> Dictionary:
 	var h := {}
 	if equip.has("arma"):
 		var l := Dados.linha(equip.arma.id)
 		var e: Array = escolha.get(l, [0, 0])
-		h["Q"] = Dados.ARMAS[l].q[int(e[0])]; h["W"] = Dados.ARMAS[l].w[int(e[1])]; h["E"] = Dados.ARMAS[l].e[0 if equip.arma.id.ends_with("a") else 1]
+		h["Q"] = Dados.ARMAS[l].q[int(e[0])]; h["W"] = Dados.ARMAS[l].w[int(e[1])]; h["E"] = Dados.ARMAS[l].e[Dados.var_de(equip.arma.id)]
 	for s in [["cabeca", "D"], ["peito", "R"], ["pes", "F"]]: if equip.has(s[0]): h[s[1]] = Dados.HAB_ARM[equip[s[0]].id]
 	return h
 
@@ -202,6 +208,7 @@ func pede_oficio(id: String) -> String:
 	var o := Dados.oficina_de(id)
 	return "" if o == "estabulo" else "o_" + o
 func pode_criar(id: String, t: int) -> String:
+	if t < Dados.nivel_min(id): return "Só do nível II em diante"
 	var o := pede_oficio(id)
 	if o != "" and niv(o) < int(Dados.PEDE[t] * 0.8): return "Pede %s nível %d" % [Dados.TALENTOS["Ofício"].get(o, o), int(Dados.PEDE[t] * 0.8)]
 	if reis < Dados.taxa(t): return "Taxa: %d réis" % Dados.taxa(t)
@@ -214,7 +221,7 @@ func criar(id: String, t: int) -> Dictionary:
 	var r := Dados.receita(id, t)
 	for k in r:
 		var q: int = r[k]
-		if k != "essencia" and randf() < devolve(): q = int(q * 0.7)
+		if not k in ["essencia", "reliquia"] and randf() < devolve(): q = int(q * 0.7)
 		tira(k, t, q)
 	reis -= Dados.taxa(t)
 	var o := pede_oficio(id)
@@ -224,6 +231,7 @@ func criar(id: String, t: int) -> Dictionary:
 		q = 4 if s > 1.25 else (3 if s > 1.02 else (2 if s > 0.86 else (1 if s > 0.55 else 0)))
 	var n := 3 if Dados.empilha(id) else 1
 	por(id, t, n, 0, q); xp(o, 14.0 * pow(1.8, t - 1)); Som.toca("forjar"); conta("criar", id, 1, t)
+	if Dados.tipo(id) == "arma" and id.ends_with("_c"): conta("reliquia", id, 1, t)
 	if Dados.tipo(id) == "montaria": confere_missao()
 	return {"id": id, "t": t, "e": 0, "q": q, "n": n}
 func encantar(i: Dictionary) -> bool:
@@ -236,7 +244,12 @@ func encantar(i: Dictionary) -> bool:
 func conta(t: String, a: String, n: int, nivel := 1) -> void:
 	if t == "matar": contagem.abates += 1
 	if t == "coletar": contagem.coletas += n
-	if t == "chefe": contagem.chefes += 1
+	if t == "chefe": contagem.chefes += 1; chefes[a] = 1
+	var q: String = {"criar": "criados", "encantar": "encantos", "masmorra": "masmorras", "arena": "duelos", "lavoura": "lavouras", "bau": "baus"}.get(t, "")
+	if t == "coletar" and a == "peixe": q = "peixes"
+	if q != "": contagem[q] = contagem.get(q, 0) + n
+	if a == "rei_ferro": contagem["rei"] = 1
+	contagem["liga"] = arena; confere_feitos()
 	for c in contratos:
 		if c.feito < c.q and c.t == t and (c.a == a or c.a == "") and nivel >= c.niv: c.feito = mini(c.q, c.feito + n); missao_mudou.emit()
 	if missao >= Dados.MISSOES.size(): return
@@ -247,6 +260,9 @@ func conta(t: String, a: String, n: int, nivel := 1) -> void:
 	if tt.right(1).is_valid_int(): pede = int(tt.right(1)); tt = tt.left(-1)
 	if tt != t or nivel < pede or (m.a != "" and not a.begins_with(m.a)): return
 	missao_n += n; confere_missao()
+func confere_feitos() -> void:
+	for f in Dados.FEITOS:
+		if not feitos.has(f[0]) and contagem.get(f[2], 0) >= f[3]: feitos.append(f[0]); reis += f[4]; Som.toca("missao"); aviso.emit("Feito: %s  +%s réis" % [f[0], Dados.dinheiro(f[4])], Color("b8e8ff"))
 func confere_missao() -> void:
 	if missao >= Dados.MISSOES.size() or not jogando: return
 	var m: Dictionary = Dados.MISSOES[missao]
@@ -254,6 +270,9 @@ func confere_missao() -> void:
 	if m.t == "equipar": missao_n = 1 if equip.has(m.a) else 0
 	if m.t == "arma": missao_n = int(equip.arma.t) if equip.has("arma") else 0
 	if m.t == "montaria": missao_n = 1 if equip.has("montaria") or mochila.any(func(i): return Dados.tipo(i.id) == "montaria") else 0
+	if m.t == "sitio": missao_n = 1 if sitio.nv > 0 else 0
+	if m.t == "arena" and arena > 0: missao_n = 1
+	if m.t == "chefe" and chefes.has(m.a) and m.a != "rei_ferro": missao_n = 1
 	if missao_n >= int(m.q):
 		if m.has("pocoes"):
 			if equip.has("pocao"): por("pocao_vida", 1, m.pocoes)
@@ -280,11 +299,68 @@ func receber(k: int) -> void:
 	c.pago = true; reis += c.r; Som.toca("moeda"); aviso.emit("+%s réis" % Dados.dinheiro(c.r), Color("ffd76a")); mudou.emit(); missao_mudou.emit(); conta("contrato", "", 1)
 	if contratos.all(func(x): return x.pago): novos_contratos()
 
+# ---------------------------------------------------------------- sítio
+func agora() -> float: return Time.get_unix_time_from_system()
+func falta(c: Dictionary, dur: float) -> float: return maxf(0.0, dur - (agora() - float(c.em)))   ## segundos até ficar pronto
+func dur_curral(c: Dictionary) -> float: return Dados.T_POTRO if c.a == "potro" else float(Dados.T_CRIAR[int(c.t)])
+func _paga(p: float) -> bool:
+	if reis < p: aviso.emit("Réis insuficientes", Color("ff8a6a")); Som.toca("erro"); return false
+	reis -= p; Som.toca("moeda"); return true
+func sitio_sobe() -> bool:
+	var nv: int = sitio.nv + 1
+	if nv >= Dados.SITIO.size() or not _paga(Dados.SITIO[nv][0]): return false
+	sitio.nv = nv
+	while sitio.lotes.size() < Dados.SITIO[nv][1]: sitio.lotes.append({"t": 0, "em": 0.0})
+	while sitio.currais.size() < Dados.SITIO[nv][2]: sitio.currais.append({"a": "", "t": 0, "em": 0.0, "come": false})
+	while sitio.ajuda.size() < Dados.SITIO[nv][3]: sitio.ajuda.append({"m": "", "em": 0.0})
+	Som.toca("missao"); sitio_mudou.emit(); mudou.emit(); confere_missao(); return true
+func semente(t: int) -> int: return int(9.0 * pow(2.1, t - 2))
+func pede_lavra(t: int) -> int: return maxi(0, Dados.PEDE[t] - 2) if t > 2 else 0
+func plantar(k: int, t: int) -> bool:
+	if sitio.lotes[k].t > 0: return false
+	if niv("c_sitio") < pede_lavra(t): aviso.emit("Pede Lavrador nível %d" % pede_lavra(t), Color("ff8a6a")); Som.toca("erro"); return false
+	if not _paga(semente(t)): return false
+	sitio.lotes[k] = {"t": t, "em": agora()}; Som.toca("fibra_0"); sitio_mudou.emit(); mudou.emit(); conta("plantar", "", 1, t); return true
+func colher(k: int) -> int:
+	var l: Dictionary = sitio.lotes[k]; var t := int(l.t)
+	if t == 0 or falta(l, Dados.T_PLANTA[t]) > 0: return 0
+	var n := por("colheita", t, 5 + randi_range(0, 2) + niv("c_sitio") / 8)
+	if n == 0: aviso.emit("Mochila cheia", Color("ff8a6a")); return 0
+	sitio.lotes[k] = {"t": 0, "em": 0.0}; ganhou.emit({"id": "colheita", "t": t}, n); xp("c_sitio", 26.0 * pow(1.7, t - 1)); Som.toca("fibra_1"); sitio_mudou.emit(); conta("lavoura", "", 1, t); return n
+func preco_cria(a: String, t: int) -> int: return 500 if a == "potro" else int(90.0 * pow(2.2, t - 2))
+func comprar_cria(k: int, a: String, t: int) -> bool:
+	if niv("c_sitio") < pede_lavra(t): aviso.emit("Pede Lavrador nível %d" % pede_lavra(t), Color("ff8a6a")); Som.toca("erro"); return false
+	if sitio.currais[k].a != "" or not _paga(preco_cria(a, t)): return false
+	sitio.currais[k] = {"a": a, "t": t, "em": 0.0, "come": false}; sitio_mudou.emit(); mudou.emit(); return true
+func alimentar(k: int) -> bool:
+	var c: Dictionary = sitio.currais[k]; var q := 6 if c.a == "potro" else 2
+	if c.a == "" or c.come: return false
+	if tem("colheita", int(c.t)) < q: aviso.emit("Precisa de %d %s" % [q, Dados.MAT.colheita[1][int(c.t)]], Color("ff8a6a")); Som.toca("erro"); return false
+	tira("colheita", int(c.t), q); c.come = true; c.em = agora(); Som.toca("fibra_2"); sitio_mudou.emit(); return true
+func recolher(k: int) -> bool:
+	var c: Dictionary = sitio.currais[k]; var t := int(c.t)
+	if c.a == "" or not c.come or falta(c, dur_curral(c)) > 0: return false
+	var n := por("cavalo", 3) if c.a == "potro" else por("criacao", t, randi_range(3, 5))
+	if n == 0: aviso.emit("Mochila cheia", Color("ff8a6a")); return false
+	ganhou.emit({"id": "cavalo" if c.a == "potro" else "criacao", "t": 3 if c.a == "potro" else t}, n); xp("c_sitio", 34.0 * pow(1.7, t - 1))
+	if c.a == "potro": sitio.currais[k] = {"a": "", "t": 0, "em": 0.0, "come": false}; confere_missao()
+	else: c.come = false
+	sitio_mudou.emit(); return true
+func soltar_cria(k: int) -> void: sitio.currais[k] = {"a": "", "t": 0, "em": 0.0, "come": false}; sitio_mudou.emit(); mudou.emit()
+func ajuda_n(k: int) -> int: var a: Dictionary = sitio.ajuda[k]; return 0 if a.m == "" else mini(48, int((agora() - float(a.em)) / Dados.T_AJUDA)) * 5
+func ajuda_manda(k: int, m: String) -> void: ajuda_pega(k); sitio.ajuda[k] = {"m": m, "em": agora()}; Som.toca("clique"); sitio_mudou.emit(); mudou.emit()
+func ajuda_pega(k: int) -> void:
+	var n := ajuda_n(k)
+	if n == 0: return
+	var a: Dictionary = sitio.ajuda[k]; var t := int(sitio.nv) + 1; var c := por(a.m, t, n)
+	if c == 0: aviso.emit("Mochila cheia", Color("ff8a6a")); return
+	a.em = agora(); ganhou.emit({"id": a.m, "t": t}, c); Som.toca("item"); mudou.emit()
+
 # ---------------------------------------------------------------- salvar
-const CAMPOS := ["nome", "visual", "reis", "mochila", "banco", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem", "primeira", "no_pouso"]
+const CAMPOS := ["nome", "visual", "reis", "mochila", "banco", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem", "primeira", "no_pouso", "sitio", "arena", "feitos", "chefes", "visto_fim"]
 func salvar() -> void:
 	if not jogando: return
-	var d := {"versao": 2}
+	var d := {"versao": 3}
 	for c in CAMPOS: d[c] = get(c)
 	var tmp := ARQ % vaga + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -299,8 +375,14 @@ func carregar(v: int) -> bool:
 	var d := ver(v)
 	if d.is_empty(): return false
 	vaga = v
+	var zero := {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}
+	arena = 0; feitos = []; chefes = {}; visto_fim = false; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
 	for c in CAMPOS: if d.has(c): set(c, d[c])
+	contagem = zero.merged(contagem, true); arena = int(arena); sitio.nv = int(sitio.nv)
 	if int(d.get("versao", 1)) < 2: missao = Dados.M_ANTIGA[clampi(int(missao), 0, 17)]; missao_n = 0; no_pouso = false
+	if int(d.get("versao", 1)) < 3:
+		missao = Dados.M_V2[clampi(int(missao), 0, Dados.M_V2.size() - 1)]
+		for k in Dados.MISSOES.size(): if k < missao and Dados.MISSOES[k].t == "chefe": chefes[Dados.MISSOES[k].a] = 1
 	missao = int(missao); missao_n = int(missao_n); dia = int(dia)
 	for l in [mochila, banco, equip.values()]: for i in l: for k in ["t", "e", "q", "n"]: i[k] = int(i.get(k, 0))
 	for k in talentos: talentos[k][0] = int(talentos[k][0])

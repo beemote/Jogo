@@ -17,6 +17,8 @@ var _grama := {}
 var _tufo: Mesh
 var _peso0: Image
 var luzes: Array = []
+var inst = null            ## masmorra ou arena aberta (fica em x > 500)
+static var nivel_inst := 1
 
 func _im(n: String) -> Image: return (load("res://dados/%s.png" % n) as Texture2D).get_image()
 
@@ -37,10 +39,11 @@ func montar(passo: Callable) -> void:
 		_espalha(nome, obj[nome]); n += 1
 		if n % 6 == 0: await passo.call(0.2 + 0.45 * n / obj.size(), "Espalhando a mata" if n < 20 else "Levantando Porto Ipê")
 	for p in obj.get("ponte", []): pontes.append(p)
-	for r in dados.recursos: recursos.append({"id": r[0], "t": int(r[1]), "p": Vector3(r[2], h(r[2], r[3]), r[3]), "g": r[4], "e": r[5], "cheio": 0, "tot": 0, "volta": 0.0, "no": null})
+	for r in dados.recursos: recursos.append({"id": r[0], "t": int(r[1]), "p": Vector3(r[2], agua if r[0] == "peixe" else h(r[2], r[3]), r[3]), "g": r[4], "e": r[5], "cheio": 0, "tot": 0, "volta": 0.0, "no": null})
 	await passo.call(0.7, "Abrindo caminhos"); _caminhos(); _luz(); _tufo = Pecas.malha("tufo"); _peso0 = _im("chao_0")
 
 func h(x: float, z: float) -> float:
+	if x > 500: return 2.0
 	x = clampf(x + M, 0, 639.9); z = clampf(z + M, 0, 639.9)
 	var i := int(x); var j := int(z); var u := x - i; var v := z - j
 	var a := alturas[j * 641 + i]; var b := alturas[j * 641 + i + 1]; var c := alturas[(j + 1) * 641 + i]; var d := alturas[(j + 1) * 641 + i + 1]
@@ -53,6 +56,7 @@ func chao(x: float, z: float) -> float:  ## altura onde se pisa (contando pontes
 			if absf(d.x) < 1.5 and absf(d.y) < 3.4 * p[3]: y = maxf(y, 1.0 + 0.35 + 0.35 * cos(d.y / p[3] * 0.45))
 	return maxf(y, agua - 0.55)
 func livre(x: float, z: float) -> bool:
+	if x > 500: return inst != null and inst.livre(x, z)
 	var i := int(floor(x + M)); var j := int(floor(z + M))
 	return i >= 0 and j >= 0 and i < T and j < T and bloq[j * T + i] < 128
 func cabe(p: Vector3, r := 0.32) -> bool: return livre(p.x - r, p.z) and livre(p.x + r, p.z) and livre(p.x, p.z - r) and livre(p.x, p.z + r)
@@ -60,6 +64,7 @@ func reg(x: float, z: float) -> int: return int(round(regiao[clampi(int(z + M), 
 static var pouso := Vector2(9999, 9999)   ## acampamento onde o jogo começa
 static func perto_pouso(x: float, z: float, r := 40.0) -> bool: return Vector2(x, z).distance_to(pouso) < r
 static func faixa(x: float, z: float) -> int:
+	if x > 500: return nivel_inst
 	if perto_pouso(x, z): return 1
 	var r := Vector2(x, z).length(); var t := 1
 	for v in [72, 112, 165, 220, 268]: if r > v: t += 1
@@ -81,9 +86,10 @@ func perto_livre(p: Vector3, rm := 6) -> Vector3:
 func rota(a: Vector3, b: Vector3) -> PackedVector3Array:
 	var o := PackedVector3Array()
 	if reta(a, b): o.append(b); return o
+	if (a.x > 500) != (b.x > 500): return o
 	b = perto_livre(b); a = perto_livre(a, 3)
-	if a.distance_to(b) > 90: b = a + (b - a).limit_length(90); b = perto_livre(b)
-	var c := grade.get_point_path(cel(a), cel(b), true)
+	if a.x < 500 and a.distance_to(b) > 90: b = a + (b - a).limit_length(90); b = perto_livre(b)
+	var c: PackedVector2Array = inst.grade.get_point_path(inst.cel(a), inst.cel(b), true) if a.x > 500 and inst else grade.get_point_path(cel(a), cel(b), true)
 	var ant := a; var k := 0
 	while k < c.size():
 		var j := k
@@ -163,4 +169,6 @@ func hora(t: float) -> float:
 	var dia := clampf((t - 0.24) / 0.54, 0, 1); var g := lerpf(-60, 60, dia) if n < 0.6 else 25.0
 	sol.rotation_degrees = Vector3(-52 + absf(g) * 0.22, 20 + g, 0)
 	var e := amb.environment; var c := Color(a[3]).lerp(Color(b[3]), f); e.ambient_light_color = c; e.ambient_light_energy = lerpf(a[4], b[4], f); e.background_color = c.darkened(0.35); e.fog_light_color = c
+	if inst and inst.tipo != "arena":  # debaixo da terra: fundo preto e luz ambiente na cor da região
+		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_energy = 0.36; sol.light_color = k; sol.light_energy = 0.3; sol.rotation_degrees = Vector3(-58, 70, 0)
 	RenderingServer.global_shader_parameter_set("noite", n); return n

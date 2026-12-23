@@ -86,10 +86,44 @@ for e in ('fogo', 'gelo', 'raio', 'vida'):
     for b in (0, 1): FAZ[f"{e}_{'ab'[b]}"] = lambda d, e=e, b=b: cajado(d, b, e)
 for q in ('picareta', 'foice', 'faca', 'machadinha'): FAZ[q] = lambda d, q=q: ferramenta(d, q)
 FAZ['flecha'] = flecha
+RUN = '#7af0ff'
+def _runas(d, z0, z1, n, cor=RUN, y=.02): [d.cristal((0, s * y, z0 + (z1 - z0) * i / n), (0, s * (y + .012), z0 + (z1 - z0) * i / n + .03), .014, cor, brilho=1.) for i in range(n) for s in (-1, 1)]
+def reliquia(d, n):
+    """Terceira forma de cada linha: arma antiga, escura, com runas acesas."""
+    E1, E2 = '#39404c', '#59616f'
+    if n == 'espada':
+        cabo(d, -.16, .10, .02, '#2a2430'); d.cristal((0, 0, -.16), (0, 0, -.27), .035, RUN, brilho=1.); d.caixa((0, 0, .12), (.10, .035, .03), E2, metal=.9, nivel=1., ch=.012)
+        for s in (-1, 1): [d.cristal((s * (.08 + .05 * k), 0, .12), (s * (.20 + .05 * k), 0, .22 + .07 * k), .024, E2, metal=.9, nivel=1.) for k in range(2)]
+        lamina(d, .15, 1.05, .075, .017, E2, ponta=.25); [d.cristal((s * .06, 0, .32 + .2 * k), (s * .125, 0, .42 + .2 * k), .02, E1, metal=.9, nivel=1.) for s in (-1, 1) for k in range(3)]; _runas(d, .3, .95, 6)
+    if n == 'machado':
+        cabo(d, -.36, .66, .023, '#2a2430'); c = '#ff5a4a'
+        for s in (1, -1):
+            for k in range(4): d.cristal((s * .03, 0, .40 + .06 * k), (s * (.30 - .03 * abs(k - 1.5)), 0, .24 + .16 * k), .045, E2 if k % 2 else E1, metal=.9, nivel=1.)
+        d.pedra((0, 0, .50), (.075, .07, .10), '#d8d0c0', det=3, achata=1); [d.pedra((x, -.062, .52), (.018, .012, .02), c, brilho=1., det=1) for x in (-.03, .03)]; d.cristal((0, 0, .62), (0, 0, .84), .04, c, brilho=.9)
+    if n == 'martelo':
+        cabo(d, -.36, .58, .024, '#2a2430'); c = '#ff8a2a'; d.caixa((0, 0, .64), (.20, .12, .13), E1, metal=.8, nivel=1., ch=.035)
+        for s in (-1, 1): d.caixa((s * .20, 0, .64), (.05, .145, .155), E2, metal=.9, nivel=1., ch=.035); d.caixa((s * .105, 0, .64), (.022, .126, .136), c, brilho=1., var=0); [d.cristal((s * .23, a * .09, .64 + b * .09), (s * .31, a * .11, .64 + b * .12), .03, E1, metal=.9) for a in (-1, 1) for b in (-1, 1)]
+        d.cristal((0, 0, .76), (0, 0, .93), .05, c, brilho=1.)
+    if n == 'adagas':
+        cabo(d, -.08, .055, .016, '#2a2430', faixa=False); c = '#b06aff'; d.cristal((0, 0, -.08), (0, 0, -.15), .022, c, brilho=1.); [d.cristal((s * .02, 0, .06), (s * .09, 0, .02 if s < 0 else .13), .018, E2, metal=.9, nivel=1.) for s in (-1, 1)]
+        lamina(d, .08, .52, .045, .011, E1, curva=.17, ponta=.5, nivel=1.); [d.cristal((.02 + .012 * k * k, -.012, .16 + .09 * k), (.02 + .012 * k * k, -.026, .20 + .09 * k), .013, c, brilho=1.) for k in range(4)]
+    if n == 'arco':
+        P = [(0, 0), (-.05, .15), (-.03, .32), (.06, .48), (.19, .62), (.22, .76), (.13, .86)]; c = '#ffe27a'
+        for s in (-1, 1):
+            for i, (p, q) in enumerate(zip(P, P[1:])): d.cil((0, p[0], s * p[1]), (0, q[0], s * q[1]), .032 - .003 * i, .029 - .003 * i, E1, n=7, metal=.5, nivel=1.); d.cristal((0, q[0] - .01, s * q[1]), (0, q[0] - .12, s * (q[1] + .06)), .02, c if i % 2 else E2, brilho=.9 if i % 2 else 0)
+            d.cil((0, .13, s * .85), (0, .13, 0), .004, .004, c, n=4, brilho=1.)
+        d.cil((0, 0, -.08), (0, 0, .08), .032, .032, COU)
+    if n in ('fogo', 'gelo', 'raio', 'vida'):
+        c = dict(fogo='#ff5a1a', gelo='#2fb4ff', raio='#9a4dff', vida='#4fd838')[n]; cabo(d, -.66, .66, .023, '#2a2430'); d.cristal((0, 0, -.64), (0, 0, -.80), .03, c, brilho=.9); d.torno([(.024, .56), (.05, .60), (.03, .66), (.055, .71), (.02, .74)], E2, metal=.9, nivel=1.); k = dict(fogo=9, gelo=6, raio=4, vida=7)[n]
+        d.torno([(.004, .86), (.07, .91), (.092, .98), (.07, 1.05), (.004, 1.10)], c, brilho=1., n=12)
+        for i in range(k):
+            a = i * math.tau / k; x, y = math.cos(a), math.sin(a); p = [(.03, .72), (.14, .80), (.18, .96), (.10, 1.14 + .10 * (i % 2))]; [d.cil((x * q[0], y * q[0], q[1]), (x * w[0], y * w[0], w[1]), .02 - .004 * j, .016 - .004 * j, E1 if n != 'vida' else '#6e5030', n=6, metal=.6, nivel=.8) for j, (q, w) in enumerate(zip(p, p[1:]))]
+            (i % 2 == 0) and d.cristal((x * .18, y * .18, .96), (x * .27, y * .27, 1.06), .022, c, brilho=.8)
+for n in ('espada', 'machado', 'martelo', 'adagas', 'arco', 'fogo', 'gelo', 'raio', 'vida'): FAZ[n + '_c'] = lambda d, n=n: reliquia(d, n)
 def feito(n): d = Duro(7); FAZ[n](d); return d.pronto(n)
 if __name__ == '__main__':
     limpar(); sai = sys.argv[1]
-    for i, n in enumerate(FAZ):
+    for i, n in enumerate([q for q in FAZ if len(sys.argv) < 4 or q.endswith(sys.argv[3])]):
         o = vira_objeto(feito(n), chao=False, ao=.5); exportar(f'{sai}/arma_{n}.glb', [o]); o.location = ((i % 13) * .55, 0, -(i // 13) * 1.75)
     if len(sys.argv) > 2: foto(sys.argv[2], (3.3, 0, -.75), 12, 8, 4, 1500, 720, 16, orto=7.6)
 

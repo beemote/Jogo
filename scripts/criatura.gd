@@ -21,7 +21,8 @@ func montar(tp: String, nivel: int, g: Dictionary, k: int) -> void:
 	tipo = tp; t = nivel; grupo = g; lado = 1; var b: Array = Dados.BICHOS[tp]; nome = b[0]; chefe = g.get("chefe", ""); lider = g.get("lider", false) and k == 0
 	var e: float = g.get("esc", 1.0); if lider: e *= 1.22
 	var tinta: Color = Dados.TINTA[t]
-	if tp == "bandido":
+	if tp in ["rival", "cacador", "rei_ferro"]: _gente(tp, k)
+	elif tp == "bandido":
 		corpo = Pecas.cena("gente").instantiate(); add_child(corpo); var v: Dictionary = VISUAL[k % 3].duplicate(); v["roupa"] = Color(0.85, 0.62, 0.5); v["t"] = t
 		var eq = {"peito": {"id": "peito_couro", "t": t}, "pes": {"id": "pes_couro", "t": t}, "arma": {"id": ["espada_a", "machado_a", "adagas_a"][k % 3], "t": t}}
 		if lider: eq.peito.id = "peito_placa"; eq["cabeca"] = {"id": "cabeca_couro", "t": t}; eq["capa"] = {"id": "capa", "t": t}; eq.arma.id = "machado_b"
@@ -32,11 +33,26 @@ func montar(tp: String, nivel: int, g: Dictionary, k: int) -> void:
 	anim = Pecas.anima(corpo); anim.play("parado"); anim.seek(randf() * 2, true); corpo.scale = Vector3.ONE * e * (1.0 + 0.04 * (k % 3))
 	var mv = 1.0; var md = 1.0
 	if lider: mv = 3.2; md = 1.25
-	if chefe != "": nome = chefe; mv = 26.0; md = 1.45; habs = Dados.HAB_CHEFE[tp]
-	else: habs = b[6]
+	if tp == "rival": mv = 4.4 / (1.0 + 0.45 * (int(g.n) - 1)); md = 1.0
+	if tp == "cacador": mv = 2.6; md = 1.1
+	if chefe != "": nome = chefe; mv = 16.0 if not g.get("mini", false) else 7.5; md = 1.12 if not g.get("mini", false) else 1.1; habs = Dados.HAB_CHEFE[tp]
+	elif habs.is_empty(): habs = b[6]
+	if tp == "rival": nome = Dados.RIVAIS[int(g.rival)][0]
 	if lider: nome = g.get("nome", "Líder " + nome)
-	vida_max = 105.0 * pow(1.52, t - 1) * b[1] * mv; vida = vida_max; atk = 10.0 * pow(1.44, t - 1) * b[2] * md; defesa = 0.03 * t; vel_base = b[3]; alcance = b[4] * (e if chefe != "" else 1.0); raio = b[5] * e; bravo = b[9]; energia = 1e9; alt_corpo = {"golem": 2.4, "golem_brasa": 2.4, "ente": 2.6, "rainha_raiz": 2.6, "urso_neve": 1.6, "sapo": 1.2, "aranha": 1.2, "capivara": 1.0, "lobo": 1.2, "lobo_neve": 1.2, "javali": 1.2, "onca": 1.2, "cervo": 1.8}.get(tp, 1.9) * e
+	var gr: bool = chefe != "" and not g.get("mini", false)
+	vida_max = 105.0 * pow(1.50, t - 1) * (minf(b[1], 1.25) if gr else b[1]) * mv; vida = vida_max; atk = 10.0 * pow(1.42, t - 1) * (minf(b[2], 1.1) if gr else b[2]) * md; defesa = 0.03 * t; vel_base = b[3]; alcance = (arma.alc * (0.85 if arma.has("tiro") else 1.0) if not arma.is_empty() else b[4] * (e if chefe != "" else 1.0)); raio = b[5] * e; bravo = b[9]; energia = 1e9; alt_corpo = {"golem": 2.4, "golem_brasa": 2.4, "ente": 2.6, "rainha_raiz": 2.6, "urso_neve": 1.6, "sapo": 1.2, "aranha": 1.2, "capivara": 1.0, "lobo": 1.2, "lobo_neve": 1.2, "javali": 1.2, "onca": 1.2, "cervo": 1.8}.get(tp, 1.9) * e
 	couro = int(ceil(b[7] * (2 + (3 if lider else 0)))); lar = position; pensa = randf() * 3; for h in habs: recarga[h] = randf_range(1.5, 5.0)
+var arma := {}            ## linha de arma de quem luta como gente
+func _gente(tp: String, k: int) -> void:
+	corpo = Pecas.cena("gente").instantiate(); add_child(corpo); var s: int = abs(hash([grupo.x, grupo.z, k])); var ar := "martelo_c"; var tipo_a := "placa"; var v := {"cabelo": ["cabelo_curto", "cabelo_longo", "cabelo_coque"][s % 3], "cor_cabelo": (s / 3) % 8, "barba": s % 5 == 0, "pele": (s / 7) % 5}
+	if tp == "rival": var R: Array = Dados.RIVAIS[int(grupo.rival)]; ar = R[1]; tipo_a = R[2]
+	if tp == "cacador": ar = Dados.ARMAS.keys()[s % 9] + ["_a", "_b"][(s / 9) % 2]; tipo_a = ["placa", "couro", "pano"][(s / 18) % 3]; v["extra"] = ["mascara"]; v["t"] = t
+	var eq := {"arma": {"id": ar, "t": t, "e": 1 if t > 3 else 0}, "peito": {"id": "peito_" + tipo_a, "t": t}, "pes": {"id": "pes_" + tipo_a, "t": t}, "capa": {"id": "capa", "t": t}}
+	if tp == "rei_ferro": v["roupa"] = Color(0.34, 0.33, 0.40); v.barba = true; v.cabelo = "cabelo_longo"; v.cor_cabelo = 5; eq.capa.t = 5; eq.peito.t = 1; eq.pes.t = 1
+	elif s % 2 == 0: eq["cabeca"] = {"id": "cabeca_" + tipo_a, "t": t}
+	mats = Jogador.pinta(corpo, v, eq); var esq: Skeleton3D = corpo.find_children("*", "Skeleton3D", true, false)[0]; Jogador.arma(esq, eq, {})
+	if tp == "rei_ferro": var b := Jogador.anexa(esq, "cabeca"); var c := Pecas.inst("coroa"); b.add_child(c); c.position.y = 0.21; c.scale = Vector3.ONE * 1.12; return
+	var l := Dados.linha(ar); arma = Dados.ARMAS[l]; habs = [arma.q[s % 2], arma.w[(s / 2) % 2], arma.e[Dados.var_de(ar)], Dados.HAB_ARM["peito_" + tipo_a]]; if k == 0 and tp == "rival": grupo["nome"] = Dados.RIVAIS[int(grupo.rival)][0]
 func agro(a: Ator, chama := true) -> void:
 	if morto or fase == "volta" or a.morto: return
 	if alvo == null and Dados.BICHOS[tipo][8] != "" and chama: Som.toca(Dados.BICHOS[tipo][8], 0.8, position)
@@ -47,6 +63,7 @@ func levou(de: Ator, _v: float) -> void:
 	if chefe != "" and not enfurecido and vida < vida_max * 0.4 and vida > 0: enfurecido = true; estado("furia", 999, 0.25); estado("ligeiro", 999, 0.3); P.efe.aura(self, "sangue"); P.treme(0.5); Som.toca("urro", 1.0); Jogo.aviso.emit(chefe + " se enfureceu!", Color("ff6a4a"))
 func _process(d: float) -> void:
 	if P == null: return
+	if grupo.has("rival") and P.mundo.inst and P.mundo.inst.conta > 0: toca("parado"); return   # espera a contagem da arena
 	base(d)
 	if morto:
 		some += d
@@ -70,13 +87,13 @@ func _process(d: float) -> void:
 			if Vector2(position.x - lar.x, position.z - lar.z).length() < 1.5 or not andou: fase = "calmo"; caminho.clear(); enfurecido = false; estados.clear()
 			return
 		"caca":
-			if not is_instance_valid(alvo) or alvo.morto or alvo.estados.has("oculto") or Vector2(position.x - lar.x, position.z - lar.z).length() > (26.0 if chefe == "" else 24.0) or P.mundo.na_cidade(position): alvo = null; fase = "volta"; caminho.clear(); return
+			if not is_instance_valid(alvo) or alvo.morto or alvo.estados.has("oculto") or Vector2(position.x - lar.x, position.z - lar.z).length() > (26.0 if chefe == "" else 38.0) or P.mundo.na_cidade(position): alvo = null; fase = "volta"; caminho.clear(); return
 			if not bravo and vida > vida_max * 0.0 and t <= 1 and tipo == "cervo" and pensa < -4: fase = "volta"; alvo = null; return
 			var dd = dist(alvo) - alvo.raio
 			if tr_anim > 0.1: return
 			for h in habs:
 				var H: Dictionary = Dados.HAB[h]
-				if not recarga.has(h) and dd < H.get("alc", H.get("r", 3.0)) * 0.92 + (raio if chefe != "" else 0.0) and (H.t != "investida" or dd > 2.2) and energia > 0:
+				if not recarga.has(h) and dd < (9.0 if H.t in ["buff", "cura"] else H.get("alc", H.get("r", 3.0))) * 0.92 + (raio if chefe != "" else 0.0) and (H.t != "investida" or dd > 2.2) and energia > 0:
 					olha(alvo.position); lancar(h, alvo.position); recarga[h] = H.cd * randf_range(0.85, 1.3) * (0.7 if enfurecido else 1.0); return
 			if dd > alcance:
 				if P.mundo.reta(position, alvo.position): caminho = PackedVector3Array([alvo.position])
@@ -93,6 +110,10 @@ func _separa(d: float) -> void:
 func _golpe() -> void:
 	var a = alvo; var n = "golpe1" if randf() < 0.6 else "golpe2"
 	if tipo == "esqueleto_mago": toca("conjurar", 1.0, 0.6, 0.06); await get_tree().create_timer(0.35).timeout; if not morto and is_instance_valid(a): P.atira(self, rotation.y, {"n": "", "el": "sombra", "t": "tiro", "dano": 0.8, "alc": 12, "vel": 13, "fx": "orbe"}); return
+	if arma.has("tiro"):
+		toca(arma.anim[0], 1.0, 0.6, 0.06); await get_tree().create_timer(0.32).timeout
+		if not morto and is_instance_valid(a) and not estados.has("atordoado"): P.atira(self, rotation.y, {"n": "", "el": "vento" if arma.tiro == "flecha" else arma.tiro, "t": "tiro", "dano": 0.8, "alc": 13, "vel": 17, "fx": "flecha" if arma.tiro == "flecha" else ""}); Som.toca("flecha" if arma.tiro == "flecha" else "golpe_2", 0.6, position)
+		return
 	toca(n, 1.0, 0.6, 0.06); await get_tree().create_timer(0.32).timeout
 	if morto or not is_instance_valid(a) or estados.has("atordoado"): return
 	if dist(a) - a.raio <= alcance + 0.8: bater(a, 1.0)

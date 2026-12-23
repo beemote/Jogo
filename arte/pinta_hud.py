@@ -72,5 +72,5 @@ def simbolo(n, el, sai):
     dt = distance_transform_edt(m > .5); rel = gaussian_filter(np.minimum(dt, 16), 1.6); gy, gx = np.gradient(rel); lz = np.clip(.62 - gx * .30 - gy * .52, .15, 1.35); K = (esc * .5 + cl * .5) * (1 - np.clip(lz, 0, 1))[..., None] + np.minimum(cl * 1.06, 255) * np.clip(lz, 0, 1)[..., None] + 60 * np.clip(lz - 1, 0, 1)[..., None]; K *= (1.08 - .28 * (y + .5))[..., None]; F = F * (1 - m[..., None]) + K * m[..., None]; F *= (1.12 - .9 * np.clip(r - .22, 0, 1))[..., None]
     monta(F, np.ones((T, T))).resize((96, 96), Image.LANCZOS).save(f'{sai}/{n}_{el}.png')
 if __name__ == '__main__':
-    pecas(); M = os.path.join(SAI, 'magias'); os.makedirs(M, exist_ok=True)
-    import json; [simbolo(*p.split(':'), M) for p in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'simbolos.txt')).read().split()]
+    len(sys.argv) > 1 or pecas(); M = os.path.join(SAI, 'magias'); os.makedirs(M, exist_ok=True)
+    import json; [simbolo(*p.split(':'), M) for p in sys.argv[1:] or open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'simbolos.txt')).read().split()]

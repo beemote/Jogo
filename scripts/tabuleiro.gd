@@ -1,7 +1,7 @@
 extends Control
 ## Tabuleiro de talentos: o viajante no centro e um ramo por ofício. Arraste para andar, toque num ícone para ver.
 const TAM := 1500.0
-const ICONES := {"placa": "peito_placa", "couro_a": "peito_couro", "pano": "peito_pano", "c_madeira": "madeira_2", "c_pedra": "pedra_2", "c_minerio": "minerio_2", "c_fibra": "fibra_2", "c_couro": "couro_2", "o_refino": "barra_2", "o_forja": "arma_martelo_a", "o_serraria": "tabua_2", "o_curtume": "curtido_2", "o_tear": "tecido_3", "o_cantaria": "kit_2", "o_casa_c": "comida_3"}
+const ICONES := {"placa": "peito_placa", "couro_a": "peito_couro", "pano": "peito_pano", "c_madeira": "madeira_2", "c_pedra": "pedra_2", "c_minerio": "minerio_2", "c_fibra": "fibra_2", "c_couro": "couro_2", "c_peixe": "peixe_2", "c_sitio": "colheita_2", "o_refino": "barra_2", "o_forja": "arma_martelo_a", "o_serraria": "tabua_2", "o_curtume": "curtido_2", "o_tear": "tecido_3", "o_cantaria": "kit_2", "o_casa_c": "comida_3"}
 const CORES := {"Combate": Color("e0604a"), "Coleta": Color("7cc45a"), "Ofício": Color("e0a84a")}
 signal escolheu(k)
 var nos := []          ## {p, r, k, t, g}
@@ -24,6 +24,7 @@ func _ready() -> void:
 func _tela(p: Vector2) -> Vector2: return size / 2 + (p + desvio) * zoom
 func icone(k: String, t: int) -> Texture2D:
 	if t > 0:
+		if k == "c_sitio": return Dados.icone({"id": "colheita", "t": t})
 		if k.begins_with("c_"): return Dados.icone({"id": k.substr(2), "t": t})
 		if k == "o_refino": return Dados.icone({"id": "barra", "t": t})
 	return Estilo.tex("res://icones/%s.png" % ICONES.get(k, "arma_%s_a" % k))

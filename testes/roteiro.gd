@@ -13,10 +13,10 @@ func foto(n: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(out + "/" + n + ".png"); print("foto ", n, " fps ", Engine.get_frames_per_second(), " draw ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tri ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 func comeca(arma := "espada_a", t := 1, tp := "placa") -> void:
-	Jogo.vaga = 9; Jogo.novo("Aurora", {"cabelo": "cabelo_longo", "cor_cabelo": 4, "barba": false, "pele": 1})
+	Jogo.vaga = 9; Jogo.visto_fim = true; Jogo.novo("Aurora", {"cabelo": "cabelo_longo", "cor_cabelo": 4, "barba": false, "pele": 1})
 	Jogo.equip = {"arma": Jogo.it(arma, t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t), "comida": {"id": "comida", "t": t, "e": 0, "q": 0, "n": 5}, "pocao": {"id": "pocao_vida", "t": t, "e": 0, "q": 0, "n": 5}, "montaria": Jogo.it("cavalo", 3), "kit": Jogo.it("kit", t)}
 	for k in Dados.TALENTOS.Combate: Jogo.talentos[k] = [Dados.PEDE[t] + 2, 0.0]
-	Jogo.tempo = float(arg("hora", "0.45")); P.inicio.entra()
+	Jogo.visto_fim = true; Jogo.tempo = float(arg("hora", "0.45")); P.inicio.entra()
 func vai(x: float, z: float) -> void: var p: Vector3 = P.mundo.perto_livre(Vector3(x, 0, z)); p.y = P.mundo.chao(p.x, p.z); P.jogador.position = p; P.foco = p; P.jogador.parar()
 func _ready() -> void:
 	out = arg("out", "/tmp"); parte = arg("parte", "1"); await espera(0.6); call("p" + parte); 
@@ -80,3 +80,42 @@ func p12() -> void:  # começo do jogo
 func p13() -> void:
 	comeca("espada_a", 3, "placa"); Jogo.talentos = {"espada": [12, 300.0], "placa": [5, 50.0], "c_madeira": [18, 100.0], "c_minerio": [7, 90.0], "o_forja": [10, 10.0]}; await espera(0.4); P.hud.janela("talentos"); await espera(0.5); await foto("13tabuleiro"); P.hud.janela("mapa"); await espera(0.4); await foto("13mapa"); P.hud.fechar(); vai(-270, 4); await espera(3.0); await foto("13colosso")
 	var b = P.mundo.dados.baus[-3]; vai(b[0] + 3, b[1] + 3); P.zoom = 17; await espera(1.5); await foto("13ruina"); fim()
+
+func _porta(n: String) -> Dictionary:
+	for e in P.mundo.dados.entradas: if e.nome == n: return e
+	return {}
+func p14() -> void:  # masmorras
+	comeca("espada_c", 5, "placa"); await espera(0.3); Jogo.missao = 99; P.hud._missao(); var e = _porta("Forno dos Antigos"); vai(e.x + 1, e.z + 6); P.zoom = 14.0; P.zoom_v = 14.0; await espera(1.2); await foto("14porta"); P.hud.janela("entrada", e); await espera(0.4); await foto("14janela"); P.hud.fechar()
+	for n in ["Forno dos Antigos", "Gruta do Sincelo", "Toca das Raízes", "Templo Submerso"]:
+		P.entrar(_porta(n)); P.jogador.vida_max = 99999; P.jogador.vida = 99999; await espera(0.8)
+		if n[0] == "F": await foto("14entrada")
+		var g = P.mundo.inst.grupos[0]; vai(g.x - 4, g.z + 3); await espera(1.3); await foto("14sala_" + n.left(4)); 
+	fim()
+func p19() -> void:
+	comeca("fogo_c", 5, "pano"); await espera(0.3); Jogo.missao = 99; P.hud._missao(); P.zoom = 14.0; P.zoom_v = 14.0; P.entrar(_porta("Forno dos Antigos")); P.jogador.vida_max = 99999; P.jogador.vida = 99999; await espera(0.3)
+	var i = P.mundo.inst; vai(i.fim.x - 5, i.fim.z + 4); await espera(1.6); await foto("14guardiao"); for c in P.criaturas.duplicate(): if c.chefe != "": c.vida = 1; P.jogador.bater(c, 5.0)
+	await espera(0.9); await foto("14tesouro"); P.hud.janela("mapa"); await espera(0.4); await foto("14mapa"); fim()
+func p15() -> void:  # trono e arena
+	comeca("espada_c", 6, "placa"); await espera(0.3); Jogo.missao = 99; P.hud._missao(); P.zoom = 14.0; P.zoom_v = 14.0; var e = _porta("Trono de Ferro"); vai(e.x + 1, e.z + 6); await espera(1.2); await foto("15porta"); P.entrar(e); P.jogador.vida_max = 99999; P.jogador.vida = 99999; await espera(0.4); var i = P.mundo.inst; vai(i.fim.x + 1, i.fim.z + 7); await espera(1.0); await foto("15trono"); await espera(2.2); await foto("15luta")
+	P.sair(); P.hud.abre_oficina("arena"); await espera(0.4); await foto("15lista"); P.hud.fechar(); var a = P.fora_npc("arena"); vai(a[0] + 1, a[1] + 4); await espera(1.0); await foto("15portaarena"); fim()
+func p20() -> void:
+	comeca("gelo_c", 6, "pano"); await espera(0.3); Jogo.missao = 99; P.hud._missao(); P.zoom = 15.0; P.zoom_v = 15.0; P.duelo(10); P.jogador.vida_max = 99999; P.jogador.vida = 99999; await espera(1.0); await foto("15conta"); await espera(3.4); P.jogador.lancar("gel_lanca", P.criaturas[-1].position); await espera(0.7); await foto("15duelo"); fim()
+func p16() -> void:  # sítio, pesca, feitos
+	comeca("arco_c", 3, "couro"); await espera(0.3); Jogo.missao = 99; P.hud._missao(); var s = P.mundo.dados.sitio; vai(s[0] + 1, s[1] + 13); P.zoom = 15.0; P.zoom_v = 15.0; await espera(1.4); await foto("16venda"); Jogo.reis = 1e6; for k in 3: Jogo.sitio_sobe()
+	Jogo.talentos.c_sitio = [60, 0.0]; for k in 7: Jogo.plantar(k, 2 + k % 5); Jogo.sitio.lotes[k].em -= 1e5 if k != 5 else 0.0
+	for k in 4: Jogo.comprar_cria(k, "bicho", [2, 4, 3, 5][k])
+	Jogo.sitio.currais[0].come = true; vai(s[0] + 3, s[1] - 3); P.zoom = 17.0; P.zoom_v = 17.0; await espera(1.6); await foto("16sitio"); vai(s[0] + 7, s[1] + 5); P.zoom = 11.0; P.zoom_v = 11.0; await espera(1.2); await foto("16curral"); vai(s[0] - 7, s[1] + 5); await espera(1.0); await foto("16curral2"); vai(s[0] + 4, s[1] - 5); await espera(1.0); await foto("16lavoura")
+	P.hud.janela("sitio", ["lote", 7]); await espera(0.4); await foto("16plantar"); P.hud.janela("sitio", ["casa", 0]); await espera(0.4); await foto("16casa"); P.hud.janela("missoes"); P.hud.jan.aba = "feitos"; P.hud.jan.refaz(); await espera(0.4); await foto("16feitos"); P.hud.fechar()
+	var r = null; for x in P.mundo.recursos: if x.id == "peixe" and x.t == 1: r = x
+	fim()
+func p21() -> void:  # vai andando até o peixe, como o jogador
+	comeca("arco_c", 3, "couro"); await espera(0.3); Jogo.missao = 99; P.hud._missao(); P.grupos.clear(); var r = null; for x in P.mundo.recursos: if x.id == "peixe" and x.t == 1: r = x
+	var q = Vector3(r.p.x, 0, r.p.z); while P.mundo.h(q.x, q.z) < P.mundo.agua + 0.4 or not P.mundo.cabe(q): q = q.move_toward(Vector3.ZERO, 1.0)
+	vai(q.x, q.z); P.zoom = 11.0; P.zoom_v = 11.0; P.jogador.mandar({"tipo": "coletar", "alvo": r}); await espera(4.0); await foto("16pesca"); print("jogador ", P.jogador.position, " peixe ", r.p, " água ", P.mundo.agua); fim()
+func limpa_() -> void: for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+func p17() -> void:  # armas de relíquia na mão
+	comeca("espada_c", 5, "placa"); await espera(0.2); Jogo.missao = 99; P.hud._missao(); vai(4, 9); P.zoom = 8.0; P.zoom_v = 8.0; P.hud.visible = false
+	for a in Dados.ARMAS: Jogo.equip.arma = Jogo.it(a + "_c", 5); P.jogador.vestir(); P.jogador.rotation.y = PI * 0.25; await espera(0.5); await foto("17" + a)
+	fim()
+func p18() -> void:  # habilidades das relíquias
+	await arena("espada_c", 5, "placa"); await magias([["esp_coroa", [0.45]], ["mac_fome", [0.5]], ["mar_vulcao", [1.4]], ["ada_breu", [0.8]], ["arc_encanto", [0.6]], ["fog_sol", [1.0, 1.5]], ["gel_lanca", [0.7]], ["rai_ceu", [0.42]], ["vid_mata", [0.6]]], "esqueleto"); fim()

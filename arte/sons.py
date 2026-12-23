@@ -70,3 +70,12 @@ if __name__ == '__main__':
     if q == '1': ambiente(); musica('mus_cidade', 92, [A(50, 57, 65), A(48, 55, 64), A(46, 53, 62), A(48, 55, 64), A(50, 57, 65), A(53, 60, 69), A(48, 55, 64), A(45, 57, 61)], [62, 64, 65, 67, 69, 72, 74, 76, 77], 5, 1)
     if q == '2': musica('mus_campo', 76, [A(48, 55, 64), A(45, 52, 60), A(53, 57, 60), A(43, 55, 59)], [60, 62, 64, 67, 69, 72, 74, 76], 8, 0, .45, 12, .42); musica('mus_noite', 62, [A(45, 52, 60), A(41, 53, 57), A(48, 55, 64), A(40, 52, 59)], [57, 60, 62, 64, 67, 69, 72], 14, 0, .32, 12, .55)
     if q == '3': musica('mus_perigo', 118, [A(45, 52, 60), A(46, 53, 62), A(45, 52, 60), A(43, 50, 59)], [57, 58, 60, 62, 64, 65, 69], 21, 2, .6, 0, .4); musica('mus_chefe', 138, [A(40, 47, 55), A(41, 48, 56), A(40, 47, 55), A(38, 45, 53), A(36, 48, 52), A(38, 50, 54), A(40, 47, 55), A(47, 51, 54)], [52, 53, 55, 57, 59, 60, 64], 33, 2, .7, 12, .45)
+    if q == '4':
+        musica('mus_masmorra', 66, [A(38, 45, 50), A(36, 43, 51), A(41, 48, 53), A(38, 45, 53)], [50, 51, 53, 55, 57, 58, 62], 41, 0, .28, 12, .62); whoosh = lambda d, f: fil(ru(d), f * .5, f * 1.8) * np.sin(np.pi * np.minimum(t_(d) / d, 1)) ** 2
+        salva('agua', eco(som((0, varre(520, 180, .16) * env(.16)), (0, chiado(.35, 700, 5000, 5, .01)), (.09, .5 * varre(760, 300, .12) * env(.12))), .8, .2), .55); salva('fisgou', som((0, sino(1560, .18)), (.09, sino(2080, .26))), .5)
+        t = t_(.5); salva('cacarejo', som(*[(i * .13, fil(np.sign(varre(620 + 60 * i, 420, .10)), 500, 3200) * env(.10, .01, 4) * .6) for i in range(3)], (.42, fil(np.sign(varre(560, 980, .22)), 500, 3600) * env(.22, .02, 3) * .7)), .35)
+        d = 1.2; t = t_(d); ph = 2 * np.pi * np.cumsum(130 + 28 * np.sin(np.pi * t / d)) / SR; salva('mugido', eco(fil(sum(np.sin(k * ph) / k for k in range(1, 9)) * np.sin(np.pi * t / d) ** .5, 90, 1100), .8, .2), .5)
+        N = 24; t = t_(N); got = np.zeros(len(t))
+        for _ in range(22): i = int(g.integers(0, len(t) - SR)); k = sino(g.uniform(900, 1900), .5) * g.uniform(.1, .5); got[i:i + len(k)] += k
+        x = fil(ru(N), 60, 260) * (1 + .5 * np.sin(2 * np.pi * t / 8)) * .8 + got; k = SR; f = np.linspace(0, 1, k); x[:k] = x[:k] * f + x[-k:] * (1 - f); salva('amb_masmorra', x[:-k], .4, True)
+        x = fil(ru(N), 300, 1400) * (1 + .35 * np.sin(2 * np.pi * t / 5)) * .5 + fil(ru(N), 1200, 2600) * .15; k = SR; x[:k] = x[:k] * f + x[-k:] * (1 - f); salva('amb_arena', x[:-k], .4, True)

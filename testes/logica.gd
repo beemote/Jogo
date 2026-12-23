@@ -7,7 +7,7 @@ func p1() -> void:  # economia, salvar, missões
 	comeca(); await espera(0.3); limpa(); var tem := {}
 	for r in P.mundo.recursos: tem["%s%d" % [r.id, r.t]] = tem.get("%s%d" % [r.id, r.t], 0) + 1
 	print(tem); Jogo.talentos.clear(); for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [60, 0.0]
-	for of in Dados.OFICINAS: for id in Dados.criaveis(of): for t in range(1, 7):
+	for of in Dados.OFICINAS: for id in Dados.criaveis(of): for t in range(Dados.nivel_min(id), 7):
 		Jogo.mochila.clear(); Jogo.reis = 1e6; var r = Dados.receita(id, t); var custo := 0.0
 		for m in r: Jogo.por(m, t, r[m]); custo += Jogo.preco({"id": m, "t": t}, true) * r[m]
 		var i = Jogo.criar(id, t); ok(not i.is_empty(), "criar %s %d: %s" % [id, t, Jogo.pode_criar(id, t)])
@@ -30,6 +30,7 @@ func p1() -> void:  # economia, salvar, missões
 		var ant = Jogo.missao; if m.t == "equipar": ant -= 1
 		elif m.t == "arma": Jogo.equip.arma = Jogo.it("espada_a", m.q); Jogo.confere_missao()
 		elif m.t == "montaria": Jogo.equip.montaria = Jogo.it("cavalo", 3); Jogo.confere_missao()
+		elif m.t == "sitio": Jogo.reis = 1e6; ok(Jogo.sitio_sobe(), "comprar sítio")
 		else: var niv = int(m.t.right(1)) if m.t.right(1).is_valid_int() else 1; Jogo.conta(m.t.rstrip("0123456789"), m.a if m.a != "" else "x", m.q, niv)
 		await espera(0.15); ok(Jogo.missao > ant, "missao " + m.n)
 	for c in Jogo.contratos.duplicate(): c.feito = c.q
@@ -52,7 +53,7 @@ func _habs(resto: int) -> void:
 func p6() -> void:  # bichos batem
 	await arena("espada_a", 5, "placa"); var J = P.jogador; J.vida_max = 1e6
 	for tp in Dados.BICHOS:
-		if not Dados.BICHOS[tp][9] or tp == "rainha_raiz": continue
+		if not Dados.BICHOS[tp][9] or tp in ["rainha_raiz", "rival"]: continue
 		vai(100, 60); limpa(); J.vida = 1e6; var c = bicho(tp, 4, J.position.x + 5, J.position.z)[0]; c.vida_max = 1e6; c.vida = 1e6; await espera(4.5); ok(J.vida < 1e6 and c.alvo == J, "bicho não ataca: " + tp)
 	print("RUINS ", ruins); fim()
 func p7() -> void:  # chefes, morte e túmulo
@@ -101,31 +102,40 @@ func p8() -> void:  # dedos (EXTRA=--toque)
 func H_(): return P.hud
 func p9() -> void:  # joga o começo inteiro de verdade, seguindo só a guia da tela
 	Jogo.vaga = 9; Jogo.novo("Nina", {"cabelo": "cabelo_coque", "cor_cabelo": 1, "barba": false, "pele": 2}); Jogo.primeira = arg("arma", "gelo"); Jogo.equip = {}; Jogo.mochila = []; Jogo.reis = 0.0; Jogo.no_pouso = true; Jogo.lugar = [Mundo.pouso.x - 3.0, Mundo.pouso.y + 1.5]; await espera(0.3); P.inicio.entra(); await espera(0.6)
-	var J = P.jogador; var t = 0.0; var ult = -1; var quando = 0.0; var ate = int(arg("ate", "20")); var quedas = 0
+	var J = P.jogador; var t = 0.0; var ult = -1; var quando = 0.0; var ate = int(arg("ate", "20")); var de = int(arg("de", "0"))
+	if de > 0: _pronto_para(de)
+	var quedas = 0
 	while Jogo.missao < ate and t < 2400:
 		await espera(0.25); t += 0.25
 		if Jogo.missao != ult:
 			if ult >= 0: print("%2d %-24s %4d s  réis %d  vida %d%%" % [ult, Dados.MISSOES[ult].n, t - quando, Jogo.reis, 100 * J.vida / J.vida_max])
-			ult = Jogo.missao; quando = t
+			ult = Jogo.missao; quando = t; if de > 0 and ult < ate: _pronto_para(ult)
 		if t - quando > 420: ok(false, "travou em " + Dados.MISSOES[Jogo.missao].n + " guia " + str(P.guia) + " em " + str(J.position)); break
-		if J.morto: quedas += 1; await espera(2.0); P.hud.fechar(true); P.renascer(); continue
+		if J.morto:
+			quedas += 1; print("   caiu em ", Dados.MISSOES[Jogo.missao].n, " aos ", int(t - quando), " s, chefe com ", P.criaturas.filter(func(c): return c.chefe != "" and not c.morto).map(func(c): return "%d%%" % (100 * c.vida / c.vida_max))); await espera(2.0); P.hud.fechar(true); P.renascer(); await espera(0.3); if de > 0: _pronto_para(Jogo.missao)
+			continue
 		if P.hud.jan: await _janela_bot(); continue
 		if J.vida < J.vida_max * 0.5: J.consumir("pocao"); J.consumir("comida")
-		if P.alvo and is_instance_valid(P.alvo) and not P.alvo.morto and J.dist(P.alvo) < 5: for q in ["Q", "W"]: J.usar(q, P.alvo.position)
+		if P.alvo and is_instance_valid(P.alvo) and not P.alvo.morto and J.dist(P.alvo) < (10 if J.linha().has("tiro") else 5): for q in ["Q", "W", "E", "R", "D", "F"]: if P.alvo and is_instance_valid(P.alvo) and J.prep.is_empty(): J.usar(q, P.alvo.position if Dados.HAB[Jogo.habilidades().get(q, "arc_tiro")].t != "piscar" else J.position * 2 - P.alvo.position)
+		if _esquiva(): continue
 		if not J.ordem.is_empty() and J.ordem.tipo != "andar": continue
 		if J.vida < J.vida_max * 0.6 and J.fora_combate > 3: J.parar(); continue
 		_segue()
-	if Jogo.missao >= ate: print("%2d %-24s %4d s  réis %d" % [ult, Dados.MISSOES[ult].n, t - quando, Jogo.reis])
+	if Jogo.missao >= ate: print("%2d %-24s %4d s  réis %d" % [ult, Dados.MISSOES[mini(ult, Dados.MISSOES.size() - 1)].n, t - quando, Jogo.reis])
 	ok(Jogo.missao >= ate, "não terminou"); print("tempo de jogo %d min, quedas %d, mochila %d" % [t / 60, quedas, Jogo.mochila.size()]); print("RUINS ", ruins); fim()
 func _segue() -> void:
 	var g = P._acha_guia(); var J = P.jogador
+	if J.fisgar(): return
+	if P.mundo.inst or Jogo.missao >= 27:
+		var mx = null; for c in P.criaturas: if not c.morto and J.dist(c) < 13 and (c.bravo or c.alvo == J) and (mx == null or J.dist(c) < J.dist(mx)): mx = c
+		if mx: P.mira(mx); J.mandar({"tipo": "bater", "alvo": mx}); return
 	if g.has("abre"): 
 		var m = Dados.MISSOES[Jogo.missao]
 		for k in Jogo.mochila.size(): if Jogo.vaga_de(Jogo.mochila[k].id) == m.get("a", "arma") or (m.t == "arma" and Jogo.vaga_de(Jogo.mochila[k].id) == "arma" and Jogo.mochila[k].t >= m.q): Jogo.equipar(k); return
 	if not g.has("p"): return
 	if J.position.distance_to(g.p) > 5: if J.ordem.is_empty(): J.mandar({"tipo": "andar", "p": P.mundo.perto_livre(Vector3(g.p.x, 0, g.p.z))})
 	if J.position.distance_to(g.p) > 8: return
-	for n in P.npcs: if n.p.distance_to(g.p) < 0.1: J.mandar({"tipo": "usar", "alvo": n}); return
+	for n in P.npcs + P.baus: if n.p.distance_to(g.p) < 0.1 and n.get("cheio", true): J.mandar({"tipo": "usar", "alvo": n}); return
 	for r in P.mundo.recursos: if r.p.distance_to(g.p) < 0.1 and r.cheio > 0: J.mandar({"tipo": "coletar", "alvo": r}); return
 	for c in P.criaturas:
 		if c.position.distance_to(g.p) > 4: continue
@@ -134,9 +144,124 @@ func _segue() -> void:
 func _janela_bot() -> void:
 	var j = P.hud.jan
 	if P.hud.jan_nome == "fala": await espera(0.1); j._fala_segue(); return
-	var m = Dados.MISSOES[Jogo.missao]; var of = j.extra
+	if P.hud.jan_nome == "entrada": P.hud.fechar(); P.entrar(j.extra); return
+	var m = Dados.MISSOES[mini(Jogo.missao, Dados.MISSOES.size() - 1)]; var of = j.extra
+	if m.t == "sitio" and str(of) == "sitio": Jogo.sitio_sobe()
+	if m.t == "plantar" and P.hud.jan_nome == "sitio" and of[0] == "lote": Jogo.plantar(of[1], 2)
+	if m.t == "arena" and str(of) == "arena": P.hud.fechar(); P.duelo(Jogo.arena); return
+	if m.t == "vender" and str(of) == "mercado": Jogo.vender(Jogo.mochila.size() - 1, 1)
+	if m.t == "encantar" and str(of) == "casa_torre": Jogo.encantar(Jogo.equip.arma)
+	if m.t == "reliquia" and of is String: print("forja: ", Jogo.pode_criar(Dados.linha(Jogo.equip.arma.id) + "_c", 6)); Jogo.criar(Dados.linha(Jogo.equip.arma.id) + "_c", 6)
+	if str(of) == "prefeitura": for k in 3: Jogo.receber(k)
+	if m.t == "montaria" and str(of) == "estabulo": Jogo.equip.montaria = Jogo.it("cavalo", 3); Jogo.confere_missao()
 	if of is String and Dados.REFINA_EM.has(of): Jogo.refinar(Dados.REFINA_EM[of], 2, 999)
 	if m.has("faz"):
 		var t = 1 if m.t in ["criar", "equipar"] else int(m.q); var id = {"arma": Jogo.primeira + "_a", "peito": "peito_couro", "pes": "pes_couro"}.get(m.faz, m.faz); Jogo.criar(id, t) if Jogo.pode_criar(id, t) == "" else null
 		if m.t == "criar" and m.a == "comida": for k in Jogo.mochila.size(): if Jogo.mochila[k].id == "comida": Jogo.equipar(k); break
 	P.hud.fechar()
+
+## Equipa o robô como estaria alguém nesse ponto da história (só com --de=N; o resto ele joga)
+func _pronto_para(n: int) -> void:
+	var m = Dados.MISSOES[mini(n, Dados.MISSOES.size() - 1)]; var t: int = 2 if n < 28 else (3 if n < 32 else (4 if n < 33 else (5 if n < 35 else 6))); var a = Jogo.primeira; var tp = {"espada": "placa", "machado": "placa", "martelo": "placa", "arco": "couro", "adagas": "couro"}.get(a, "pano")
+	Jogo.no_pouso = false; for k in Dados.TALENTOS.Combate: Jogo.talentos[k] = [Dados.PEDE[t] + 4, 0.0]
+	for k in Dados.TALENTOS["Ofício"]: Jogo.talentos[k] = [40, 0.0]
+	if m.t != "arma": Jogo.equip = {"arma": Jogo.it(a + "_a", t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t), "kit": Jogo.it("kit", t), "comida": {"id": "comida", "t": t, "e": 0, "q": 0, "n": 9}, "pocao": {"id": "pocao_vida", "t": t, "e": 0, "q": 0, "n": 9}}
+	else: Jogo.por(a + "_a", int(m.q))
+	Jogo.mochila = Jogo.mochila.filter(func(x): return Jogo.vaga_de(x.id) == "arma"); Jogo.reis = maxf(Jogo.reis, 3000); Jogo.por("madeira", 2, 5)
+	if m.t == "encantar": Jogo.por("essencia", t, 60)
+	if m.t == "reliquia": for q in Dados.receita(a + "_c", 6): Jogo.por(q, 6, 40)
+	if Jogo.missao < n: Jogo.missao = n; Jogo.missao_n = 0; Jogo.lugar = [0, 9]; vai(0, 9) if P.jogador else null
+	if n >= 33: for q in ["arma", "cabeca", "peito", "pes"]: Jogo.equip[q].e = 1   # a missão 31 já ensinou a encantar
+	if P.jogador:
+		P.jogador.vestir(); P.jogador.vida = P.jogador.vida_max; var g = P._acha_guia()
+		if n >= 33 and g.has("p") and P.mundo.inst == null: var q = g.p - (Vector3(g.p.x, 0, g.p.z).normalized() * 30); vai(q.x, q.z); P.jogador.vida = P.jogador.vida_max   # poupa a caminhada
+func p10() -> void:  # masmorras: planta sempre ligada, criaturas, guardião, tesouro, saída, queda
+	await arena("espada_a", 6, "placa"); var J = P.jogador; J.vida_max = 1e7; var E = P.mundo.dados.entradas; ok(E.size() == 14, "entradas %d" % E.size())
+	for b in P.baus: if b.tipo == "entrada": var M = P.mundo; ok(M.grade.get_point_path(M.cel(M.perto_livre(Vector3(0, 0, 9))), M.cel(M.perto_livre(b.p))).size() > 1, "não se chega em " + b.titulo)
+	for k in 60:
+		var i = Instancia.new(); i.P = P; add_child(i); i.montar(E.filter(func(e): return e.tipo != "arena")[k % 13]); P.mundo.inst = i; var r = P.mundo.rota(i.comeco, i.fim); ok(r.size() > 0 and r[-1].distance_to(P.mundo.perto_livre(i.fim)) < 3, "planta partida %d" % k)
+		for g in i.grupos: ok(i.livre(g.x, g.z) or i.livre(g.x + 2, g.z + 2), "grupo na parede")
+		for c in i.coisas: r = P.mundo.rota(i.comeco, c.p); ok(r.size() > 0 and r[-1].distance_to(c.p) < 3.2, "coisa fora de alcance"); 
+		i.desfaz(); P.mundo.inst = null
+	var ng = P.grupos.size(); var nb = P.baus.size()
+	for e in E:
+		if e.tipo == "arena" or (e.tipo == "masmorra" and int(e.t) in [3, 4] and e.reg != 2): continue
+		J.vida = 1e7; Jogo.mochila.clear(); P.entrar(e); var i = P.mundo.inst; await espera(0.4); ok(J.position.x > 500, "não entrou"); J.position = i.fim + Vector3(0, 0, 5); J.position.y = 2; await espera(1.2); var c = null; for x in P.criaturas: if x.chefe != "": c = x
+		ok(c != null, "sem guardião em " + e.nome); if c == null: P.sair(); continue
+		var hp = c.vida_max; await espera(5.0); ok(J.vida < 1e7, "guardião não fere " + e.nome); c.vida = 1; J.bater(c, 5.0); await espera(0.6); ok(i.venceu, "não venceu " + e.nome); print("%s nv %d  guardião %d de vida, bateu %d em 5 s" % [e.nome, e.t, hp, 1e7 - J.vida])
+		for x in i.coisas.duplicate(): if x.get("premio", false): P.usa(x)
+		await espera(0.2); ok(Jogo.tem("reliquia", int(e.t)) > 0, "sem relíquia"); P.salva_tudo(); ok(Jogo.lugar[0] < 400, "salvou dentro"); P.usa(i.coisas[-1] if i.coisas[-1].tipo == "saida" else i.coisas[0]); await espera(0.4); ok(P.mundo.inst == null and J.position.distance_to(Vector3(e.x, J.position.y, e.z)) < 14, "saída"); ok(P.criaturas.all(func(x): return x.position.x < 500), "sobrou bicho")
+	ok(P.grupos.size() == ng and P.baus.size() == nb, "sobrou grupo ou baú"); Jogo.mochila.clear(); Jogo.por("espada_a", 5); P.entrar(E[6]); await espera(0.3); J.bater(J, 9e9); await espera(0.5); ok(J.morto, "não caiu na masmorra"); ok(E[6].t < 5 or Jogo.tumulo.has("x") and Jogo.tumulo.x < 400, "túmulo fora"); P.hud.fechar(true); P.renascer(); await espera(0.4); ok(P.mundo.inst == null and P.mundo.na_cidade(J.position), "renascer"); print("feitos ", Jogo.feitos); print("RUINS ", ruins); fim()
+func p11() -> void:  # arena, sítio, comidas, pesca, save antigo
+	await arena("espada_b", 6, "placa"); var J = P.jogador; Jogo.reis = 0
+	for k in Dados.RIVAIS.size():
+		J.vida_max = 1e6; P.duelo(k); J.vida_max = 1e6; J.vida = 1e6; var i = P.mundo.inst; await espera(1.5); var a0 = J.vida; ok(a0 == 1e6, "bateu na contagem"); await espera(7.5); ok(J.vida < 1e6, "rival não luta: " + Dados.RIVAIS[k][0]); var dn = 1e6 - J.vida; var L = P.criaturas.filter(func(c): return c.tipo == "rival" and not c.morto); ok(L.size() > 0, "rival sumiu"); var hv = L[0].vida_max if L.size() > 0 else 0
+		for c in L: c.vida = 1; J.bater(c, 5.0)
+		await espera(0.5); ok(i.venceu and Jogo.arena == k + 1, "vitória %d" % k); print("%-20s vida %d  dano em 7 s %d  réis %d" % [Dados.RIVAIS[k][0], hv, dn, Jogo.reis]); P.sair(); await espera(0.2)
+	ok(Jogo.feitos.has("Campeão do Ipê"), "feito da liga"); P.duelo(0); await espera(0.3); Jogo.por("madeira", 1, 3); J.bater(J, 9e9); await espera(0.5); ok(J.morto and Jogo.tem("madeira", 1) >= 3 and Jogo.tumulo.is_empty(), "arena não deveria tirar nada"); P.hud.fechar(true); P.renascer(); await espera(0.4)
+	Jogo.reis = 1e6; for k in 3: ok(Jogo.sitio_sobe(), "sítio sobe"); await espera(1.2); 
+	ok(not Jogo.sitio_sobe() and Jogo.sitio.lotes.size() == 8, "sítio máximo"); Jogo.talentos.c_sitio = [60, 0.0]; Jogo.mochila.clear()
+	for k in 8: ok(Jogo.plantar(k, 2 + k % 5), "plantar"); ok(Jogo.colher(k) == 0, "colheu verde")
+	for t in range(2, 7): Jogo.por("colheita", t, 20)
+	for k in 4: ok(Jogo.comprar_cria(k, "bicho" if k > 0 else "potro", [2, 3, 5, 6][k]) and Jogo.alimentar(k) and not Jogo.recolher(k), "curral %d" % k)
+	for k in 3: Jogo.ajuda_manda(k, "madeira")
+	Jogo.jogando = true; P.salva_tudo(); ok(Jogo.carregar(9), "carregar sítio"); for l in Jogo.sitio.lotes + Jogo.sitio.currais + Jogo.sitio.ajuda: l.em -= 1e5
+	Jogo.mochila.clear(); for k in 8: ok(Jogo.colher(k) > 0, "colher"); 
+	for k in 4: ok(Jogo.recolher(k), "recolher")
+	for k in 3: ok(Jogo.ajuda_n(k) == 240, "ajudante %d" % Jogo.ajuda_n(k)); Jogo.ajuda_pega(k)
+	ok(Jogo.tem("cavalo", 3) == 1 and Jogo.tem("madeira", 4) > 0, "potro/ajudante"); await espera(1.2)
+	for id in ["moqueca", "bolo"]: Jogo.equip.comida = {"id": id, "t": 4, "e": 0, "q": 0, "n": 2}; J.recarga.clear(); J.consumir("comida"); ok(J.estados.has("forte" if id == "moqueca" else "farto"), id)
+	Jogo.missao = 99; Jogo.talentos.c_peixe = [60, 0.0]; for t in range(1, 7):
+		var r = null; for x in P.mundo.recursos: if x.id == "peixe" and x.t == t and (r == null or x.p.length() < r.p.length()): r = x
+		ok(r != null, "sem peixe %d" % t); if r == null: continue
+		Jogo.equip.kit = Jogo.it("kit", 6); vai(r.p.x, r.p.z); for g in P.grupos: g.ativo = true
+		limpa(); var a = Jogo.tem("peixe", t); J.mandar({"tipo": "coletar", "alvo": r}); var s = 0.0
+		while Jogo.tem("peixe", t) < a + 3 and s < 45: await espera(0.1); s += 0.1; J.vida = 1e6; J.fisgar(); if J.ordem.is_empty(): J.mandar({"tipo": "coletar", "alvo": r})
+		ok(Jogo.tem("peixe", t) >= a + 3, "não pescou %d em %s, está em %s" % [t, r.p, J.position]); print("peixe ", t, " 3 em ", snappedf(s, 0.1), " s"); J.parar()
+	for q in [[2, 28, 32], [2, 34, 40], [2, 5, 5]]:
+		Jogo.missao = q[1]; P.salva_tudo(); var f = FileAccess.open(Jogo.ARQ % 9, FileAccess.READ); var d = JSON.parse_string(f.get_as_text()); f.close(); d.versao = q[0]; d.missao = q[1]; for k in ["sitio", "arena", "feitos", "chefes", "visto_fim"]: d.erase(k)
+		f = FileAccess.open(Jogo.ARQ % 9, FileAccess.WRITE); f.store_string(JSON.stringify(d)); f.close(); ok(Jogo.carregar(9), "save 0.2"); print("save 0.2 na missão ", q[1], " -> ", Jogo.missao, " ", Dados.MISSOES[mini(Jogo.missao, Dados.MISSOES.size() - 1)].n)
+	print("RUINS ", ruins); fim()
+
+var _fuga := 0.0
+func _esquiva() -> bool:  ## recua e sai das áreas marcadas, como faz um jogador
+	var J = P.jogador; var agora = Time.get_ticks_msec() * 0.0 + Jogo.contagem.segundos; if agora < _fuga: return true
+	var v := Vector3.ZERO; var longe: bool = J.linha().has("tiro")
+	for c in P.criaturas:
+		if c.morto or c.alvo != J: continue
+		var o: Vector3 = J.position - c.position; o.y = 0; var d: float = o.length()
+		if not c.prep.is_empty() and d < 14: var h = Dados.HAB[c.prep.id]; if h.get("cd", 0) > 0 and h.t in ["area", "volta", "tiro", "zona", "golpe"]: var q: Vector3 = J.position - (c.prep.p if h.t in ["area", "zona"] else c.position); q.y = 0; if h.t == "tiro": q = o.cross(Vector3.UP); if q.length() < h.get("r", 3.0) + 1.5 or h.t == "tiro": v += (q.normalized() if q.length() > 0.2 else o.cross(Vector3.UP).normalized()) * 3
+		elif longe and c.chefe == "" and d < 3.2 and J.tr_anim <= 0.05 and J.espera_atk > 0.25: v += o.normalized()
+	for z in P.zonas: if z.get("a") != J and z.has("p") and z.has("h"): var q: Vector3 = J.position - z.p; q.y = 0; if q.length() < z.h.get("r", 3.0) + 0.6: v += (q.normalized() if q.length() > 0.2 else Vector3.RIGHT) * 3
+	if v.length() < 0.1: return false
+	if not P.mundo.cabe(J.position): print("PRESO em ", J.position, " cel ", P.mundo.cel(J.position))
+	for g in [0, 45, -45, 90, -90]:
+		var p: Vector3 = J.position + v.normalized().rotated(Vector3.UP, deg_to_rad(g)) * 3.6
+		if P.mundo.cabe(p) and P.mundo.reta(J.position, p): J.mandar({"tipo": "andar", "p": p}); _fuga = agora + 0.55; return true
+	return false
+func p12() -> void:  # equilíbrio: cada arma contra um bando do mesmo nível (--nv=N)
+	var t = int(arg("nv", "5")); await arena("espada_a", t, "placa"); var J = P.jogador; var caiu := []; P.grupos.clear(); limpa()
+	for a in ([arg("so")] if arg("so") != "" else Dados.ARMAS.keys()):
+		var tp = {"espada": "placa", "machado": "placa", "martelo": "placa", "arco": "couro", "adagas": "couro"}.get(a, "pano"); var l = "%-8s nv%d" % [a, t]
+		for b in [["lobo", 3, false], ["golem", 2, false], ["esqueleto", 3, true]]:
+			P.grupos.clear(); limpa(); await espera(0.1); if J.morto: P.hud.fechar(true); P.renascer(); await espera(0.3)
+			Jogo.equip = {"arma": Jogo.it(a + "_a", t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t), "pocao": {"id": "pocao_vida", "t": t, "e": 0, "q": 0, "n": 5}, "comida": {"id": "comida", "t": t, "e": 0, "q": 0, "n": 5}}
+			J.vestir(); vai(100, 60); J.estados.clear(); J.recarga.clear(); J.vida = J.vida_max; J.energia = J.energia_max; for c in bicho(b[0], t, J.position.x + 8, J.position.z, {"n": b[1], "lider": b[2]}): c.agro(J)
+			var s := 0.0; var mn := 1.0
+			while s < 90 and not J.morto and P.criaturas.any(func(c): return not c.morto):
+				await espera(0.1); s += 0.1; mn = minf(mn, J.vida / J.vida_max); if J.morto: break
+				if J.vida < J.vida_max * 0.5: J.consumir("pocao"); J.consumir("comida")
+				if _esquiva(): continue
+				if P.alvo and is_instance_valid(P.alvo) and not P.alvo.morto and J.dist(P.alvo) < (9 if J.linha().has("tiro") else 4): for q in ["Q", "W", "E", "R", "D", "F"]: J.usar(q, P.alvo.position)
+				if J.ordem.get("tipo", "") != "bater": var m = null; for c in P.criaturas: if not c.morto and (m == null or J.dist(c) < J.dist(m)): m = c
+				if J.ordem.get("tipo", "") != "bater" and P.criaturas.size() > 0: var m = P.criaturas.filter(func(c): return not c.morto); if m.size() > 0: m.sort_custom(func(x, y): return J.dist(x) < J.dist(y)); P.mira(m[0]); J.mandar({"tipo": "bater", "alvo": m[0]})
+			l += "  | %s %2.0fs %s" % [b[0], s, "CAIU" if J.morto else "mín %d%%" % (mn * 100)]; if J.morto: caiu.append(a + " " + b[0])
+		print(l, "  vida ", int(J.vida_max), " atk ", int(J.atk))
+	print("caiu ", caiu.size(), "/27"); fim()
+func p13() -> void:  # "Trocar personagem": sai para o menu e volta, de vários lugares
+	var k: int = Jogo.get_meta("voltas", 0); var a = Dados.ARMAS.keys()[k % 9]; comeca(a + "_c", 5, "placa"); await espera(0.3); vai(4 + k, 9); await espera(0.5)
+	if k % 3 == 1: P.entrar(P.mundo.dados.entradas[2]); await espera(0.4)
+	if k % 3 == 2: Jogo.reis = 1e6; Jogo.sitio_sobe(); await espera(1.1)
+	P.salva_tudo(); ok(Jogo.lugar[0] < 400 and Jogo.carregar(9), "save da volta %d" % k); print("volta ", k, " em ", Jogo.lugar)
+	if k >= 8: print("RUINS ", ruins); fim(); return
+	Jogo.set_meta("voltas", k + 1); Jogo.jogando = false; get_tree().reload_current_scene()
