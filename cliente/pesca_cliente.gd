@@ -379,7 +379,7 @@ class Minijogo extends Control:
 	func _draw() -> void:
 		var e := size.x / 560.0
 		var f := Nome.fonte(true)
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.063, 0.094, 0.149, 0.93))
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.14, 0.10, 0.07, 0.95))
 		draw_rect(Rect2(Vector2.ZERO, size), Color("#ffd97a"), false, 2)
 		var pad := 20 * e
 		var bw := size.x - pad * 2

@@ -376,18 +376,23 @@ func _montar_hud() -> void:
 	add_child(_hud)
 	_msg = Label.new()
 	_msg.add_theme_font_override("font", Nome.fonte(true))
-	_msg.add_theme_font_size_override("font_size", 28)
+	_msg.add_theme_font_size_override("font_size", 20)
 	_msg.add_theme_color_override("font_outline_color", Nome.BORDA)
 	_msg.add_theme_constant_override("outline_size", 6)
 	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_msg.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	_msg.position.y = 70
 	_msg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_msg.add_theme_stylebox_override("normal", Tema.pintura("casa", 12, Vector2(20, 7)))
+	_msg.add_theme_color_override("font_color", Tema.CIANO)
 	_hud.add_child(_msg)
 	_dica = Button.new()
 	_dica.focus_mode = Control.FOCUS_NONE
 	_dica.add_theme_font_override("font", Nome.fonte(true))
-	_dica.add_theme_font_size_override("font_size", 30)
+	_dica.add_theme_font_size_override("font_size", 20)
+	for e in [["normal", "botao"], ["hover", "botao_sobre"], ["pressed", "botao_aperta"]]:
+		_dica.add_theme_stylebox_override(e[0], Tema.pintura(e[1], 14, Vector2(20, 9)))
+	_dica.add_theme_color_override("font_color", Tema.CIANO)
 	_dica.visible = false
 	_dica.pressed.connect(interagir)
 	_hud.add_child(_dica)
@@ -506,11 +511,11 @@ func _montar_chat() -> void:   # o chat com abas da HUD (cliente/ui/chat_ui.gd)
 	_chat_botao.flat = true
 	_chat_botao.focus_mode = Control.FOCUS_NONE
 	_chat_botao.tooltip_text = "Chat"
-	var ic_chat: Texture2D = load("res://assets/ui/UI_ICONE_CHAT_v01.png") if ResourceLoader.exists("res://assets/ui/UI_ICONE_CHAT_v01.png") else null
+	var ic_chat: Texture2D = Tema.figura("ic_reporte")
 	_chat_botao.draw.connect(func():
 		var r := Rect2(Vector2.ZERO, _chat_botao.size)
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color8(0x12, 0x1a, 0x2e)
+		sb.bg_color = Color8(0x2e, 0x20, 0x15)
 		sb.border_color = Tema.BORDA
 		sb.set_border_width_all(2)
 		sb.corner_radius_top_left = 16
@@ -534,7 +539,7 @@ func _posicionar_chat() -> void:
 	chat.posicionar()
 	var rast := _hud.get_node_or_null("Rastreador") as Control
 	if rast:   # as missões embaixo do minimapa, na largura do painel da região
-		rast.position = Vector2(tela.x - 12 - 196 + 10, 12 + (30 + (160 if Controles.toque else 172) + 58) + 14)
+		rast.position = Vector2(tela.x - 12 - 196 + 10, 12 + (6 + (176 if Controles.toque else 196) + 56) + 14)
 
 func _chat_linha(t: String, cor := Color.WHITE, canal := "local") -> void:
 	chat.adicionar(t, cor, canal)
@@ -713,7 +718,7 @@ func _atualizar_dica() -> void:
 	if Controles.toque:   # #hints do HTML: no celular à esquerda do arco (right 340, bottom 30); no PC acima da barra (bottom 104, left 50% + 54)
 		_dica.position = Vector2(tela.x - 410 - _dica.size.x, tela.y - 30 - _dica.size.y)   # à esquerda do correr
 	else:
-		_dica.position = Vector2(tela.x / 2 + 54 - _dica.size.x / 2, tela.y - 104 - _dica.size.y)
+		_dica.position = Vector2(tela.x / 2 + 54 - _dica.size.x / 2, tela.y - 116 - _dica.size.y)
 
 func interagir() -> void:
 	var a = _alvo_agora()

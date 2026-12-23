@@ -27,7 +27,7 @@ func _ready() -> void:
 	fundo.texture = load("res://assets/ui/carregamento_fundo.jpg") if ResourceLoader.exists("res://assets/ui/carregamento_fundo.jpg") else null
 	fundo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var cor := ColorRect.new()
-	cor.color = Color8(0x07, 0x10, 0x1c)
+	cor.color = Color8(0x1c, 0x14, 0x0d)
 	cor.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(cor)
 	add_child(fundo)
@@ -59,7 +59,7 @@ func _desenhar() -> void:
 	var f := Nome.fonte(false)
 	var h := 118.0
 	var r := Rect2((tela.x - w) / 2, tela.y - h - 8, w, h)
-	_caixa.draw_rect(r, Color(0.027, 0.05, 0.11, 0.86))
+	_caixa.draw_rect(r, Color(0.10, 0.065, 0.04, 0.9))
 	_caixa.draw_rect(r, Color8(0xc7, 0x9a, 0x3c), false, 2.0)
 	var soma := 0.0
 	var atual := ""
@@ -70,17 +70,17 @@ func _desenhar() -> void:
 			atual = p[0]
 	var pct := mini(100, roundi(soma))
 	_caixa.draw_string(f, r.position + Vector2(16, 24), "Entrando no mundo…", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#ffe9a8"))
-	_caixa.draw_string(f, Vector2(r.end.x - 60, r.position.y + 24), "%d%%" % pct, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#93a6c0"))
+	_caixa.draw_string(f, Vector2(r.end.x - 60, r.position.y + 24), "%d%%" % pct, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#c0b198"))
 	var bar := Rect2(r.position.x + 16, r.position.y + 32, w - 32, 12)
-	_caixa.draw_rect(bar, Color8(0x06, 0x0b, 0x16))
+	_caixa.draw_rect(bar, Color8(0x16, 0x10, 0x0a))
 	_caixa.draw_rect(Rect2(bar.position, Vector2(bar.size.x * pct / 100.0, bar.size.y)), Color8(0xe0, 0xa9, 0x3a))
-	_caixa.draw_rect(bar, Color8(0x3a, 0x4f, 0x86), false, 2.0)
+	_caixa.draw_rect(bar, Color8(0x86, 0x66, 0x49), false, 2.0)
 	var x := r.position.x + 16
 	var y := r.position.y + 64
 	for p in PASSOS:
 		var ok: bool = _ok.get(p[0], false)
 		var t: String = str(p[1])
-		var cor: Color = Color("#9ee493") if ok else (Color("#ffe9a8") if p[0] == atual else Color("#6b7b96"))
+		var cor: Color = Color("#9ee493") if ok else (Color("#ffe9a8") if p[0] == atual else Color("#968474"))
 		var sz := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
 		if x + sz.x + 14 > r.end.x - 16:
 			x = r.position.x + 16

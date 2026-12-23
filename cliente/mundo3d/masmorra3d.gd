@@ -53,7 +53,8 @@ static func fazer(id:String,def:Dictionary,ox:float,oy:float)->Node3D:
 							c.a=0.0 if plano or muro else 1.0; st.set_normal(nn); st.set_color(c); st.set_uv(Vector2(float(q[k].x)/(w*2),float(q[k].y)/(h*2))); st.add_vertex(p[k])
 			if muro and not t in [".","b"]: _muro(inst,C,piso,i,j,e)
 			elif t=="b": _ponte(inst,em,i,j,e)
-	var mi:=MeshInstance3D.new(); mi.name="Chao"; mi.mesh=st.commit(); var mt:=ShaderMaterial.new(); mt.shader=load("res://cliente/mundo3d/piso.gdshader"); mt.set_shader_parameter("tex",load("res://assets/chao/masm/%s.png"%id)); mt.set_shader_parameter("grao",Pecas3D.grao()); mt.set_shader_parameter("riscos",Vista.riscos.get_texture()); mt.set_shader_parameter("rocha",1.0); mt.set_shader_parameter("laje",float(C.get("laje",0))); mt.set_shader_parameter("tom",Color(str(C.get("tom","#ffffff")))); mi.material_override=mt; no.add_child(mi)
+	var mi:=MeshInstance3D.new(); mi.name="Chao"; mi.mesh=st.commit(); mi.material_override=Pecas3D.piso(load("res://assets/chao/masm/%s.png"%id),{"rocha":1,"tom":C.get("tom","#ffffff")}.merged(C.get("piso",{}))); no.add_child(mi)
+	mi.material_override.set_shader_parameter("clareira",_focos(no,inst,C,piso,em,w,h,e))
 	if tem_agua: var a:=MeshInstance3D.new(); a.mesh=agua.commit(); a.position.y=-.25; a.material_override=Terreno3D.mat_agua(); a.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; no.add_child(a)
 	_enfeites(inst,C,def,piso,em,w,h,e,A,W)
 	for n in inst: var m:=Terreno3D._multi(n,inst[n],false); no.add_child(m)
@@ -81,6 +82,28 @@ static func _ponte(inst:Dictionary,em:Callable,i:int,j:int,e:float)->void:   # c
 	for q in [[0,-1,0.0],[0,1,0.0],[-1,0,PI/2],[1,0,PI/2]]:
 		if em.call(i+q[0],j+q[1])=="v": Terreno3D._por(inst,"corrimao",Transform3D(Basis(Vector3.UP,q[2])*Basis.from_scale(Vector3(e,1,1)),c+Vector3(q[0],0,q[1])*e*.48))
 
+static func _focos(no:Node3D,inst:Dictionary,C:Dictionary,piso:Callable,em:Callable,w:int,h:int,e:float)->ImageTexture:   # tochas e cristais acesos ao pé da parede; a luz deles vai pintada no chão (não pesa no celular)
+	var F:Array=C.get("focos",[]); var passo:=float(C.get("focosPasso",7)); var L:=[]; var R:=RandomNumberGenerator.new(); R.seed=23; var im:=Image.create(w*2,h*2,false,Image.FORMAT_RGBF)
+	if F.is_empty(): return null
+	for j in h:
+		for i in w:
+			if em.call(i,j)!=".": continue
+			var lado:=Vector2i.ZERO
+			for q in [Vector2i(0,-1),Vector2i(-1,0),Vector2i(1,0)]: if lado==Vector2i.ZERO and em.call(i+q.x,j+q.y)=="#": lado=q
+			if lado==Vector2i.ZERO: continue
+			var p:=Vector2((i+.5+lado.x*.38)*e,(j+.5+lado.y*.38)*e); var livre:=true
+			for o in L: if o[0].distance_to(p)<passo: livre=false; break
+			if livre: L.append([p,F[R.randi()%F.size()]])
+	for o in L:
+		var p:Vector2=o[0]; var q:Array=o[1]; var cor:=Color(str(q[2]))*float(q[4]); var r:=float(q[3]); Terreno3D._por(inst,str(q[0]),Transform3D(Basis(Vector3.UP,R.randf_range(-.5,.5)).scaled(Vector3.ONE*float(q[1])*R.randf_range(.85,1.15)),Vector3(p.x,0,p.y)),(Color(str(q[2])).lerp(Color.WHITE,.12)*1.7 if q.size()<6 else Color.WHITE))
+		if q.size()>5:   # chama viva
+			var c:=Efeito3D.chama(float(q[6]) if q.size()>6 else 1.0,Color(str(q[2]))); if c: c.position=Vector3(p.x,float(q[5]),p.y); no.add_child(c)
+		for y in range(maxi(0,int((p.y-r)/e*2)),mini(h*2,int((p.y+r)/e*2)+1)):
+			for x in range(maxi(0,int((p.x-r)/e*2)),mini(w*2,int((p.x+r)/e*2)+1)):
+				var d:=Vector2((x+.5)*.5*e,(y+.5)*.5*e).distance_to(p)/r
+				if d<1: var a:Color=im.get_pixel(x,y); im.set_pixel(x,y,a+cor*pow(1-d,1.7))
+	return ImageTexture.create_from_image(im)
+
 static func _enfeites(inst:Dictionary,C:Dictionary,_def:Dictionary,piso:Callable,em:Callable,w:int,h:int,e:float,A:PackedFloat32Array,W:int)->void:   # plantas, cristais e nuvens encostados na parede
 	var L:Array=C.get("enfeites",[]); var R:=RandomNumberGenerator.new(); R.seed=11; var dens:=float(C.get("densidade",.3))
 	var F:Array=C.get("noChao",[]); var df:=float(C.get("noChaoDensidade",.06))
@@ -89,6 +112,16 @@ static func _enfeites(inst:Dictionary,C:Dictionary,_def:Dictionary,piso:Callable
 			for i in w:
 				if em.call(i,j)!="." or R.randf()>df: continue
 				var q:Array=F[R.randi()%F.size()]; Terreno3D._por(inst,str(q[0]),Transform3D(Basis(Vector3.UP,R.randf()*TAU).scaled(Vector3.ONE*float(q[1])*R.randf_range(.7,1.2)),Vector3((i+R.randf())*e,0,(j+R.randf())*e)),Color(str(q[2])) if q.size()>2 else Color.WHITE)
+	var rod:=float(C.get("rodape",0.0)); var rc:=Color(str(C.get("rocha","#888888")))
+	if rod>0:   # pedras caídas ao pé da parede: quebram a linha reta
+		for j in h:
+			for i in w:
+				if em.call(i,j)!=".": continue
+				for q in [Vector2(0,-1),Vector2(-1,0),Vector2(1,0),Vector2(0,1)]:
+					if em.call(i+int(q.x),j+int(q.y))!="#" or R.randf()>rod: continue
+					for k in 1+R.randi()%3:
+						var t:=R.randf_range(-.5,.5); var f:=R.randf_range(.36,.56) if k==0 else R.randf_range(.22,.5); var gde:bool=k==0 and R.randf()<.55
+						Terreno3D._por(inst,("rochinha_%d"%(R.randi()%4)) if gde else ("pedrinha_%d"%(R.randi()%2)),Transform3D(Basis(Vector3.UP,R.randf()*TAU).scaled(Vector3.ONE*(R.randf_range(.8,1.7) if gde else R.randf_range(1.6,3.0))),Vector3((i+.5+q.x*f+q.y*t)*e,-.03,(j+.5+q.y*f+q.x*t)*e)),rc.lightened(R.randf()*.18))
 	if L.is_empty(): return
 	for j in h:
 		for i in w:

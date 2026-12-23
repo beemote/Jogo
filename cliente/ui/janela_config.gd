@@ -65,7 +65,7 @@ func montar() -> void:
 		b.text = "%s\n%s" % [par[1], par[2]]
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_size_override("font_size", 12)
-		b.add_theme_stylebox_override("normal", Tema.caixa(Color8(0x14, 0x1b, 0x2c) if on else Tema.CASA, Tema.CIANO if on else Tema.LINHA, 2, 0))
+		b.add_theme_stylebox_override("normal", Tema.caixa(Color8(0x2c, 0x22, 0x19) if on else Tema.CASA, Tema.CIANO if on else Tema.LINHA, 2, 0))
 		b.add_theme_color_override("font_color", Tema.CIANO if on else Tema.APAGADO)
 		b.pressed.connect(func():
 			salvar_modo(m)

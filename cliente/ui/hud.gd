@@ -23,7 +23,7 @@ const MENU := [["personagem", "PERSONAGEM", "Personagem", "C"], ["mochila", "INV
 	["missoes", "QUESTS", "Missões e conquistas", "J"], ["bestiario", "BESTIARIO", "Bestiário", "B"], ["mapa", "MAPA", "Mapa do mundo", "M"], ["social", "CHAT", "Social", "O"], ["veiculos", "", "Veículos", "V"], ["config", "CONFIG", "Configurações", "Esc"]]
 const HP := Color8(0xe5, 0x53, 0x4b)
 const MANA := Color8(0x4a, 0xa8, 0xff)
-const ANEL := Color8(0x4a, 0x65, 0x96)
+const ANEL := Color8(0x96, 0x76, 0x59)
 
 var jogo = null                  # Jogo (posição do herói, mapa, mundo para o minimapa)
 var nome := ""
@@ -74,7 +74,7 @@ func _ready() -> void:
 	_menu = Control.new()
 	_menu.name = "Menu"
 	_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_menu.draw.connect(func(): if not Controles.toque: Tema.quadro(_menu, Rect2(Vector2.ZERO, _menu.size)))
+	_menu.draw.connect(func(): pass)
 	add_child(_menu)
 	for par in MENU:
 		var b := Button.new()
@@ -83,6 +83,8 @@ func _ready() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.tooltip_text = "%s (%s)" % [par[2], par[3]]
 		var t := "res://assets/ui/UI_ICONE_%s_v01.png" % par[1] if par[1] != "" else "res://" + str(Dados.obter("game").get("veiculosJanela", {}).get("icone", "assets/items/ITM_VEICULO_CARROCA_LEVE_ICONE_v01.png"))   # Veículos: o ícone do game.json
+		if ResourceLoader.exists("res://assets/ui/v4/ic_%s.png" % par[0]):
+			t = "res://assets/ui/v4/ic_%s.png" % par[0]
 		var tex: Texture2D = load(t) if ResourceLoader.exists(t) else null
 		var tecla: String = par[3]
 		b.draw.connect(func(): Tema.bolinha(b, tex, 0.0, tecla if not Controles.toque else ""))
@@ -120,8 +122,8 @@ func _montar_regiao() -> void:
 	_mm_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_mm_tex.stretch_mode = TextureRect.STRETCH_SCALE
 	_mm_tex.tooltip_text = "Minimapa (rodinha ou +/− aproxima)"
-	var sh := Shader.new()   # recorta em círculo
-	sh.code = "shader_type canvas_item;\nvoid fragment(){ vec4 c = texture(TEXTURE, UV); float d = distance(UV, vec2(0.5)); COLOR = vec4(c.rgb, c.a * step(d, 0.5)); }"
+	var sh := Shader.new()   # recorta em losango
+	sh.code = "shader_type canvas_item;\nvoid fragment(){ vec4 c = texture(TEXTURE, UV); float d = abs(UV.x - 0.5) + abs(UV.y - 0.5); COLOR = vec4(c.rgb * mix(1.0, 0.72, smoothstep(0.36, 0.5, d)), c.a * step(d, 0.497)); }"
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	_mm_tex.material = mat
@@ -130,6 +132,17 @@ func _montar_regiao() -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			_zoom(e.button_index == MOUSE_BUTTON_WHEEL_UP))
 	_regiao.add_child(_mm_tex)
+	var md := TextureRect.new()   # a moldura de bronze por cima
+	md.name = "Moldura"
+	md.texture = Tema.figura("losango")
+	md.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	md.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	md.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for l in ["left", "top"]:
+		md.set("offset_" + l, -9.0)
+	for l in ["right", "bottom"]:
+		md.set("offset_" + l, 9.0)
+	_mm_tex.add_child(md)
 	for par in [["+", true, "mm_mais"], ["−", false, "mm_menos"]]:
 		var b := Button.new()
 		b.name = par[2]
@@ -137,9 +150,9 @@ func _montar_regiao() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_override("font", Tema.fonte_titulo())
 		b.add_theme_font_size_override("font_size", 14)
-		b.add_theme_stylebox_override("normal", Tema.caixa(Color8(0x12, 0x1a, 0x2e), Tema.BORDA, 2, 0))
-		b.add_theme_stylebox_override("hover", Tema.caixa(Color8(0x1d, 0x27, 0x42), Tema.BORDA, 2, 0))
-		b.add_theme_stylebox_override("pressed", Tema.caixa(Color8(0x24, 0x40, 0x6a), Tema.CIANO, 2, 0))
+		b.add_theme_stylebox_override("normal", Tema.pintura("botao", 14, Vector2(2, 0)))
+		b.add_theme_stylebox_override("hover", Tema.pintura("botao_sobre", 14, Vector2(2, 0)))
+		b.add_theme_stylebox_override("pressed", Tema.pintura("botao_aperta", 14, Vector2(2, 0)))
 		var mais: bool = par[1]
 		b.pressed.connect(func(): _zoom(mais))
 		_regiao.add_child(b)
@@ -157,19 +170,9 @@ func _montar_regiao() -> void:
 		b2.flat = true
 		b2.focus_mode = Control.FOCUS_NONE
 		b2.tooltip_text = par[2]
-		var ic: String = {"reporte": "PERGAMINHO", "config": "CONFIG"}.get(par[0], "")
-		var tex: Texture2D = load("res://assets/ui/UI_ICONE_%s_v01.png" % ic) if ic != "" and ResourceLoader.exists("res://assets/ui/UI_ICONE_%s_v01.png" % ic) else null
-		var txt: String = par[1]
+		var tex := Tema.figura("ic_" + str(par[0]))
 		b2.draw.connect(func():
-			var r := Rect2(Vector2.ZERO, b2.size)
-			b2.draw_rect(r, Color8(0x12, 0x1a, 0x2e))
-			b2.draw_rect(r.grow(-1), Color8(0x3a, 0x4f, 0x7a), false, 1.0)
-			b2.draw_rect(r, Tema.BORDA, false, 2.0)
-			if tex:
-				b2.draw_texture_rect(tex, r.grow(-4), false)
-			elif txt != "":
-				var f := Nome.fonte(true)
-				b2.draw_string(f, Vector2(3, b2.size.y - 6), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14))
+			Tema.bolinha(b2, tex))
 		var q: String = par[0]
 		b2.pressed.connect(func():
 			if q == "reporte":
@@ -185,25 +188,31 @@ func _zoom(mais: bool) -> void:
 	_mm_t = 1.0
 
 func _desenhar_regiao() -> void:
-	var r := Rect2(Vector2.ZERO, _regiao.size)
-	Tema.quadro(_regiao, r)
-	var ft := Tema.fonte_titulo()
 	var f := Nome.fonte(true)
-	var linhas := _quebrar(ft, str(_info.nome).to_upper(), 12, 112)   # o nome da região em até 2 linhas (como o HTML)
-	for i in linhas.size():
-		_texto(_regiao, ft, Vector2(10, 18 + i * 13 - (6 if linhas.size() > 1 else 0) + 4), linhas[i], 12, Tema.OURO, -1, 2)
-	var mm := _mm_tex.position
-	var lado := _mm_tex.size.x
-	_regiao.draw_circle(mm + Vector2(lado, lado) / 2, lado / 2 + 3, Tema.BORDA)
-	_regiao.draw_arc(mm + Vector2(lado, lado) / 2, lado / 2 + 4, 0, TAU, 64, ANEL, 2.0, true)
-	var y := mm.y + lado + 18
-	_regiao.draw_rect(Rect2(10, y - 9, 6, 9), Color("#3fbf6a") if _info.verde else (Color("#ffcf4a") if _info.zona.contains("amarela") or _info.zona.contains("PvP com") else Color("#ff5a4a")))
-	var zl := _quebrar(f, str(_info.zona), 11, 112)   # a zona em até 2 linhas (como o HTML)
+	var ft := Tema.fonte_titulo()
+	var mm := Rect2(_mm_tex.position, _mm_tex.size)
+	# fundo do minimapa e moldura (a moldura vai por cima, em _desenhar_mm)
+	var c := mm.get_center()
+	var h := mm.size.x / 2
+	_regiao.draw_colored_polygon(PackedVector2Array([c - Vector2(0, h), c + Vector2(h, 0), c + Vector2(0, h), c - Vector2(h, 0)]), Tema.CASA)
+	# plaquinha com o nome da região; embaixo a zona, as coordenadas e os níveis
+	var y := mm.end.y - 6
+	var pl := Rect2(2, y, _regiao.size.x - 4, 28)
+	Tema.placa(_regiao, pl)
+	var nm := str(_info.nome)
+	var tam := 15
+	while tam > 10 and ft.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x > pl.size.x - 24:
+		tam -= 1
+	var sz := ft.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, tam)
+	_regiao.draw_string(ft, Vector2(pl.position.x + (pl.size.x - sz.x) / 2, y + 19), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, Color8(0x3a, 0x24, 0x12))
+	var ponto := Color("#58c86a") if _info.verde else (Color("#ffcf4a") if _info.zona.contains("amarela") or _info.zona.contains("PvP com") else Color("#ff5a4a"))
+	_regiao.draw_circle(Vector2(12, y + 39), 5, Tema.BORDA)
+	_regiao.draw_circle(Vector2(12, y + 39), 3.6, ponto)
+	var zl := _quebrar(f, str(_info.zona), 11, 118)
 	for i in zl.size():
-		_texto(_regiao, f, Vector2(20, y + i * 13), zl[i], 11, Tema.APAGADO)
-	_texto_dir(_regiao, f, Vector2(r.size.x - 10, y), _info.coords, 11, Tema.APAGADO)
-	_texto(_regiao, f, Vector2(10, y + 31), _info.sub, 11, Tema.APAGADO, 130)
-	_texto_dir(_regiao, f, Vector2(r.size.x - 10, y + 31), _info.lv, 11, Tema.OURO)
+		_texto(_regiao, f, Vector2(21, y + 43 + i * 13), zl[i], 11, Tema.TEXTO)
+	_texto_dir(_regiao, f, Vector2(_regiao.size.x - 8, y + 43), _info.coords, 11, Tema.APAGADO)
+	_texto_dir(_regiao, f, Vector2(_regiao.size.x - 8, y + 56), _info.lv, 11, Tema.OURO)
 
 func _desenhar_mm() -> void:   # o herói no meio (quadradinho branco com borda) e os pontos dos outros jogadores
 	var c := _mm_tex.size / 2
@@ -214,17 +223,16 @@ func _desenhar_mm() -> void:   # o herói no meio (quadradinho branco com borda)
 				var d: Vector2 = (o.no.position - jogo.heroi.position) * esc
 				if d.length() < c.x - 4:
 					_mm_tex.draw_rect(Rect2(c + d - Vector2(2, 2), Vector2(4, 4)), Color("#ff5a4a") if jogo.outros.inimigo(o.info) else Color("#8fd0ff"))
-	_mm_tex.draw_rect(Rect2(c - Vector2(3.5, 3.5), Vector2(7, 7)), Color.BLACK)
-	_mm_tex.draw_rect(Rect2(c - Vector2(2.5, 2.5), Vector2(5, 5)), Color.WHITE)
+	_mm_tex.draw_circle(c, 5.5, Color.BLACK)   # você
+	_mm_tex.draw_circle(c, 4.0, Tema.OURO)
+	_mm_tex.draw_circle(c + Vector2(-1, -1), 1.6, Color.WHITE)
 
 func _desenhar_pk() -> void:
-	var c := botao_pk.size / 2
-	var rr := c.x
-	botao_pk.draw_circle(c, rr, Tema.BORDA)
-	var fundo := Color8(0x7a, 0x24, 0x30) if pk_on else Color8(0x12, 0x1a, 0x2e)
-	botao_pk.draw_circle(c, rr - 2, fundo)
 	var cor := Color.html(str(Dados.obter("game").get("pvp", {}).get("corPk", "#ff3b3b"))) if pk_cor == "pk" else (Color.html(str(Dados.obter("game").get("pvp", {}).get("corFlag", "#ff7ad9"))) if pk_cor == "flag" else (Tema.OURO if pk_on else ANEL))
-	botao_pk.draw_arc(c, rr - 1, 0, TAU, 40, cor, 2.0, true)
+	Tema.bolinha(botao_pk, null, 0.0, "", cor.lerp(Color.WHITE, 0.25) if pk_on or pk_cor != "" else Color.WHITE)
+	var c := botao_pk.size / 2
+	if pk_on:
+		botao_pk.draw_circle(c, c.x * 0.76, Color8(0xa8, 0x24, 0x20, 0xc0))
 	var ft := Tema.fonte_titulo()
 	var sz := ft.get_string_size("PK", HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
 	botao_pk.draw_string(ft, c + Vector2(-sz.x / 2, 4), "PK", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE if pk_on else Tema.TEXTO)
@@ -251,7 +259,7 @@ func _process(d: float) -> void:
 
 func _desenhar_mapinha() -> void:
 	var lado := float(_mm_vp.size.x)
-	_mm_mapa.draw_rect(Rect2(0, 0, lado, lado), Color("#1b2438"))
+	_mm_mapa.draw_rect(Rect2(0, 0, lado, lado), Color("#382c21"))
 	if jogo == null or jogo.heroi == null:
 		return
 	var esc := lado / mm_span   # pontos por ladrilho
@@ -265,7 +273,7 @@ func _desenhar_mapinha() -> void:
 			o = Vector2.ZERO   # na sala a posição do herói já conta do canto dela
 			grade = jogo.sala.sala.get("solid", []) if jogo.sala.sala.get("solid") is Array else []
 			if grade.is_empty():
-				_mm_mapa.draw_rect(Rect2((o / 32.0 - canto) * esc, Vector2(jogo.sala.W, jogo.sala.H) / 32.0 * esc), Color("#7d8aa8"))
+				_mm_mapa.draw_rect(Rect2((o / 32.0 - canto) * esc, Vector2(jogo.sala.W, jogo.sala.H) / 32.0 * esc), Color("#a89686"))
 		else:
 			var def: Dictionary = MasmorrasCliente.M().masmorras.get(str(jogo.masm.dentro.id), {})
 			o = Vector2(float(jogo.masm.dentro.ox), float(jogo.masm.dentro.oy))
@@ -278,7 +286,7 @@ func _desenhar_mapinha() -> void:
 			var lin := str(grade[j])
 			for i in lin.length():
 				if lin[i] != "#":
-					_mm_mapa.draw_rect(Rect2(((o.x + i * casa) / 32.0 - canto.x) * esc, y, esc * casa / 32.0 + 0.6, esc * casa / 32.0 + 0.6), Color("#7d8aa8"))
+					_mm_mapa.draw_rect(Rect2(((o.x + i * casa) / 32.0 - canto.x) * esc, y, esc * casa / 32.0 + 0.6, esc * casa / 32.0 + 0.6), Color("#a89686"))
 		return
 	if _mm_mundo == null and ResourceLoader.exists("res://assets/mapa/mundo.webp"):
 		_mm_mundo = load("res://assets/mapa/mundo.webp")
@@ -342,29 +350,31 @@ static func rosto(cid: String) -> Texture2D:
 	return Retrato3D.foto(cid, true, 128)
 
 func _desenhar_unit() -> void:
-	Tema.quadro(_unit, Rect2(Vector2.ZERO, _unit.size))
-	if alvo_eu_on:   # #unit.alvo-eu: moldura dourada
-		_unit.draw_rect(Rect2(Vector2(-4, -4), _unit.size + Vector2(8, 8)), Color8(0xff, 0xd3, 0x6e), false, 3.0)
-	var c := Vector2(41, 41)
-	_unit.draw_circle(c, 39, Tema.BORDA)
-	_unit.draw_arc(c, 37, 0, TAU, 64, ANEL, 2.0, true)
-	_unit.draw_circle(c, 35, Tema.BORDA)
-	_unit.draw_circle(c, 32, Color8(0x14, 0x1d, 0x33))
-	_unit.draw_circle(c + Vector2(-6, -7), 18, Color8(0x1f, 0x2a, 0x44, 0x80))
+	var f := Nome.fonte(true)
+	var ft := Tema.fonte_titulo()
+	var c := Vector2(42, 42)
+	Tema.placa(_unit, Rect2(62, 2, 226, 28))
+	Tema.barra(_unit, Rect2(70, 31, 208, 17), hp / maxf(1, hp_max), HP)
+	Tema.barra(_unit, Rect2(72, 48, 190, 15), mana / maxf(1, mana_max), MANA)
+	for l in [[Vector2(174, 44), hp, hp_max], [Vector2(170, 60), mana, mana_max]]:
+		var tv := "%d / %d" % [roundi(l[1]), roundi(l[2])]
+		var zv := f.get_string_size(tv, HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
+		_unit.draw_string_outline(f, l[0] - Vector2(zv.x / 2, 0), tv, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color(0, 0, 0, 0.85))
+		_unit.draw_string(f, l[0] - Vector2(zv.x / 2, 0), tv, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
+	var aro := Tema.figura("aro_ouro" if alvo_eu_on else "aro")   # dourado = você selecionado
+	_unit.draw_texture_rect(aro, Rect2(c - Vector2(45, 45), Vector2(90, 90)), false)
 	if _rosto:
 		_unit.draw_texture_rect(_rosto, Rect2(c - Vector2(32, 32), Vector2(64, 64)), false)
-	var lc := Vector2(67, 68)   # nível
-	_unit.draw_circle(lc, 13, Tema.BORDA)
-	_unit.draw_circle(lc, 11, Tema.CASA)
-	_unit.draw_arc(lc, 12, 0, TAU, 32, Tema.OURO, 2.0, true)
-	var fp := Nome.fonte(true)
+	var lc := Vector2(68, 70)   # nível
+	_unit.draw_texture_rect(Tema.figura("aro_ouro"), Rect2(lc - Vector2(16, 16), Vector2(32, 32)), false)
 	var t := str(nivel)
-	var sz := fp.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
-	_unit.draw_string(fp, lc + Vector2(-sz.x / 2, 5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Tema.OURO)
-	_texto(_unit, fp, Vector2(88, 24), nome, 15, Tema.TEXTO, 120, 1)
-	_texto_dir(_unit, Tema.fonte_titulo(), Vector2(280, 22), classe_nome, 11, Tema.CIANO)
-	_barra(Rect2(88, 32, 190, 13), hp, hp_max, HP)
-	_barra(Rect2(88, 49, 190, 13), mana, mana_max, MANA)
+	var sz := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
+	_unit.draw_string_outline(f, lc + Vector2(-sz.x / 2, 5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 3, Color.BLACK)
+	_unit.draw_string(f, lc + Vector2(-sz.x / 2, 5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+	var esc := Color8(0x3a, 0x24, 0x12)
+	_unit.draw_string(ft, Vector2(92, 21), nome, HORIZONTAL_ALIGNMENT_LEFT, 116, 16, esc)
+	var zc := f.get_string_size(classe_nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
+	_unit.draw_string(f, Vector2(278 - minf(zc.x, 72), 20), classe_nome, HORIZONTAL_ALIGNMENT_LEFT, 72, 11, Color8(0x8a, 0x4c, 0x18))
 	_desenhar_buffs()
 
 func _desenhar_buffs() -> void:   # #buffs do HTML: ícone do buff (game.json → buffsTalento.icone, ou o do próprio bônus) com o tempo dentro
@@ -375,7 +385,7 @@ func _desenhar_buffs() -> void:   # #buffs do HTML: ícone do buff (game.json �
 	for b in buffs:
 		if float(b.get("ate", 0)) <= agora or x > 270:
 			continue
-		var r := Rect2(x, 66, 16, 16)
+		var r := Rect2(x, 66, 17, 17)
 		_unit.draw_rect(r, Tema.CASA)
 		var ic := str(BT.get(str(b.get("tb", "")), {}).get("icone", b.get("icone", "") if b.get("icone") else ""))
 		var tex := ItensUI.icone(ic) if ic != "" else null
@@ -390,28 +400,15 @@ func _desenhar_buffs() -> void:   # #buffs do HTML: ícone do buff (game.json �
 		_unit.draw_string(f, Vector2(x + 1, 82), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 		x += 19
 
-func _barra(r: Rect2, v: float, mx: float, cor: Color) -> void:
-	_unit.draw_rect(r, Tema.BORDA)
-	var dentro := r.grow(-2)
-	_unit.draw_rect(dentro, Color8(0x05, 0x07, 0x0c))
-	var w := dentro.size.x * clampf(v / maxf(1, mx), 0, 1)
-	_unit.draw_rect(Rect2(dentro.position, Vector2(w, dentro.size.y)), cor)
-	_unit.draw_rect(Rect2(dentro.position, Vector2(w, 3)), Color(1, 1, 1, 0.22))
-	var x := dentro.position.x + 9
-	while x < dentro.position.x + w:
-		_unit.draw_line(Vector2(x, dentro.position.y), Vector2(x, dentro.end.y), Color(0, 0, 0, 0.35), 1.0)
-		x += 10
-	_texto_dir(_unit, Nome.fonte(true), Vector2(dentro.end.x - 4, dentro.end.y - 1), "%d / %d" % [roundi(v), roundi(mx)], 10, Color.WHITE)
-
 func _desenhar_xp() -> void:
 	var r := Rect2(Vector2.ZERO, _xp.size)
-	_xp.draw_rect(r, Color8(0x05, 0x07, 0x0c))
-	_xp.draw_rect(Rect2(0, 0, r.size.x, 2), Tema.LINHA)
+	_xp.draw_rect(r, Tema.BORDA)
+	_xp.draw_rect(Rect2(0, 0, r.size.x, 1), Tema.LINHA)
 	var w := r.size.x * clampf(float(xp) / maxf(1, xp_prox), 0, 1)
-	var n := 24
-	for i in n:   # roxo → ciano
-		var a := w * i / n
-		_xp.draw_rect(Rect2(a, 2, w / n + 1, r.size.y - 2), Color8(0x7b, 0x5c, 0xff).lerp(Tema.CIANO, float(i) / n))
+	_xp.draw_rect(Rect2(0, 2, w, r.size.y - 2), Color8(0xc8, 0x82, 0x24))
+	_xp.draw_rect(Rect2(0, 2, w, 2), Color8(0xff, 0xe0, 0x90))
+	for i in range(1, 10):
+		_xp.draw_rect(Rect2(r.size.x * i / 10, 1, 1, r.size.y - 1), Color(0, 0, 0, 0.5))
 	if not Controles.toque:   # PC: "XP 0 / 1.050 (0,0%)" logo acima da barra (como o HTML)
 		var f := Nome.fonte(false)
 		var t := "XP %s / %s (%s%%)" % [_milhar(int(xp)), _milhar(int(xp_prox)), String.num(100.0 * float(xp) / maxf(1, xp_prox), 1).replace(".", ",")]
@@ -473,26 +470,25 @@ func _posicionar() -> void:
 	var tela := get_viewport().get_visible_rect().size
 	_unit.position = Vector2(12, 12)
 	var toque := Controles.toque
-	var lado_mm := 160.0 if toque else 172.0
-	_regiao.size = Vector2(196, 30 + lado_mm + 58)
+	var lado_mm := 176.0 if toque else 196.0
+	_regiao.size = Vector2(196, 6 + lado_mm + 56)
 	_regiao.position = Vector2(tela.x - 12 - _regiao.size.x, 12)
 	_mm_tex.size = Vector2(lado_mm, lado_mm)
-	_mm_tex.position = Vector2((196 - lado_mm) / 2, 30)
+	_mm_tex.position = Vector2((196 - lado_mm) / 2, 4)
 	_mm_vp.size = Vector2i(int(lado_mm), int(lado_mm))
 	var bs := _regiao.get_node("mm_mais") as Button
 	var bm := _regiao.get_node("mm_menos") as Button
 	bs.size = Vector2(22, 22)
 	bm.size = Vector2(22, 22)
-	bs.position = Vector2(196 - 30, 30)
-	bm.position = Vector2(196 - 30, 56)
-	botao_pk.size = Vector2(28, 28)
-	botao_pk.position = _mm_tex.position + Vector2(2, lado_mm - 30)
-	var bx := 196.0 - 10
-	for nome_b in ["b_config", "b_reporte", "b_notas"]:
+	bs.position = Vector2(196 - 24, lado_mm - 36)
+	bm.position = Vector2(196 - 48, lado_mm - 16)
+	botao_pk.size = Vector2(32, 32)
+	botao_pk.position = Vector2(2, lado_mm - 38)
+	var lugar := {"b_config": Vector2(170, 4), "b_reporte": Vector2(140, 0), "b_notas": Vector2(2, 4)}   # em volta do losango
+	for nome_b in lugar:
 		var b := _regiao.get_node(nome_b) as Button
-		b.size = Vector2(22, 22)
-		bx -= 24
-		b.position = Vector2(bx, 6)
+		b.size = Vector2(26, 26)
+		b.position = lugar[nome_b]
 	var bts := _menu.get_children()
 	if toque:   # celular: fila de bolinhas no alto, à esquerda da região (right: 222px)
 		var n := bts.size()

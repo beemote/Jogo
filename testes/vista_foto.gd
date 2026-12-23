@@ -8,6 +8,7 @@ func _ready() -> void:
 	var jogo := Jogo.new(); add_child(jogo); var t0:=Time.get_ticks_msec(); var n:=0
 	var p0:=L.split(";")[0].split(",")
 	jogo.iniciar({"cid": Boneco.do_heroi(OS.get_environment("CLASSE") if OS.has_environment("CLASSE") else "mage"), "x": float(p0[0]), "y": float(p0[1])})
+	if OS.get_environment("SEM_NOMES")!="": Dados.obter("mundo3d")["personagens"]["nomes"]=0
 	print("montou em ",Time.get_ticks_msec()-t0," ms")
 	if OS.get_environment("BICHOS")!="":   # BICHOS="id:anim:dx:dy:giro,…" → criaturas em volta do primeiro lugar (metros)
 		for q in OS.get_environment("BICHOS").split(","):

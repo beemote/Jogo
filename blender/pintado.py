@@ -1,5 +1,5 @@
 # TEXTURAS PINTADAS: transforma as fotos livres (Poly Haven, CC0 — baixar_ph.py) em pintura de pincel largo (filtro de Kuwahara) e monta as folhas
-# assets/pintado/chao_c.jpg e peca_c.jpg (4×4 quadros de 512; o Godot lê como Texture2DArray). A ordem dos quadros é a de CHAO e PECA.
+# assets/pintado/chao_c.jpg e peca_c.jpg (4×4 quadros de 1024; o Godot lê como Texture2DArray). A ordem dos quadros é a de CHAO e PECA.
 import os,sys,numpy as np
 from PIL import Image,ImageFilter
 P=os.environ.get('PH','/home/user/ferramentas/real/ph'); O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','pintado'); os.makedirs(O,exist_ok=True); N=512
@@ -26,18 +26,16 @@ CHAO=[('leafy_grass',1,16,'#8a9440',.055,.30),('forrest_ground_01',1,16,'#66803a
  ('red_sand',1,14,'#dd9a58',.10,.3),('cobblestone_floor_08',1,8,'#c2a677',.13,.25),('rocky_terrain',1,12,'#94866f',.14,.35),('snow_02',1,18,'#dfe8f4',.05,.3),
  ('brown_mud_leaves_01',1,14,'#66683c',.10,.35),('mud_cracked_dry_03',1,10,'#8c7a66',.12,.3),('burned_ground_01',1,14,'#4c4148',.13,.3),('aerial_rocks_02',1,12,'#7f8a6a',.14,.4),
  ('monastery_stone_floor',1,8,'#bfa070',.13,.3),('farm_soil',1,12,'#7a5434',.14,.3),('coast_sand_rocks_02',1,14,'#5c4d68',.10,.3),('lichen_rock',1,12,'#5b5a70',.16,.4)]
-PECA=[('plastered_wall_04',1,20,'#808080',.03,.1),('weathered_planks',1,8,'#808080',.16,.2),('old_wood_floor',1,8,'#808080',.12,.2),('white_plaster_02',1,22,'#808080',.06,.2),
- ('castle_wall_slates',1,8,'#808080',.15,.25),('rock_face_03',1,16,'#808080',.14,.25),('clay_roof_tiles_02',1,7,'#808080',.15,.2),('reed_roof_04',1,7,'#808080',.16,.2),
- ('bark_brown_02',1,9,'#808080',.17,.25),('rusty_metal_02',1,16,'#808080',.07,.05),('hessian_230',1,12,'#808080',.04,.1),('brown_leather',1,14,'#808080',.06,.1),
- ('castle_brick_07',1,7,'#808080',.15,.2),('grey_roof_tiles_02',1,7,'#808080',.13,.2),('marble_01',1,10,'#808080',.09,.15),('leafy_grass',1,12,'#808080',.12,.3)]
+PECA='liso tabua madeira reboco muro rocha telha palha casca metal pano couro tijolo ardosia laje folha'.split()   # pintar_peca.py
 def folha(L,arq):
     from concurrent.futures import ProcessPoolExecutor
-    global N; N=1024 if arq=='chao_c.jpg' else 512   # o chão tem o dobro de detalhe
+    global N; N=1024
     W=Image.new('RGB',(4*N,4*N))
     with ProcessPoolExecutor(3) as ex:
         for i,a in enumerate(ex.map(_q,L)): W.paste(Image.fromarray((a*255).astype(np.uint8)),((i%4)*N,(i//4)*N))
     W.save(f'{O}/{arq}',quality=92); print(arq)
 def _q(a):
+    if isinstance(a,str): import pintar_peca as Q; return Q.PECA[a]()
     import pintar_chao as T
     M={'leafy_grass':lambda:T.relva(1024,3,'#66702e','#7f8a38','#a0a44a','#c3bd5c',9000,'#c9a85a'),'forrest_ground_01':lambda:T.relva(1024,5,'#44592c','#5a7434','#7b8e40','#9bab4c',8200,None,140),
      'park_dirt':lambda:T.terra(1024,7,'#8f6b45','#a98357','#c39f6e','#a99a88',210),'cobblestone_floor_08':lambda:T.lajes(1024,11,9,['#c6ab7c','#b89d72','#cdb68b','#aa9474'],'#7d6242',1.,.30),
@@ -67,4 +65,8 @@ def ids():   # assets/chao/*.png (cores dos ladrilhos) → assets/pintado/id_*.p
                 cache[c]=k
             o[y,x]=(k*16+8,0,0,255)
         Image.fromarray(o).save(f'{O}/id_{n}.png')
-if __name__=='__main__': ids(); folha(CHAO,'chao_c.jpg'); folha(PECA,'peca_c.jpg')
+if __name__=='__main__':   # sem argumento faz tudo; 'peca' ou 'chao' faz só uma folha
+    q=sys.argv[1:] or ['ids','chao','peca']
+    if 'ids' in q: ids()
+    if 'chao' in q: folha(CHAO,'chao_c.jpg')
+    if 'peca' in q: folha(PECA,'peca_c.jpg')

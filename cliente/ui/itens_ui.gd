@@ -45,7 +45,7 @@ static func slot(def: Dictionary, s, lado: float) -> Button:
 			sb.set_corner_radius_all(7)
 			b.draw_style_box(sb, r)
 		else:
-			b.draw_rect(r, Tema.CASA)
+			Tema.casa(b, r)
 		if not def.is_empty():
 			if tex:
 				b.draw_texture_rect(tex, r.grow(-5), false)
@@ -55,8 +55,7 @@ static func slot(def: Dictionary, s, lado: float) -> Button:
 				var sz := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
 				b.draw_string_outline(f, Vector2(b.size.x - sz.x - 3, b.size.y - 4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Tema.BORDA)
 				b.draw_string(f, Vector2(b.size.x - sz.x - 3, b.size.y - 4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
-		if def.is_empty():
-			b.draw_rect(r, Tema.LINHA, false, 2.0))
+		pass)
 	return b
 
 static func linhas_status(def: Dictionary, meta) -> Array:

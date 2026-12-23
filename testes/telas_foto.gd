@@ -22,6 +22,9 @@ func _ready() -> void:
 		var fim := Time.get_ticks_msec() + (7000 if t == "bestiario" else 3000)
 		while Time.get_ticks_msec() < fim:
 			await get_tree().process_frame
+		while is_instance_valid(jogo.janela) and jogo.janela is LivroBestiario and jogo.janela._anim != null:
+			await get_tree().process_frame
+		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(S + "/v%d.jpg" % n, 0.9)
 		n += 1

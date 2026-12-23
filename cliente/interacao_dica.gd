@@ -66,8 +66,7 @@ func _bolinha() -> Button:
 	b.add_theme_font_size_override("font_size", roundi(R * 1.05))
 	b.draw.connect(func():
 		var c := b.size / 2
-		b.draw_circle(c, R, Color(0.06, 0.11, 0.19, 0.88))
-		b.draw_arc(c, R, 0, TAU, 40, Color8(0xe3, 0xc4, 0x6f), 2.0, true))
+		b.draw_texture_rect(Tema.figura("aro_ouro"), Rect2(c - Vector2(R, R) * 1.2, Vector2(R, R) * 2.4), false))
 	b.pressed.connect(func():
 		var f = b.get_meta("acao", null)
 		if f is Callable and f.is_valid():

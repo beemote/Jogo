@@ -65,6 +65,12 @@ static func _tirar() -> void:
 		if not p[2]:
 			(v.get_node("Cam") as Camera3D).size = maxf(a.alt * 1.2, minf(a.raio * 2.4, a.alt * 1.7))
 		await arv.process_frame
+		if p[2] and a.esq and a.esq.find_bone("cabeca") >= 0:   # rosto: a câmera vai atrás da cabeça
+			var c: Camera3D = v.get_node("Cam")
+			c.size = clampf(a.alt * 0.23, 0.34, 1.3)
+			c.position = a.osso("cabeca") + Vector3(0, c.size * 0.2, 0) + c.basis.z * 12.0
+			a.rotation.y = 0.3
+			await arv.process_frame
 		await RenderingServer.frame_post_draw
 		var im := v.get_texture().get_image()
 		if im and not im.is_empty():

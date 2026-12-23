@@ -27,9 +27,14 @@ Javali, Leão, Vassoura, Nuvem, Pégaso, Lobo Alado, Grifo, Fênix, Dragão de G
 - Bichos, monstros, montarias e chefes: receitas em `blender/bichos.py`, `monstro.py` (duas pernas) e `asas.py`; `escultura.py` funde a carne numa forma só, veste mantas e correias, põe pelo, escamas e luz pintada. Material `cliente/real/bicho.gdshader`. Só alguns: `bash blender/gerar_chars.sh '<regex>'`. Foto com criaturas (e cavaleiro): `BICHOS=` em `testes/vista_foto.gd`.
 - Não rodar `gerar.sh` enquanto os personagens são gerados: ele apaga `blender/indice_partes`.
 
+### Como é pintado
+- Texturas de peças: `blender/pintar_peca.py`; chão: `pintar_chao.py`; folhas prontas em `assets/pintado`.
+- Salas e masmorras: `cliente/mundo3d/piso.gdshader`; a luz de tochas e cristais vai pintada no chão (`focos` em `mundo3d.json` → `masm`), sem pesar no celular.
+- Efeitos: `efeito.gdshader` (peças) e `brilho.gdshader` (luz pintada).
+- Painel e janelas: molduras de `blender/pintar_ui.py` (`assets/ui/v4`), cores e formas em `cliente/ui/tema.gd`; ícones por `pintar_icones.py`; livro por `pintar_livro.py`.
+- Mapa-múndi: `blender/pintar_mapa.py`. Arte de abertura: `blender/pintar_abertura.py`.
+
 ## Falta
-- Mesmo estilo nas salas, masmorras e efeitos; e no painel.
 - Testar em celular de verdade (aqui só há placa de vídeo simulada; a velocidade real não foi medida).
-- Gerar APK e EXE: faltam os modelos de exportação do Godot nesta máquina.
-- Os ícones de itens e habilidades nas janelas continuam os desenhos 2D do jogo original.
+- Gerar APK e EXE.
 - Montar os pedaços do mapa fora do fio principal (hoje de 12 a 34 ms cada, com picos de até 140 ms na primeira vez).

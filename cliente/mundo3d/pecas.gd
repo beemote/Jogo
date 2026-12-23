@@ -50,3 +50,10 @@ static func criar(id:String,sombra:=true)->MeshInstance3D:
 	var g=pacote(str(info(id)[0])).get(id+"__gira")
 	if g!=null: var h:=MeshInstance3D.new(); h.name="gira"; h.mesh=g; h.material_override=material(); n.add_child(h); Vista.girar(h)
 	return n
+
+# piso pintado de sala/masmorra: P = {pinta, medida, torto, borrao, forca, vivo, tom} (dados/mundo3d.json)
+static func piso(tex:Texture2D,P:Dictionary)->ShaderMaterial:
+	var m:=ShaderMaterial.new(); m.shader=load("res://cliente/mundo3d/piso.gdshader"); m.set_shader_parameter("tex",tex); m.set_shader_parameter("grao",grao()); m.set_shader_parameter("riscos",Vista.riscos.get_texture())
+	m.set_shader_parameter("tinta",load("res://assets/pintado/chao_c.jpg")); m.set_shader_parameter("pincel",load("res://assets/pintado/peca_c.jpg")); m.set_shader_parameter("tom",Color(str(P.get("tom","#ffffff"))))
+	for k in ["pinta","medida","torto","borrao","forca","vivo","rocha"]: if P.has(k): m.set_shader_parameter(k,float(P[k]))
+	return m

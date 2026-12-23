@@ -273,7 +273,7 @@ class VistaMapa extends Control:   # o desenho do mapa com arrastar e aproximar
 		elif e is InputEventMagnifyGesture:
 			zoom_em(e.factor, e.position)
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color8(0x0c, 0x1a, 0x2c))
+		draw_rect(Rect2(Vector2.ZERO, size), Color8(0x2c, 0x1f, 0x14))
 		if tex:
 			draw_texture_rect(tex, Rect2(tile_tela(Vector2.ZERO), Vector2(WT, HT) * esc), false)
 		for c in get_children():

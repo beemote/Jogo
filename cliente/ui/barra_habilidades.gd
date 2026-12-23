@@ -176,7 +176,7 @@ func _posicionar() -> void:
 
 func _draw() -> void:
 	if not Controles.toque:
-		Tema.quadro(self, Rect2(Vector2.ZERO, size))
+		pass
 
 func _atualizar() -> void:
 	if _atk == null:   # configurar() antes de entrar na árvore
@@ -210,81 +210,65 @@ func _process(_d: float) -> void:
 
 # o fundo de cada botão: bolinha no celular, quadradinho V3 no PC
 func _fundo(b: Control, aceso: bool) -> Rect2:
-	var r := Rect2(Vector2.ZERO, b.size)
-	if Controles.toque:
-		Tema.bolinha(b, null, 1.0 if aceso else 0.0)
-	else:
-		b.draw_rect(r, Tema.BORDA)
-		b.draw_rect(r.grow(-2), Tema.CASA)
-		b.draw_rect(r.grow(-3), Color8(0x4a, 0x65, 0x96) if aceso else Tema.LINHA, false, 2.0)
-	return r
+	Tema.bolinha(b, null, 1.0 if aceso else 0.0)
+	return Rect2(Vector2.ZERO, b.size)
+
+# ícone recortado em círculo, por dentro do aro
+func _miolo(b: Control, tex: Texture2D, cor := Color.WHITE) -> void:
+	var c := b.size / 2
+	var r := c.x * 0.80
+	var pts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	for k in 40:
+		var d := Vector2.from_angle(TAU * k / 40.0)
+		pts.append(c + d * r)
+		uvs.append(Vector2(0.5, 0.5) + d * 0.47)
+	b.draw_polygon(pts, PackedColorArray([cor]), uvs, tex)
+	b.draw_arc(c, r, 0, TAU, 48, Color(0, 0, 0, 0.55), 2.5, true)
+	b.draw_arc(c, r * 0.95, PI * 1.1, PI * 1.9, 24, Color(1, 0.95, 0.85, 0.35), 2.0, true)
 
 func _desenhar_atk() -> void:
 	var c := _atk.size / 2
-	var r := c.x
-	if Controles.toque:   # anel dourado grosso e brilho (hud.css .slot.atk)
-		_atk.draw_circle(c, r + 4, Color(0.95, 0.76, 0.31, 0.18))
-		_atk.draw_circle(c, r, Tema.BORDA)
-		_atk.draw_arc(c, r - 4, 0, TAU, 64, Tema.OURO, 3.0, true)
-		_atk.draw_circle(c, r - 6, Tema.BORDA)
-		_atk.draw_circle(c, r - 8, Color8(0x12, 0x1a, 0x2e))
-		_atk.draw_circle(c + Vector2(-r * 0.2, -r * 0.25), r * 0.5, Color8(0x1f, 0x2a, 0x44, 0xa0))
-		if _tex_atk:
-			_atk.draw_texture_rect(_tex_atk, Rect2(c - Vector2(38, 38), Vector2(76, 76)), false)
-	else:
-		var rr := Rect2(Vector2.ZERO, _atk.size)
-		_atk.draw_rect(rr, Tema.BORDA)
-		_atk.draw_rect(rr.grow(-2), Tema.CASA)
-		_atk.draw_rect(rr.grow(-3), Tema.OURO, false, 2.0)
-		if _tex_atk:
-			_atk.draw_texture_rect(_tex_atk, Rect2(c - Vector2(23, 23), Vector2(46, 46)), false)
+	var r := c.x * 1.1
+	_atk.draw_texture_rect(Tema.figura("aro_ouro"), Rect2(c - Vector2(r, r), Vector2(r, r) * 2), false)
+	if _tex_atk:
+		var s := r * 1.15
+		_atk.draw_texture_rect(_tex_atk, Rect2(c - Vector2(s, s) / 2, Vector2(s, s)), false)
+	if not Controles.toque:
 		_tecla(_atk, "Esp")
 
-func _tecla(b: Control, t: String) -> void:   # a tecla no canto de cima (PC)
-	var f := Tema.fonte_titulo()
-	var sz := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 9)
-	var k := Rect2(Vector2(-4, -10), Vector2(maxf(18, sz.x + 8), 16))
-	b.draw_rect(k, Tema.CASA)
-	b.draw_rect(k, Color8(0x4a, 0x65, 0x96), false, 2.0)
-	b.draw_string(f, Vector2(k.position.x + (k.size.x - sz.x) / 2, k.end.y - 4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Tema.OURO)
+func _tecla(b: Control, t: String) -> void:   # a tecla numa plaquinha embaixo do botão (PC)
+	var f := Nome.fonte(true)
+	var w := maxf(16, f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x + 8)
+	Tema.plaqueta(b, t, Vector2(b.size.x / 2 + w / 2, b.size.y + 9))
 
 func _desenhar(b: Button, i: int) -> void:
 	var sk := skill_em(i)
 	var preso := not sk.is_empty() and nivel < int(sk.get("unlockLevel", 1))
 	var falta := int(pronto.get(sk.get("id", ""), 0)) - Time.get_ticks_msec() if not sk.is_empty() else 0
-	var r := _fundo(b, not sk.is_empty() and not preso and falta <= 0 and i == 0)
+	_fundo(b, not sk.is_empty() and not preso and falta <= 0 and i == 0)
 	var f := Nome.fonte(true)
 	var c := b.size / 2
 	if not sk.is_empty():
 		var tex := _icone(sk)
 		if tex and not preso:
-			var s := b.size.x * (0.62 if Controles.toque else 0.78)
-			b.draw_texture_rect(tex, Rect2(c - Vector2(s, s) / 2, Vector2(s, s)), false)
+			_miolo(b, tex)
 		if preso:   # ainda presa: "Lv N" (como o HTML)
-			if Controles.toque:
-				b.draw_circle(c, c.x - 3, Color(0.35, 0.2, 0.15, 0.55))
 			var t := "Lv %d" % int(sk.get("unlockLevel", 1))
 			var sz := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
 			b.draw_string(f, c + Vector2(-sz.x / 2, 4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.APAGADO)
 		elif falta > 0:   # recarga: escurece e conta
 			var tot := maxf(1.0, float(duracao.get(sk.id, falta)))
 			var p := clampf(falta / tot, 0, 1)
-			if Controles.toque:
-				var pts := PackedVector2Array([c])
-				for k in 33:
-					var a := -PI / 2 + TAU * p * k / 32.0
-					pts.append(c + Vector2(cos(a), sin(a)) * (c.x - 3))
-				if pts.size() > 2:
-					b.draw_colored_polygon(pts, Color(0, 0, 0, 0.6))
-			else:
-				b.draw_rect(Rect2(2, 2, r.size.x - 4, (r.size.y - 4) * p), Color(0, 0, 0, 0.62))
+			var pts := PackedVector2Array([c])
+			for k in 33:
+				pts.append(c + Vector2.from_angle(-PI / 2 - TAU * p * k / 32.0) * (c.x * 0.8))
+			if p > 0.01:
+				b.draw_colored_polygon(pts, Color(0, 0, 0, 0.66))
 			var t2 := str(ceili(falta / 1000.0))
 			var sz2 := f.get_string_size(t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
 			b.draw_string_outline(f, c + Vector2(-sz2.x / 2, 6), t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Tema.BORDA)
 			b.draw_string(f, c + Vector2(-sz2.x / 2, 6), t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
-	elif not Controles.toque:
-		var sz3 := f.get_string_size("—", HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
-		b.draw_string(f, c + Vector2(-sz3.x / 2, 4), "—", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Tema.APAGADO)
 	if not Controles.toque:
 		_tecla(b, str(i + 1))
 
@@ -309,11 +293,7 @@ func _desenhar_pocao(b: Button, kind: String) -> void:
 		_tecla(b, "Q" if kind == "hp" else "E")
 	var falta := pocao_ate - Time.get_ticks_msec()
 	if falta > 0:   # recarga da poção: escurece e mostra os segundos
-		var r := Rect2(Vector2.ZERO, b.size)
-		if Controles.toque:
-			b.draw_circle(b.size / 2, b.size.x / 2 - 2, Color(0, 0, 0, 0.55))
-		else:
-			b.draw_rect(r.grow(-2), Color(0, 0, 0, 0.55))
+		b.draw_circle(b.size / 2, b.size.x * 0.4, Color(0, 0, 0, 0.62))
 		var f2 := Nome.fonte(true)
 		var t2 := str(ceili(falta / 1000.0))
 		var sz2 := f2.get_string_size(t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
@@ -342,13 +322,12 @@ func _desenhar_tele() -> void:
 	var c := _tele.size / 2
 	var tex := _icone({"icon": str(Dados.obter("game").get("teleporteUniversal", {}).get("icone", ""))})
 	if tex:
-		var s := _tele.size.x * 0.72
-		_tele.draw_texture_rect(tex, Rect2(c - Vector2(s, s) / 2, Vector2(s, s)), false)
+		_miolo(_tele, tex)
 	else:
 		_tele.draw_arc(c, 12, 0, TAU, 24, Tema.CIANO, 3.0)
 	var falta := int(pronto.get("TELE_UNI", 0)) - Time.get_ticks_msec()
 	if falta > 0:
-		_tele.draw_rect(Rect2(Vector2.ZERO, _tele.size), Color(0, 0, 0, 0.6))
+		_tele.draw_circle(c, c.x * 0.8, Color(0, 0, 0, 0.62))
 		var f := Nome.fonte(true)
 		_tele.draw_string(f, c + Vector2(-8, 5), str(ceili(falta / 1000.0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 	if not Controles.toque:

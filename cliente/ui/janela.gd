@@ -27,9 +27,9 @@ func _ready() -> void:
 	topo.add_theme_constant_override("separation", 8)
 	_titulo_l = Label.new()   # título pequeno e forte (header da .win do HTML)
 	_titulo_l.text = titulo
-	_titulo_l.add_theme_font_override("font", Nome.fonte(true))
-	_titulo_l.add_theme_font_size_override("font_size", 20)
-	_titulo_l.add_theme_color_override("font_color", Color("#e8eefb"))
+	_titulo_l.add_theme_font_override("font", Tema.fonte_titulo())
+	_titulo_l.add_theme_font_size_override("font_size", 26)
+	_titulo_l.add_theme_color_override("font_color", Tema.OURO)
 	topo.add_child(_titulo_l)
 	var tk := Label.new()
 	tk.name = "Tecla"
@@ -45,9 +45,9 @@ func _ready() -> void:
 	x.custom_minimum_size = Vector2(36, 34)
 	x.add_theme_font_size_override("font_size", 16)
 	x.add_theme_color_override("font_color", Color.WHITE)
-	x.add_theme_stylebox_override("normal", Tema.caixa(Color("#7a1c26"), Color("#c24a52"), 2, 2))
-	x.add_theme_stylebox_override("hover", Tema.caixa(Color("#9a2632"), Color("#e06a72"), 2, 2))
-	x.add_theme_stylebox_override("pressed", Tema.caixa(Color("#5a141c"), Color("#c24a52"), 2, 2))
+	x.add_theme_stylebox_override("normal", Tema.caixa(Color("#7a2018"), Color("#c8703a"), 2, 8))
+	x.add_theme_stylebox_override("hover", Tema.caixa(Color("#9c2c20"), Color("#f0a050"), 2, 8))
+	x.add_theme_stylebox_override("pressed", Tema.caixa(Color("#561410"), Color("#c8703a"), 2, 8))
 	x.focus_mode = Control.FOCUS_NONE
 	x.pressed.connect(fechar)
 	topo.add_child(x)
@@ -77,11 +77,11 @@ func _ajustar() -> void:
 	var tela := get_viewport_rect().size
 	_rolar.custom_minimum_size = Vector2.ZERO   # mede a moldura (título, margens) sem a área que rola — antes era 90 px fixos e a janela crescia a cada atualização
 	var moldura: float = get_combined_minimum_size().y - _rolar.get_combined_minimum_size().y
-	var quer := corpo.get_combined_minimum_size() + Vector2(60, moldura)
+	var quer := corpo.get_combined_minimum_size() + Vector2(68, moldura)
 	# celular: a janela fica entre a HUD de cima e o arco de habilidades (como o HTML); PC: quase a tela toda
 	var max_h := tela.y - (250.0 if Controles.toque else 110.0)
 	var alvo := Vector2(minf(quer.x, tela.x - 24), minf(quer.y, max_h))
-	_rolar.custom_minimum_size = Vector2(alvo.x - 52, alvo.y - moldura)
+	_rolar.custom_minimum_size = Vector2(alvo.x - 60, alvo.y - moldura)
 	size = alvo
 	reset_size()
 	position = Vector2((tela.x - size.x) / 2, (tela.y - size.y) / 2 + (-10.0 if Controles.toque else 0.0)).round()

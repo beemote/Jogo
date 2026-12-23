@@ -21,13 +21,19 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
 
+[importer_defaults]
+
+texture={
+"mipmaps/generate": true
+}
+
 [rendering]
 ; computador: Forward+ (sombras macias, neblina, brilho) · celular: Mobile · navegador e aparelho antigo: Compatibility
 renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="mobile"
 renderer/rendering_method.web="gl_compatibility"
 ; ícones em pixel art nítidos
-textures/canvas_textures/default_texture_filter=0
+textures/canvas_textures/default_texture_filter=2
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
 environment/defaults/default_clear_color=Color(0.027, 0.063, 0.11, 1)

@@ -21,13 +21,11 @@ static func fazer(s:Sala)->Node3D:
 		for i in w:
 			if g[j][i] and not fora and not (not P.call(i-1,j) or not P.call(i+1,j) or not P.call(i,j-1) or not P.call(i,j+1)): continue
 			Terreno3D._quad(st,Vector3(i,0,j),Vector3(i+1,0,j),Vector3(i,0,j+1),Vector3(i+1,0,j+1),Vector2(float(i)/w,float(j)/h),Vector2(float(i+1)/w,float(j)/h),Vector2(float(i)/w,float(j+1)/h),Vector2(float(i+1)/w,float(j+1)/h))
-	var mi:=MeshInstance3D.new(); mi.mesh=st.commit(); var mt:=ShaderMaterial.new(); mt.shader=load("res://cliente/mundo3d/piso.gdshader"); var cam:="res://assets/chao/salas/%s.png"%s.chave
-	if ResourceLoader.exists(cam): mt.set_shader_parameter("tex",load(cam))
+	var mi:=MeshInstance3D.new(); mi.mesh=st.commit(); var cam:="res://assets/chao/salas/%s.png"%s.chave; var pint:Texture2D
+	if ResourceLoader.exists(cam): pint=load(cam)
 	else:
-		var cf=cores.get(s.chave+"_floor",[150,130,110]); var im:=Image.create(w*4,h*4,false,Image.FORMAT_RGB8)
-		for y in h*4: for x in w*4: im.set_pixel(x,y,Color8(int(cf[0]),int(cf[1]),int(cf[2])).darkened(.10 if (x%4==0 or y%4==0) else 0.0))
-		mt.set_shader_parameter("tex",ImageTexture.create_from_image(im))
-	mt.set_shader_parameter("grao",Pecas3D.grao()); mt.set_shader_parameter("riscos",Vista.riscos.get_texture()); mi.material_override=mt; no.add_child(mi)
+		var cf=cores.get(s.chave+"_floor",[150,130,110]); var im:=Image.create(w*4,h*4,false,Image.FORMAT_RGB8); im.fill(Color8(int(cf[0]),int(cf[1]),int(cf[2]))); pint=ImageTexture.create_from_image(im)
+	mi.material_override=Pecas3D.piso(pint,C.piso.get(base,C.piso.get("padrao",{}))); no.add_child(mi)
 	var inst:={}; var vit:bool=base in C.get("vitral",[]); var portas:=[]
 	for l in r.get("links",[]): portas.append(Vector2(float(l.x),float(l.y))/32)
 	for j in h:

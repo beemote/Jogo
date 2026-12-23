@@ -136,8 +136,8 @@ func _desenhar() -> void:
 	var r := _raio()
 	var a := 1.0 if _dedo != -1 else float(cfg_area().get("alphaParado", 0.45))
 	var mx := r - 12.0 / 75.0 * r
-	_base.draw_circle(_centro, r, Color(0.04, 0.055, 0.09, 0.35 * a))
+	_base.draw_circle(_centro, r, Color(0.10, 0.07, 0.04, 0.35 * a))
 	_base.draw_arc(_centro, r, 0, TAU, 64, Color(0.29, 0.4, 0.59, 0.7 * a), 2.0, true)
 	var k := _centro + joy * mx
-	_base.draw_circle(k, r * 0.4, Color(0.04, 0.055, 0.09, 0.9 * a))
+	_base.draw_circle(k, r * 0.4, Color(0.16, 0.11, 0.07, 0.9 * a))
 	_base.draw_arc(k, r * 0.4, 0, TAU, 48, Color(0.55, 0.65, 0.85, a), 3.0, true)

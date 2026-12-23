@@ -95,7 +95,7 @@ class Social extends Janela:
 		for a in S.amigos:
 			var aid := int(a.persId)
 			var nome := str(a.nome)
-			var l := _linha("%s — %s Nv %d · %s" % [a.nome, JanelasSocial.classe_nome(a.classe), int(a.nivel), "online" if a.online else "offline"], Color("#6fd69a") if a.online else Color("#7d8aa3"))
+			var l := _linha("%s — %s Nv %d · %s" % [a.nome, JanelasSocial.classe_nome(a.classe), int(a.nivel), "online" if a.online else "offline"], Color("#6fd69a") if a.online else Color("#a39385"))
 			l.name = "amigo_%d" % aid
 			if a.online:
 				l.add_child(JanelasSocial._bt("Privado", func(): jogo.privado_com(nome), false))
@@ -121,7 +121,7 @@ class Social extends Janela:
 			var id := int(x.persId)
 			var hp := "%d/%d" % [int(x.hp), int(x.hpMax)] if x.get("hp") != null and x.get("hpMax") != null else "—"
 			var l := _linha("%s%s — %s Nv %d · vida %s%s" % ["★ " if int(x.persId) == int(g.lider) else "", x.nome, JanelasSocial.classe_nome(x.classe), int(x.nivel), hp, "" if x.online else " (offline)"],
-				Color("#6fd69a") if x.online else Color("#7d8aa3"))
+				Color("#6fd69a") if x.online else Color("#a39385"))
 			l.name = "membro_%d" % id
 			if eu_lider and str(x.jid) != jogo.jid:
 				l.add_child(JanelasSocial._bt("Líder", func(): S.pedir("grupo:lider", {"persId": id}), false, "lider_%d" % id))
@@ -159,7 +159,7 @@ class Social extends Janela:
 		for x in g.membros:
 			var id := int(x.persId)
 			var l := _linha("%s — %s · Nv %d%s%s" % [x.nome, cargos.get(x.cargo, x.cargo), int(x.nivel), "" if x.online else " (offline)", " · retira do baú" if x.bauRetirar and x.cargo != "lider" else ""],
-				Color("#6fd69a") if x.online else Color("#7d8aa3"))
+				Color("#6fd69a") if x.online else Color("#a39385"))
 			l.name = "gm_%d" % id
 			if "p%d" % id == jogo.jid:
 				continue
@@ -222,7 +222,7 @@ class Social extends Janela:
 		for t in GD.get("talentos", []):
 			var n := int(E.talentos.get(t.id, 0))
 			var tid: String = t.id
-			var l := _linha("%s %d/%d — %s%s" % [t.nome, n, int(t.max), t.desc, "" if int(E.nivel) >= int(t.nivel) else " (nível %d)" % int(t.nivel)], null if int(E.nivel) >= int(t.nivel) else Color("#7d8aa3"))
+			var l := _linha("%s %d/%d — %s%s" % [t.nome, n, int(t.max), t.desc, "" if int(E.nivel) >= int(t.nivel) else " (nível %d)" % int(t.nivel)], null if int(E.nivel) >= int(t.nivel) else Color("#a39385"))
 			if lider and int(E.pontosLivres) > 0 and n < int(t.max) and int(E.nivel) >= int(t.nivel):
 				l.add_child(JanelasSocial._bt("+1", func(): _evo_pedido("guilda:talento", {"id": tid}), false, "talento_" + tid))
 		if lider and int(E.pontos) - int(E.pontosLivres) > 0:
@@ -360,7 +360,7 @@ class MenuJogador extends Janela:
 		var S: SocialCliente = jogo.social
 		var g = d.get("guilda")
 		corpo.add_child(JanelasSocial._rot("%s — %s Nv %d%s" % [d.nome, JanelasSocial.classe_nome(d.classe), int(d.nivel), " · %s [%s]" % [g.nome, g.tag] if g is Dictionary else ""], Tema.OURO))
-		corpo.add_child(JanelasSocial._rot("online" if d.online else "offline", Color("#6fd69a") if d.online else Color("#7d8aa3")))
+		corpo.add_child(JanelasSocial._rot("online" if d.online else "offline", Color("#6fd69a") if d.online else Color("#a39385")))
 		var pid := int(d.persId)
 		var nome := str(d.nome)
 		var f := HFlowContainer.new()
@@ -617,7 +617,7 @@ class MestreGuilda extends Janela:
 			l.add_theme_constant_override("separation", 6)
 			corpo.add_child(l)
 			l.add_child(ItensUI.slot(it, {"id": o.item, "qty": 1}, 40))
-			l.add_child(JanelasSocial._rot("%s — %d %s%s" % [it.get("name", o.item), int(o.moedas), GD.get("moedaNome", "Moedas"), falta], Color("#7d8aa3") if falta != "" else null))
+			l.add_child(JanelasSocial._rot("%s — %d %s%s" % [it.get("name", o.item), int(o.moedas), GD.get("moedaNome", "Moedas"), falta], Color("#a39385") if falta != "" else null))
 			var iid: String = o.item
 			var b := JanelasSocial._bt("Comprar", func():
 				var x := await Rede.pedir("guilda:lojaComprar", {"item": iid, "qtd": 1})

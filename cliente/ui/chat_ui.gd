@@ -56,8 +56,8 @@ func _ready() -> void:
 	campo.placeholder_text = "Enter para conversar"
 	campo.add_theme_font_override("font", Nome.fonte())
 	campo.add_theme_font_size_override("font_size", 13)
-	campo.add_theme_stylebox_override("normal", Tema.caixa(Color8(0x05, 0x07, 0x0c), Tema.LINHA, 2, 0))
-	campo.add_theme_stylebox_override("focus", Tema.caixa(Color8(0x05, 0x07, 0x0c), Tema.CIANO, 2, 0))
+	campo.add_theme_stylebox_override("normal", Tema.caixa(Color8(0x0c, 0x09, 0x06), Tema.LINHA, 2, 0))
+	campo.add_theme_stylebox_override("focus", Tema.caixa(Color8(0x0c, 0x09, 0x06), Tema.CIANO, 2, 0))
 	campo.text_submitted.connect(func(t):
 		campo.text = ""
 		campo.release_focus()
@@ -82,8 +82,8 @@ func escolher(id: String) -> void:
 func _pintar_abas() -> void:
 	for b in _abas.get_children():
 		var on: bool = b.name == "aba_" + aba
-		b.add_theme_stylebox_override("normal", Tema.caixa(Tema.OURO if on else Color8(0x12, 0x1a, 0x2e), Tema.BORDA, 2, 0))
-		b.add_theme_stylebox_override("hover", Tema.caixa(Tema.OURO if on else Color8(0x1d, 0x27, 0x42), Tema.BORDA, 2, 0))
+		b.add_theme_stylebox_override("normal", Tema.caixa(Tema.OURO if on else Color8(0x2e, 0x22, 0x18), Tema.BORDA, 2, 0))
+		b.add_theme_stylebox_override("hover", Tema.caixa(Tema.OURO if on else Color8(0x42, 0x32, 0x24), Tema.BORDA, 2, 0))
 		b.add_theme_color_override("font_color", Tema.BORDA if on else Tema.APAGADO)
 		b.add_theme_color_override("font_hover_color", Tema.BORDA if on else Tema.TEXTO)
 		for k in ["normal", "hover"]:

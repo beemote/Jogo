@@ -49,10 +49,35 @@ static func normalizar(t: String) -> String:
 func _ready() -> void:
 	theme = Tema.tema()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var fundo := ColorRect.new()   # o fundo da tela do HTML (degradê azul-escuro)
+	var fundo := TextureRect.new()   # a arte de abertura (blender/pintar_abertura.py), respirando devagar
+	fundo.texture = load("res://assets/ui/carregamento_fundo.jpg")
+	fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fundo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fundo.color = Color8(0x0f, 0x14, 0x20)
+	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fundo)
+	var tw := fundo.create_tween().set_loops()
+	for z in [1.06, 1.0]:
+		tw.tween_method(func(v: float):
+			fundo.pivot_offset = fundo.size / 2
+			fundo.scale = Vector2(v, v), 1.0 if z > 1 else 1.06, z, 24.0).set_trans(Tween.TRANS_SINE)
+	var brasa := CPUParticles2D.new()   # vaga-lumes
+	brasa.amount = 26
+	brasa.lifetime = 9.0
+	brasa.preprocess = 9.0
+	brasa.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	brasa.emission_rect_extents = Vector2(900, 380)
+	brasa.position = Vector2(800, 520)
+	brasa.gravity = Vector2(4, -5)
+	brasa.initial_velocity_max = 9.0
+	brasa.scale_amount_min = 1.5
+	brasa.scale_amount_max = 4.0
+	brasa.color = Color(1.0, 0.86, 0.45, 0.75)
+	var some := Gradient.new()
+	some.offsets = PackedFloat32Array([0.0, 0.3, 0.7, 1.0])
+	some.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color(1, 1, 1, 0.7), Color(1, 1, 1, 0)])
+	brasa.color_ramp = some
+	add_child(brasa)
 	_rolagem = ScrollContainer.new()
 	_rolagem.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -79,7 +104,7 @@ func _novo(largo := false) -> VBoxContainer:
 	for f in _cartao.get_children():
 		f.queue_free()
 	_caixa = VBoxContainer.new()
-	_caixa.add_theme_constant_override("separation", 12)
+	_caixa.add_theme_constant_override("separation", 9)
 	_caixa.custom_minimum_size.x = 900 if largo else 560
 	_cartao.add_child(_caixa)
 	_erro = null
@@ -107,7 +132,7 @@ func _botao(t: String, f: Callable, principal := false, pai: Control = null) -> 
 	var b := Button.new()
 	b.text = t
 	b.theme_type_variation = "Principal" if principal else ""
-	b.custom_minimum_size.y = 56
+	b.custom_minimum_size.y = 50
 	b.pressed.connect(f)
 	(pai if pai else _caixa).add_child(b)
 	return b
@@ -117,7 +142,7 @@ func _campo(rotulo: String, segredo := false, max := 120) -> LineEdit:
 	var e := LineEdit.new()
 	e.secret = segredo
 	e.max_length = max
-	e.custom_minimum_size.y = 52
+	e.custom_minimum_size.y = 46
 	_caixa.add_child(e)
 	return e
 
@@ -439,12 +464,12 @@ func criar_personagem(primeiro: bool, na_conta: int) -> void:
 		b.custom_minimum_size = Vector2(160, 210)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.name = "classe_" + str(c.id)
-		b.add_theme_stylebox_override("pressed", Tema.caixa(Color8(0x14, 0x1b, 0x2c), Tema.CIANO, 3))
-		b.add_theme_stylebox_override("hover_pressed", Tema.caixa(Color8(0x14, 0x1b, 0x2c), Tema.CIANO, 3))
+		b.add_theme_stylebox_override("pressed", Tema.caixa(Color8(0x2c, 0x22, 0x19), Tema.CIANO, 3))
+		b.add_theme_stylebox_override("hover_pressed", Tema.caixa(Color8(0x2c, 0x22, 0x19), Tema.CIANO, 3))
 		var heroi := Boneco.new()   # o herói da classe parado, olhando para baixo (como heroIdle do HTML)
 		heroi.montar(Boneco.do_heroi(str(c.id)), 1.0, 2.0)
-		heroi.scale = Vector2(1.6, 1.6)
-		heroi.position = Vector2(80, 150)
+		heroi.scale = Vector2(2.5, 2.5)
+		heroi.position = Vector2(80, 158)
 		b.add_child(heroi)
 		var l := Label.new()
 		l.text = str(c.get("name", c.id))
@@ -462,7 +487,7 @@ func criar_personagem(primeiro: bool, na_conta: int) -> void:
 		grade.add_child(b)
 	_area_erro()
 	var acoes := HBoxContainer.new()
-	acoes.add_theme_constant_override("separation", 12)
+	acoes.add_theme_constant_override("separation", 9)
 	_caixa.add_child(acoes)
 	var voltar := _botao("Trocar de lado" if (not F.is_empty() and primeiro and na_conta == 0) else ("Sair da conta" if primeiro and F.is_empty() else "Voltar"), func():
 		if not F.is_empty() and primeiro:

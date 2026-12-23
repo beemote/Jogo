@@ -67,7 +67,7 @@ func _ready() -> void:   # sem a janela de fundo: só o livro (dono 22/10)
 func _ajustar() -> void:
 	var tela := get_viewport_rect().size
 	var k0 := minf(tela.x * 0.96 / W, tela.y * 0.94 / H)
-	_k = floorf(k0) if k0 >= 2 else k0   # inteiro quando dá: pixel limpo
+	_k = k0
 	position = Vector2.ZERO
 	size = tela
 	_tela.size = tela
@@ -115,7 +115,7 @@ func _r(x: float, y: float, w: float, h: float) -> Rect2:
 
 func _img(tex: Texture2D, x: float, y: float, cor := Color.WHITE) -> void:
 	if tex:
-		_tela.draw_texture_rect(tex, _r(x, y, tex.get_width(), tex.get_height()), false, cor)
+		_tela.draw_texture_rect(tex, _r(x, y, tex.get_width() / 4.0, tex.get_height() / 4.0), false, cor)
 
 func _txt(t: String, r: Array, px: float, cor := CLARO, centro := true, sombra := Color(0, 0, 0, 0), dir := false) -> void:
 	var f := Tema.fonte_titulo()
@@ -138,7 +138,7 @@ func _desenhar() -> void:
 		var tex := UI(_anim.folha)
 		if tex:
 			var q: int = _anim.q
-			var src := Rect2((q % int(_anim.cols)) * 272, (q / int(_anim.cols)) * 272, 272, 272)
+			var src := Rect2((q % int(_anim.cols)) * 544, (q / int(_anim.cols)) * 544, 544, 544)
 			_tela.draw_texture_rect_region(tex, _r(19, -68, 272, 272), src)
 		if _anim.folha == "LIVRO_ABRIR":
 			return
@@ -156,7 +156,7 @@ func _desenhar() -> void:
 
 func _icone(e: Dictionary, x: float, y: float, on: bool) -> void:
 	var R := _r(x, y, POS.ico, POS.ico)
-	_tela.draw_rect(R, Color8(0x8b, 0x8d, 0x97) if on else Color8(0x5a, 0x5c, 0x6a))
+	_tela.draw_rect(R, Color8(0xa8, 0x86, 0x5c) if on else Color8(0x7a, 0x60, 0x44))
 	_retrato(e, R.grow(-_k), on)
 
 func _retrato(e: Dictionary, R: Rect2, on: bool) -> void:
@@ -165,7 +165,7 @@ func _retrato(e: Dictionary, R: Rect2, on: bool) -> void:
 	if tex == null:
 		return
 	var l := minf(R.size.x, R.size.y)
-	_tela.draw_texture_rect(tex, Rect2(R.position + Vector2((R.size.x - l) / 2, R.size.y - l), Vector2(l, l)), false, Color.WHITE if on else Color(0.05, 0.05, 0.09, 0.85))
+	_tela.draw_texture_rect(tex, Rect2(R.position + Vector2((R.size.x - l) / 2, R.size.y - l), Vector2(l, l)), false, Color.WHITE if on else Color(0.10, 0.06, 0.04, 0.85))
 
 func _compendio() -> void:
 	var por := 24

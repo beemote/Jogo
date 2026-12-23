@@ -192,7 +192,7 @@ class Rastreador extends VBoxContainer:   # as missões embaixo do minimapa (#r-
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		c.draw.connect(func():
 			c.draw_rect(Rect2(Vector2.ZERO, c.size), Tema.BORDA)
-			c.draw_rect(Rect2(1, 1, c.size.x - 2, c.size.y - 2), Color8(0x05, 0x07, 0x0c))
+			c.draw_rect(Rect2(1, 1, c.size.x - 2, c.size.y - 2), Color8(0x0c, 0x09, 0x06))
 			c.draw_rect(Rect2(1, 1, (c.size.x - 2) * clampf(p, 0, 1), c.size.y - 2), Tema.CIANO))
 		return c
 	func _l(t: String, cor: Color, tam: int) -> Label:
