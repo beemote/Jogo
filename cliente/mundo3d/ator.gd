@@ -5,6 +5,7 @@ class_name Ator3D
 # Gente usa corpo_vivo.gd (mistura de movimentos, golpe andando, pano solto); bichos usam o AnimationPlayer direto, no ritmo da velocidade.
 # Quem manda é o Boneco (cliente/personagem/boneco.gd): posição, direção e animação; aqui é só o corpo.
 
+const PERNA_BICHO:=.48; const PERNA_GENTE:=1.1   # altura do quadril no esqueleto-modelo dos monstros e no das pessoas (blender/esqueleto.py)
 static var _cenas:={}; static var _libs:={}; static var _esq=load("res://cliente/mundo3d/esqueletos.gd"); static var _Vivo=load("res://cliente/mundo3d/corpo_vivo.gd")
 var cid:=""; var alt:=1.6; var raio:=.3; var esq:Skeleton3D; var malha:MeshInstance3D; var ap:AnimationPlayer; var fam:=""; var troca:={}; var _mat:ShaderMaterial; var _sombra:=true
 var vivo:=false; var giro:=0.0; var _anim:=""; var corpo:Node3D; var pisca_ate:=0; var _proprio:=false
@@ -37,7 +38,10 @@ func montar(id:String,extra:=1.0)->bool:
 		ap=AnimationPlayer.new(); esq.get_parent().add_child(ap); ap.root_node=ap.get_path_to(esq.get_parent()); var l:=biblioteca(fam)
 		if l: ap.add_animation_library("",l)
 		ap.playback_default_blend_time=float(_Vivo.cfg().get("trocaBicho",.2))
-		if fam=="gente" and l and l.has_animation("trote"): cv=_Vivo.new(); cv.montar(ap,esq,p,hash(id)+randi()%4000)
+		if fam in ["gente","humano"] and l and l.has_animation("trote"):
+			cv=_Vivo.new(); cv.montar(ap,esq,p,hash(id)+randi()%4000,fam=="gente")
+			if fam=="humano":
+				var q:=esq.find_bone("quadril"); var h:=esq.get_bone_global_rest(q).origin.y; esq.motion_scale=h/PERNA_BICHO; cv.tam=clampf(h*corpo.scale.y/PERNA_GENTE,.4,2.2)
 	_pos=Vector3.INF; set_process(true)
 	return true
 

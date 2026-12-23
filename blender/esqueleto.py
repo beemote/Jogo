@@ -123,25 +123,47 @@ def q_deita(t): d=q_idle(t); d['@']=(0,0,-.3); d.update({f'p_{n}':(-78 if n[0]==
 def q_voa(t):
     d={'@':(0,0,.1*s_(t)),'corpo':(-4+3*s_(t),0,0),'pescoco':(6*s_(t,.2),0,0),'cabeca':(4*s_(t,.4),0,0),'rabo':(-10,0,9*s_(t)),'rabo2':(-8,0,12*s_(t,-.2)),'asa_d':(0,-16+42*s_(t),0),'asa_e':(0,16-42*s_(t),0),'ponta_d':(0,30*s_(t,-.2),0),'ponta_e':(0,-30*s_(t,-.2),0)}
     d.update({'p_fd':(-32,0,0),'p_fe':(-24,0,0),'c_fd':(72,0,0),'c_fe':(62,0,0),'p_td':(32,0,0),'p_te':(38,0,0),'c_td':(24,0,0),'c_te':(20,0,0)}); return d
-def a_idle(t): b=max(0,s_(t))**4; return {'corpo':(3*s_(t),0,0),'cabeca':(6*s_(2*t),0,26*s_(t,.1)),'asa_d':(0,3*s_(t),0),'asa_e':(0,-3*s_(t),0),'rabo':(4*s_(2*t),0,0)}
-def a_come(t): d=a_idle(t); k=max(0,s_(2*t)); d['corpo']=(28*k,0,0); d['cabeca']=(52*k,0,0); return d
-def a_anda(t): p=s_(t); return {'@':(0,0,.02*abs(p)),'corpo':(0,6*p,0),'cabeca':(9*s_(2*t),0,0),'perna_d':(-36*p,0,0),'perna_e':(36*p,0,0),'rabo':(0,0,9*p),'asa_d':(0,3,0),'asa_e':(0,-3,0)}
-def a_corre(t): d=a_anda(t); k=s_(2*t); d['asa_d']=(0,42+30*k,0); d['asa_e']=(0,-42-30*k,0); d['corpo']=(12,7*s_(t),0); return d
-def a_voa(t): k=s_(t); return {'@':(0,0,.05*k),'corpo':(-14,0,0),'cabeca':(10,0,0),'asa_d':(0,58+50*k,0),'asa_e':(0,-58-50*k,0),'perna_d':(62,0,0),'perna_e':(62,0,0),'rabo':(-12,0,0)}
+def _bica(t,*q): return sum(max(0,1-abs((t-c)/l))**2*(3-2*max(0,1-abs((t-c)/l)))*h for c,l,h in q)   # pequenos trancos: (instante, largura, força)
+def a_idle(t):   # ave: respira, vira a cabeça de repente (e segura), arruma as asas
+    vira=ch(t,(0,0),(.10,0),(.13,30),(.30,28),(.33,-24),(.52,-26),(.55,8),(.74,6),(.77,0),(1,0)); a=_bica(t,(.86,.05,9),(.91,.05,7)); r=s_(3*t)
+    return {'corpo':(1.6*r,1.5*s_(t),0),'cabeca':(3*r+_bica(t,(.42,.05,14)),vira*.25,vira),'asa_d':(0,1.5*r+a*2,0),'asa_e':(0,-1.5*r-a*2,0),'rabo':(3*r+a,0,5*s_(t)),'perna_d':(0,0,0),'perna_e':(0,0,0)}
+def a_come(t):   # cisca: abaixa, três bicadas, levanta e olha
+    k=ch(t,(0,0),(.12,1),(.62,1),(.74,0),(1,0)); b=_bica(t,(.2,.045,1),(.33,.045,1),(.46,.045,1)); return {'corpo':(26*k+7*b,0,0),'cabeca':(30*k+26*b-6*(1-k)*s_(2*t),0,20*ch(t,(0,0),(.78,0),(.82,1),(.94,1),(1,0))),'rabo':(-14*k,0,0),'asa_d':(0,3*b,0),'asa_e':(0,-3*b,0)}
+def _pe_ave(u,ang): u%=1; return (-ang+2*ang*u/.6,0) if u<.6 else (ang*math.cos(math.pi*(u-.6)/.4),math.sin(math.pi*(u-.6)/.4))
+def a_anda(t,k=1):   # a cabeça fica parada no ar e o corpo alcança (duas vezes por ciclo), bamboleio de um pé para o outro
+    d={'@':(.012*k*s_(t),0,.012*k*(1+math.cos(4*math.pi*(t-.05)))),'corpo':(3+2*s_(2*t),7*k*s_(t),4*s_(t,.25)),'rabo':(4*s_(2*t,-.1),0,11*k*s_(t,-.1)),'asa_d':(0,3+2*s_(2*t),0),'asa_e':(0,-3-2*s_(2*t),0)}
+    u=(2*t)%1; j=(u/.7*2-1) if u<.7 else 1-2*ch((u-.7)/.3,(0,0),(1,1)); d['cabeca']=(-3+11*k*j,-6*k*s_(t),-4*s_(t,.25))
+    for n,f in(('d',0),('e',.5)): a,l=_pe_ave(t+f,34*k); d['perna_'+n]=(a+12*l,0,0)
+    return d
+def a_corre(t): d=a_anda(t,1.2); q=s_(2*t); d['asa_d']=(0,34+26*q,-8*q); d['asa_e']=(0,-34-26*q,8*q); d['corpo']=(13+3*q,6*s_(t),4*s_(t,.25)); d['cabeca']=(-9+4*q,0,0); d['@']=(0,0,.05*abs(s_(t))); return d
+def a_voa(t):   # batida: desce forte e aberta, sobe mais rápido e recolhida; o corpo sobe com a batida
+    b=_curva(t,(0,1),(.30,0),(.58,-1),(.80,.1)); sobe=max(0,math.sin(2*math.pi*(t-.58))); return {'@':(0,0,.055*s_(t,-.08)),'corpo':(-12+4*s_(t,.1),0,0),'cabeca':(11-4*s_(t,.1),0,0),'asa_d':(-10*b,34+62*b,-16*sobe),'asa_e':(-10*b,-34-62*b,16*sobe),'perna_d':(62+5*s_(t),0,0),'perna_e':(66+5*s_(t,.1),0,0),'rabo':(-10+9*s_(t,-.15),0,0)}
 def a_ataca(t): k=ch(t,(0,0),(.4,1),(1,0)); return {'@':(0,-.12*k,.06*k),'corpo':(30*k,0,0),'cabeca':(20*k,0,0),'asa_d':(0,72*k,0),'asa_e':(0,-72*k,0)}
 def a_morre(t): k=ch(t,(0,0),(.7,1),(1,1)); return {'raiz':(0,92*k,0),'@':(0,0,.08*k),'asa_d':(0,40*k,0),'cabeca':(20*k,0,0)}
-def g_idle(t): r=s_(t); return {'corpo*':(1+.05*r,1+.05*r,1-.07*r),'olhos':(0,0,5*s_(t,.3)),'solto':(0,0,28*s_(t)),'solto2':(0,14*s_(t,.4),0)}
-def g_anda(t): k=s_(t); a=max(0,k); return {'@':(0,0,.22*a),'corpo*':(1-.1*k,1-.1*k,1+.16*k),'corpo':(6*k,0,0),'solto':(0,0,30*k)}
+def g_idle(t): r=s_(t); b=.022*s_(3*t); return {'corpo*':(1+.05*r+b,1+.05*r-b,1-.07*r),'corpo':(2*s_(t,.2),3*s_(t),0),'olhos':(3*s_(2*t),0,ch(t,(0,0),(.2,0),(.28,12),(.5,11),(.58,-10),(.8,-9),(.9,0),(1,0))),'solto':(6*s_(2*t),0,28*s_(t)),'solto2':(0,14*s_(t,.4),0)}
+def g_anda(t):   # pula: agacha, estica e voa, cai esparramando e treme até parar
+    z=ch(t,(0,-.8),(.10,-1),(.24,1),(.42,.35),(.60,.55),(.70,-1.25),(.80,.35),(.89,-.55),(1,-.8)); u=min(1,max(0,(t-.18)/.48)); al=4*u*(1-u); e=1+.20*z; w=1/math.sqrt(max(.4,e))
+    return {'@':(0,0,.26*al),'corpo*':(w,w,e),'corpo':(ch(t,(0,4),(.12,8),(.3,-10),(.62,9),(.8,-3),(1,4)),0,0),'olhos':(-6*z,0,0),'solto':(18*z,0,14*s_(t)),'solto2':(0,10*z,0)}
 def g_ataca(t): k=ch(t,(0,0),(.3,-.7),(.52,1),(1,0)); return {'@':(0,-.32*max(0,k),.18*max(0,k)),'corpo*':(1-.14*k,1+.16*k,1+.12*k),'corpo':(16*k,0,0)}
 def g_dor(t): k=ch(t,(0,0),(.25,1),(1,0)); return {'corpo*':(1+.24*k,1+.24*k,1-.32*k),'@':(0,.08*k,0)}
 def g_morre(t): k=ch(t,(0,0),(.2,-.2),(.8,1),(1,1)); return {'corpo*':(1+.5*k,1+.5*k,max(.08,1-.92*k)),'solto*':(1-.95*max(0,k),)*3,'solto2*':(1-.95*max(0,k),)*3}
 def v_idle(t): d={'@':(0,0,.08*s_(t)),'corpo':(3*s_(t,.3),3*s_(t),0),'mandibula':(4+4*s_(2*t),0,0),'olho':(5*s_(t),0,11*s_(t,.2))}; d.update({f't{i}':(9*s_(t,i*.13),9*s_(t,i*.17+.2),0) for i in range(8)}); d.update({f'u{i}':(15*s_(t,i*.13-.2),15*s_(t,i*.17),0) for i in range(8)}); return d
-def v_anda(t): d=v_idle(t); d['corpo']=(16,4*s_(t),0); return d
+def v_anda(t): d=v_idle(t); d['@']=(.05*s_(t,.25),0,.06*s_(2*t)); d['corpo']=(15+4*s_(2*t,.1),6*s_(t),4*s_(t,.25)); d.update({f't{i}':(24+9*s_(t,i*.13),8*s_(t,i*.17+.2),0) for i in range(8)}); return d
 def v_ataca(t): k=ch(t,(0,0),(.35,-.6),(.52,1),(1,0)); d=v_idle(t); d.update({'@':(0,-.36*k,.1*k),'corpo':(18*k,0,0),'mandibula':(ch(t,(0,4),(.35,42),(.55,0),(1,4)),0,0)}); return d
 def v_dor(t): k=ch(t,(0,0),(.25,1),(1,0)); d=v_idle(t); d.update({'@':(0,.2*k,0),'corpo':(-22*k,10*k,0)}); return d
 def v_morre(t): k=ch(t,(0,0),(.7,1),(1,1)); d={'@':(0,0,0),'corpo':(26*k,64*k,0),'corpo*':(1-.25*k,)*3,'mandibula':(26*k,0,0),'raiz':(0,0,0)}; d['cai']=k; d.update({f't{i}':(30*k,0,0) for i in range(8)}); return d
-def r_idle(t): d={'@':(0,0,.015*s_(t)),'cabeca':(3*s_(t),0,5*s_(t,.3))}; d.update({f'p{i}':(0,2.5*s_(t,i*.2),0) for i in range(8)}); return d
-def r_anda(t): d={'@':(0,0,.015*s_(2*t))}; d.update({f'p{i}':(0,(8 if i<4 else -8)*max(0,s_(t,.5*(i%2)+(0 if i<4 else .5)+.25)),20*s_(t,.5*(i%2)+(0 if i<4 else .5))*(1 if i<4 else -1)) for i in range(8)}); return d
+def r_idle(t):   # aranha: respira, uma perna de cada vez tateia o chão
+    d={'@':(0,0,.012*s_(2*t)),'corpo':(1.5*s_(2*t,.1),1.2*s_(t),0),'cabeca':(3*s_(3*t),0,9*s_(t,.3))}
+    for i in range(8): k=_bica(t,(.1+.1*i,.06,1)); s=1 if i<4 else -1; d[f'p{i}']=(0,s*(16*k+1.2*s_(2*t,i*.1)),s*7*k); d[f'q{i}']=(0,-s*13*k,0)
+    return d
+def r_anda(t):   # quatro pernas no chão, quatro no ar, em onda de trás para a frente
+    d={'@':(.006*s_(t),0,.014*s_(2*t)),'corpo':(1.5*s_(2*t),2*s_(t),2.4*s_(t,.2)),'cabeca':(2*s_(2*t),0,-2.4*s_(t,.2))}
+    for i in range(8):
+        s=1 if i<4 else -1; j=i%4; u=(t+.5*((j+(i>=4))%2)+.07*j)%1
+        if u<.58: w=u/.58; x,z=1-2*w,0
+        else: w=(u-.58)/.42; x,z=-math.cos(math.pi*w),math.sin(math.pi*w)
+        d[f'p{i}']=(0,s*19*z,-s*17*x); d[f'q{i}']=(0,-s*(15*z-5*(1-abs(x))),0)
+    return d
 def r_ataca(t): k=ch(t,(0,0),(.3,-.6),(.5,1),(1,0)); return {'@':(0,-.3*k,.08*k),'corpo':(-18*k,0,0),'p0':(-52*max(0,k),0,0),'p4':(-52*max(0,k),0,0)}
 def r_morre(t): k=ch(t,(0,0),(.7,1),(1,1)); d={'@':(0,0,-.2*k)}; d.update({f'p{i}':(0,(-52 if i<4 else 52)*k,0) for i in range(8)}); return d
 def p_idle(t): d={'c1':(3*s_(t),4*s_(t,.2),0),'c2':(4*s_(t,-.1),6*s_(t,.1),0),'cabeca':(6*s_(t,-.2),7*s_(t),0),'mandibula':(7+7*s_(t),0,0)}; d.update({f'f{i}':(5*s_(t,i*.25),5*s_(t,i*.25+.2),0) for i in range(4)}); return d
@@ -158,12 +180,12 @@ ANIM={
  'humano':{'idle':(2.4,1,9,h_idle),'walk':(.72,1,9,h_anda),'run':(.52,1,9,h_corre),'attack':(.5,0,11,h_espada),'attack_soco':(.46,0,10,h_soco),'attack_garras':(.55,0,11,h_garras),'attack_lanca':(.5,0,10,h_lanca),'attack_cajado':(.6,0,10,h_cajado),'attack_arco':(.6,0,13,h_arco),'hurt':(.34,0,6,h_dor),'death':(.95,0,12,h_morre),
    'sentado':(2.8,1,9,h_senta),'bebendo':(3.6,1,15,h_bebe),'lendo':(4,1,11,h_le),'dormindo':(3.2,1,9,h_dorme),'rezando':(3,1,9,h_reza),'martelando':(.9,1,11,h_martela),'tocando':(1.6,1,17,h_toca),'flauta':(2,1,11,h_flauta),'dancando':(1.2,1,17,h_danca),'acenando':(1.5,1,17,h_acena),'falando':(2.4,1,17,h_fala),'pescando':(3.2,1,17,h_pesca),'montado':(2.4,1,9,h_monta),'colhendo':(1,1,11,h_colhe),'rachando':(.8,1,11,h_racha),'remando':(1.4,1,9,h_rema),'voando':(1.1,1,13,h_voa),'voando_anda':(.8,1,13,h_voa_anda),'zumbi':(1.1,1,9,h_abraca),'preso':(3,1,9,h_preso)},
  'quad':{'idle':(5.2,1,41,q_idle),'walk':(.9,1,25,q_anda),'run':(.56,1,25,q_corre),'attack':(.5,0,10,q_ataca),'hurt':(.34,0,6,q_dor),'death':(.85,0,10,q_morre),'comendo':(5.2,1,41,q_come),'deitado':(5.2,1,41,q_deita),'voando':(1.0,1,13,q_voa)},
- 'ave':{'idle':(2.6,1,13,a_idle),'comendo':(2,1,13,a_come),'walk':(.5,1,9,a_anda),'run':(.36,1,9,a_corre),'voando':(.42,1,9,a_voa),'planando':(1.1,1,13,a_plana),'attack':(.45,0,9,a_ataca),'hurt':(.3,0,6,a_ataca),'death':(.7,0,8,a_morre)},
- 'gosma':{'idle':(1.5,1,9,g_idle),'walk':(.62,1,9,g_anda),'run':(.46,1,9,g_anda),'attack':(.5,0,10,g_ataca),'hurt':(.32,0,6,g_dor),'death':(.7,0,8,g_morre)},
- 'voa':{'idle':(2.4,1,13,v_idle),'walk':(1.4,1,11,v_anda),'run':(1,1,11,v_anda),'attack':(.55,0,10,v_ataca),'hurt':(.34,0,6,v_dor),'death':(.9,0,9,v_morre)},
- 'aranha':{'idle':(1.8,1,9,r_idle),'walk':(.5,1,11,r_anda),'run':(.34,1,11,r_anda),'attack':(.45,0,9,r_ataca),'hurt':(.3,0,6,r_ataca),'death':(.7,0,8,r_morre)},
- 'planta':{'idle':(2.4,1,11,p_idle),'walk':(1,1,9,p_idle),'attack':(.55,0,10,p_ataca),'hurt':(.34,0,6,p_dor),'death':(.9,0,9,p_morre)},
- 'peixe':{'idle':(.9,1,9,x_nada),'walk':(.6,1,9,x_nada),'run':(.35,1,9,x_nada)},
+ 'ave':{'idle':(4.6,1,61,a_idle),'comendo':(3.2,1,61,a_come),'walk':(.56,1,21,a_anda),'run':(.36,1,15,a_corre),'voando':(.46,1,17,a_voa),'planando':(1.1,1,13,a_plana),'attack':(.45,0,14,a_ataca),'hurt':(.3,0,6,a_ataca),'death':(.7,0,16,a_morre)},
+ 'gosma':{'idle':(3.0,1,37,g_idle),'walk':(.72,1,25,g_anda),'run':(.52,1,21,g_anda),'attack':(.5,0,16,g_ataca),'hurt':(.32,0,6,g_dor),'death':(.7,0,14,g_morre)},
+ 'voa':{'idle':(2.8,1,29,v_idle),'walk':(1.6,1,25,v_anda),'run':(1.1,1,25,v_anda),'attack':(.55,0,16,v_ataca),'hurt':(.34,0,6,v_dor),'death':(.9,0,18,v_morre)},
+ 'aranha':{'idle':(3.6,1,49,r_idle),'walk':(.62,1,21,r_anda),'run':(.36,1,17,r_anda),'attack':(.45,0,14,r_ataca),'hurt':(.3,0,6,r_ataca),'death':(.7,0,8,r_morre)},
+ 'planta':{'idle':(3.0,1,29,p_idle),'walk':(1,1,9,p_idle),'attack':(.55,0,17,p_ataca),'hurt':(.34,0,6,p_dor),'death':(.9,0,18,p_morre)},
+ 'peixe':{'idle':(.9,1,15,x_nada),'walk':(.6,1,13,x_nada),'run':(.35,1,9,x_nada)},
  'veiculo':{'idle':(2.6,1,9,w_idle),'walk':(.9,1,13,w_anda),'run':(.55,1,13,w_anda)},
  'coisa':{'idle':(4,1,9,c_idle)},
 }
@@ -259,3 +281,4 @@ _SOLTA={'sentado','dormindo','rezando','montado','remando','voando','voando_anda
 ANIM['gente']={n:(a[0],a[1],max(a[2],13),_gente(a[3],n in _SOLTA)) for n,a in ANIM['humano'].items()}
 ANIM['gente'].update(idle=(5.2,1,27,g_parado),walk=(.95,1,25,g_passo),run=(.62,1,25,lambda t:g_passo(t,True)))
 import golpes; ANIM['gente'].update(golpes.lista(ossos_gente({})))   # andar, correr, golpes e gestos com movimento gravado
+_G=ossos_gente({}); ANIM['humano'].update(golpes.monstros(_G,ossos_humano({}),dict(ANIM['humano']),golpes.lista(_G)))   # monstros de duas pernas

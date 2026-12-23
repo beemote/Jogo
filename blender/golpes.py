@@ -1,6 +1,6 @@
 # LISTA DOS MOVIMENTOS DE GENTE feitos com movimento gravado (movimento.py): nome no jogo → trecho, encaixe da arma e tempo.
 import numpy as np,math
-from movimento import passar,arco,eixo,passada,fonte,cadeia
+from movimento import passar,fk,arco,eixo,passada,fonte,cadeia
 def suave(k,*P):   # interpolação suave entre (tempo,valor)
     if k<=P[0][0]: return np.asarray(P[0][1],float)
     for (a,x),(b,y) in zip(P,P[1:]):
@@ -49,3 +49,44 @@ def lista(ossos):
     return L
 def passos(ossos):   # m/s de cada passo, no tamanho do nosso corpo
     _,J=cadeia(ossos); F=fonte('Walk_Loop'); e=(J['quadril'][2]-J['tornozelo_e'][2])/(F.P0['pelvis'][2]-F.P0['foot_l'][2]); return {n:round(float(abs(passada(c)[0])*e),2) for n,c in(('walk','Walk_Loop'),('trote','Jog_Fwd_Loop'),('run','Sprint_Loop'))}
+# ---------- MONSTROS DE DUAS PERNAS (família "humano", corpo atarracado e poucos ossos): os mesmos movimentos gravados, juntando peito, pescoço, ombro e punho
+DE={'quadril':'quadril','tronco':'peito','cabeca':'cabeca','braco_d':'braco_d','braco_e':'braco_e','mao_d':'mao_d','mao_e':'mao_e','arma_d':'arma_d','arma_e':'arma_e','perna_d':'perna_d','perna_e':'perna_e','pe_d':'pe_d','pe_e':'pe_e'}
+n_golpe=lambda n: n.startswith(('attack','golpe'))
+def monstros(gente,ossos,velhas,L):   # velhas = animações antigas da família: de lá vêm capa, cauda, asas e boca
+    pg,Jg=cadeia(gente); og=[o[0] for o in gente]; pm,Jm=cadeia(ossos); om=[o[0] for o in ossos]; hg,hm=Jg['quadril'][2],Jm['quadril'][2]
+    def rot(v): return eixo((0,0,1),v[2])@eixo((0,1,0),v[1])@eixo((1,0,0),v[0])
+    def chao(P,G): return min((P['pe_'+l]+G['pe_'+l]@np.array([0,y,-Jm['pe_e'][2]]))[2] for l in 'de' for y in(.05,-.13))
+    def passa(nome,base,larga=0.,curva=0.,cai=False):
+        dur,rep,_,q=L[nome]
+        def f():
+            R=[]; Q=q(); N=len(Q)-1
+            for i,d in enumerate(Q):
+                G={'raiz':np.eye(3)}
+                for o in og[1:]: G[o]=G[pg[o]]@d[o]
+                Pg=fk(G,pg,Jg,og,np.asarray(d['@'],float)); voo=max(0,min(min((Pg['tornozelo_'+l]+G['tornozelo_'+l]@np.array([0,.05,-Jg['tornozelo_e'][2]]))[2],(Pg['dedos_'+l]+G['dedos_'+l]@np.array([0,-.075,-Jg['dedos_e'][2]]))[2]) for l in 'de'))
+                H={'raiz':np.eye(3)}; ex=velhas[base][3](i/N) if base else {}
+                for o in om[1:]:
+                    if o in DE: H[o]=G[DE[o]].copy()
+                    else: H[o]=H[pm[o]]@rot(ex.get(o,(0,0,0)))
+                if cai is False and n_golpe(nome): a_=mistura(H['quadril'],H['tronco'],.58); H['cabeca']=mistura(H['cabeca'],a_,.25); H['tronco']=a_
+                if curva:   # corcunda e braços pendurados: jeito de bicho
+                    H['tronco']=eixo((1,0,0),curva)@H['tronco']; H['cabeca']=eixo((1,0,0),curva*.25)@H['cabeca']
+                    for o in('asa_d','asa_e','ponta_d','ponta_e'):
+                        if o in H: H[o]=H['tronco']@rot(ex.get(o,(0,0,0)))
+                if not cai and base: v=ex.get('capa',(6,0,0)); H['capa']=mistura(np.eye(3),H['tronco'],.3)@rot((v[0]*.55+4*math.sin(12.566*i/N),v[1],v[2]+3*math.sin(6.283*i/N)))   # a capa cai pelo peso, não acompanha o corpo dobrado
+                H['mandibula']=H['cabeca']@rot(ex.get('mandibula',(3+3*math.sin(6.283*i/N),0,0)))
+                if larga:
+                    for l,s in(('d',1),('e',-1)):
+                        for o in('braco_','mao_','arma_'): H[o+l]=eixo((0,1,0),s*larga)@H[o+l]
+                P=fk(H,pm,Jm,om); a=np.asarray(d['@'],float)*hm/hg; k=i/N
+                a[2]=voo*hm/hg-chao(P,H) if not cai else max(-hm+.17,min(voo*hm/hg-chao(P,H),a[2]) if k<.25 else a[2])
+                r={'@':a}
+                for o in om[1:]: r[o]=H[pm[o]].T@H[o]
+                R.append(r)
+            return R
+        return (dur,rep,0,f)
+    B={}
+    for n,b in(('idle','idle'),('idle_e','idle'),('walk','walk'),('trote','run'),('run','run')): B[n]=passa(n,b,9,{'trote':4,'run':3}.get(n,7))
+    for n in('attack','attack_2','attack_3','attack_soco','attack_soco_2','attack_soco_3','attack_garras','attack_lanca','attack_lanca_2','attack_cajado','attack_cajado_2','attack_cajado_3','golpe_giro','golpe_pesado','hurt','hurt_2'): B[n]=passa(n,'idle',5,4)
+    B['attack_garras_2']=B['attack_soco_3']; B['death']=passa('death',None,cai=True); B['zumbi']=passa('zumbi','walk',3)
+    return B

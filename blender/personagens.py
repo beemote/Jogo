@@ -36,7 +36,7 @@ def gente(i,anim,e,p):   # pessoa realista (gente_real.py): 1 = 1,75 m; a ficha 
 def anims():
     d={}
     for fam in E.ANIM:
-        malha.limpar(); ob=E.armar(fam,{}); d[fam]=E.animar(ob,fam); fam=='gente' and d[fam].update({'_passos':E.golpes.passos(E.ossos_gente({}))}); malha.exportar(f'{OA}/{fam}.glb',export_animations=True,export_animation_mode='ACTIONS',export_force_sampling=False,export_optimize_animation_size=True)
+        malha.limpar(); ob=E.armar(fam,{}); d[fam]=E.animar(ob,fam); fam in ('gente','humano') and d[fam].update({'_passos':E.golpes.passos(E.ossos_gente({}))}); malha.exportar(f'{OA}/{fam}.glb',export_animations=True,export_animation_mode='ACTIONS',export_force_sampling=False,export_optimize_animation_size=True)
     return d
 a=sys.argv[1:]
 if a[0]=='anims': json.dump({'familias':anims()},open('indice_partes/anims.json','w'))

@@ -8,6 +8,7 @@ const BAIXO:=["raiz","quadril","perna_d","pe_d","tornozelo_d","dedos_d","perna_e
 const CIMA:=["tronco","peito","pescoco","cabeca","mandibula","ombro_d","braco_d","mao_d","punho_d","arma_d","ombro_e","braco_e","mao_e","punho_e","arma_e","asa_d","asa_e","ponta_d","ponta_e"]
 const DOR:=["tronco","peito","pescoco","cabeca","ombro_d","ombro_e"]
 var arv:AnimationTree; var esq:Skeleton3D; var ap:AnimationPlayer; var K:Dictionary; var jeito:=""; var passos:={}
+var tam:=1.0   # tamanho da perna perto da de gente: bicho pequeno dá mais passos, gigante dá menos
 var vel:=0.0; var _anda:=0.0; var _pose:=0.0; var _quer_pose:=0.0; var _poses:=""; var _guarda:=0.0; var _guarda_ate:=0.0; var _t:=0.0; var _combo:={}; var _golpe_ate:=0.0; var _sobra:=0.0
 var _incl:=0.0; var _frente:=0.0; var _vel_ant:=0.0; var _corr:Array=[]
 var _n:={}   # nós de animação que trocam de filme
@@ -15,19 +16,20 @@ var _n:={}   # nós de animação que trocam de filme
 static func da_habilidade(id:String)->String: return str(cfg().get("habilidades",{}).get(id,""))   # que movimento cada habilidade usa (dados/mundo3d.json)
 static func cfg()->Dictionary: return Dados.obter("mundo3d").get("movimento",{})
 
-func montar(a:AnimationPlayer,e:Skeleton3D,f:Dictionary,acaso:int)->void:
+func montar(a:AnimationPlayer,e:Skeleton3D,f:Dictionary,acaso:int,gente:=true)->void:
 	ap=a; esq=e; K=cfg(); jeito=str(f.get("jeito","")); passos=Dados.obter("personagens3d").familias.get("gente",{}).get("_passos",{})
 	var r:=AnimationNodeBlendTree.new()
 	var par:="idle"; var tr:Dictionary=f.get("anim",{})
-	if not tr.has("idle"):
+	if not gente: par=str(tr.get("idle","idle"))
+	elif not tr.has("idle"):
 		var L:=["idle","espera","idle","espera2"]; par="idle_h" if jeito=="h" and ap.has_animation("idle_h") else "idle" if jeito!="" else str(L[acaso%4])
 	else: par=str(tr.idle)
 	if not ap.has_animation(par): par="idle"
-	_no(r,"parado",par,0.0); _no(r,"guarda",{"e":"idle_e","h":"idle_h","s":"idle_escudo"}.get(jeito,par),0.0)
+	_no(r,"parado",par,0.0); _no(r,"guarda",{"e":"idle_e","h":"idle_h","s":"idle_escudo"}.get(jeito,par if gente or tr.has("idle") else "idle_e"),0.0)
 	r.add_node("alerta",AnimationNodeBlend2.new()); r.connect_node("alerta",0,"parado"); r.connect_node("alerta",1,"guarda")
 	var bs:=AnimationNodeBlendSpace1D.new(); bs.min_space=0; bs.max_space=12; bs.sync=true; var s:="_"+jeito if jeito in ["e","h"] else ""
 	for q in [["walk","andaEm",1.2],["trote","trotaEm",5.0],["run","correEm",8.6]]:
-		var nome:=str(tr.get(q[0],q[0]+s)); nome=nome if ap.has_animation(nome) else str(q[0]); bs.add_blend_point(_ciclo(nome),float(K.get(q[1],q[2])))
+		var nome:=str(tr.get(q[0],tr.get("run",q[0]+s) if q[0]=="trote" else q[0]+s)); nome=nome if ap.has_animation(nome) else str(q[0]); bs.add_blend_point(_ciclo(nome),float(K.get(q[1],q[2])))
 	r.add_node("passo",bs); r.add_node("ritmo",AnimationNodeTimeScale.new()); r.connect_node("ritmo",0,"passo")
 	r.add_node("anda",AnimationNodeBlend2.new()); (r.get_node("anda") as AnimationNodeBlend2).sync=true; r.connect_node("anda",0,"alerta"); r.connect_node("anda",1,"ritmo")
 	_no(r,"filme_pose",par,0.0); r.add_node("busca",AnimationNodeTimeSeek.new()); r.connect_node("busca",0,"filme_pose")
@@ -68,7 +70,7 @@ func parar_golpe()->void:
 	for o in ["g_baixo","g_cima"]: _p(o+"/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func mexer(d:float,v:float,giro_v:float,passo_min:=0.0)->Vector2:   # v = velocidade (m/s), giro_v = giro (rad/s); devolve a inclinação do corpo (para a frente, para o lado)
-	_t+=d; _sobra+=d
+	_t+=d; _sobra+=d; v/=tam
 	vel=lerpf(vel,v,1.0-exp(-d*float(K.get("resposta",11))))
 	if v<.05 and vel<.15: vel=0.0
 	var ac:=(vel-_vel_ant)/maxf(d,.004); _vel_ant=vel
