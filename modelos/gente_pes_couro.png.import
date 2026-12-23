@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1nyh4k2ipw14"
-path="res://.godot/imported/gente_pes_couro.png-b5f9cfdcd8e81f2042885297ed80a14b.ctex"
+path.s3tc="res://.godot/imported/gente_pes_couro.png-b5f9cfdcd8e81f2042885297ed80a14b.s3tc.ctex"
+path.etc2="res://.godot/imported/gente_pes_couro.png-b5f9cfdcd8e81f2042885297ed80a14b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c71fa1366f9fb2f98576c1eb610ca9d5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/gente_pes_couro.png"
-dest_files=["res://.godot/imported/gente_pes_couro.png-b5f9cfdcd8e81f2042885297ed80a14b.ctex"]
+dest_files=["res://.godot/imported/gente_pes_couro.png-b5f9cfdcd8e81f2042885297ed80a14b.s3tc.ctex", "res://.godot/imported/gente_pes_couro.png-b5f9cfdcd8e81f2042885297ed80a14b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

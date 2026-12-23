@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dke2ay75x0ckl"
-path="res://.godot/imported/cavalo_guerra_corpo.png-ef5a56312a88aa8248d12a2dd78d9441.ctex"
+path.s3tc="res://.godot/imported/cavalo_guerra_corpo.png-ef5a56312a88aa8248d12a2dd78d9441.s3tc.ctex"
+path.etc2="res://.godot/imported/cavalo_guerra_corpo.png-ef5a56312a88aa8248d12a2dd78d9441.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "16504d00012b2bd2b7f5bc788a86a3c9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/cavalo_guerra_corpo.png"
-dest_files=["res://.godot/imported/cavalo_guerra_corpo.png-ef5a56312a88aa8248d12a2dd78d9441.ctex"]
+dest_files=["res://.godot/imported/cavalo_guerra_corpo.png-ef5a56312a88aa8248d12a2dd78d9441.s3tc.ctex", "res://.godot/imported/cavalo_guerra_corpo.png-ef5a56312a88aa8248d12a2dd78d9441.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

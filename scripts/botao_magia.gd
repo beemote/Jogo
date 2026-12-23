@@ -61,11 +61,13 @@ func fazer() -> void:
 		"acao": P.acao()
 		"montar": P.jogador.montar_animal()
 func _draw() -> void:
-	var c = size / 2; var r = size.x / 2; draw_circle(c, r + 2, Color(0, 0, 0, 0.45)); var t: Texture2D = tex; var n = -1; var vaz = false
+	var c = size / 2; var r = size.x / 2; var t: Texture2D = tex; var n = -1; var vaz = false
 	if tipo == "magia":
 		var h = hab(); vaz = h == ""
 		if not vaz: t = Estilo.tex("res://hud/magias/%s.png" % Dados.HAB[h].ic)
 	elif tipo in ["pocao", "comida"]: vaz = not Jogo.equip.has(tipo); if not vaz: t = Dados.icone(Jogo.equip[tipo]); n = int(Jogo.equip[tipo].n)
+	if vaz and tipo == "magia" and P.toque: return
+	draw_circle(c, r + 2, Color(0, 0, 0, 0.45))
 	draw_texture_rect(Estilo.tex("res://hud/fundo_red.png"), Rect2(Vector2.ZERO, size), false)
 	if t and not vaz:
 		var q = Rect2(c - Vector2.ONE * r * 0.9, Vector2.ONE * r * 1.8); draw_texture_rect(redondo(t) if tipo in ["magia", "acao", "montar"] else t, q if tipo in ["magia", "acao", "montar"] else q.grow(-r * 0.25), false)

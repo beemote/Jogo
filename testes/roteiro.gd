@@ -66,5 +66,10 @@ func p9() -> void:
 	for x in P.mundo.recursos: if x.id == "madeira" and x.t == 3: r = x; break
 	Jogo.equip.kit.t = 5; Jogo.talentos["c_madeira"] = [30, 0]; vai(r.p.x + 3, r.p.z + 1); await espera(0.4); P.jogador.mandar({"tipo": "coletar", "alvo": r}); await espera(2.2); await foto("9lenha"); print("madeira ", Jogo.tem("madeira", 3))
 	for m in ["cavalo", "onca_selada", "capivara", "cavalo_guerra"]:
-		vai(20, -100); Jogo.equip.montaria = Jogo.it(m, 5); P.jogador.vestir(); P.jogador._monta_ja(); P.jogador.direcao = Vector3(1, 0, 0.4); await espera(0.8); await foto("9m_" + m); P.jogador.direcao = Vector3.ZERO; P.jogador.desmontar()
+		vai(20, -100); Jogo.equip.montaria = Jogo.it(m, 5); P.jogador.vestir(); P.jogador._monta_ja(); P.jogador.mandar({"tipo": "ir", "p": P.jogador.position + Vector3(9, 0, -9)}); await espera(0.7); await foto("9m_" + m); P.jogador.direcao = Vector3.ZERO; P.jogador.desmontar()
 	Jogo.tempo = 0.9; vai(4, 9); await espera(0.8); await foto("9noite"); vai(-14, 20); Jogo.tempo = 0.745; await espera(0.8); await foto("9tarde"); fim()
+func p10() -> void:  # celular (usar EXTRA=--toque) e peles
+	comeca("fogo_a", 4, "couro"); Jogo.equip.erase("cabeca"); Jogo.visual.pele = 4; Jogo.visual.cabelo = "cabelo_curto"; P.jogador.vestir(); await espera(0.3); vai(100, 60); P.zoom = 9.0; P.zoom_v = 9.0; await feras("onca", 4, 2); P.mira(P.criaturas[0]); await espera(0.6); await foto("10toque")
+	P.hud.janela("mochila"); await espera(0.4); await foto("10mochila"); P.hud.fechar(); P.jogador.vida = 1; P.criaturas[0].bater(P.jogador, 500.0); await espera(3.5); await foto("10morte"); fim()
+func p11() -> void:
+	await espera(0.3); P.inicio.criar(); await espera(0.5); P.inicio.visual.pele = 4; P.inicio.criar(); await espera(0.7); await foto("11criar"); fim()

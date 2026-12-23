@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fry10j6njntv"
-path="res://.godot/imported/lobo_neve_corpo.png-e3302d8d7385d50a0ca96c85fb91009c.ctex"
+path.s3tc="res://.godot/imported/lobo_neve_corpo.png-e3302d8d7385d50a0ca96c85fb91009c.s3tc.ctex"
+path.etc2="res://.godot/imported/lobo_neve_corpo.png-e3302d8d7385d50a0ca96c85fb91009c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8926d842fbc5777d75144c2031d0ec31"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/lobo_neve_corpo.png"
-dest_files=["res://.godot/imported/lobo_neve_corpo.png-e3302d8d7385d50a0ca96c85fb91009c.ctex"]
+dest_files=["res://.godot/imported/lobo_neve_corpo.png-e3302d8d7385d50a0ca96c85fb91009c.s3tc.ctex", "res://.godot/imported/lobo_neve_corpo.png-e3302d8d7385d50a0ca96c85fb91009c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

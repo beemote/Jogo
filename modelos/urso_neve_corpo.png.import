@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6px6n4mtnpnk"
-path="res://.godot/imported/urso_neve_corpo.png-d0ad5213d35c7dbd6e1456be4e1749a4.ctex"
+path.s3tc="res://.godot/imported/urso_neve_corpo.png-d0ad5213d35c7dbd6e1456be4e1749a4.s3tc.ctex"
+path.etc2="res://.godot/imported/urso_neve_corpo.png-d0ad5213d35c7dbd6e1456be4e1749a4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "60dd468dce1579e880f6121140ba7895"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/urso_neve_corpo.png"
-dest_files=["res://.godot/imported/urso_neve_corpo.png-d0ad5213d35c7dbd6e1456be4e1749a4.ctex"]
+dest_files=["res://.godot/imported/urso_neve_corpo.png-d0ad5213d35c7dbd6e1456be4e1749a4.s3tc.ctex", "res://.godot/imported/urso_neve_corpo.png-d0ad5213d35c7dbd6e1456be4e1749a4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

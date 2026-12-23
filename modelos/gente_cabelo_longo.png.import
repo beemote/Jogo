@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpbq4tt3utqi2"
-path="res://.godot/imported/gente_cabelo_longo.png-59eb06df5b3fb2218fe92041399e654a.ctex"
+path.s3tc="res://.godot/imported/gente_cabelo_longo.png-59eb06df5b3fb2218fe92041399e654a.s3tc.ctex"
+path.etc2="res://.godot/imported/gente_cabelo_longo.png-59eb06df5b3fb2218fe92041399e654a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8683837b4398ffe4c1aefbafb64a8568"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/gente_cabelo_longo.png"
-dest_files=["res://.godot/imported/gente_cabelo_longo.png-59eb06df5b3fb2218fe92041399e654a.ctex"]
+dest_files=["res://.godot/imported/gente_cabelo_longo.png-59eb06df5b3fb2218fe92041399e654a.s3tc.ctex", "res://.godot/imported/gente_cabelo_longo.png-59eb06df5b3fb2218fe92041399e654a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

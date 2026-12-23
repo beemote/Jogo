@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diptobf1vesab"
-path="res://.godot/imported/onca_corpo.png-ef52d2426b7a7b31bfb273f6db5e9739.ctex"
+path.s3tc="res://.godot/imported/onca_corpo.png-ef52d2426b7a7b31bfb273f6db5e9739.s3tc.ctex"
+path.etc2="res://.godot/imported/onca_corpo.png-ef52d2426b7a7b31bfb273f6db5e9739.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d9d528bc8e3abb4ed2267ead9c69aa1f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/onca_corpo.png"
-dest_files=["res://.godot/imported/onca_corpo.png-ef52d2426b7a7b31bfb273f6db5e9739.ctex"]
+dest_files=["res://.godot/imported/onca_corpo.png-ef52d2426b7a7b31bfb273f6db5e9739.s3tc.ctex", "res://.godot/imported/onca_corpo.png-ef52d2426b7a7b31bfb273f6db5e9739.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

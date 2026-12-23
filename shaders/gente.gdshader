@@ -4,6 +4,7 @@ render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec3 tinta : source_color = vec3(1.0);
 uniform vec3 pele : source_color = vec3(1.0);
+uniform float tem_pele = 0.0;
 uniform vec3 geral : source_color = vec3(1.0);
 uniform float clarao = 0.0;
 uniform float some = 0.0;
@@ -13,7 +14,7 @@ void fragment() {
 	vec3 c = texture(tex, UV).rgb * geral;
 	float l = dot(c, vec3(0.3, 0.6, 0.1));
 	c = mix(c, tinta * (0.12 + 1.9 * l), clamp(COLOR.b, 0.0, 1.0) * forca_tinta);
-	c = mix(c, c * pele, clamp(1.0 - COLOR.a, 0.0, 1.0));
+	c = mix(c, c * pele, clamp(1.0 - COLOR.a, 0.0, 1.0) * tem_pele);
 	float metal = clamp(COLOR.r, 0.0, 1.0);
 	float ruido = fract(sin(dot(floor(UV * 90.0), vec2(12.98, 78.2))) * 43758.5);
 	if (some > 0.0 && ruido < some) discard;

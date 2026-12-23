@@ -248,8 +248,13 @@ func usa(a: Dictionary) -> void:
 		a.cheio = false; a.volta = 300.0; a.no.mesh = Pecas.malha("bau_aberto"); Som.toca("bau"); var t: int = a.t; var r = 25.0 * pow(1.9, t - 1) * randf_range(0.8, 1.4); Jogo.reis += r; hud.numero(a.p + Vector3(0, 1.2, 0), "+%d réis" % r, Color("ffd76a"), 1.0); efe.faiscas(a.p + Vector3(0, 0.7, 0), Color("ffd76a"), 26, 5, 0.9, 0.25); ganha("essencia", t, randi_range(1, 3)); ganha(Dados.REFINO.values().pick_random(), t, randi_range(3, 8)); if randf() < 0.5: _peca(t, 1 if randf() < 0.2 else 0)
 		return
 	if a.get("tipo", "") == "tumulo":
-		var resto = []; for i in Jogo.tumulo.itens: if Jogo.mochila.size() < Jogo.vagas(): Jogo.mochila.append(i) 
-		Jogo.tumulo = {}; _tumulo(); Som.toca("item"); Jogo.aviso.emit("Você recuperou suas coisas", Color("c8f0a0")); Jogo.mudou.emit(); return
+		var resto = []; 
+		for i in Jogo.tumulo.itens:
+			if Jogo.mochila.size() < Jogo.vagas(): Jogo.mochila.append(i)
+			else: resto.append(i)
+		if resto.is_empty(): Jogo.tumulo = {}; _tumulo()
+		else: Jogo.tumulo.itens = resto
+		Som.toca("item"); Jogo.aviso.emit("Você recuperou suas coisas" if resto.is_empty() else "Mochila cheia: %d itens ficaram aqui" % resto.size(), Color("c8f0a0")); Jogo.mudou.emit(); return
 	hud.abre_oficina(a.of); Som.toca("abrir"); a.no.look_at(Vector3(jogador.position.x, a.no.position.y, jogador.position.z), Vector3.UP, true)
 func perto_de_mim(r := 14.0) -> Dictionary:  ## botão de ação do celular: o que fazer com o que está mais perto
 	var m = {}; var md = r

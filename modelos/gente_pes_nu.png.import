@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://v1r1xvfbl15g"
-path="res://.godot/imported/gente_pes_nu.png-cc9cdb6ab9bbac6dbb28fd63fbfbed29.ctex"
+path.s3tc="res://.godot/imported/gente_pes_nu.png-cc9cdb6ab9bbac6dbb28fd63fbfbed29.s3tc.ctex"
+path.etc2="res://.godot/imported/gente_pes_nu.png-cc9cdb6ab9bbac6dbb28fd63fbfbed29.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e484197410790c191268ae5c1b979eb4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/gente_pes_nu.png"
-dest_files=["res://.godot/imported/gente_pes_nu.png-cc9cdb6ab9bbac6dbb28fd63fbfbed29.ctex"]
+dest_files=["res://.godot/imported/gente_pes_nu.png-cc9cdb6ab9bbac6dbb28fd63fbfbed29.s3tc.ctex", "res://.godot/imported/gente_pes_nu.png-cc9cdb6ab9bbac6dbb28fd63fbfbed29.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

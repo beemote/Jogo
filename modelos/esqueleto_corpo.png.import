@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx6yrxbue1bfj"
-path="res://.godot/imported/esqueleto_corpo.png-5d09201081f0eece873d19e4633acc4d.ctex"
+path.s3tc="res://.godot/imported/esqueleto_corpo.png-5d09201081f0eece873d19e4633acc4d.s3tc.ctex"
+path.etc2="res://.godot/imported/esqueleto_corpo.png-5d09201081f0eece873d19e4633acc4d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f24103e63ace45c0296d97c7245eb116"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/esqueleto_corpo.png"
-dest_files=["res://.godot/imported/esqueleto_corpo.png-5d09201081f0eece873d19e4633acc4d.ctex"]
+dest_files=["res://.godot/imported/esqueleto_corpo.png-5d09201081f0eece873d19e4633acc4d.s3tc.ctex", "res://.godot/imported/esqueleto_corpo.png-5d09201081f0eece873d19e4633acc4d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

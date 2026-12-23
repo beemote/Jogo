@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1io3arybe084"
-path="res://.godot/imported/cervo_corpo.png-bc9bc0a267981b67c5ef5e9ff87c2f73.ctex"
+path.s3tc="res://.godot/imported/cervo_corpo.png-bc9bc0a267981b67c5ef5e9ff87c2f73.s3tc.ctex"
+path.etc2="res://.godot/imported/cervo_corpo.png-bc9bc0a267981b67c5ef5e9ff87c2f73.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2e2cb73c652782948aebf9feae04ef5b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/cervo_corpo.png"
-dest_files=["res://.godot/imported/cervo_corpo.png-bc9bc0a267981b67c5ef5e9ff87c2f73.ctex"]
+dest_files=["res://.godot/imported/cervo_corpo.png-bc9bc0a267981b67c5ef5e9ff87c2f73.s3tc.ctex", "res://.godot/imported/cervo_corpo.png-bc9bc0a267981b67c5ef5e9ff87c2f73.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

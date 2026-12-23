@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2e7jh8vybx3y"
-path="res://.godot/imported/gente_peito_pano.png-38c6e90b7fcfdabdfefafa5d054b8146.ctex"
+path.s3tc="res://.godot/imported/gente_peito_pano.png-38c6e90b7fcfdabdfefafa5d054b8146.s3tc.ctex"
+path.etc2="res://.godot/imported/gente_peito_pano.png-38c6e90b7fcfdabdfefafa5d054b8146.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7801087b68fd49b2305edabff9873452"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/gente_peito_pano.png"
-dest_files=["res://.godot/imported/gente_peito_pano.png-38c6e90b7fcfdabdfefafa5d054b8146.ctex"]
+dest_files=["res://.godot/imported/gente_peito_pano.png-38c6e90b7fcfdabdfefafa5d054b8146.s3tc.ctex", "res://.godot/imported/gente_peito_pano.png-38c6e90b7fcfdabdfefafa5d054b8146.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

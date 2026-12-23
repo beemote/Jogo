@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbro6ht3ykvwe"
-path="res://.godot/imported/aranha_corpo.png-40d0f78d6aebaba8ffcfbaaf250faee8.ctex"
+path.s3tc="res://.godot/imported/aranha_corpo.png-40d0f78d6aebaba8ffcfbaaf250faee8.s3tc.ctex"
+path.etc2="res://.godot/imported/aranha_corpo.png-40d0f78d6aebaba8ffcfbaaf250faee8.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "77352340b39026394485424c97384e9d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/aranha_corpo.png"
-dest_files=["res://.godot/imported/aranha_corpo.png-40d0f78d6aebaba8ffcfbaaf250faee8.ctex"]
+dest_files=["res://.godot/imported/aranha_corpo.png-40d0f78d6aebaba8ffcfbaaf250faee8.s3tc.ctex", "res://.godot/imported/aranha_corpo.png-40d0f78d6aebaba8ffcfbaaf250faee8.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

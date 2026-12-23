@@ -153,7 +153,7 @@ const REFINA_EM := {"fornalha": "minerio", "serraria": "madeira", "curtume": "co
 
 ## trilha de missões. tipo: matar, coletar, refinar, criar, equipar, falar, chefe, usar
 const MISSOES := [
-	{"n": "Mãos à obra", "d": "Bem-vinda a Porto Ipê! Pegue galhos secos nas árvores finas fora dos muros.", "t": "coletar", "a": "madeira", "q": 8, "xp": 40, "r": 60},
+	{"n": "Mãos à obra", "d": "Boas-vindas a Porto Ipê! Pegue galhos secos nas árvores finas fora dos muros.", "t": "coletar", "a": "madeira", "q": 8, "xp": 40, "r": 60},
 	{"n": "Pedra e capim", "d": "Agora junte cascalho. Clique na pedra e aguarde.", "t": "coletar", "a": "pedra", "q": 6, "xp": 40, "r": 60},
 	{"n": "Fibra boa", "d": "O capim seco vira pano. Colha um pouco.", "t": "coletar", "a": "fibra", "q": 6, "xp": 40, "r": 60},
 	{"n": "Bicho brabo", "d": "Javalis e cervos rondam os muros. Derrube 3 criaturas. Use as habilidades!", "t": "matar", "a": "", "q": 3, "xp": 60, "r": 90},
@@ -236,6 +236,7 @@ func receita(id: String, t: int) -> Dictionary:
 		"montaria": r = {"curtido": 12 + 4 * t, "tecido": 6 + 2 * t}
 		"cabeca", "pes": r = {TIPOS_ARM[id.get_slice("_", 1)][1]: 8}
 		"peito": r = {TIPOS_ARM[id.get_slice("_", 1)][1]: 16}
+	if t == 1 and r.has("barra"): r["bloco"] = r.get("bloco", 0) + r.barra; r.erase("barra")  # não existe minério de nível I
 	return r
 
 func oficina_de(id: String) -> String:
@@ -266,7 +267,7 @@ func valor(i: Dictionary) -> float:
 			if i.id == "essencia": return 30.0 * b
 			return (3.0 if REFINO.has(i.id) else 8.5) * b
 		"montaria": return MONTARIAS[i.id][4]
-		"consumo": return (18.0 if i.id == "comida" else 30.0) * pow(1.8, t - 1)
+		"consumo": return {"comida": 9.0, "pocao_vida": 25.0, "pocao_energia": 17.0}[i.id] * pow(1.8, t - 1)
 	var s := 0.0
 	var r := receita(i.id, t)
 	for k in r: s += valor({"id": k, "t": t}) * r[k]

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brwgahfg0j6ns"
-path="res://.godot/imported/gente_cabeca_couro.png-32190a45bdce4ab8f1ba9e58cc0acd32.ctex"
+path.s3tc="res://.godot/imported/gente_cabeca_couro.png-32190a45bdce4ab8f1ba9e58cc0acd32.s3tc.ctex"
+path.etc2="res://.godot/imported/gente_cabeca_couro.png-32190a45bdce4ab8f1ba9e58cc0acd32.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "46f0f8e265b21cce4ed2ccebac96b451"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/gente_cabeca_couro.png"
-dest_files=["res://.godot/imported/gente_cabeca_couro.png-32190a45bdce4ab8f1ba9e58cc0acd32.ctex"]
+dest_files=["res://.godot/imported/gente_cabeca_couro.png-32190a45bdce4ab8f1ba9e58cc0acd32.s3tc.ctex", "res://.godot/imported/gente_cabeca_couro.png-32190a45bdce4ab8f1ba9e58cc0acd32.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

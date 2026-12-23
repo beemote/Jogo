@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vdn7y3u0m60t"
-path="res://.godot/imported/cavalo_corpo.png-6dd55db1bfcd34a651b1a9bbb1ea3f09.ctex"
+path.s3tc="res://.godot/imported/cavalo_corpo.png-6dd55db1bfcd34a651b1a9bbb1ea3f09.s3tc.ctex"
+path.etc2="res://.godot/imported/cavalo_corpo.png-6dd55db1bfcd34a651b1a9bbb1ea3f09.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "825c0f8d90795386535e5dd8f5c5a8aa"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/cavalo_corpo.png"
-dest_files=["res://.godot/imported/cavalo_corpo.png-6dd55db1bfcd34a651b1a9bbb1ea3f09.ctex"]
+dest_files=["res://.godot/imported/cavalo_corpo.png-6dd55db1bfcd34a651b1a9bbb1ea3f09.s3tc.ctex", "res://.godot/imported/cavalo_corpo.png-6dd55db1bfcd34a651b1a9bbb1ea3f09.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

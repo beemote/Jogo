@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm3mfajyt4bym"
-path="res://.godot/imported/capivara_corpo.png-43abdb29c0e944ce75f36bcadb81d0ec.ctex"
+path.s3tc="res://.godot/imported/capivara_corpo.png-43abdb29c0e944ce75f36bcadb81d0ec.s3tc.ctex"
+path.etc2="res://.godot/imported/capivara_corpo.png-43abdb29c0e944ce75f36bcadb81d0ec.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "aa8a3ebf5a38c820d333769b6587d838"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/capivara_corpo.png"
-dest_files=["res://.godot/imported/capivara_corpo.png-43abdb29c0e944ce75f36bcadb81d0ec.ctex"]
+dest_files=["res://.godot/imported/capivara_corpo.png-43abdb29c0e944ce75f36bcadb81d0ec.s3tc.ctex", "res://.godot/imported/capivara_corpo.png-43abdb29c0e944ce75f36bcadb81d0ec.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

@@ -336,11 +336,23 @@ def material():
     nt.links.new(a.outputs[0], b.inputs['Emission Color']); e = nt.nodes.new('ShaderNodeMath'); e.operation = 'MULTIPLY'; e.inputs[1].default_value = 3.; nt.links.new(sp.outputs[1], e.inputs[0]); nt.links.new(e.outputs[0], b.inputs['Emission Strength'])
     MATS['v'] = m; return m
 
+def marca_pele(d):
+    """0..1 por vértice: 1 onde a pintura tem cor de pele (só nas peças de gente)."""
+    n = d['nome']
+    if not (n in ('rosto',) or n.startswith(('peito', 'pes', 'avental'))): return np.zeros(len(d['V']))
+    im = np.asarray(d['img'], float); im = im / 255 if im.max() > 1.5 else im
+    h, w = im.shape[:2]; uv = d['uv']
+    if len(uv) != len(d['V']):  # uv por canto -> por vértice
+        U = np.zeros((len(d['V']), 2)); idx = np.concatenate([np.asarray(f) for f in d['F']]); U[idx] = uv; uv = U
+    c = im[np.clip(((1 - uv[:, 1]) * h).astype(int), 0, h - 1), np.clip((uv[:, 0] * w).astype(int), 0, w - 1), :3]
+    r, g, b = c[:, 0], np.maximum(c[:, 1], .01), np.maximum(c[:, 2], .01); q = lambda x, a, z: np.clip((x - a) / (z - a), 0, 1)
+    return q(r / g, 1.20, 1.28) * (1 - q(r / g, 1.52, 1.60)) * q(r / b, 1.45, 1.55) * (1 - q(r / b, 2.05, 2.25)) * q(r, .42, .52)
+
 def vira_objeto(d, ao=.75, borda=.35, chao=True, liso=None, raios=28, dist=None, extra=None, grad=.12):
     """dict -> objeto pintado: sombra nos cantos, quinas claras, degradê de altura. extra: outros dicts que também fazem sombra."""
     if 'img' in d:
         o = _obj(d['nome'], d['V'], d['F']); me = o.data; u = me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', d['uv'].ravel().astype(np.float32))
-        ca = me.color_attributes.new('Cor', 'FLOAT_COLOR', 'POINT'); buf = np.ones((len(d['V']), 4)); buf[:, :3] = d['M']; ca.data.foreach_set('color', buf.ravel().astype(np.float32)); me.color_attributes.active_color_index = 0; me.color_attributes.render_color_index = 0
+        ca = me.color_attributes.new('Cor', 'FLOAT_COLOR', 'POINT'); buf = np.ones((len(d['V']), 4)); buf[:, :3] = d['M']; buf[:, 3] = 1 - marca_pele(d); ca.data.foreach_set('color', buf.ravel().astype(np.float32)); me.color_attributes.active_color_index = 0; me.color_attributes.render_color_index = 0
         me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices([tuple(n) for n in d['N']]); me.materials.append(material_img(d['nome'], d['img'])); pesar(o, d); return o
     V, F, C = d['V'], d['F'], d['C'].copy(); liso = d['N'] is not None if liso is None else liso
     o = _obj(d['nome'], V, F); me = o.data

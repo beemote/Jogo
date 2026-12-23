@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bw2sbo0ufcuo1"
-path="res://.godot/imported/lobo_corpo.png-b8aa7c9c1760f468d5b3806f91400907.ctex"
+path.s3tc="res://.godot/imported/lobo_corpo.png-b8aa7c9c1760f468d5b3806f91400907.s3tc.ctex"
+path.etc2="res://.godot/imported/lobo_corpo.png-b8aa7c9c1760f468d5b3806f91400907.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "37d5e4beabaaa1d67214f6620ce4edba"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/lobo_corpo.png"
-dest_files=["res://.godot/imported/lobo_corpo.png-b8aa7c9c1760f468d5b3806f91400907.ctex"]
+dest_files=["res://.godot/imported/lobo_corpo.png-b8aa7c9c1760f468d5b3806f91400907.s3tc.ctex", "res://.godot/imported/lobo_corpo.png-b8aa7c9c1760f468d5b3806f91400907.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

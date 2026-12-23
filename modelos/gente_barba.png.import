@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bojpnimxipw2y"
-path="res://.godot/imported/gente_barba.png-a4d9c1168b618c3c76063ae01bfa7e95.ctex"
+path.s3tc="res://.godot/imported/gente_barba.png-a4d9c1168b618c3c76063ae01bfa7e95.s3tc.ctex"
+path.etc2="res://.godot/imported/gente_barba.png-a4d9c1168b618c3c76063ae01bfa7e95.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f9ecd4b9bbef40dd7fb0b1f51d4b7802"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/gente_barba.png"
-dest_files=["res://.godot/imported/gente_barba.png-a4d9c1168b618c3c76063ae01bfa7e95.ctex"]
+dest_files=["res://.godot/imported/gente_barba.png-a4d9c1168b618c3c76063ae01bfa7e95.s3tc.ctex", "res://.godot/imported/gente_barba.png-a4d9c1168b618c3c76063ae01bfa7e95.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

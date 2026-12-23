@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce7jl6h61nlot"
-path="res://.godot/imported/gente_cabelo_coque.png-29bb10ff812bb62d3d9498ce917b832d.ctex"
+path.s3tc="res://.godot/imported/gente_cabelo_coque.png-29bb10ff812bb62d3d9498ce917b832d.s3tc.ctex"
+path.etc2="res://.godot/imported/gente_cabelo_coque.png-29bb10ff812bb62d3d9498ce917b832d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "94d57f3695b0d0f9a4bb7b8d448ba7ef"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/gente_cabelo_coque.png"
-dest_files=["res://.godot/imported/gente_cabelo_coque.png-29bb10ff812bb62d3d9498ce917b832d.ctex"]
+dest_files=["res://.godot/imported/gente_cabelo_coque.png-29bb10ff812bb62d3d9498ce917b832d.s3tc.ctex", "res://.godot/imported/gente_cabelo_coque.png-29bb10ff812bb62d3d9498ce917b832d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

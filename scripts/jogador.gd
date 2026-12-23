@@ -1,7 +1,7 @@
 class_name Jogador extends Ator
 ## O personagem de quem joga: roupas, arma na mão, ordens (andar, bater, coletar, usar).
 const CABELO := [Color("4a3226"), Color("1e1a1c"), Color("8a5a2e"), Color("d8a850"), Color("a83e22"), Color("9a9aa4"), Color("3a5a8a"), Color("7a3a6a")]
-const PELES := [Color("ffe6d4"), Color(1, 1, 1), Color("d8a884"), Color("a8714c"), Color("6e4632")]
+const PELES := [Color(1.12, 1.22, 1.32), Color(1, 1, 1), Color("d8a884"), Color("a8714c"), Color("6e4632")]
 var pecas = {}
 var esq: Skeleton3D
 var mao = {}
@@ -34,7 +34,7 @@ static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 		m.visible = usa.has(n)
 		if not usa.has(n): continue
 		var b = m.mesh.surface_get_material(0); var s = ShaderMaterial.new(); s.shader = load("res://shaders/gente.gdshader"); s.set_shader_parameter("tex", b.albedo_texture)
-		s.set_shader_parameter("tinta", Dados.TINTA[int(usa[n])]); s.set_shader_parameter("pele", PELES[int(visual.pele)])
+		s.set_shader_parameter("tinta", Dados.TINTA[int(usa[n])]); s.set_shader_parameter("pele", PELES[int(visual.pele)]); s.set_shader_parameter("tem_pele", 0.0 if String(n).begins_with("cabelo") or n in ["barba", "capa"] else 1.0)
 		if n.begins_with("cabelo") or n == "barba": s.set_shader_parameter("geral", _cab(int(visual.cor_cabelo)))
 		if visual.has("roupa") and (n.begins_with("peito") or n.begins_with("cabeca")): s.set_shader_parameter("geral", visual.roupa)
 		m.material_override = s; r.append(s)
@@ -64,8 +64,8 @@ func mandar(o: Dictionary) -> void:
 	if morto: return
 	ordem = o; colhendo_para(); volta = -1; montando = -1
 	if o.get("tipo", "") == "andar": caminho = P.mundo.rota(position, o.p)
-func colhendo_para() -> void: if not colhendo.is_empty(): colhendo = {}; segura(""); tr_anim = 0
-func parar() -> void: caminho.clear(); ordem = {}
+func colhendo_para() -> void: if not colhendo.is_empty(): colhendo = {}; segura(""); tr_anim = 0; P.hud.barra_acao("", 0)
+func parar() -> void: caminho.clear(); ordem = {}; colhendo_para()
 func velocidade() -> float: return super.velocidade() * (Dados.MONTARIAS[Jogo.equip.montaria.id][2] if Jogo.montado and Jogo.equip.has("montaria") else 1.0)
 
 func montar_animal() -> void:

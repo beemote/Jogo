@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbhtlultg50mm"
-path="res://.godot/imported/ente_corpo.png-02613581d9783fdd973e97a4a29d1527.ctex"
+path.s3tc="res://.godot/imported/ente_corpo.png-02613581d9783fdd973e97a4a29d1527.s3tc.ctex"
+path.etc2="res://.godot/imported/ente_corpo.png-02613581d9783fdd973e97a4a29d1527.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "246f715837293dcd00b33b9cbc7fda5a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://modelos/ente_corpo.png"
-dest_files=["res://.godot/imported/ente_corpo.png-02613581d9783fdd973e97a4a29d1527.ctex"]
+dest_files=["res://.godot/imported/ente_corpo.png-02613581d9783fdd973e97a4a29d1527.s3tc.ctex", "res://.godot/imported/ente_corpo.png-02613581d9783fdd973e97a4a29d1527.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
