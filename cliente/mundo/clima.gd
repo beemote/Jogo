@@ -3,9 +3,8 @@ class_name Clima
 # DIA E NOITE + CLIMA (como src/scenes/Clima.js do HTML; valores em dados/game.json → clima):
 #   • hora do jogo = relógio de verdade (igual para todos): 1 dia do jogo = clima.minutosDia minutos; noite das ciclo.noiteInicio às
 #     ciclo.noiteFim, com a virada levando ciclo.transicaoH; pôr do sol alaranjado (clima.tarde).
-#   • NOITE com o que o Godot tem pronto: CanvasModulate escurece o mundo com a cor da noite (clima.noite) e PointLight2D são as luzes de
-#     verdade — o lampião do personagem (clima.luzHeroi: raio, cor, brilho, tremor) e os postes/farol/tochas (catálogo props[id].luz).
-#     No HTML isso era uma "película" redesenhada a cada quadro com buracos; aqui a placa de vídeo faz direto (mais leve).
+#   • NOITE em 3D: o sol vira lua, o céu ganha estrelas e acendem as luzes de verdade (o lampião do personagem e os postes, faróis e tochas
+#     do catálogo: props[id].luz) — Vista.luz_dia e Vista._postes (cliente/mundo3d/vista.gd), valores em dados/mundo3d.json.
 #   • CLIMA do bioma onde o personagem está, nos horários do dados: chuva, neve e tempestade de areia (vento + grãos + véu de poeira),
 #     com CPUParticles2D (funciona em celular fraco e na versão web). A chuva escurece um pouco.
 #   • Dentro de masmorra: sem noite e sem clima (masmorra = true).
@@ -20,11 +19,8 @@ var hora_fixa := -1.0
 var masmorra := false
 var atual := ""
 var escuro := 0.0
+var sala_fundo = null                  # dentro de um prédio: a cor em volta (sem céu)
 var _acesa := false
-var _mod: CanvasModulate
-var _lampiao: PointLight2D
-var _luzes := {}                       # objeto do mapa → PointLight2D
-var _tex_luz: Texture2D
 var _tela: CanvasLayer
 var _tarde: ColorRect
 var _haze: ColorRect
@@ -75,16 +71,6 @@ func _ready() -> void:
 	if not cfg().ligado:
 		set_process(false)
 		return
-	_tex_luz = _textura_luz()
-	_mod = CanvasModulate.new()
-	_mod.color = Color.WHITE
-	mundo.add_child(_mod)
-	var LH: Dictionary = cfg().get("luzHeroi", {})
-	_lampiao = PointLight2D.new()
-	_lampiao.texture = _tex_luz
-	_lampiao.color = Color.html(str(LH.get("cor", "#ffc46b")))
-	_lampiao.enabled = false
-	mundo.add_child(_lampiao)
 	# o que fica preso na tela (pôr do sol, partículas, véu) — abaixo do filtro Cores vivas (camada 50)
 	_tela = CanvasLayer.new()
 	_tela.layer = 10
@@ -154,20 +140,6 @@ func _risco() -> Texture2D:   # risco de vento (some nas pontas)
 		i.fill_rect(Rect2i(k * 3, 0, 3, 2), Color(0.94, 0.81, 0.58, 0.05 + 0.4 * sin(PI * k / 40.0)))
 	return ImageTexture.create_from_image(i)
 
-func _textura_luz() -> Texture2D:   # círculo suave
-	var g := Gradient.new()
-	g.set_color(0, Color(1, 1, 1, 1))
-	g.add_point(0.5, Color(1, 1, 1, 0.6))
-	g.set_color(g.get_point_count() - 1, Color(1, 1, 1, 0))
-	var t := GradientTexture2D.new()
-	t.gradient = g
-	t.fill = GradientTexture2D.FILL_RADIAL
-	t.fill_from = Vector2(0.5, 0.5)
-	t.fill_to = Vector2(1, 0.5)
-	t.width = 128
-	t.height = 128
-	return t
-
 func _textura_veu() -> Texture2D:   # véu de poeira: manchas alongadas no sentido do vento
 	var s := 128
 	var i := Image.create(s, s, false, Image.FORMAT_RGBA8)
@@ -192,49 +164,12 @@ func _process(d: float) -> void:
 	var c := cfg()
 	var L := {"escuro": 0.0, "tarde": 0.0} if masmorra else luz(hora())
 	escuro = float(L.escuro)
-	var N: Dictionary = c.noite
-	var a := float(N.alpha) * escuro
-	var cor := Color.html(str(N.cor))
-	if atual == "chuva" and a < 0.15:   # chuva escurece um pouco
-		cor = Color8(0x20, 0x30, 0x48)
-		a = 0.15
-	_mod.color = Color.WHITE.lerp(cor, a)   # a película do HTML (cor por cima com alpha) vira multiplicação pela mesma mistura
-	_tarde.color.a = float(c.tarde.alpha) * float(L.tarde)
+	Vista.luz_dia(escuro, float(L.tarde), atual, sala_fundo)
+	_tarde.color.a = float(c.tarde.alpha) * float(L.tarde) * 0.35   # (o sol 3D já alaranja)
 	var acesa := escuro > 0.35
 	if acesa != _acesa:
 		_acesa = acesa
 		acendeu.emit(acesa)
-	# lampião do personagem (tremendo como chama)
-	var LH: Dictionary = c.get("luzHeroi", {})
-	_lampiao.enabled = escuro > 0.02 and is_instance_valid(alvo)
-	if _lampiao.enabled:
-		var trem := 1.0 + float(LH.get("tremor", 0.05)) * (sin(_t * 1000 / 90.0) * 0.6 + sin(_t * 1000 / 37.0) * 0.4)
-		_lampiao.global_position = alvo.global_position + Vector2(0, -20)
-		_lampiao.texture_scale = float(LH.get("raio", 150)) * 2.0 / 128.0 * trem
-		# HTML: a escuridão ganha um "buraco" (clareia) e por cima um brilho fraco da cor (brilho). Aqui: a luz devolve só o que a noite tirou
-		# (1 - claridade da noite), com um pouco da cor do lampião — no centro fica a cor normal do mapa, sem estourar.
-		var falta := 1.0 - _mod.color.get_luminance()
-		_lampiao.color = Color.WHITE.lerp(Color.html(str(LH.get("cor", "#ffc46b"))), clampf(float(LH.get("brilho", 0.3)) * 2.5, 0, 1))
-		_lampiao.energy = float(LH.get("clareia", 0.95)) * falta
-	# postes, farol, tochas do mapa
-	for o in mundo.luzes:
-		var l: PointLight2D = _luzes.get(o)
-		if l == null:
-			if escuro <= 0.02:
-				continue
-			l = PointLight2D.new()
-			l.texture = _tex_luz
-			l.color = Color.WHITE.lerp(Color8(0xff, 0xb3, 0x47), 0.6)
-			var lz: Dictionary = o.get_meta("luz")
-			l.position = Vector2(0, float(o.get_meta("pe")) + float(lz.get("dy", 0)))
-			o.add_child(l)
-			_luzes[o] = l
-			o.tree_exiting.connect(func(): _luzes.erase(o))
-		l.enabled = escuro > 0.02
-		if l.enabled:
-			var raio := float(o.get_meta("luz").get("raio", 100)) * (0.94 + 0.06 * sin(_t * 1000 / 180.0 + o.position.x))
-			l.texture_scale = raio * 2.0 / 128.0
-			l.energy = 0.9 * (1.0 - _mod.color.get_luminance()) * 1.3   # como o HTML: buraco de 0,9 na escuridão + brilho quente
 	# clima do bioma onde o personagem está
 	var tipo := ""
 	if not masmorra and is_instance_valid(alvo):

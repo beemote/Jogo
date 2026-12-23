@@ -184,7 +184,7 @@ func _process(_d: float) -> void:
 		if not _reticulo.get_parent() and jogo.monstros.lugar:
 			jogo.monstros.lugar.add_child(_reticulo)
 		if not Controles.toque:   # PC: o círculo segue o mouse; o clique solta
-			mira_hab.ponto = jogo.get_global_mouse_position()
+			mira_hab.ponto = Vista.mouse()
 		_reticulo.visible = true
 		_reticulo.queue_redraw()
 	elif _reticulo.visible:
@@ -400,7 +400,7 @@ func usar_hab(sk: Dictionary) -> void:
 			mensagem.emit(("%s: clique onde ela vai cair." if not Controles.toque else "%s: toque onde ela vai cair.") % sk.get("name", ""))
 		"direcao":
 			var td = alvo_da_area(sk)
-			var para: Vector2 = td.p if td != null else pos_mob(alvo) if alvo != null and not alvo.dead else (jogo.get_global_mouse_position() if not Controles.toque else jogo.heroi.pos() + {"left": Vector2(-1, 0), "right": Vector2(1, 0), "up": Vector2(0, -1)}.get(jogo.heroi.boneco.dir, Vector2(0, 1)) * 64)
+			var para: Vector2 = td.p if td != null else pos_mob(alvo) if alvo != null and not alvo.dead else (Vista.mouse() if not Controles.toque else jogo.heroi.pos() + {"left": Vector2(-1, 0), "right": Vector2(1, 0), "up": Vector2(0, -1)}.get(jogo.heroi.boneco.dir, Vector2(0, 1)) * 64)
 			pedir_hab(sk, {"ponto": {"x": para.x, "y": para.y}, "dir": jogo.heroi.boneco.dir})
 		_:
 			pedir_hab(sk, {"alvo": alvo.id if alvo != null else null, "dir": jogo.heroi.boneco.dir})

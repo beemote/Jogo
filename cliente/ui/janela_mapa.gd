@@ -5,7 +5,7 @@ class_name JanelaMapa
 # e zona. BUSCA (dono 17/10): monstros por faixa de nível, minérios, árvores, ervas e peixes (lago/mar) → as regiões/spots onde tem ficam marcados.
 
 var jogo: Jogo
-var mapa: Vista
+var mapa: VistaMapa
 var info: Label
 var tipo := ""
 var item := ""
@@ -41,7 +41,7 @@ func montar() -> void:
 		barra.add_child(JanelasSocial._bt(par[0], func(): mapa.zoom_em(f, mapa.size / 2), false, "zoom_" + ("mais" if f > 1 else "menos")))
 	barra.add_child(JanelasSocial._bt("Onde estou", func(): mapa.centrar(jogo.heroi.pos()), false, "onde_estou"))
 	corpo.add_child(barra)
-	mapa = Vista.new(self)
+	mapa = VistaMapa.new(self)
 	mapa.name = "mapa"
 	var tela := jogo.get_viewport_rect().size
 	mapa.custom_minimum_size = Vector2(minf(820, tela.x - 120), minf(470, tela.y - 220))
@@ -119,7 +119,7 @@ func mostrar_regiao(t: Vector2) -> void:   # tocou no mapa: a região daquele po
 		return
 	info.text = "%s (%s) — nível %d a %d · zona %s · %d, %d" % [r.name, r.get("continent", ""), int(r.get("levelMin", 1)), int(r.get("levelMax", 1)), r.get("zone", ""), t.x, t.y]
 
-class Vista extends Control:   # o desenho do mapa com arrastar e aproximar
+class VistaMapa extends Control:   # o desenho do mapa com arrastar e aproximar
 	var J: JanelaMapa
 	var tex: Texture2D
 	var esc := 0.25             # pixels da tela por tile

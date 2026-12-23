@@ -10,6 +10,8 @@ static func mostrar(onde: Node, pos: Vector2, texto: String, cor: Color, tam := 
 	n.position = pos + Vector2(0, tam / 2.0)   # o HTML centraliza o texto no ponto
 	n.z_index = 60
 	onde.add_child(n)
+	if onde is Node2D:
+		Vista.flutuar(n, n.position, onde)
 	var tw := n.create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(n, "position:y", n.position.y - 26, 0.9)

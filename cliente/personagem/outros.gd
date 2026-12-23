@@ -41,8 +41,7 @@ func no_ponto(w: Vector2) -> String:
 		if not is_instance_valid(o.no) or not o.no.visible:
 			continue
 		var b: Boneco = o.boneco
-		var r := Rect2(o.no.position + Vector2(-16, -b.altura - 4), Vector2(32, b.altura + 8))
-		if r.has_point(w) and w.distance_to(o.no.position) < md:
+		if Vista.toca(b, o.no.position, w) and w.distance_to(o.no.position) < md:
 			md = w.distance_to(o.no.position)
 			melhor = str(id)
 	return melhor

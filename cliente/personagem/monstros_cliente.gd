@@ -281,9 +281,7 @@ func no_ponto(w: Vector2) -> Variant:
 		if mob.dead:
 			continue
 		var b: Boneco = mob.boneco
-		var larg := maxf(28.0, b.altura * 0.8)
-		var r := Rect2(mob.no.position + Vector2(-larg / 2, -b.altura - 4), Vector2(larg, b.altura + 8))
-		if r.has_point(w):
+		if Vista.toca(b, mob.no.position, w):
 			var dd: float = w.distance_to(mob.no.position)
 			if dd < md:
 				md = dd

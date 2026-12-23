@@ -86,6 +86,7 @@ func iniciar(estado: Dictionary) -> void:
 	mundo = Mundo.new()
 	mundo.name = "Mundo"
 	add_child(mundo)
+	Vista.comecar(self, mundo)   # o mundo em 3D
 	heroi = Heroi.new()
 	heroi.name = "Heroi"
 	heroi.vestir(str(estado.get("cid", "CHR_HEROI_ESPADA_v01")))
@@ -99,13 +100,11 @@ func iniciar(estado: Dictionary) -> void:
 	camera.alvo = heroi
 	camera.desvio = Vector2(0, -Heroi.CAIXA.y / 2)
 	add_child(camera)
-	camera.make_current()
 	camera.global_position = heroi.global_position + camera.desvio
 	clima = Clima.new()
 	clima.mundo = mundo
 	clima.alvo = heroi
 	add_child(clima)
-	_cores = CoresVivas.aplicar(self)
 	controles = Controles.new()
 	controles.interagir.connect(interagir)
 	add_child(controles)
@@ -947,10 +946,10 @@ func _unhandled_input(e: InputEvent) -> void:
 	# HTML 8.426: morador parado em cima do jogador pegava o botão direito); o toque rápido escolhe ele como alvo
 	if sala == null and e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and Controles.toque:
 		if e.pressed:
-			_segura = {"t": Time.get_ticks_msec(), "p": get_global_mouse_position()}
+			_segura = {"t": Time.get_ticks_msec(), "p": Vista.mouse()}
 		elif not _segura.is_empty():
 			var sw: Vector2 = _segura.p
-			var longo: bool = Time.get_ticks_msec() - int(_segura.t) >= 450 and get_global_mouse_position().distance_to(sw) < 14
+			var longo: bool = Time.get_ticks_msec() - int(_segura.t) >= 450 and Vista.mouse().distance_to(sw) < 14
 			_segura = {}
 			var jid0 := outros.no_ponto(sw) if longo else ""
 			if jid0 != "":
@@ -958,14 +957,14 @@ func _unhandled_input(e: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 	if sala == null and e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
-		var jid1 := outros.no_ponto(get_global_mouse_position())
+		var jid1 := outros.no_ponto(Vista.mouse())
 		if jid1 != "":
 			menu_jogador({"jid": jid1})
 			get_viewport().set_input_as_handled()
 			return
 	if sala or not (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
 		return
-	var w := get_global_mouse_position()
+	var w := Vista.mouse()
 	if combate.clique_mira(w):   # habilidade esperando o alvo/ponto
 		get_viewport().set_input_as_handled()
 		return
@@ -982,7 +981,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	for o in mundo.npcs:
 		var n: Dictionary = o.get_meta("npc")
 		var r := Rect2(o.position + Vector2(-16, -20), Vector2(32, 26)) if n.get("door") else Rect2(o.position + Vector2(-20, -60), Vector2(40, 66))
-		if r.has_point(w):
+		if (Vista.toca_npc(o) if Vista.pronto() else r.has_point(w)):
 			if o.position.distance_to(heroi.pos()) < 3 * T:
 				if n.get("door"):
 					entrar(n)

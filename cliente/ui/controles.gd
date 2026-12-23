@@ -47,7 +47,7 @@ static var inverte_ate := 0        # Controles Invertidos (chefe Morpheia): até
 static var auto := Vector2.ZERO      # andar sozinho até o alcance da habilidade engatilhada (combate_cliente.gd); mexer cancela
 
 static func vetor() -> Vector2:
-	var v0 := _vetor()
+	var v0 := Vista.girado(_vetor())   # "para cima" é para onde a câmera olha
 	if v0 == Vector2.ZERO:
 		v0 = auto
 	return -v0 if Time.get_ticks_msec() < inverte_ate else v0

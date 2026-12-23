@@ -1,0 +1,225 @@
+extends Node
+# A VISTA 3D (autoload "Vista"): desenha em 3D o que o jogo calcula em 2D. As regras, a colisão e o servidor continuam em pixels do mapa
+# (32 px = 1 ladrilho = 1 metro): x do mapa → x; y do mapa → z; a altura (morro, ponte, água) vem do terreno.
+#   • céu, sol, sombra, noite e neblina · câmera que segue o herói (arrastar gira, rodinha aproxima)
+#   • um Ator3D para cada Boneco do mundo · nomes, barras, balões e números presos em cima da cabeça de cada um
+#   • o que o jogo desenha no chão (círculos de ataque, área da habilidade…) aparece deitado no chão 3D (ver "chão desenhado")
+# No servidor e nos testes sem tela tudo isto fica desligado (ativo = false).
+
+const T:=32.0
+var ativo:=false
+var raiz:Node3D; var cam:Camera3D; var sol:DirectionalLight3D; var amb:WorldEnvironment; var env:Environment; var ceu:ShaderMaterial
+var jogo:Node=null; var mundo=null
+var giro:=0.0; var inclina:=46.0; var dist:=15.0; var _dist:=15.0; var _foco:=Vector3.ZERO; var _foco_ok:=false; var travar=null   # travar = [foco, distância, inclinação] (sala)
+var atores:Array=[]            # [Boneco, Ator3D]
+var terrenos:={}               # "cx,cy" → {no, alt, img}
+var toque:=Vector2.ZERO        # onde a tela foi tocada por último
+var _giram:Array=[]; var _arr:=false; var _arr_p:=Vector2.ZERO; var _luzes:Array=[]; var _t_luz:=0.0; var _t_vaz:=0.0; var _vaz:={}; var _dedos:={}; var _pinca:=0.0
+var flut:Array=[]              # números que sobem: [Nome, ponto 3D, y do começo]
+
+func _ready()->void:
+	process_priority=1000
+	ativo=(DisplayServer.get_name()!="headless" or OS.has_environment("ELY_3D")) and not "--servidor" in OS.get_cmdline_user_args() and not OS.has_environment("ELY_SEM_3D")
+	RenderingServer.global_shader_parameter_set("vento_forca",1.0)
+	set_process(ativo); set_process_unhandled_input(ativo)
+static func cfg(k:String)->Dictionary: return Dados.obter("mundo3d").get(k,{})
+static func hexa(s)->Color: return Color.html(str(s))
+
+func comecar(j:Node,m)->void:   # o jogo começou: monta o mundo 3D
+	if not ativo: return
+	acabar(); jogo=j; mundo=m; raiz=Node3D.new(); raiz.name="Mundo3D"; j.add_child(raiz); j.move_child(raiz,0); Terreno3D.preparar(m.mapa.indice)
+	amb=WorldEnvironment.new(); env=Environment.new(); amb.environment=env; var s:=Sky.new(); ceu=ShaderMaterial.new(); ceu.shader=load("res://cliente/mundo3d/ceu.gdshader"); ceu.set_shader_parameter("grao",Pecas3D.grao()); s.sky_material=ceu; s.process_mode=Sky.PROCESS_MODE_REALTIME; s.radiance_size=Sky.RADIANCE_SIZE_256; env.sky=s
+	env.background_mode=Environment.BG_SKY; env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; env.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED; env.fog_enabled=true; env.fog_mode=Environment.FOG_MODE_DEPTH; env.fog_sky_affect=0.0; env.fog_light_energy=1.0; env.fog_depth_curve=1.4; raiz.add_child(amb)
+	sol=DirectionalLight3D.new(); var S:=cfg("sol"); sol.rotation_degrees=Vector3(float(S.angulo[0]),float(S.angulo[1]),0); sol.shadow_enabled=true; sol.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS; sol.directional_shadow_max_distance=float(S.get("sombraDist",42)); sol.shadow_blur=1.2; sol.shadow_bias=.05; sol.shadow_normal_bias=2.2; sol.shadow_opacity=.78; raiz.add_child(sol)
+	cam=Camera3D.new(); cam.fov=float(cfg("camera").get("campo",46)); cam.far=220; cam.near=.2; raiz.add_child(cam); cam.make_current(); inclina=float(cfg("camera").get("inclina",46)); luz_dia(0,0,"")
+	for i in int(cfg("luzes").get("maximo",7)): var o:=OmniLight3D.new(); o.visible=false; o.omni_attenuation=1.3; raiz.add_child(o); _luzes.append(o)
+	zoom("perto")
+func acabar()->void:
+	for a in atores: if is_instance_valid(a[1]): a[1].queue_free()
+	atores.clear(); terrenos.clear(); _giram.clear(); _luzes.clear(); flut.clear(); _vaz.clear(); travar=null; _foco_ok=false
+	if is_instance_valid(raiz): raiz.queue_free()
+	raiz=null; cam=null; jogo=null; mundo=null
+func pronto()->bool: return ativo and is_instance_valid(raiz)
+
+# ---------------------------------------------------------------- posições
+func altura(px:Vector2)->float:   # altura do chão num ponto do mapa (em metros)
+	var x:=px.x/T; var z:=px.y/T; var t=terrenos.get("%d,%d"%[floori(x/32),floori(z/32)])
+	return 0.0 if t==null else Terreno3D.altura_em(t.alt,x-floorf(x/32)*32,z-floorf(z/32)*32)
+func p3(px:Vector2,sobe:=0.0)->Vector3: return Vector3(px.x/T,altura(px)+sobe,px.y/T)
+func tela(p:Vector3)->Vector2: return cam.unproject_position(p) if cam and not cam.is_position_behind(p) else Vector2(-9999,-9999)
+func chao_em(t:Vector2)->Vector2:   # ponto da tela → ponto do mapa (px)
+	if not pronto(): return Vector2.ZERO
+	var o:=cam.project_ray_origin(t); var d:=cam.project_ray_normal(t)
+	if d.y>-.02: d.y=-.02; d=d.normalized()
+	var h:=_foco.y-float(cfg("camera").get("alvoAltura",1)); var q:=o
+	for i in 3: q=o+d*((o.y-h)/-d.y); h=altura(Vector2(q.x,q.z)*T)   # acerta a altura do morro
+	return Vector2(q.x,q.z)*T
+func mouse()->Vector2: return chao_em(get_viewport().get_mouse_position())
+func girado(v:Vector2)->Vector2: return v.rotated(-deg_to_rad(giro)) if pronto() else v   # direção do controle → direção no mapa
+
+# ---------------------------------------------------------------- câmera
+func zoom(n:String)->void: dist=float(cfg("camera").get("distancias",{}).get(n,15))
+func cortar()->void: _foco_ok=false   # teleporte: sem deslizar
+func _unhandled_input(e:InputEvent)->void:
+	if not pronto(): return
+	var C:=cfg("camera")
+	if e is InputEventMouseButton:
+		if e.button_index==MOUSE_BUTTON_RIGHT or e.button_index==MOUSE_BUTTON_MIDDLE: _arr=e.pressed; _arr_p=e.position
+		elif e.pressed and e.button_index==MOUSE_BUTTON_WHEEL_UP: dist=maxf(4.5,dist*.9)
+		elif e.pressed and e.button_index==MOUSE_BUTTON_WHEEL_DOWN: dist=minf(30,dist*1.1)
+	elif e is InputEventMouseMotion and _arr: _girar(e.relative*float(C.get("giroMouse",.35)))
+	elif e is InputEventScreenTouch:
+		if e.pressed: _dedos[e.index]=e.position
+		else: _dedos.erase(e.index)
+		_pinca=0
+	elif e is InputEventScreenDrag and _dedos.has(e.index):
+		_dedos[e.index]=e.position
+		if _dedos.size()>=2:
+			var v:=_dedos.values(); var dd:float=v[0].distance_to(v[1])
+			if _pinca>0: dist=clampf(dist*_pinca/maxf(1,dd),4.5,30)
+			_pinca=dd
+		else: _girar(e.relative*float(C.get("giroDedo",.32)))
+func _input(e:InputEvent)->void:
+	if e is InputEventMouseButton or e is InputEventScreenTouch: toque=e.position
+func _girar(v:Vector2)->void:
+	giro=wrapf(giro-v.x,-180,180); var C:=cfg("camera"); inclina=clampf(inclina+v.y*.6,float(C.get("inclinaMin",18)),float(C.get("inclinaMax",72)))
+func _camera(d:float)->void:
+	var a:=float(cfg("camera").get("alvoAltura",1)); var f:=_foco; var inc:=inclina; var ds:=dist; var g:=giro
+	if travar is Array: f=travar[0]; ds=travar[1]; inc=travar[2]; g=giro*.25
+	elif is_instance_valid(jogo) and is_instance_valid(jogo.heroi): f=p3(jogo.heroi.global_position,a)
+	if not _foco_ok: _foco=f; _dist=ds; _foco_ok=true
+	var k:=1.0-exp(-d*float(cfg("camera").get("suave",14))); _foco=Vector3(lerpf(_foco.x,f.x,minf(1,k*1.6)),lerpf(_foco.y,f.y,k*.6),lerpf(_foco.z,f.z,minf(1,k*1.6))); _dist=lerpf(_dist,ds,k*.7)
+	var b:=Basis(Vector3.UP,deg_to_rad(g))*Basis(Vector3.RIGHT,-deg_to_rad(inc)); var p:=_foco+b.z*_dist
+	if not travar is Array: p.y=maxf(p.y,altura(Vector2(p.x,p.z)*T)+.6)
+	cam.global_transform=Transform3D(b,p); cam.look_at(_foco)
+
+# ---------------------------------------------------------------- luz do dia, noite, chuva
+func luz_dia(escuro:float,tarde:float,clima:String,fundo=null)->void:
+	if not is_instance_valid(raiz): return
+	var S:=cfg("sol"); var A:=cfg("ambiente"); var N:=cfg("noite"); var C:=cfg("ceu"); var TD:=cfg("tarde"); var F:=cfg("neblina"); var nub:=1.0 if clima=="chuva" else (.6 if clima!="" else 0.0)
+	sol.light_color=hexa(S.cor).lerp(hexa(TD.sol),tarde*.75).lerp(hexa(N.sol),escuro); sol.light_energy=lerpf(float(S.energia),float(N.solEnergia),escuro)*(1.0-.35*nub)
+	env.ambient_light_color=hexa(A.cor).lerp(hexa(N.ambiente),escuro); env.ambient_light_energy=lerpf(float(A.energia),float(N.ambienteEnergia),escuro)
+	var hz:=hexa(C.horizonte).lerp(hexa(TD.horizonte),tarde*.8).lerp(hexa(N.horizonte),escuro).lerp(Color("8a98a8").darkened(escuro*.7),nub*.6)
+	if clima=="areia": hz=hz.lerp(Color("d8b070"),.6)
+	ceu.set_shader_parameter("cima",hexa(C.cima).lerp(hexa(N.cima),escuro).lerp(Color("6a7888").darkened(escuro*.7),nub*.6)); ceu.set_shader_parameter("horizonte",hz); ceu.set_shader_parameter("estrelas",escuro)
+	var m:=float(F.get(clima,1.0)); env.fog_light_color=hz; env.fog_depth_begin=float(F.inicio)*m+_dist; env.fog_depth_end=float(F.fim)*m+_dist*.6
+	if fundo is Color: env.background_mode=Environment.BG_COLOR; env.background_color=fundo; env.fog_enabled=false
+	else: env.background_mode=Environment.BG_SKY; env.fog_enabled=true
+func _postes(d:float)->void:
+	_t_luz-=d
+	if _t_luz>0 or mundo==null or _luzes.is_empty(): return
+	_t_luz=.25; var L:=cfg("luzes"); var esc:float=jogo.clima.escuro if jogo.clima else 0.0; var P:=[]
+	if esc>.05:
+		for o in mundo.luzes: if is_instance_valid(o) and o.visible: var q:=p3(Vector2(o.position.x,float(o.get_meta("pe_y"))),float(o.get_meta("alt3d",2.0))*.8); P.append([q.distance_squared_to(_foco),q,o])
+		P.sort_custom(func(a,b): return a[0]<b[0]); P.push_front([0.0,_foco+Vector3(0,1.4,0),null])
+	for i in _luzes.size():
+		var l:OmniLight3D=_luzes[i]; l.visible=i<P.size() and P[i][0]<2200
+		if l.visible: l.position=P[i][1]; l.light_color=hexa(L.get("cor","#ffb45a")); l.light_energy=float(L.get("energia",1.6))*esc*(.8 if P[i][2]==null else 1.0); l.omni_range=float(L.get("heroi",7)) if P[i][2]==null else float(L.get("alcance",7.5))
+
+# ---------------------------------------------------------------- pedaços do mapa
+func pedaco(k:String,d:Dictionary)->void:
+	if not pronto() or terrenos.has(k): return
+	var t:=Terreno3D.fazer(mundo.mapa,d); terrenos[k]=t; raiz.add_child(t.no)
+func tirar_pedaco(k:String)->void:
+	if terrenos.has(k): terrenos[k].no.queue_free(); terrenos.erase(k)
+func foto(k:String,on:bool)->void:   # a foto do mapa precisa ver tudo, mesmo longe
+	for n in raiz.get_children(): if n is MeshInstance3D and n.visibility_range_end>0: n.visibility_range_end=(500.0 if on else (float(cfg("objetos").get("distancia",78)) if n.mesh.get_aabb().size.y>1.3 else float(cfg("objetos").get("pequenos",40))))
+func girar(n:Node3D)->void: _giram.append(n)
+func peca(no:Node2D,id:String,px:Vector2,esc:=1.0)->Node3D:   # a peça do mapa em 3D (some junto com o nó dela)
+	if not pronto(): return null
+	var n:=Pecas3D.criar(id)
+	if n==null: return null
+	n.position=p3(px); n.scale=Vector3.ONE*esc; var O:=cfg("objetos"); var h:=Pecas3D.altura(id)*esc
+	n.visibility_range_end=float(O.get("distancia",78)) if h>1.3 else float(O.get("pequenos",40)); raiz.add_child(n); no.set_meta("alt3d",h); no.set_meta("n3d",n)
+	no.visibility_changed.connect(_ver.bind(n.get_instance_id(),no.get_instance_id())); no.tree_exiting.connect(_sumir.bind(n.get_instance_id()))
+	return n
+func _ver(n:int,no:int)->void:
+	var a=instance_from_id(n); var b=instance_from_id(no)
+	if a and b: a.visible=b.visible
+func _sumir(n:int)->void:
+	var a=instance_from_id(n)
+	if a: a.queue_free()
+func _tampando(d:float)->void:   # o que ficar entre a câmera e o herói fica pontilhado
+	_t_vaz-=d
+	if _t_vaz>0 or mundo==null: return
+	_t_vaz=.12; var novo:={}; var a:=cam.global_position; var b:=_foco
+	if not travar is Array:
+		for o in mundo.objetos_perto(Vector2(_foco.x,_foco.z)*T,13*T,func(q): return q.has_meta("n3d")):
+			var n:MeshInstance3D=o[1].get_meta("n3d")
+			if not is_instance_valid(n) or float(o[1].get_meta("alt3d",0))<1.7: continue
+			var bb:=(n.global_transform*n.get_aabb()).grow(-.12)
+			if bb.intersects_segment(a,b): novo[n]=true; if not _vaz.has(n): _pintar(n,Pecas3D.vazado())
+	for n in _vaz: if not novo.has(n) and is_instance_valid(n): _pintar(n,Pecas3D.material())
+	_vaz=novo
+func _pintar(n:MeshInstance3D,m:Material)->void:
+	n.material_override=m
+	for c in n.get_children(): if c is MeshInstance3D: c.material_override=m
+
+# ---------------------------------------------------------------- personagens
+func ator(b:Node2D,id:String,extra:float)->Ator3D:
+	if not pronto(): return null
+	var a:Ator3D=null
+	for q in atores: if q[0]==b: a=q[1]
+	if a==null: a=Ator3D.new(); raiz.add_child(a); atores.append([b,a])
+	a.montar(id,extra); a.set_meta("novo",true); return a
+func soltar(b:Node2D)->void:
+	for i in atores.size():
+		if atores[i][0]==b:
+			if is_instance_valid(atores[i][1]): atores[i][1].queue_free()
+			atores.remove_at(i); return
+func _mexer_atores(d:float)->void:
+	var longe:=float(cfg("personagens").get("distancia",62)); var ag:=Time.get_ticks_msec()
+	for q in atores:
+		var b=q[0]; var a:Ator3D=q[1]
+		if not is_instance_valid(b): a.visible=false; continue
+		var v:bool=b.is_visible_in_tree()
+		if not v: a.visible=false; a.ligar(false); continue
+		var px:Vector2=b.global_position; var pos:=p3(px,b.sobe)
+		var m=b.montado
+		if is_instance_valid(m) and is_instance_valid(m.ator): pos=m.ator.sela()-Vector3(0,.50*a.alt/1.6,0)
+		a.position=pos; var dc:=pos.distance_to(_foco); a.visible=dc<longe; a.ligar(a.visible and dc<longe*.75)
+		if not a.visible: continue
+		var ang:float=b.angulo(); a.virar(ang,d,a.has_meta("novo")); if a.has_meta("novo"): a.remove_meta("novo")
+		var c:Color=b.modulate*(b.sprite.modulate if b.sprite else Color.WHITE); var pi:=clampf((b.pisca_ate-ag)/140.0,0,1)*.7; a.tinta(c,pi)
+
+# ---------------------------------------------------------------- nomes, barras e balões presos na cabeça
+func _prender(n:CanvasItem,p:Vector3,topo:float,k:float)->void:   # o ponto (0, -topo) do nó vai para onde "p" aparece na tela
+	var t:=tela(p); var pai:=(n.get_parent() as CanvasItem).get_global_transform() if n.get_parent() is CanvasItem else Transform2D()
+	RenderingServer.canvas_item_set_transform(n.get_canvas_item(),pai.affine_inverse()*Transform2D(Vector2(k,0),Vector2(0,k),t+Vector2(0,topo*k)))
+func escala_nome(p:Vector3)->float: return clampf(17.0/maxf(1,cam.global_position.distance_to(p)),.72,1.35)
+func _etiquetas()->void:
+	var lim:=float(cfg("personagens").get("nomes",38)); var lugar:Node=jogo.sala.pecas if is_instance_valid(jogo.sala) else mundo.objetos
+	for n in lugar.get_children():
+		if not n is Node2D or not n.visible or n.has_meta("chao3d"): continue
+		var b=n.get_node_or_null("Boneco") if n.has_node("Boneco") else (n.get_meta("boneco") if n.has_meta("boneco") else null); var p:Vector3; var topo:=0.0
+		if b is Boneco and is_instance_valid(b.ator): p=b.ator.position+Vector3(0,b.ator.alt+.08,0); topo=b.altura
+		else: p=p3(n.global_position,float(n.get_meta("alto3d",0.0)))
+		if p.distance_to(_foco)>lim: p=Vector3(0,-9999,0)
+		_prender(n,p,topo,escala_nome(p))
+	for i in range(flut.size()-1,-1,-1):
+		var f:Array=flut[i]
+		if not is_instance_valid(f[0]): flut.remove_at(i); continue
+		_prender(f[0],f[1],(f[2]-f[0].position.y)*-1.0-10.0,escala_nome(f[1])*1.15)
+func flutuar(n:Node2D,pos:Vector2,onde:Node2D)->void:   # número que sobe: em cima do personagem mais perto daquele ponto
+	if not pronto(): return
+	var g:=onde.get_global_transform()*pos; var melhor=null; var md:=1e9
+	for q in atores:
+		if not is_instance_valid(q[0]) or not q[1].visible: continue
+		var o:Vector2=q[0].global_position; if absf(o.x-g.x)<40 and g.y<o.y+24 and g.y>o.y-260: var dd:=absf(o.x-g.x)*2+absf(o.y-g.y-40); if dd<md: md=dd; melhor=q[1]
+	flut.append([n,melhor.position+Vector3(0,melhor.alt+.1,0) if melhor else p3(g,1.4),n.position.y])
+func toca(b,pe:Vector2,w:Vector2)->bool:   # o toque pegou este personagem? (na tela; sem tela, a caixa 2D de antes)
+	if pronto(): return caixa(b).has_point(toque)
+	var l:=maxf(28.0,b.altura*.8); return Rect2(pe+Vector2(-l/2,-b.altura-4),Vector2(l,b.altura+8)).has_point(w)
+func toca_npc(o:Node2D)->bool:
+	if o.has_node("Boneco"): return caixa(o.get_node("Boneco")).has_point(toque)
+	return tela(p3(o.position,1.2)).distance_to(toque)<44
+func caixa(b)->Rect2:   # o retângulo do personagem na tela (para tocar/clicar nele)
+	if not is_instance_valid(b.ator) or not b.ator.visible: return Rect2(-9999,-9999,0,0)
+	var a:Ator3D=b.ator; var pe:=tela(a.position); var c:=tela(a.position+Vector3(0,a.alt,0)); var h:=maxf(26,absf(pe.y-c.y)); var w:=maxf(24,h*clampf(a.raio*2.4/a.alt,.45,1.6)); return Rect2(pe.x-w/2,pe.y-h-4,w,h+8)
+
+func _process(d:float)->void:
+	if not pronto() or not is_instance_valid(jogo): return
+	_mexer_atores(d); _camera(d); _postes(d); _tampando(d); _etiquetas()
+	for i in range(_giram.size()-1,-1,-1):
+		if is_instance_valid(_giram[i]): _giram[i].rotate_object_local(Vector3.BACK,d*.6)
+		else: _giram.remove_at(i)
