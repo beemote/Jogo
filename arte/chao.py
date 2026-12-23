@@ -23,12 +23,12 @@ def riscos(c, qtd, L, larg, s, dirv=1.):
                 if max(u for u, _ in q) < 0 or min(u for u, _ in q) > N * S or max(v for _, v in q) < 0 or min(v for _, v in q) > N * S: continue
                 d.polygon(q, fill=tuple(int(np.clip(v, 0, 255)) for v in b))
     return np.array(im.resize((N, N), Image.LANCZOS)).astype(float)
-gr = riscos(cor((112, 142, 62), 1 + .10 * n(26, 1) + .05 * n(7, 2)), 9000, 20, 1.5, 3)
+gr = riscos(cor((92, 118, 56), 1 + .10 * n(26, 1) + .05 * n(7, 2)), 9000, 20, 1.5, 3)
 te = cor((146, 112, 76), 1 + .09 * n(20, 4) + .07 * n(4, 5) + .04 * n(1, 6)); d1, d2, i = vor(17, 7); m = (d1 < .36 * np.random.default_rng(8).uniform(-1.1, 1.0, 289)[i]); te = np.where(m[..., None], cor((170, 146, 116), 1.12 - .9 * d1), te * (1 - .22 * st(.5, .33, d1) * 1)[..., None])
 d1, d2, i = vor(6, 9, 1.4); b = d2 - d1; v = np.random.default_rng(1).uniform(.82, 1.14, 36)[i]; pe = cor((134, 126, 118), v * (.62 + .42 * st(.0, .16, b)) * (1 + .08 * n(9, 10, (3, 12)) + .05 * n(1.4, 11))) + 26 * (st(.05, .12, b) * st(.24, .13, b))[..., None]
-d1, d2, i = vor(9, 12, 1.1); b = d2 - d1; v = np.random.default_rng(2).uniform(.80, 1.12, 81)[i]; t = np.random.default_rng(3).normal(0, 6, (81, 1))[i] * np.array([1, .6, .1]); ca = (np.array((178, 164, 144)) + t) * (v * (.40 + .62 * st(.03, .20, b)) * (1 + .05 * n(3, 13) + .03 * n(1, 14)))[..., None] + 24 * (st(.10, .2, b) * st(.42, .22, b))[..., None]; ca = ca * (st(.0, .08, b) * .5 + .5)[..., None] + (1 - st(0, .1, b))[..., None] * np.array((52, 56, 30)) * .6
+d1, d2, i = vor(9, 12, 1.1); b = d2 - d1; v = np.random.default_rng(2).uniform(.80, 1.12, 81)[i]; t = np.random.default_rng(3).normal(0, 6, (81, 1))[i] * np.array([1, .6, .1]); ca = (np.array((150, 138, 122)) + t) * (v * (.40 + .62 * st(.03, .20, b)) * (1 + .05 * n(3, 13) + .03 * n(1, 14)))[..., None] + 24 * (st(.10, .2, b) * st(.42, .22, b))[..., None]; ca = ca * (st(.0, .08, b) * .5 + .5)[..., None] + (1 - st(0, .1, b))[..., None] * np.array((52, 56, 30)) * .6
 y, x = np.mgrid[0:N, 0:N] / N; on = np.sin(2 * np.pi * (y * 9 + .25 * np.sin(2 * np.pi * x * 2) + .10 * n(24, 15))); ar = cor((200, 118, 78), 1 + .065 * on + .07 * n(24, 16) + .035 * n(1.2, 17)); d1, d2, i = vor(13, 18); m = d1 < .2 * np.random.default_rng(4).uniform(0, 1.1, 169)[i]; ar = np.where(m[..., None], cor((158, 84, 58), 1.2 - 1.4 * d1), ar)
-ne = cor((226, 234, 245), 1 + .035 * n(24, 19, (10, 34)) + .022 * n(6, 20) + .012 * n(1, 21)); ne -= np.array([22, 13, 3]) * st(.3, 1.6, n(16, 22))[..., None]
+ne = cor((196, 206, 222), 1 + .035 * n(24, 19, (10, 34)) + .022 * n(6, 20) + .012 * n(1, 21)); ne -= np.array([22, 13, 3]) * st(.3, 1.6, n(16, 22))[..., None]
 la = cor((104, 92, 62), 1 + .13 * n(18, 23) + .08 * n(5, 24) + .03 * n(1, 25)); p = st(.75, 1.05, n(15, 26)); la = la * (1 - p)[..., None] + np.array((70, 84, 68)) * (p * (1 + .2 * st(0, 2, n(8, 27))))[..., None]; la = riscos(la, 1400, 14, 1.4, 28, 2.)
 fo = riscos(cor((92, 92, 48), 1 + .1 * n(16, 29)), 2500, 15, 1.4, 30); from PIL import ImageDraw; F = Image.fromarray(np.clip(fo, 0, 255).astype(np.uint8)); D = ImageDraw.Draw(F)
 for _ in range(620):

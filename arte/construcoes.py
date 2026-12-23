@@ -2,7 +2,7 @@
 from oficina import *
 from natureza import copa, tronco, coluna
 S, C, T2 = math.sin, math.cos, math.tau
-PED, PED2, REB, MAD, MAD2, TEL, TELA, OURO, FER = '#a39a8c', '#857d72', '#e4d3ae', '#6b4429', '#8a5c38', '#b5533a', '#3f6a86', '#cfa044', '#7c8693'
+PED, PED2, REB, MAD, MAD2, TEL, TELA, OURO, FER = '#a39a8c', '#857d72', '#e4d3ae', '#6b4429', '#8a5c38', '#a9604a', '#3f6a86', '#cfa044', '#7c8693'
 def alvenaria(d, x0, x1, y0, y1, z0, z1, cor=PED, bl=(.5, .28), esp=.16, faces='FTED'):
     """Parede de blocos soltos em volta de um retângulo."""
     n = max(int((z1 - z0) / bl[1]), 1); h = (z1 - z0) / n
@@ -52,7 +52,7 @@ def chamine(d, x, y, z0, z1):
     for i in range(n): d.caixa((x, y, z0 + .12 + i * .24), (.27 - .01 * (i % 2), .27 - .01 * ((i + 1) % 2), .115), PED2, ch=.03, var=.07)
     d.caixa((x, y, z1), (.34, .34, .07), PED); d.caixa((x, y, z1 + .1), (.15, .15, .05), '#2a2522')
 def lampiao(d, x, y, z, br=1.): d.caixa((x, y, z), (.08, .08, .11), '#ffc65a', brilho=br, var=0); d.caixa((x, y, z + .15), (.12, .12, .035), '#33333b', metal=.6); d.caixa((x, y, z - .13), (.10, .10, .025), '#33333b', metal=.6); [d.viga((x + a * .09, y + b * .09, z - .12), (x + a * .09, y + b * .09, z + .14), .022, '#33333b') for a in (-1, 1) for b in (-1, 1)]
-def barril(d, x, y, z=0, e=1.): d.torno([(.24 * e, 0), (.30 * e, .2 * e), (.30 * e, .5 * e), (.24 * e, .7 * e)], MAD2, c=(x, y, z), n=11); [d.cil((x, y, z + q * e), (x, y, z + (q + .06) * e), .30 * e, .30 * e, '#4a4a52', n=11, metal=.7) for q in (.13, .5)]; d.cil((x, y, z + .69 * e), (x, y, z + .71 * e), .21 * e, .21 * e, '#a57a4c', n=11)
+def barril(d, x, y, z=0, e=1.): d.torno([(.24 * e, 0), (.30 * e, .2 * e), (.30 * e, .5 * e), (.24 * e, .7 * e)], MAD2, c=(x, y, z), n=11); [d.cil((x, y, z + q * e), (x, y, z + (q + .06) * e), .318 * e, .318 * e, '#4a4a52', n=11, metal=.7) for q in (.13, .5)]; d.cil((x, y, z + .69 * e), (x, y, z + .71 * e), .21 * e, .21 * e, '#a57a4c', n=11)
 def caixote(d, x, y, z=0, e=.32, r=0):
     R = rot(0, 0, r); c = np.array([x, y, z + e]); d.caixa(c, (e * .92,) * 3, MAD2, R=R)
     for a in (-1, 1):
@@ -70,8 +70,8 @@ def casa(d, larg=4.4, prof=3.6, and_=2, tel=TEL, reb=REB):
 def casa_torre(d): 
     casa(d, 4.6, 4.0, 2, '#4f7a96'); n = 8
     for i in range(12): a0 = i * .39; [d.caixa((2.3 + C(j * T2 / n + a0) * .98, -1.9 + S(j * T2 / n + a0) * .98, .2 + i * .45), (.36, .16, .215), '#c9bca4', R=rot(0, 0, math.degrees(j * T2 / n + a0) + 90), ch=.03, var=.06) for j in range(n)]
-    for i in range(7): t = i / 7; [d.caixa((2.3 + C(j * T2 / 12 + i * .26) * (1.42 - t * 1.32), -1.9 + S(j * T2 / 12 + i * .26) * (1.42 - t * 1.32), 5.5 + t * 2.1), (.36 * (1 - t * .75), .24, .035), '#4f7a96', R=rot(0, 0, math.degrees(j * T2 / 12 + i * .26) + 90) @ rot(-56), ch=0, var=.08) for j in range(12)]
-    d.torno([(1.3, 5.35), (.02, 7.7)], '#33485a', c=(2.3, -1.9, 0), n=12); d.cil((2.3, -1.9, 7.6), (2.3, -1.9, 8.2), .04, .02, OURO, metal=.8); janela(d, 2.3, -2.92, 3.6, flor=False); d._por([(2.3, -1.9, 8.15), (2.3, -1.9, 7.85), (3.0, -1.8, 8.0)], [(0, 1, 2), (2, 1, 0)], '#d8443a')
+    for i in range(7): t = i / 7; [d.caixa((2.3 + C(j * T2 / 12 + i * .26) * (1.42 - t * 1.32), -1.9 + S(j * T2 / 12 + i * .26) * (1.42 - t * 1.32), 5.5 + t * 2.1), (.36 * (1 - t * .75), .24, .035), '#4f7a96', R=rot(0, 0, math.degrees(j * T2 / 12 + i * .26) + 90) @ rot(60), ch=0, var=.08) for j in range(12)]
+    d.torno([(1.3, 5.35), (.02, 7.7)], '#33485a', c=(2.3, -1.9, 0), n=12); d.torno([(.52, 7.05), (.03, 7.95)], '#4f7a96', c=(2.3, -1.9, 0), n=12); d.cil((2.3, -1.9, 7.6), (2.3, -1.9, 8.2), .04, .02, OURO, metal=.8); janela(d, 2.3, -2.92, 3.6, flor=False); d._por([(2.3, -1.9, 8.15), (2.3, -1.9, 7.85), (3.0, -1.8, 8.0)], [(0, 1, 2), (2, 1, 0)], '#d8443a')
 def telheiro(d, w, p, h, cor, linhas=6, post=MAD):
     for x in (-w, w):
         for y in (-p, p): d.viga((x, y, -.1), (x, y, h), .24, post); d.caixa((x, y, .1), (.2, .2, .16), PED2); d.viga((x, y * .98, h - .75), (x - .6 * np.sign(x), y * .98, h - .05), .12, post)
@@ -135,8 +135,8 @@ def torre(d, r=1.75, h=5.4):
     for i in range(int(h / .42)): n = 14; [d.caixa((C((j + .5 * (i % 2)) * T2 / n) * r, S((j + .5 * (i % 2)) * T2 / n) * r, -.2 + i * .42), (r * .218, .2, .205), '#a89e90', R=rot(0, 0, math.degrees((j + .5 * (i % 2)) * T2 / n) + 90), ch=.04, var=.07) for j in range(n)]
     d.cil((0, 0, -.4), (0, 0, h), r * .9, r * .9, '#5d564e', n=14); d.cil((0, 0, h - .2), (0, 0, h + .1), r * 1.05, r * 1.22, PED2, n=14); [d.caixa((C(j * T2 / 10) * r * 1.12, S(j * T2 / 10) * r * 1.12, h + .4), (.28, .15, .34), '#a89e90', R=rot(0, 0, j * 36 + 90), ch=.05) for j in range(10)]
     [d.viga((C(j * T2 / 6) * r * .8, S(j * T2 / 6) * r * .8, h), (C(j * T2 / 6) * r * .8, S(j * T2 / 6) * r * .8, h + 1.7), .14, MAD) for j in range(6)]; z0 = h + 1.6
-    for i in range(6): t = i / 6; q = r * 1.45 * (1 - t) + .1; [d.caixa((C(j * T2 / 14 + i * .22) * q, S(j * T2 / 14 + i * .22) * q, z0 + t * 2.0), (.40 * (1 - t * .8), .30, .035), TEL, R=rot(0, 0, math.degrees(j * T2 / 14 + i * .22) + 90) @ rot(-48), ch=0, var=.08) for j in range(14)]
-    d.torno([(r * 1.3, z0 - .1), (.02, z0 + 2.15)], '#5a2f24', n=14); d.cil((0, 0, z0 + 2.), (0, 0, z0 + 3.), .05, .03, OURO, metal=.8); d._por([(0, 0, z0 + 2.95), (0, 0, z0 + 2.35), (1.1, .15, z0 + 2.65)], [(0, 1, 2), (2, 1, 0)], '#e8a91e')
+    for i in range(6): t = i / 6; q = r * 1.45 * (1 - t) + .1; [d.caixa((C(j * T2 / 14 + i * .22) * q, S(j * T2 / 14 + i * .22) * q, z0 + t * 2.0), (.40 * (1 - t * .8), .30, .035), TEL, R=rot(0, 0, math.degrees(j * T2 / 14 + i * .22) + 90) @ rot(43), ch=0, var=.08) for j in range(14)]
+    d.torno([(r * 1.3, z0 - .1), (.02, z0 + 2.15)], '#5a2f24', n=14); d.torno([(r * .46, z0 + 1.60), (.03, z0 + 2.45)], TEL, n=12); d.cil((0, 0, z0 + 2.), (0, 0, z0 + 3.), .05, .03, OURO, metal=.8); d._por([(0, 0, z0 + 2.95), (0, 0, z0 + 2.35), (1.1, .15, z0 + 2.65)], [(0, 1, 2), (2, 1, 0)], '#e8a91e')
 def portao(d):
     for x in (-3.0, 3.0): M = np.eye(4); M[:3, 3] = (x, 0, 0); d.T = M; torre(d, 1.45, 5.0)
     d.T = np.eye(4); alvenaria(d, -1.8, 1.8, -.8, .8, 3.5, 4.9, '#a89e90', (.8, .42), .3, 'FT'); d.caixa((0, 0, 4.2), (1.8, .55, .7), '#6d655b')

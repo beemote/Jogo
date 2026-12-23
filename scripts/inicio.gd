@@ -1,0 +1,67 @@
+extends CanvasLayer
+## Carregamento, tela inicial e criação de personagem.
+var P
+var raiz: Control
+var fase = "carga"
+var barra: Estilo.Barra
+var dica: Label
+var cx: Control
+var boneco: Node3D
+var palco: SubViewport
+var visual = {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": false, "pele": 1}
+var arma = "espada"
+var nome: LineEdit
+var vaga = 0
+func _ready() -> void:
+	layer = 10; raiz = Control.new(); raiz.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); raiz.theme = Estilo.tema(); add_child(raiz); _carga()
+func limpa() -> void: for c in raiz.get_children(): raiz.remove_child(c); c.queue_free()
+func logo(y: float, tam := 92) -> void:
+	var l = Estilo.rot("FERROVENTO", tam, Color("ffe6ae"), true, true); l.add_theme_constant_override("outline_size", 18); l.add_theme_color_override("font_outline_color", Color("2a1408")); l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.5)); l.add_theme_constant_override("shadow_offset_y", 6); l.set_anchors_preset(Control.PRESET_CENTER_TOP); l.anchor_left = 0; l.anchor_right = 1; l.offset_top = y; raiz.add_child(l)
+func _carga() -> void:
+	var f = ColorRect.new(); f.color = Color("120e16"); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); raiz.add_child(f); logo(230); barra = Estilo.barra("b_xp", 460, 18); barra.anchor_left = 0.5; barra.anchor_right = 0.5; barra.anchor_top = 0.62; barra.anchor_bottom = 0.62; barra.offset_left = -230; barra.offset_right = 230; barra.offset_bottom = 18; barra.f = 0; barra.lento = 0; raiz.add_child(barra); dica = Estilo.rot("", 18, Estilo.FRACO, true); dica.anchor_left = 0; dica.anchor_right = 1; dica.anchor_top = 0.67; raiz.add_child(dica)
+func passo(f: float, t: String) -> void:
+	if fase == "carga": barra.poe(f); dica.text = t
+	await get_tree().process_frame
+func menu() -> void:
+	fase = "menu"; limpa(); Som.musica("mus_cidade"); logo(70, 100); var s = Estilo.rot("Forje o seu caminho em Porto Ipê", 21, Color("f0dcc0"), true); s.anchor_left = 0; s.anchor_right = 1; s.offset_top = 186; raiz.add_child(s)
+	var v = Estilo.v(12); v.anchor_left = 0.5; v.anchor_right = 0.5; v.anchor_top = 0.42; v.offset_left = -230; v.offset_right = 230; raiz.add_child(v)
+	for k in 3:
+		var d = Jogo.ver(k); var h = Estilo.h(8); v.add_child(h); var t = "Novo personagem"
+		if not d.is_empty(): t = "%s   ·   %s réis   ·   %dh%02d" % [d.nome, Dados.dinheiro(d.reis), int(d.contagem.segundos / 3600), int(d.contagem.segundos / 60) % 60]
+		var b = Estilo.bot(t, func(): _escolhe(k), not d.is_empty(), 20); b.custom_minimum_size = Vector2(0, 60); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(b)
+		if not d.is_empty():
+			var x = Estilo.bot("Apagar", func(): pass, false, 15); h.add_child(x)
+			x.pressed.connect(_apaga.bind(k, x))
+	if not P.toque: v.add_child(Estilo.bot("Sair", func(): get_tree().quit()))
+func _apaga(k: int, x: Button) -> void:
+	if x.text == "Certeza?": Jogo.apagar(k); menu()
+	else: x.text = "Certeza?"
+func _escolhe(k: int) -> void:
+	vaga = k; Jogo.vaga = k
+	if Jogo.carregar(k): entra()
+	else: criar()
+func entra() -> void: P.hud.escurece(); P.comecar(); queue_free()
+func criar() -> void:
+	fase = "criar"; limpa(); var f = ColorRect.new(); f.color = Color(0.06, 0.04, 0.08, 0.72); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); raiz.add_child(f); var h = Estilo.h(24); var c = CenterContainer.new(); c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); raiz.add_child(c); var pn = Estilo.painel(); c.add_child(pn); pn.add_child(h)
+	var sc = SubViewportContainer.new(); sc.stretch = true; sc.custom_minimum_size = Vector2(380, 560); h.add_child(sc); palco = SubViewport.new(); palco.own_world_3d = true; palco.transparent_bg = true; palco.msaa_3d = Viewport.MSAA_4X; sc.add_child(palco); var w = WorldEnvironment.new(); var e = Environment.new(); e.background_mode = Environment.BG_COLOR; e.background_color = Color("2a2430"); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color("a8a8c8"); e.ambient_light_energy = 0.7; w.environment = e; palco.add_child(w); var l = DirectionalLight3D.new(); l.rotation_degrees = Vector3(-35, 35, 0); l.light_color = Color("ffe8c8"); l.light_energy = 1.5; palco.add_child(l); var k = Camera3D.new(); k.position = Vector3(0.3, 1.25, 4.6); k.fov = 28; palco.add_child(k); k.look_at(Vector3(0, 0.95, 0)); boneco = Pecas.cena("gente").instantiate(); palco.add_child(boneco); boneco.rotation.y = 0.35; Pecas.anima(boneco).play("parado")
+	var v = Estilo.v(9); v.custom_minimum_size.x = 440; h.add_child(v); v.add_child(Estilo.rot("Seu personagem", 28, Estilo.OURO, false, true)); nome = LineEdit.new(); nome.placeholder_text = "Nome"; nome.max_length = 16; nome.custom_minimum_size.y = 46; v.add_child(nome); cx = Estilo.v(8); v.add_child(cx); v.add_child(Estilo.bot("Começar", _pronto, true, 22)); v.add_child(Estilo.bot("Voltar", menu)); _ops()
+func _linha(t: String, L: Array, atual, f: Callable) -> void:
+	cx.add_child(Estilo.rot(t, 16, Estilo.FRACO)); var h = HFlowContainer.new(); h.custom_minimum_size.x = 430; cx.add_child(h)
+	for o in L:
+		var b: BaseButton
+		if o[1] is Color:
+			var q = Button.new(); var s = StyleBoxFlat.new(); s.bg_color = o[1]; s.set_corner_radius_all(20); s.set_border_width_all(4 if o[0] == atual else 1); s.border_color = Color("fff0c0") if o[0] == atual else Color("201418"); for e in ["normal", "hover", "pressed"]: q.add_theme_stylebox_override(e, s)
+			q.custom_minimum_size = Vector2(42, 42); q.focus_mode = Control.FOCUS_NONE; q.pressed.connect(func(): f.call(o[0]); Som.toca("clique"); _ops()); b = q
+		else: b = Estilo.bot(o[1], func(): f.call(o[0]); _ops(), o[0] == atual, 16); b.custom_minimum_size.y = 40
+		h.add_child(b)
+func _ops() -> void:
+	for c in cx.get_children(): cx.remove_child(c); c.queue_free()
+	_linha("Cabelo", [["cabelo_curto", "Curto"], ["cabelo_longo", "Longo"], ["cabelo_coque", "Coque"]], visual.cabelo, func(x): visual.cabelo = x); var L = []; for k in Jogador.CABELO.size(): L.append([k, Jogador.CABELO[k]])
+	_linha("Cor do cabelo", L, visual.cor_cabelo, func(x): visual.cor_cabelo = x); L = []; for k in Jogador.PELES.size(): L.append([k, Color("d9a47c") * Jogador.PELES[k]])
+	_linha("Pele", L, visual.pele, func(x): visual.pele = x); _linha("Barba", [[false, "Sem"], [true, "Com"]], visual.barba, func(x): visual.barba = x); L = []; for a in Dados.ARMAS: L.append([a, Dados.ARMAS[a].n[0].replace("Cajado de ", "").replace("Cajado da ", "")])
+	_linha("Primeira arma (dá para usar todas depois)", L, arma, func(x): arma = x); var tp = "pano" if arma in ["fogo", "gelo", "raio", "vida"] else ("placa" if arma in ["martelo", "machado", "espada"] else "couro"); var eq = {"arma": {"id": arma + "_a", "t": 1}, "peito": {"id": "peito_" + tp, "t": 1}, "pes": {"id": "pes_" + tp, "t": 1}}; Jogador.pinta(boneco, visual, eq); var esq: Skeleton3D = boneco.find_children("*", "Skeleton3D", true, false)[0]
+	for x in esq.get_children(): if x is BoneAttachment3D: esq.remove_child(x); x.queue_free()
+	Jogador.arma(esq, eq, {}); boneco.set_meta("tp", tp)
+func _pronto() -> void:
+	var n = nome.text.strip_edges(); if n == "": n = "Viajante"
+	Jogo.novo(n, visual); var tp: String = boneco.get_meta("tp"); Jogo.equip.arma = Jogo.it(arma + "_a", 1); Jogo.equip.peito = Jogo.it("peito_" + tp, 1); Jogo.equip.pes = Jogo.it("pes_" + tp, 1); Jogo.equip.comida = {"id": "comida", "t": 1, "e": 0, "q": 0, "n": 3}; Jogo.equip.pocao = {"id": "pocao_vida", "t": 1, "e": 0, "q": 0, "n": 3}; Jogo.mochila = []; entra()

@@ -1,0 +1,10 @@
+corte:aco estocada:aco corte_duplo:aco grito:aco giro:aco espada_luz:luz
+machado:aco sangue:sangue machado_giro:sangue salto:terra explosao:sangue
+martelo:terra tremor:terra rocha:terra puxar:luz raio:luz martelo:luz
+adagas:aco veneno:veneno adaga_voa:sombra sombra:sombra caveira:sombra piscar:sombra
+flecha:vento flechas3:vento flecha_carga:raio armadilha:terra chuva_f:vento flecha:veneno
+bola_fogo:fogo sopro:fogo muralha_fogo:fogo explosao:fogo meteoro:fogo fenix:fogo
+lasca:gelo floco:gelo prisao:gelo nevasca:gelo esfera:gelo
+raio:raio corrente:raio esfera:raio piscar:raio tempestade:raio puxar:raio
+cura:vida folha:vida cura_area:vida raizes:vida espirito:vida florescer:vida
+escudo:aco escudo_reflete:luz punho:luz olho:vento foco:raio purificar:luz bota:aco bota:vento investida:terra bota:raio escudo:gelo sombra:vento montar:terra bolsa:terra cura:sangue foco:fogo punho:sangue
