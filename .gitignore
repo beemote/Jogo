@@ -14,3 +14,4 @@ build/*
 *.import
 # compilados do Python
 __pycache__/
+!assets/real/**/*.import
