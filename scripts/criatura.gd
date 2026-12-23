@@ -34,7 +34,7 @@ func montar(tp: String, nivel: int, g: Dictionary, k: int) -> void:
 	if lider: mv = 3.2; md = 1.25
 	if chefe != "": nome = chefe; mv = 26.0; md = 1.45; habs = Dados.HAB_CHEFE[tp]
 	else: habs = b[6]
-	if lider: nome = "Líder " + nome
+	if lider: nome = g.get("nome", "Líder " + nome)
 	vida_max = 105.0 * pow(1.52, t - 1) * b[1] * mv; vida = vida_max; atk = 10.0 * pow(1.44, t - 1) * b[2] * md; defesa = 0.03 * t; vel_base = b[3]; alcance = b[4] * (e if chefe != "" else 1.0); raio = b[5] * e; bravo = b[9]; energia = 1e9; alt_corpo = {"golem": 2.4, "golem_brasa": 2.4, "ente": 2.6, "rainha_raiz": 2.6, "urso_neve": 1.6, "sapo": 1.2, "aranha": 1.2, "capivara": 1.0, "lobo": 1.2, "lobo_neve": 1.2, "javali": 1.2, "onca": 1.2, "cervo": 1.8}.get(tp, 1.9) * e
 	couro = int(ceil(b[7] * (2 + (3 if lider else 0)))); lar = position; pensa = randf() * 3; for h in habs: recarga[h] = randf_range(1.5, 5.0)
 func agro(a: Ator, chama := true) -> void:

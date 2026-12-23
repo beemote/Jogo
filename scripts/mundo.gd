@@ -26,7 +26,7 @@ func montar(passo: Callable) -> void:
 	for i in alturas.size(): alturas[i] = b.decode_u16(i * 2) * 60.0 / 65535.0 - 10.0
 	var img := Image.create_from_data(641, 641, false, Image.FORMAT_RF, alturas.to_byte_array()); img.convert(Image.FORMAT_RH)
 	var tal := ImageTexture.create_from_image(img)
-	dados = JSON.parse_string(FileAccess.get_file_as_string("res://dados/mundo.json")); agua = dados.agua
+	dados = JSON.parse_string(FileAccess.get_file_as_string("res://dados/mundo.json")); agua = dados.agua; if dados.has("pouso"): pouso = Vector2(dados.pouso[0], dados.pouso[1])
 	var bi := _im("bloqueio"); bi.convert(Image.FORMAT_L8); bloq = bi.get_data()
 	var ri := _im("regiao"); ri.convert(Image.FORMAT_L8); regiao = ri.get_data()
 	mapa_tex = load("res://dados/mapa.png"); await passo.call(0.1, "Erguendo o relevo")
@@ -57,7 +57,10 @@ func livre(x: float, z: float) -> bool:
 	return i >= 0 and j >= 0 and i < T and j < T and bloq[j * T + i] < 128
 func cabe(p: Vector3, r := 0.32) -> bool: return livre(p.x - r, p.z) and livre(p.x + r, p.z) and livre(p.x, p.z - r) and livre(p.x, p.z + r)
 func reg(x: float, z: float) -> int: return int(round(regiao[clampi(int(z + M), 0, T - 1) * T + clampi(int(x + M), 0, T - 1)] / 60.0))
+static var pouso := Vector2(9999, 9999)   ## acampamento onde o jogo começa
+static func perto_pouso(x: float, z: float, r := 40.0) -> bool: return Vector2(x, z).distance_to(pouso) < r
 static func faixa(x: float, z: float) -> int:
+	if perto_pouso(x, z): return 1
 	var r := Vector2(x, z).length(); var t := 1
 	for v in [72, 112, 165, 220, 268]: if r > v: t += 1
 	return t

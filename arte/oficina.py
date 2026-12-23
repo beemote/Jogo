@@ -341,11 +341,11 @@ def marca_pele(d):
     n = d['nome']
     if not (n in ('rosto',) or n.startswith(('peito', 'pes', 'avental'))): return np.zeros(len(d['V']))
     im = np.asarray(d['img'], float); im = im / 255 if im.max() > 1.5 else im
-    h, w = im.shape[:2]; uv = d['uv']
-    if len(uv) != len(d['V']):  # uv por canto -> por vértice
-        U = np.zeros((len(d['V']), 2)); idx = np.concatenate([np.asarray(f) for f in d['F']]); U[idx] = uv; uv = U
-    c = im[np.clip(((1 - uv[:, 1]) * h).astype(int), 0, h - 1), np.clip((uv[:, 0] * w).astype(int), 0, w - 1), :3]
+    h, w = im.shape[:2]; uv = d['uv']; c = im[np.clip((uv[:, 1] * h).astype(int), 0, h - 1), np.clip((uv[:, 0] * w).astype(int), 0, w - 1), :3]  # linha 0 = embaixo
+    if len(uv) != len(d['V']):  # amostra por canto -> média por vértice
+        idx = np.concatenate([np.asarray(f) for f in d['F']]); q = np.zeros((len(d['V']), 3)); np.add.at(q, idx, c); c = q / np.maximum(np.bincount(idx, minlength=len(q)), 1)[:, None]
     r, g, b = c[:, 0], np.maximum(c[:, 1], .01), np.maximum(c[:, 2], .01); q = lambda x, a, z: np.clip((x - a) / (z - a), 0, 1)
+    if n == 'rosto': return q(r / g, 1.08, 1.16) * q(r / b, 1.14, 1.26) * q(r, .28, .38)  # no rosto tudo é pele, menos olhos e sobrancelhas
     return q(r / g, 1.20, 1.28) * (1 - q(r / g, 1.52, 1.60)) * q(r / b, 1.45, 1.55) * (1 - q(r / b, 2.05, 2.25)) * q(r, .42, .52)
 
 def vira_objeto(d, ao=.75, borda=.35, chao=True, liso=None, raios=28, dist=None, extra=None, grad=.12):

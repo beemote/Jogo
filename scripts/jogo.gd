@@ -21,6 +21,8 @@ var missao := 0
 var missao_n := 0
 var contratos: Array = []
 var mercado := {}          ## chave -> fator de preço (1 = normal)
+var primeira := "espada"
+var no_pouso := false
 var tempo := 0.32          ## hora do dia 0..1
 var dia := 1
 var lugar := [0.0, 9.0]
@@ -174,7 +176,7 @@ func vender(k: int, n: int) -> void:
 	while resto > 0: var b: int = mini(resto, 20); s += preco(i, false) * b; mexe_preco(i, b, false); resto -= b
 	reis += s; i.n = int(i.n) - n
 	if int(i.n) <= 0: mochila.remove_at(k)
-	Som.toca("moeda"); aviso.emit("+%s réis" % Dados.dinheiro(s), Color("ffd76a")); mudou.emit()
+	Som.toca("moeda"); aviso.emit("+%s réis" % Dados.dinheiro(s), Color("ffd76a")); mudou.emit(); conta("vender", "", n)
 func comprar(i: Dictionary, n: int) -> bool:
 	var p := preco(i, true) * n
 	if reis < p: aviso.emit("Réis insuficientes", Color("ff8a6a")); Som.toca("erro"); return false
@@ -202,7 +204,7 @@ func pede_oficio(id: String) -> String:
 func pode_criar(id: String, t: int) -> String:
 	var o := pede_oficio(id)
 	if o != "" and niv(o) < int(Dados.PEDE[t] * 0.8): return "Pede %s nível %d" % [Dados.TALENTOS["Ofício"].get(o, o), int(Dados.PEDE[t] * 0.8)]
-	if reis < 6 * t * t: return "Taxa: %d réis" % (6 * t * t)
+	if reis < Dados.taxa(t): return "Taxa: %d réis" % Dados.taxa(t)
 	if not pode(Dados.receita(id, t), t): return "Faltam materiais"
 	return ""
 func criar(id: String, t: int) -> Dictionary:
@@ -214,7 +216,7 @@ func criar(id: String, t: int) -> Dictionary:
 		var q: int = r[k]
 		if k != "essencia" and randf() < devolve(): q = int(q * 0.7)
 		tira(k, t, q)
-	reis -= 6 * t * t
+	reis -= Dados.taxa(t)
 	var o := pede_oficio(id)
 	var q := 0
 	if not Dados.empilha(id) and Dados.tipo(id) != "montaria":
@@ -240,6 +242,7 @@ func conta(t: String, a: String, n: int, nivel := 1) -> void:
 	if missao >= Dados.MISSOES.size(): return
 	var m: Dictionary = Dados.MISSOES[missao]
 	var tt: String = m.t
+	if tt.begins_with("ter"): confere_missao(); return
 	var pede := 1
 	if tt.right(1).is_valid_int(): pede = int(tt.right(1)); tt = tt.left(-1)
 	if tt != t or nivel < pede or (m.a != "" and not a.begins_with(m.a)): return
@@ -247,12 +250,18 @@ func conta(t: String, a: String, n: int, nivel := 1) -> void:
 func confere_missao() -> void:
 	if missao >= Dados.MISSOES.size() or not jogando: return
 	var m: Dictionary = Dados.MISSOES[missao]
+	if m.t.begins_with("ter"): missao_n = tem(m.a, int(m.t.right(1)))
+	if m.t == "equipar": missao_n = 1 if equip.has(m.a) else 0
 	if m.t == "arma": missao_n = int(equip.arma.t) if equip.has("arma") else 0
 	if m.t == "montaria": missao_n = 1 if equip.has("montaria") or mochila.any(func(i): return Dados.tipo(i.id) == "montaria") else 0
 	if missao_n >= int(m.q):
-		reis += m.r; missao += 1; missao_n = 0
-		if equip.has("arma"): xp(Dados.linha(equip.arma.id), m.xp)
-		Som.toca("missao"); aviso.emit("Missão cumprida: %s  +%s réis" % [m.n, Dados.dinheiro(m.r)], Color("ffd76a")); call_deferred("confere_missao")
+		if m.has("pocoes"):
+			if equip.has("pocao"): por("pocao_vida", 1, m.pocoes)
+			else: equip["pocao"] = {"id": "pocao_vida", "t": 1, "e": 0, "q": 0, "n": m.pocoes}
+			mudou.emit()
+		reis += m.r; missao += 1; missao_n = 0; if missao >= Dados.M_CIDADE: no_pouso = false
+		if equip.has("arma") and m.xp > 0: xp(Dados.linha(equip.arma.id), m.xp)
+		Som.toca("missao"); aviso.emit(("Missão cumprida: %s  +%s réis" % [m.n, Dados.dinheiro(m.r)] if m.r > 0 else "Missão cumprida: " + m.n), Color("ffd76a")); call_deferred("confere_missao")
 	missao_mudou.emit()
 func novos_contratos() -> void:
 	contratos = []
@@ -268,14 +277,14 @@ func novos_contratos() -> void:
 func receber(k: int) -> void:
 	var c: Dictionary = contratos[k]
 	if c.pago or c.feito < c.q: return
-	c.pago = true; reis += c.r; Som.toca("moeda"); aviso.emit("+%s réis" % Dados.dinheiro(c.r), Color("ffd76a")); mudou.emit(); missao_mudou.emit()
+	c.pago = true; reis += c.r; Som.toca("moeda"); aviso.emit("+%s réis" % Dados.dinheiro(c.r), Color("ffd76a")); mudou.emit(); missao_mudou.emit(); conta("contrato", "", 1)
 	if contratos.all(func(x): return x.pago): novos_contratos()
 
 # ---------------------------------------------------------------- salvar
-const CAMPOS := ["nome", "visual", "reis", "mochila", "banco", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem"]
+const CAMPOS := ["nome", "visual", "reis", "mochila", "banco", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem", "primeira", "no_pouso"]
 func salvar() -> void:
 	if not jogando: return
-	var d := {"versao": 1}
+	var d := {"versao": 2}
 	for c in CAMPOS: d[c] = get(c)
 	var tmp := ARQ % vaga + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -291,6 +300,7 @@ func carregar(v: int) -> bool:
 	if d.is_empty(): return false
 	vaga = v
 	for c in CAMPOS: if d.has(c): set(c, d[c])
+	if int(d.get("versao", 1)) < 2: missao = Dados.M_ANTIGA[clampi(int(missao), 0, 17)]; missao_n = 0; no_pouso = false
 	missao = int(missao); missao_n = int(missao_n); dia = int(dia)
 	for l in [mochila, banco, equip.values()]: for i in l: for k in ["t", "e", "q", "n"]: i[k] = int(i.get(k, 0))
 	for k in talentos: talentos[k][0] = int(talentos[k][0])

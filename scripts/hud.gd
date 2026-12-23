@@ -85,7 +85,7 @@ func _textos() -> void:
 func entrar() -> void: jogo.visible = true; (jogo.find_child("nome", true, false) as Label).text = Jogo.nome; _missao(); _mudou()
 func _mudou() -> void: l_reis.text = Dados.dinheiro(Jogo.reis); l_forca.text = "Força %d" % Jogo.numeros().forca; if jan and jan.has_method("refaz") and jan.is_inside_tree(): jan.call_deferred("refaz")
 func _missao() -> void:
-	if Jogo.missao < Dados.MISSOES.size(): var m: Dictionary = Dados.MISSOES[Jogo.missao]; l_miss_t.text = m.n; l_miss.text = "%s\n%d / %d" % [m.d, mini(Jogo.missao_n, m.q), m.q]
+	if Jogo.missao < Dados.MISSOES.size(): var m: Dictionary = Dados.MISSOES[Jogo.missao]; l_miss_t.text = m.n; l_miss.text = m.d + ("\n%d / %d" % [mini(Jogo.missao_n, m.q), m.q] if m.q > 1 and m.t != "arma" else "")
 	else: l_miss_t.text = "Lenda de Porto Ipê"; l_miss.text = "Você terminou a trilha principal. Os contratos da Prefeitura continuam."
 func _talento(k: String, n: int) -> void:
 	for g in Dados.TALENTOS: if Dados.TALENTOS[g].has(k): avisa("%s subiu para o nível %d" % [Dados.TALENTOS[g][k], n], Color("a8f08a")); Som.toca("nivel", 0.8); if P.jogador: P.efe.aura(P.jogador, "luz")
@@ -114,7 +114,7 @@ func _process(d: float) -> void:
 	if p_alvo.visible: l_alvo.text = "%s  %s" % [a.nome, Dados.NIVEIS[a.t]]; b_alvo.poe(a.vida / a.vida_max, "%s" % Dados.dinheiro(a.vida))
 	if Engine.get_process_frames() % 15 == 0:
 		for x in achados.get_children(): if x.get_meta("t") < Time.get_ticks_msec() - 3200: x.queue_free()
-		var c: bool = P.mundo.na_cidade(J.position); var f = Mundo.faixa(J.position.x, J.position.z); l_reg.text = "Porto Ipê" if c else Dados.REGIOES[P.mundo.reg(J.position.x, J.position.z)]; var hh = int(Jogo.tempo * 24); l_hora.text = "%s   %02d:%02d" % ["Cidade" if c else "Nível %s · %s" % [Dados.NIVEIS[f], Dados.PERIGO[f][0]], hh, int(fmod(Jogo.tempo * 24, 1) * 6) * 10]; l_hora.add_theme_color_override("font_color", Dados.PERIGO[1 if c else f][1]); fps.text = "%d fps" % Engine.get_frames_per_second(); _est(J)
+		var c: bool = P.mundo.na_cidade(J.position); var f = Mundo.faixa(J.position.x, J.position.z); l_reg.text = P.nome_lugar(J.position); var hh = int(Jogo.tempo * 24); l_hora.text = "%s   %02d:%02d" % ["Cidade" if c else "Nível %s · %s" % [Dados.NIVEIS[f], Dados.PERIGO[f][0]], hh, int(fmod(Jogo.tempo * 24, 1) * 6) * 10]; l_hora.add_theme_color_override("font_color", Dados.PERIGO[1 if c else f][1]); fps.text = "%d fps" % Engine.get_frames_per_second(); _est(J)
 func _est(J: Ator) -> void:
 	for c in estados_v.get_children(): c.queue_free()
 	var x = 0
@@ -132,7 +132,7 @@ func abre_oficina(of: String) -> void: janela("oficina", of)
 func fechar(mudo := false) -> void:
 	if jan: jan.queue_free(); jan = null; jan_nome = ""; if not mudo: Som.toca("fechar", 0.8)
 func voltar() -> void:
-	if jan: if jan_nome != "morte": fechar()
+	if jan: if not jan_nome in ["morte", "fala"]: fechar()
 	elif Jogo.jogando: janela("opcoes")
 func morreu(quem: String, perda: String) -> void: fechar(true); await get_tree().create_timer(1.6).timeout; janela("morte", [quem, perda])
 
@@ -155,12 +155,20 @@ class Camada extends Control:
 			if ativo: draw_rect(Rect2(s.x - lar / 2 - 1.5, s.y - 1.5, lar + 3, 8), Color(0.05, 0.02, 0.03, 0.9)); draw_rect(Rect2(s.x - lar / 2, s.y, lar * c.vida / c.vida_max, 5), Color("e8463c") if c.bravo else Color("e8b03c")); if not c.prep.is_empty(): draw_rect(Rect2(s.x - lar / 2, s.y + 7, lar * (1 - c.prep.t / c.prep.c), 3), Color("c89aff"))
 			if (Jogo.opcoes.nomes and c.alvo == null) or P.alvo == c or c.lider or c.chefe != "": _t(fo, s - Vector2(0, 5), "%s %s" % [c.nome, Dados.NIVEIS[c.t]], 17 if c.chefe != "" else 13, Color("ff9a5a") if c.lider or c.chefe != "" else (Color("f0d8d0") if c.bravo else Color("e8e0b0")))
 			if c.estados.has("atordoado"): _t(fo, s - Vector2(0, 22), "Atordoado", 14, Color("ffe060"))
+		if not P.guia.is_empty() and P.guia.has("p") and not H.tapado(): _guia(fo, cam, J)
 		if not P.toque and not H.tapado():
 			var o: Dictionary = P.sob(get_viewport().get_mouse_position())
 			if o.get("tipo", "") == "coletar": var r: Dictionary = o.alvo; _t(fo, cam.unproject_position(r.p + Vector3(0, 2.6 if r.id == "madeira" else 1.2, 0)), "%s  %d/%d" % [Dados.MAT[r.id][1][r.t], r.cheio, r.tot], 15, Dados.COR_NIVEL[r.t].lightened(0.35))
 		var s2 = cam.unproject_position(J.position + Vector3(0, 2.15 + (0.8 if Jogo.montado else 0.0), 0)); _t(fo, s2, Jogo.nome, 14, Color("c8f0ff"))
 		for n in H.numeros:
 			var k: float = n.v / 0.95; var s = cam.unproject_position(n.p) + Vector2(n.x * (1 + k), -46 * (1 - pow(1 - k, 2.5))); var e: float = n.e * (1.0 + 0.55 * maxf(0, 1 - n.v * 8)); _t(fo, s, n.t, int(21 * e), Color(n.c, 1.0 - smoothstep(0.65, 1.0, k)))
+	func _guia(fo: Font, cam: Camera3D, J) -> void:
+		var g = P_().guia; var p: Vector3 = g.p + Vector3(0, g.alt, 0); var tt = Time.get_ticks_msec() * 0.001; var s = cam.unproject_position(p); var m = Rect2(Vector2(90, 90), size - Vector2(180, 210)); var perto = J.position.distance_to(g.p) < 26 and m.has_point(s)
+		if perto:
+			s.y += sin(tt * 4) * 6; draw_colored_polygon([s + Vector2(0, 13), s + Vector2(-13, -7), s + Vector2(0, -2), s + Vector2(13, -7)], Color("2a1804")); draw_colored_polygon([s + Vector2(0, 10), s + Vector2(-9, -5), s + Vector2(0, -1), s + Vector2(9, -5)], Color("ffd14a")); return
+		var v = Vector2(g.p.x - J.position.x, g.p.z - J.position.z).rotated(PI / 4).normalized(); var c = cam.unproject_position(J.position + Vector3(0, 0.9, 0)); var q = c + v * Vector2(150, 118) * (1.0 + 0.04 * sin(tt * 5)); var l = Vector2(-v.y, v.x)
+		draw_colored_polygon([q + v * 24, q - v * 12 + l * 18, q - v * 4, q - v * 12 - l * 18], Color("2a1804")); draw_colored_polygon([q + v * 18, q - v * 8 + l * 12, q - v * 2, q - v * 8 - l * 12], Color("ffd14a")); _t(fo, q - v * 26 + Vector2(0, 5), "%d m" % J.position.distance_to(g.p), 14, Color("ffe9b0"))
+	func P_(): return H.P
 	func _t(fo: Font, p: Vector2, s: String, fs: int, c: Color) -> void:
 		var w = fo.get_string_size(s, 0, -1, fs).x; p = (p - Vector2(w / 2, 0)).round(); draw_string_outline(fo, p, s, 0, -1, fs, 5, Color(0.03, 0.02, 0.04, 0.85 * c.a)); draw_string(fo, p, s, 0, -1, fs, c)
 class Mini extends Control:
@@ -181,6 +189,7 @@ class Mini extends Control:
 		for r in P.mundo.recursos: if r.cheio > 0 and absf(r.p.x - P.jogador.position.x) < 42 and absf(r.p.z - P.jogador.position.z) < 42: var q = _pt(r.p); if q.distance_to(c) < lim: draw_circle(q, 2.2, Color({"madeira": "b8804a", "pedra": "d0d0d0", "minerio": "ff9a4a", "fibra": "a8e060"}[r.id]))
 		for a in P.criaturas: if not a.morto: var q = _pt(a.position); if q.distance_to(c) < lim: draw_circle(q, 5.0 if a.chefe != "" else 2.8, Color("ff4a3a") if a.bravo else Color("ffd04a"))
 		for n in P.npcs: if n.of != "": var q = _pt(n.p); if q.distance_to(c) < lim: draw_circle(q, 3.6, Color("241a10")); draw_circle(q, 2.6, Color("7fe0ff"))
+		if P.guia.has("p"): var q = _pt(P.guia.p); q = c + (q - c).limit_length(lim); draw_circle(q, 6.5, Color("2a1804")); draw_circle(q, 5, Color("ffd14a"))
 		if not Jogo.tumulo.is_empty(): var q = _pt(Vector3(Jogo.tumulo.x, 0, Jogo.tumulo.z)); q = c + (q - c).limit_length(lim); draw_circle(q, 5, Color("fff0a0"))
 		var y: float = P.jogador.rotation.y - PI / 4; var f = Vector2(sin(y), cos(y)); var l = Vector2(f.y, -f.x); draw_colored_polygon([c + f * 9, c - f * 6 + l * 6, c - f * 3, c - f * 6 - l * 6], Color.WHITE); draw_texture_rect(Estilo.tex("res://hud/mini.png"), Rect2(Vector2.ZERO, size), false)
 class Joystick extends Control:

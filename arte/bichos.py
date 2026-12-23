@@ -177,7 +177,7 @@ def esqueleto_vivo():
     for i in range(12): a = i * T2 / 12; x, y = S(a), -C(a); L = r.uniform(.22, .42); t.cap((x * .135, .01 + y * .10, 1.0), (x * .18, .01 + y * .15, 1.0 - L), .036, .014, osso='saia.F' if y < -.35 else 'saia.T' if y > .35 else ('coxa.L' if x > 0 else 'coxa.R'), cor=hexa('#463a52') * r.uniform(.75, 1.2))
     f = Grupo('#7b6a54', k=.006, res=.012, dec=.35, metal=.6); f.elip((.235, 0, 1.45), (.10, .10, .06), R=rot(0, 32), osso='braco.L'); f.toro((0, .01, 1.01), .14, .022, osso='quadril', achata=(1, .8))
     return [g, o, t, f]
-def golem(cor='#77787c', luz_='#ff9a3c'):
+def golem(cor='#77787c', luz_='#ff9a3c', musgo='#5f7d3a'):
     r = np.random.default_rng(6); d = Duro(6); osso = []
     def p(c, s, o, cc=None, esp_=True, **k):
         for x in ((1, -1) if esp_ else (1,)): n = d.n; d.pedra((c[0] * x, c[1], c[2]), s, cc if cc is not None else cor, irr=.09, det=3, achata=1, var=.07, **k); osso.append((o if x > 0 else o.replace('.L', '.R'), d.n - n))
@@ -185,7 +185,7 @@ def golem(cor='#77787c', luz_='#ff9a3c'):
     p((.36, 0, 1.47), (.19, .19, .17), 'braco.L', hexa(cor) * 1.1); p((.36, .02, 1.25), (.11, .11, .14), 'braco.L', hexa(cor) * .8); p((.44, -.01, 1.03), (.16, .16, .19), 'antebraco.L'); p((.50, -.05, .82), (.15, .16, .14), 'mao.L', hexa(cor) * 1.1)
     p((.14, 0, .74), (.13, .14, .17), 'coxa.L', hexa(cor) * .8); p((.155, .0, .40), (.15, .15, .19), 'canela.L'); p((.165, -.05, .10), (.16, .21, .10), 'pe.L', hexa(cor) * 1.1)
     p((0, -.05, 1.68), (.15, .15, .14), 'cabeca', esp_=False); p((0, -.15, 1.755), (.14, .07, .045), 'cabeca', hexa(cor) * .8, esp_=False); p((.05, -.185, 1.70), (.024, .02, .018), 'cabeca', luz_, brilho=1.)
-    p((0, -.25, 1.36), (.075, .05, .10), 'peito', luz_, esp_=False, brilho=.9); p((.42, -.15, 1.05), (.03, .03, .08), 'antebraco.L', luz_, brilho=.8); p((.15, .22, 1.56), (.12, .10, .05), 'peito', '#5f7d3a'); p((.37, .03, 1.62), (.12, .12, .04), 'braco.L', '#6b8a40')
+    p((0, -.25, 1.36), (.075, .05, .10), 'peito', luz_, esp_=False, brilho=.9); p((.42, -.15, 1.05), (.03, .03, .08), 'antebraco.L', luz_, brilho=.8); p((.15, .22, 1.56), (.12, .10, .05), 'peito', musgo); p((.37, .03, 1.62), (.12, .12, .04), 'braco.L', '#6b8a40')
     q = d.pronto('golem'); q['W'] = [{o: 1.} for o, n in osso for _ in range(n)]; return q
 def ente(cor='#5b4330', folha='#5f8a35', coroa=False):
     r = np.random.default_rng(9); g = Grupo(cor, k=.03, res=.0175, dec=.33); c2 = hexa(cor) * 1.3; c3 = hexa(cor) * .7
@@ -208,7 +208,7 @@ def ente(cor='#5b4330', folha='#5f8a35', coroa=False):
         h = Grupo('#ff5a8a', k=0, brilho=.8, res=.01, dec=.5); [h.elip((S(i * T2 / 8) * .155, C(i * T2 / 8) * .155, 1.80), .018, osso='cabeca') for i in range(0, 8, 2)]; G += [k, h]
     return G
 def _p(G): return pintar(esculpir('corpo', G), G, 1024)
-BIPEDES = dict(esqueleto=lambda: _p(esqueleto_vivo()), golem=golem, golem_brasa=lambda: golem('#4a3f42', '#ff5a1e'), ente=lambda: _p(ente()), rainha_raiz=lambda: _p(ente('#6b4a3a', '#8e3f5c', True)))
+BIPEDES = dict(esqueleto=lambda: _p(esqueleto_vivo()), golem=golem, golem_brasa=lambda: golem('#4a3f42', '#ff5a1e', '#2a2224'), golem_gelo=lambda: golem('#8fb0cc', '#7fe8ff', '#eef6ff'), ente=lambda: _p(ente()), rainha_raiz=lambda: _p(ente('#6b4a3a', '#8e3f5c', True)))
 def fazer(a):
     n, sai, ft = a; limpar()
     if n in QUADS:

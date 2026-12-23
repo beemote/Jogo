@@ -25,7 +25,10 @@ func p1() -> void:  # economia, salvar, missões
 	Jogo.banco = [{"id": "couro", "t": 2, "n": 7, "e": 0, "q": 0}]; Jogo.jogando = true; P.salva_tudo(); var antes = JSON.stringify([Jogo.mochila, Jogo.banco, Jogo.equip, Jogo.talentos, snappedf(Jogo.reis, 0.01)], "", true); Jogo.novo("X", Jogo.visual); ok(Jogo.carregar(9), "carregar"); ok(JSON.parse_string(antes) == JSON.parse_string(JSON.stringify([Jogo.mochila, Jogo.banco, Jogo.equip, Jogo.talentos, snappedf(Jogo.reis, 0.01)], "", true)), "salvo diferente")
 	Jogo.missao = 0; Jogo.missao_n = 0; Jogo.equip = {"arma": Jogo.it("espada_a", 1)}; Jogo.mochila.clear()
 	for m in Dados.MISSOES:
-		var ant = Jogo.missao; if m.t == "arma": Jogo.equip.arma = Jogo.it("espada_a", m.q); Jogo.confere_missao()
+		if m.t in ["equipar"]: Jogo.equip[m.a] = Jogo.it({"arma": "espada_a", "peito": "peito_couro", "pes": "pes_couro"}.get(m.a, m.a), 1); Jogo.confere_missao()
+		if m.t.begins_with("ter"): Jogo.por(m.a, 1, m.q)
+		var ant = Jogo.missao; if m.t == "equipar": ant -= 1
+		elif m.t == "arma": Jogo.equip.arma = Jogo.it("espada_a", m.q); Jogo.confere_missao()
 		elif m.t == "montaria": Jogo.equip.montaria = Jogo.it("cavalo", 3); Jogo.confere_missao()
 		else: var niv = int(m.t.right(1)) if m.t.right(1).is_valid_int() else 1; Jogo.conta(m.t.rstrip("0123456789"), m.a if m.a != "" else "x", m.q, niv)
 		await espera(0.15); ok(Jogo.missao > ant, "missao " + m.n)
@@ -54,7 +57,7 @@ func p6() -> void:  # bichos batem
 	print("RUINS ", ruins); fim()
 func p7() -> void:  # chefes, morte e túmulo
 	await arena("espada_a", 5, "placa"); var J = P.jogador; J.vida_max = 1e6; limpa(); for g in P.grupos: g.ativo = false
-	for q in [["rainha_raiz", 0, -276], ["golem_brasa", 276, 0], ["sapo", 0, 278], ["golem", -276, 0]]:
+	for q in [["rainha_raiz", 0, -276], ["golem_brasa", 276, 0], ["sapo", 0, 278], ["golem_gelo", -276, 0]]:
 		vai(q[1], q[2]); J.vida_max = 1e6; J.vida = 1e6; await espera(2.5); var b = null; for c in P.criaturas: if c.chefe != "": b = c
 		ok(b != null, "chefe ausente " + q[0]); if b == null: continue
 		await espera(7.0); ok(J.vida < 1e6, "chefe não fere " + q[0]); var r0 = Jogo.reis; b.vida = 1; P.jogador.bater(b, 5.0); await espera(0.5); ok(b.morto and Jogo.reis > r0, "chefe não morre/paga " + q[0]); print(q[0], " mochila ", Jogo.mochila.size(), " dano ", int(1e6 - J.vida)); limpa()
@@ -85,6 +88,8 @@ func acha(raiz: Node, t: String) -> Control:
 func p8() -> void:  # dedos (EXTRA=--toque)
 	Jogo.apagar(0) if FileAccess.file_exists(Jogo.ARQ % 0) else null; await espera(1.0); ok(P.toque, "modo toque"); await toca(meio(acha(P, "Novo personagem"))); ok(P.inicio.fase == "criar", "toque em novo personagem"); await espera(0.4)
 	P.inicio.nome.text = "Teste"; var b = acha(P, "Começar"); ok(b != null, "botão começar"); await toca(meio(b)); await espera(1.2); ok(Jogo.jogando and P.jogador != null, "não entrou no jogo"); if P.jogador == null: fim(); return
+	ok(H_().jan_nome == "fala", "abertura"); for k in 3: await toca(meio(acha(P, "Entendi" if k == 2 else "Continuar"))); await espera(0.2)
+	ok(H_().jan == null, "abertura não fechou"); Jogo.equip = {"arma": Jogo.it("espada_a", 1), "peito": Jogo.it("peito_couro", 1), "pes": Jogo.it("pes_couro", 1), "pocao": {"id": "pocao_vida", "t": 1, "e": 0, "q": 0, "n": 3}}; P.jogador.vestir()
 	var J = P.jogador; var H = P.hud; var p0 = J.position; var j = meio(H.joy); await dedo(j, true, 1); await arrasta(j + Vector2(60, 10), 1); await espera(1.5); ok(J.position.distance_to(p0) > 3, "direcional andou %.1f" % J.position.distance_to(p0)); var p1x = J.position
 	var cx = {}; for x in H.bots: cx[x.rotulo if x.rotulo != "" else x.tipo] = x
 	await toca(meio(cx["Q"]), 2); await espera(0.5); ok(J.recarga.size() > 0, "Q com o outro dedo"); await dedo(j, false, 1); var parou = J.position; await espera(0.6); ok(J.position.distance_to(parou) < 1.0, "não parou ao soltar")
@@ -93,3 +98,45 @@ func p8() -> void:  # dedos (EXTRA=--toque)
 	var alvo = bicho("javali", 1, J.position.x + 5, J.position.z)[0]; await espera(0.3); for k in 40: if is_instance_valid(alvo) and not alvo.morto: await toca(meio(cx["acao"]))
 	ok(not is_instance_valid(alvo) or alvo.morto, "botão atacar mata"); var v = J.vida; J.vida = 50; await toca(meio(cx["pocao"])) if Jogo.equip.has("pocao") else null
 	J.fora_combate = 99; Jogo.equip.montaria = Jogo.it("cavalo", 3); await toca(meio(cx["montar"])); await espera(1.8); ok(Jogo.montado, "montar pelo botão"); print("RUINS ", ruins); fim()
+func H_(): return P.hud
+func p9() -> void:  # joga o começo inteiro de verdade, seguindo só a guia da tela
+	Jogo.vaga = 9; Jogo.novo("Nina", {"cabelo": "cabelo_coque", "cor_cabelo": 1, "barba": false, "pele": 2}); Jogo.primeira = arg("arma", "gelo"); Jogo.equip = {}; Jogo.mochila = []; Jogo.reis = 0.0; Jogo.no_pouso = true; Jogo.lugar = [Mundo.pouso.x - 3.0, Mundo.pouso.y + 1.5]; await espera(0.3); P.inicio.entra(); await espera(0.6)
+	var J = P.jogador; var t = 0.0; var ult = -1; var quando = 0.0; var ate = int(arg("ate", "20")); var quedas = 0
+	while Jogo.missao < ate and t < 2400:
+		await espera(0.25); t += 0.25
+		if Jogo.missao != ult:
+			if ult >= 0: print("%2d %-24s %4d s  réis %d  vida %d%%" % [ult, Dados.MISSOES[ult].n, t - quando, Jogo.reis, 100 * J.vida / J.vida_max])
+			ult = Jogo.missao; quando = t
+		if t - quando > 420: ok(false, "travou em " + Dados.MISSOES[Jogo.missao].n + " guia " + str(P.guia) + " em " + str(J.position)); break
+		if J.morto: quedas += 1; await espera(2.0); P.hud.fechar(true); P.renascer(); continue
+		if P.hud.jan: await _janela_bot(); continue
+		if J.vida < J.vida_max * 0.5: J.consumir("pocao"); J.consumir("comida")
+		if P.alvo and is_instance_valid(P.alvo) and not P.alvo.morto and J.dist(P.alvo) < 5: for q in ["Q", "W"]: J.usar(q, P.alvo.position)
+		if not J.ordem.is_empty() and J.ordem.tipo != "andar": continue
+		if J.vida < J.vida_max * 0.6 and J.fora_combate > 3: J.parar(); continue
+		_segue()
+	if Jogo.missao >= ate: print("%2d %-24s %4d s  réis %d" % [ult, Dados.MISSOES[ult].n, t - quando, Jogo.reis])
+	ok(Jogo.missao >= ate, "não terminou"); print("tempo de jogo %d min, quedas %d, mochila %d" % [t / 60, quedas, Jogo.mochila.size()]); print("RUINS ", ruins); fim()
+func _segue() -> void:
+	var g = P._acha_guia(); var J = P.jogador
+	if g.has("abre"): 
+		var m = Dados.MISSOES[Jogo.missao]
+		for k in Jogo.mochila.size(): if Jogo.vaga_de(Jogo.mochila[k].id) == m.get("a", "arma") or (m.t == "arma" and Jogo.vaga_de(Jogo.mochila[k].id) == "arma" and Jogo.mochila[k].t >= m.q): Jogo.equipar(k); return
+	if not g.has("p"): return
+	if J.position.distance_to(g.p) > 5: if J.ordem.is_empty(): J.mandar({"tipo": "andar", "p": P.mundo.perto_livre(Vector3(g.p.x, 0, g.p.z))})
+	if J.position.distance_to(g.p) > 8: return
+	for n in P.npcs: if n.p.distance_to(g.p) < 0.1: J.mandar({"tipo": "usar", "alvo": n}); return
+	for r in P.mundo.recursos: if r.p.distance_to(g.p) < 0.1 and r.cheio > 0: J.mandar({"tipo": "coletar", "alvo": r}); return
+	for c in P.criaturas:
+		if c.position.distance_to(g.p) > 4: continue
+		if not c.morto: P.mira(c); J.mandar({"tipo": "bater", "alvo": c}); return
+		elif c.couro > 0: J.mandar({"tipo": "esfolar", "alvo": c}); return
+func _janela_bot() -> void:
+	var j = P.hud.jan
+	if P.hud.jan_nome == "fala": await espera(0.1); j._fala_segue(); return
+	var m = Dados.MISSOES[Jogo.missao]; var of = j.extra
+	if of is String and Dados.REFINA_EM.has(of): Jogo.refinar(Dados.REFINA_EM[of], 2, 999)
+	if m.has("faz"):
+		var t = 1 if m.t in ["criar", "equipar"] else int(m.q); var id = {"arma": Jogo.primeira + "_a", "peito": "peito_couro", "pes": "pes_couro"}.get(m.faz, m.faz); Jogo.criar(id, t) if Jogo.pode_criar(id, t) == "" else null
+		if m.t == "criar" and m.a == "comida": for k in Jogo.mochila.size(): if Jogo.mochila[k].id == "comida": Jogo.equipar(k); break
+	P.hud.fechar()

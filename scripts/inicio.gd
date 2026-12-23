@@ -8,6 +8,7 @@ var dica: Label
 var cx: Control
 var boneco: Node3D
 var palco: SubViewport
+var completo = true
 var visual = {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": false, "pele": 1}
 var arma = "espada"
 var nome: LineEdit
@@ -44,7 +45,7 @@ func entra() -> void: P.hud.escurece(); P.comecar(); queue_free()
 func criar() -> void:
 	fase = "criar"; limpa(); var f = ColorRect.new(); f.color = Color(0.06, 0.04, 0.08, 0.72); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); raiz.add_child(f); var h = Estilo.h(24); var c = CenterContainer.new(); c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); raiz.add_child(c); var pn = Estilo.painel(); c.add_child(pn); pn.add_child(h)
 	var sc = SubViewportContainer.new(); sc.stretch = true; sc.custom_minimum_size = Vector2(380, 560); h.add_child(sc); palco = SubViewport.new(); palco.own_world_3d = true; palco.transparent_bg = true; palco.msaa_3d = Viewport.MSAA_4X; sc.add_child(palco); var w = WorldEnvironment.new(); var e = Environment.new(); e.background_mode = Environment.BG_COLOR; e.background_color = Color("2a2430"); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color("a8a8c8"); e.ambient_light_energy = 0.7; w.environment = e; palco.add_child(w); var l = DirectionalLight3D.new(); l.rotation_degrees = Vector3(-35, 35, 0); l.light_color = Color("ffe8c8"); l.light_energy = 1.5; palco.add_child(l); var k = Camera3D.new(); k.position = Vector3(0.3, 1.25, 4.6); k.fov = 28; palco.add_child(k); k.look_at(Vector3(0, 0.95, 0)); boneco = Pecas.cena("gente").instantiate(); palco.add_child(boneco); boneco.rotation.y = 0.35; Pecas.anima(boneco).play("parado")
-	var v = Estilo.v(9); v.custom_minimum_size.x = 440; h.add_child(v); v.add_child(Estilo.rot("Seu personagem", 28, Estilo.OURO, false, true)); nome = LineEdit.new(); nome.placeholder_text = "Nome"; nome.max_length = 16; nome.custom_minimum_size.y = 46; v.add_child(nome); cx = Estilo.v(8); v.add_child(cx); v.add_child(Estilo.bot("Começar", _pronto, true, 22)); v.add_child(Estilo.bot("Voltar", menu)); _ops()
+	var v = Estilo.v(9); v.custom_minimum_size.x = 440; h.add_child(v); v.add_child(Estilo.rot("Seu personagem", 28, Estilo.OURO, false, true)); nome = LineEdit.new(); nome.placeholder_text = "Nome"; nome.max_length = 16; nome.custom_minimum_size.y = 46; v.add_child(nome); cx = Estilo.v(4); v.add_child(cx); var bs = Estilo.h(10); v.add_child(bs); var bv = Estilo.bot("Voltar", menu); bs.add_child(bv); var bc = Estilo.bot("Começar", _pronto, true, 22); bc.size_flags_horizontal = Control.SIZE_EXPAND_FILL; bs.add_child(bc); _ops()
 func _linha(t: String, L: Array, atual, f: Callable) -> void:
 	cx.add_child(Estilo.rot(t, 16, Estilo.FRACO)); var h = HFlowContainer.new(); h.custom_minimum_size.x = 430; cx.add_child(h)
 	for o in L:
@@ -59,9 +60,13 @@ func _ops() -> void:
 	_linha("Cabelo", [["cabelo_curto", "Curto"], ["cabelo_longo", "Longo"], ["cabelo_coque", "Coque"]], visual.cabelo, func(x): visual.cabelo = x); var L = []; for k in Jogador.CABELO.size(): L.append([k, Jogador.CABELO[k]])
 	_linha("Cor do cabelo", L, visual.cor_cabelo, func(x): visual.cor_cabelo = x); L = []; for k in Jogador.PELES.size(): L.append([k, Color("d9a47c") * Jogador.PELES[k]])
 	_linha("Pele", L, visual.pele, func(x): visual.pele = x); _linha("Barba", [[false, "Sem"], [true, "Com"]], visual.barba, func(x): visual.barba = x); L = []; for a in Dados.ARMAS: L.append([a, Dados.ARMAS[a].n[0].replace("Cajado de ", "").replace("Cajado da ", "")])
-	_linha("Primeira arma (dá para usar todas depois)", L, arma, func(x): arma = x); var tp = "pano" if arma in ["fogo", "gelo", "raio", "vida"] else ("placa" if arma in ["martelo", "machado", "espada"] else "couro"); var eq = {"arma": {"id": arma + "_a", "t": 1}, "peito": {"id": "peito_" + tp, "t": 1}, "pes": {"id": "pes_" + tp, "t": 1}}; Jogador.pinta(boneco, visual, eq); var esq: Skeleton3D = boneco.find_children("*", "Skeleton3D", true, false)[0]
+	_linha("Primeira arma (dá para usar todas depois)", L, arma, func(x): arma = x); _linha("Começo", [[true, "Desde o acampamento"], [false, "Direto na cidade"]], completo, func(x): completo = x); var tp = "pano" if arma in ["fogo", "gelo", "raio", "vida"] else ("placa" if arma in ["martelo", "machado", "espada"] else "couro"); var eq = {"arma": {"id": arma + "_a", "t": 1}, "peito": {"id": "peito_" + tp, "t": 1}, "pes": {"id": "pes_" + tp, "t": 1}}; Jogador.pinta(boneco, visual, eq); var esq: Skeleton3D = boneco.find_children("*", "Skeleton3D", true, false)[0]
 	for x in esq.get_children(): if x is BoneAttachment3D: esq.remove_child(x); x.queue_free()
 	Jogador.arma(esq, eq, {}); boneco.set_meta("tp", tp)
 func _pronto() -> void:
 	var n = nome.text.strip_edges(); if n == "": n = "Viajante"
-	Jogo.novo(n, visual); var tp: String = boneco.get_meta("tp"); Jogo.equip.arma = Jogo.it(arma + "_a", 1); Jogo.equip.peito = Jogo.it("peito_" + tp, 1); Jogo.equip.pes = Jogo.it("pes_" + tp, 1); Jogo.equip.comida = {"id": "comida", "t": 1, "e": 0, "q": 0, "n": 3}; Jogo.equip.pocao = {"id": "pocao_vida", "t": 1, "e": 0, "q": 0, "n": 3}; Jogo.mochila = []; entra()
+	Jogo.novo(n, visual); Jogo.primeira = arma; var tp: String = boneco.get_meta("tp")
+	if completo: Jogo.equip = {}; Jogo.mochila = []; Jogo.reis = 0.0; Jogo.no_pouso = true; Jogo.lugar = [Mundo.pouso.x - 3.0, Mundo.pouso.y + 1.5]
+	else:
+		Jogo.missao = Dados.M_CIDADE; Jogo.equip = {"arma": Jogo.it(arma + "_a", 1), "peito": Jogo.it("peito_" + tp, 1), "pes": Jogo.it("pes_" + tp, 1), "kit": Jogo.it("kit", 1), "comida": {"id": "comida", "t": 1, "e": 0, "q": 0, "n": 3}, "pocao": {"id": "pocao_vida", "t": 1, "e": 0, "q": 0, "n": 3}}; Jogo.mochila = []
+	entra()

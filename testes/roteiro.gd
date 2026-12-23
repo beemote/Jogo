@@ -73,3 +73,10 @@ func p10() -> void:  # celular (usar EXTRA=--toque) e peles
 	P.hud.janela("mochila"); await espera(0.4); await foto("10mochila"); P.hud.fechar(); P.jogador.vida = 1; P.criaturas[0].bater(P.jogador, 500.0); await espera(3.5); await foto("10morte"); fim()
 func p11() -> void:
 	await espera(0.3); P.inicio.criar(); await espera(0.5); P.inicio.visual.pele = 4; P.inicio.criar(); await espera(0.7); await foto("11criar"); fim()
+func p12() -> void:  # começo do jogo
+	Jogo.vaga = 9; Jogo.novo("Nina", {"cabelo": "cabelo_coque", "cor_cabelo": 1, "barba": false, "pele": 2}); Jogo.equip = {}; Jogo.mochila = []; Jogo.reis = 0.0; Jogo.no_pouso = true; Jogo.lugar = [Mundo.pouso.x - 3.0, Mundo.pouso.y + 1.5]; Jogo.tempo = 0.36; P.inicio.entra(); await espera(1.2); await foto("12abertura"); P.hud.fechar(); await espera(2.6); await foto("12pouso"); Jogo.missao = 1; P.hud._missao(); P.zoom = 17; await espera(1.0); await foto("12guia")
+	Jogo.por("madeira", 1, 10); Jogo.por("pedra", 1, 10); Jogo.missao = 5; P.hud._missao(); P.hud.abre_oficina("bancada"); await espera(0.4); await foto("12bancada"); P.hud.janela("fala", {"q": "bancada", "fim": func(): pass}); await espera(0.4); await foto("12damiao"); P.hud.fechar()
+	Jogo.equip = {"arma": Jogo.it("espada_a", 1), "peito": Jogo.it("peito_couro", 1)}; P.jogador.vestir(); Jogo.missao = 12; P.hud._missao(); var g = P._acha_guia(); vai(g.p.x - 5, g.p.z + 3); P.zoom = 12; await espera(1.0); await foto("12queixada"); fim()
+func p13() -> void:
+	comeca("espada_a", 3, "placa"); Jogo.talentos = {"espada": [12, 300.0], "placa": [5, 50.0], "c_madeira": [18, 100.0], "c_minerio": [7, 90.0], "o_forja": [10, 10.0]}; await espera(0.4); P.hud.janela("talentos"); await espera(0.5); await foto("13tabuleiro"); P.hud.janela("mapa"); await espera(0.4); await foto("13mapa"); P.hud.fechar(); vai(-270, 4); await espera(3.0); await foto("13colosso")
+	var b = P.mundo.dados.baus[-3]; vai(b[0] + 3, b[1] + 3); P.zoom = 17; await espera(1.5); await foto("13ruina"); fim()

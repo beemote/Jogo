@@ -116,6 +116,7 @@ const HAB := {
 	"m_veneno": {"n": "Cuspe", "el": "veneno", "t": "area", "dano": 1.3, "alc": 9, "r": 2.2, "c": 0.8, "cd": 7, "est": ["veneno", 4, 0.25], "anim": "invocar", "som": "coaxo"},
 	"m_raizes": {"n": "Raízes", "el": "vida", "t": "area", "dano": 1.4, "alc": 9, "r": 2.4, "c": 0.9, "cd": 8, "est": ["preso", 1.3, 0], "anim": "invocar", "som": "madeira_1", "fx": "raizes"},
 	"m_tremor": {"n": "Tremor", "el": "terra", "t": "volta", "dano": 1.9, "r": 4.0, "c": 1.0, "cd": 8, "est": ["lento", 2, 0.4], "anim": "golpe2", "som": "terra"},
+	"m_gelo": {"n": "Estilhaço", "el": "gelo", "t": "area", "dano": 1.8, "alc": 9, "r": 2.8, "c": 1.0, "cd": 7, "est": ["lento", 3, 0.5], "anim": "invocar", "som": "gelo", "fx": "espinhos"},
 	"m_brasa": {"n": "Erupção", "el": "fogo", "t": "area", "dano": 1.8, "alc": 9, "r": 2.8, "c": 1.0, "cd": 7, "est": ["queima", 4, 0.25], "anim": "invocar", "som": "fogo"},
 	"m_patada": {"n": "Patada", "el": "sangue", "t": "golpe", "dano": 2.0, "alc": 4.0, "ang": 60, "c": 0.8, "cd": 7, "est": ["atordoado", 0.6, 0], "anim": "golpe2", "som": "urro"},
 	"m_corte": {"n": "Corte", "el": "aco", "t": "golpe", "dano": 1.7, "alc": 3.6, "ang": 55, "c": 0.65, "cd": 6, "anim": "golpe2", "som": "golpe_0"},
@@ -138,8 +139,9 @@ const BICHOS := {
 	"aranha": ["Caranguejeira", 0.95, 1.1, 5.0, 2.0, 0.65, ["m_teia"], 0.3, "rosnado", true], "ente": ["Ente Retorcido", 1.5, 1.15, 3.4, 2.4, 0.7, ["m_raizes"], 0.0, "madeira_1", true],
 	"bandido": ["Cangaceiro", 1.0, 1.1, 4.6, 2.2, 0.45, ["m_corte"], 0.0, "", true], "esqueleto": ["Afogado", 1.0, 1.1, 4.2, 2.2, 0.45, ["m_corte"], 0.0, "", true],
 	"esqueleto_mago": ["Afogado Feiticeiro", 0.8, 1.15, 3.8, 9.5, 0.45, ["m_sombra", "m_cova"], 0.0, "", true], "golem": ["Golem de Pedra", 1.9, 1.3, 3.2, 2.5, 0.85, ["m_tremor"], 0.0, "terra", true],
+	"golem_gelo": ["Golem de Gelo", 1.8, 1.3, 3.3, 2.5, 0.85, ["m_gelo"], 0.0, "terra", true],
 	"golem_brasa": ["Golem de Brasa", 1.7, 1.35, 3.4, 2.5, 0.85, ["m_brasa"], 0.0, "terra", true], "rainha_raiz": ["Rainha-Raiz", 1.0, 1.0, 3.2, 3.4, 1.4, ["c_espinhos", "c_sementes"], 0.0, "madeira_2", true]}
-const HAB_CHEFE := {"rainha_raiz": ["c_espinhos", "c_sementes"], "golem_brasa": ["c_esmaga", "c_brasas"], "sapo": ["c_salto", "c_bafo"], "golem": ["c_esmaga", "c_gelo"]}
+const HAB_CHEFE := {"rainha_raiz": ["c_espinhos", "c_sementes"], "golem_brasa": ["c_esmaga", "c_brasas"], "sapo": ["c_salto", "c_bafo"], "golem_gelo": ["c_esmaga", "c_gelo"]}
 
 const REGIOES := ["Mata do Cambará", "Chapada Rubra", "Brejo Fundo", "Serra Branca"]
 const PERIGO := [["Segura", Color("6fd06a")], ["Segura", Color("6fd06a")], ["Segura", Color("6fd06a")], ["Arriscada", Color("f0c23a")], ["Arriscada", Color("f0c23a")], ["Mortal", Color("ff5a48")], ["Mortal", Color("ff5a48")]]
@@ -148,28 +150,54 @@ const PERIGO := [["Segura", Color("6fd06a")], ["Segura", Color("6fd06a")], ["Seg
 const OFICINAS := {
 	"forja": ["Forja", "Ferreiro Bento"], "fornalha": ["Fornalha", "Mestra Iara"], "serraria": ["Serraria", "Seu Tomé"], "curtume": ["Curtume", "Dona Zefa"],
 	"tear": ["Tear", "Tecelã Rosa"], "cantaria": ["Cantaria", "Pedreiro Raul"], "estabulo": ["Estábulo", "Vaqueiro Chico"], "casa_c": ["Taverna", "Cozinheira Nair"],
-	"mercado": ["Mercado", "Mascate Abel"], "banco": ["Banco", "Banqueira Inês"], "casa_torre": ["Torre de Encanto", "Mago Anselmo"], "prefeitura": ["Prefeitura", "Prefeita Helena"]}
+	"bancada": ["Bancada do Pouso", "Tropeiro Damião"], "mercado": ["Mercado", "Mascate Abel"], "banco": ["Banco", "Banqueira Inês"], "casa_torre": ["Torre de Encanto", "Mago Anselmo"], "prefeitura": ["Prefeitura", "Prefeita Helena"]}
 const REFINA_EM := {"fornalha": "minerio", "serraria": "madeira", "curtume": "couro", "tear": "fibra", "cantaria": "pedra"}
 
-## trilha de missões. tipo: matar, coletar, refinar, criar, equipar, falar, chefe, usar
+## Trilha de missões. t: falar, ter, criar, equipar, matar, lider, ir, coletar, refinar, arma, vender, contrato, montaria, encantar, chefe.
+## Número no fim do tipo = nível mínimo. "faz": item que a missão pede para criar (a guia leva até o que falta).
+const M_CIDADE := 14   ## até aqui o jogador mora no Pouso
 const MISSOES := [
-	{"n": "Mãos à obra", "d": "Boas-vindas a Porto Ipê! Pegue galhos secos nas árvores finas fora dos muros.", "t": "coletar", "a": "madeira", "q": 8, "xp": 40, "r": 60},
-	{"n": "Pedra e capim", "d": "Agora junte cascalho. Clique na pedra e aguarde.", "t": "coletar", "a": "pedra", "q": 6, "xp": 40, "r": 60},
-	{"n": "Fibra boa", "d": "O capim seco vira pano. Colha um pouco.", "t": "coletar", "a": "fibra", "q": 6, "xp": 40, "r": 60},
-	{"n": "Bicho brabo", "d": "Javalis e cervos rondam os muros. Derrube 3 criaturas. Use as habilidades!", "t": "matar", "a": "", "q": 3, "xp": 60, "r": 90},
-	{"n": "Primeiro refino", "d": "Leve a madeira para Seu Tomé, na Serraria, e faça ripas.", "t": "refinar", "a": "tabua", "q": 3, "xp": 60, "r": 90},
-	{"n": "Feito por você", "d": "Crie qualquer equipamento numa das oficinas.", "t": "criar", "a": "", "q": 1, "xp": 80, "r": 150},
-	{"n": "Sair do primeiro degrau", "d": "Procure recursos de nível II um pouco mais longe da cidade.", "t": "coletar2", "a": "", "q": 20, "xp": 120, "r": 200},
+	{"n": "Depois da tempestade", "d": "Fale com o tropeiro Damião, perto da fogueira.", "t": "falar", "a": "bancada", "q": 1, "xp": 0, "r": 0},
+	{"n": "Galhos secos", "d": "Toda ferramenta começa na madeira. Junte galhos das árvores finas em volta do Pouso.", "t": "ter1", "a": "madeira", "q": 10, "xp": 0, "r": 5},
+	{"n": "Cascalho", "d": "Agora a pedra. Toque num monte de cascalho e espere.", "t": "ter1", "a": "pedra", "q": 8, "xp": 0, "r": 5},
+	{"n": "Ferramentas de verdade", "d": "Fale com Damião e crie as Ferramentas na bancada dele.", "t": "criar", "a": "kit", "q": 1, "xp": 0, "r": 5, "faz": "kit"},
+	{"n": "Mão na massa", "d": "Abra a mochila e toque duas vezes nas Ferramentas para equipar.", "t": "equipar", "a": "kit", "q": 1, "xp": 0, "r": 5, "faz": "kit", "abre": "mochila"},
+	{"n": "Primeira arma", "d": "A arma decide quais magias você tem. Crie a sua na bancada e equipe pela mochila.", "t": "equipar", "a": "arma", "q": 1, "xp": 0, "r": 10, "faz": "arma", "abre": "mochila"},
+	{"n": "Caça miúda", "d": "Derrube 3 criaturas perto do Pouso. Use as habilidades Q, W e E.", "t": "matar", "a": "", "q": 3, "xp": 60, "r": 15},
+	{"n": "Couro", "d": "Toque nas criaturas caídas para esfolar. Junte couro cru.", "t": "ter1", "a": "couro", "q": 4, "xp": 20, "r": 10},
+	{"n": "Capim que vira pano", "d": "Colha palha nas touceiras de capim.", "t": "ter1", "a": "fibra", "q": 6, "xp": 20, "r": 10},
+	{"n": "Roupa de viagem", "d": "Crie uma peça para o peito na bancada e equipe. Ela dá uma habilidade a mais, na tecla R.", "t": "equipar", "a": "peito", "q": 1, "xp": 20, "r": 10, "faz": "peito", "abre": "mochila"},
+	{"n": "Pé na estrada", "d": "Falta o calçado. Ele dá a habilidade da tecla F.", "t": "equipar", "a": "pes", "q": 1, "xp": 20, "r": 10, "faz": "pes", "abre": "mochila"},
+	{"n": "Barriga cheia", "d": "Colha mais palha com fruta e prepare comida na bancada. Comer recupera vida aos poucos.", "t": "criar", "a": "comida", "q": 1, "xp": 20, "r": 10, "pocoes": 3, "faz": "comida"},
+	{"n": "O Queixada Velho", "d": "Foi ele que espantou a tropa. Damião te deu 3 poções. Coma, use a poção no aperto e enfrente o líder do bando.", "t": "lider", "a": "queixada", "q": 1, "xp": 120, "r": 60},
+	{"n": "Rumo a Porto Ipê", "d": "O caminho está livre. Siga a estrada até o portão da cidade.", "t": "ir", "a": "cidade", "q": 1, "xp": 40, "r": 40},
+	{"n": "A Prefeita Helena", "d": "Apresente-se na Prefeitura.", "t": "falar", "a": "prefeitura", "q": 1, "xp": 40, "r": 120},
+	{"n": "Madeira de lei", "d": "Fora dos muros, um pouco mais longe, cresce madeira de nível II. Suas ferramentas já dão conta.", "t": "coletar2", "a": "madeira", "q": 12, "xp": 80, "r": 80},
+	{"n": "Primeiro refino", "d": "Seu Tomé, na Serraria, transforma madeira em tábua. Faça 5.", "t": "refinar2", "a": "tabua", "q": 5, "xp": 80, "r": 90},
+	{"n": "O brilho do cobre", "d": "Procure veios de minério de cobre.", "t": "coletar2", "a": "minerio", "q": 12, "xp": 80, "r": 90},
+	{"n": "Fogo alto", "d": "Leve o minério para Mestra Iara, na Fornalha, e faça 5 barras.", "t": "refinar2", "a": "barra", "q": 5, "xp": 80, "r": 100},
+	{"n": "Bem armado", "d": "Crie uma arma de nível II na oficina dela, ou compre uma no Mercado, e equipe.", "t": "arma", "a": "", "q": 2, "xp": 150, "r": 250, "faz": "arma", "abre": "mochila"},
+	{"n": "Comprar e vender", "d": "Venda qualquer coisa para o Mascate Abel, no Mercado. O preço muda conforme se vende e se compra.", "t": "vender", "a": "", "q": 1, "xp": 80, "r": 80, "onde": "mercado"},
+	{"n": "Guardado é garantido", "d": "Conheça o Banco. O que fica lá nunca se perde.", "t": "falar", "a": "banco", "q": 1, "xp": 60, "r": 60},
+	{"n": "Trabalho não falta", "d": "Cumpra um contrato e receba na Prefeitura.", "t": "contrato", "a": "", "q": 1, "xp": 200, "r": 200, "onde": "prefeitura"},
+	{"n": "Quatro patas", "d": "Junte dinheiro e compre ou crie uma montaria com o Vaqueiro Chico.", "t": "montaria", "a": "", "q": 1, "xp": 200, "r": 400, "onde": "estabulo"},
 	{"n": "Caça de verdade", "d": "Derrote 10 criaturas de nível II ou mais.", "t": "matar2", "a": "", "q": 10, "xp": 160, "r": 260},
-	{"n": "Bem armado", "d": "Equipe uma arma de nível II ou melhor.", "t": "arma", "a": "", "q": 2, "xp": 150, "r": 250},
-	{"n": "Quatro patas", "d": "Junte dinheiro e compre ou crie uma montaria com o Vaqueiro Chico.", "t": "montaria", "a": "", "q": 1, "xp": 200, "r": 400},
 	{"n": "Terra arriscada", "d": "Além da primeira faixa a vida é mais dura. Derrote 12 criaturas de nível III.", "t": "matar3", "a": "", "q": 12, "xp": 300, "r": 600},
-	{"n": "Um toque de magia", "d": "Encante um equipamento na Torre de Encanto. Líderes de acampamento soltam essências.", "t": "encantar", "a": "", "q": 1, "xp": 300, "r": 700},
-	{"n": "Aço nas mãos", "d": "Equipe uma arma de nível IV.", "t": "arma", "a": "", "q": 4, "xp": 500, "r": 1200},
+	{"n": "Um toque de magia", "d": "Encante um equipamento na Torre de Encanto. Líderes de bando soltam essências.", "t": "encantar", "a": "", "q": 1, "xp": 300, "r": 700, "onde": "casa_torre"},
+	{"n": "Aço nas mãos", "d": "Equipe uma arma de nível IV.", "t": "arma", "a": "", "q": 4, "xp": 500, "r": 1200, "faz": "arma", "abre": "mochila"},
 	{"n": "Terra mortal", "d": "Quem cai nas terras mortais deixa a mochila no chão. Derrote 10 criaturas de nível V.", "t": "matar5", "a": "", "q": 10, "xp": 900, "r": 2500},
 	{"n": "O Sapo-Rei", "d": "No fundo do brejo, ao sul, vive o Sapo-Rei. Acabe com ele.", "t": "chefe", "a": "sapo", "q": 1, "xp": 1500, "r": 5000},
 	{"n": "A Rainha-Raiz", "d": "Ao norte, a mata obedece à Rainha-Raiz. Silencie-a.", "t": "chefe", "a": "rainha_raiz", "q": 1, "xp": 2000, "r": 7000},
-	{"n": "Colossos", "d": "Derrube o Colosso de Brasa, a leste, e o da Serra, a oeste.", "t": "chefe", "a": "golem", "q": 2, "xp": 3000, "r": 12000}]
+	{"n": "Colosso de Brasa", "d": "A leste, a terra queima debaixo dele. Derrube-o.", "t": "chefe", "a": "golem_brasa", "q": 1, "xp": 2500, "r": 9000},
+	{"n": "Colosso da Serra", "d": "O último dorme no gelo, a oeste.", "t": "chefe", "a": "golem_gelo", "q": 1, "xp": 3000, "r": 12000}]
+## missão da versão 0.1 -> missão de agora
+const M_ANTIGA := [13, 13, 13, 13, 16, 19, 15, 24, 19, 23, 25, 26, 27, 28, 29, 30, 31, 33]
+
+const FALAS := {
+	"abertura": ["", ["Você viajava com uma tropa rumo a Porto Ipê. Na subida da serra, a tempestade virou as carroças e um bando de queixadas espantou os animais.", "Quando você acorda, o céu está limpo. Não sobrou nada: nem arma, nem bota, nem um tostão.", "Há uma fogueira acesa ali perto."]],
+	"bancada": ["Tropeiro Damião", ["Olha só, acordou! Achei que a serra tinha levado mais um.", "A estrada para Porto Ipê está logo ali, mas o Queixada Velho e o bando dele tomaram conta. De mãos vazias você não passa.", "Junte galho e cascalho que eu te empresto a bancada. A seta dourada mostra o caminho."]],
+	"prefeitura": ["Prefeita Helena", ["Então foi você que abriu a estrada do leste? A cidade agradece.", "Aqui cada um vale pelo que faz. Quem corta madeira fica melhor na madeira, quem luta de espada fica melhor na espada.", "Tome uns réis para começar. Quando quiser serviço, tenho sempre três contratos."]],
+	"banco": ["Banqueira Inês", ["Nas terras mortais, quem cai deixa a mochila no chão. O que está comigo, não.", "Guarde aqui o que não for usar na viagem."]]}
 
 const TALENTOS := {
 	"Combate": {"espada": "Espadas", "machado": "Machados", "martelo": "Martelos", "adagas": "Adagas", "arco": "Arcos", "fogo": "Fogo", "gelo": "Gelo", "raio": "Raio", "vida": "Vida", "placa": "Placa", "couro_a": "Couro", "pano": "Pano"},
@@ -178,6 +206,8 @@ const TALENTOS := {
 const PEDE := [0, 0, 0, 4, 10, 18, 28]  ## talento mínimo por nível de item
 
 func xp_para(n: int) -> int: return int(60.0 * pow(1.16, n) * (1.0 + n * 0.25))
+
+func taxa(t: int) -> int: return 0 if t == 1 else 6 * t * t
 
 func linha(id: String) -> String: return id.substr(0, id.length() - 2)
 
@@ -224,6 +254,19 @@ func corpo(f: float) -> float: return 30.0 * pow(1.36, (f - 100.0) / 100.0)
 ## o que é preciso para criar. Devolve {id: quantidade} no nível pedido
 func receita(id: String, t: int) -> Dictionary:
 	var r := {}
+	if t == 1:  # nível I é feito com material bruto, direto na bancada
+		match tipo(id):
+			"arma": r = {"madeira": 6, "pedra": 4}
+			"mao2": r = {"madeira": 5, "pedra": 3}
+			"kit": r = {"madeira": 4, "pedra": 4}
+			"peito": r = {"fibra": 4, "couro": 3}
+			"cabeca", "pes": r = {"fibra": 2, "couro": 1}
+			"capa": r = {"fibra": 5, "couro": 2}
+			"bolsa": r = {"fibra": 5, "couro": 4}
+			"consumo": r = {"comida": {"fibra": 5}, "pocao_vida": {"fibra": 5, "essencia": 1}, "pocao_energia": {"fibra": 6, "pedra": 4}}[id]
+		if tipo(id) == "arma" and id.ends_with("b"): r["essencia"] = 6
+		if id == "escudo_b": r["essencia"] = 4
+		if not r.is_empty(): return r
 	match tipo(id):
 		"arma":
 			r = ARMAS[linha(id)].mat.duplicate()
@@ -236,7 +279,6 @@ func receita(id: String, t: int) -> Dictionary:
 		"montaria": r = {"curtido": 12 + 4 * t, "tecido": 6 + 2 * t}
 		"cabeca", "pes": r = {TIPOS_ARM[id.get_slice("_", 1)][1]: 8}
 		"peito": r = {TIPOS_ARM[id.get_slice("_", 1)][1]: 16}
-	if t == 1 and r.has("barra"): r["bloco"] = r.get("bloco", 0) + r.barra; r.erase("barra")  # não existe minério de nível I
 	return r
 
 func oficina_de(id: String) -> String:
@@ -253,6 +295,10 @@ func oficina_de(id: String) -> String:
 
 func criaveis(of: String) -> Array:
 	var r := []
+	if of == "bancada":
+		r = ["kit"]; for l in ARMAS: r.append(l + "_a")
+		for m in ["couro", "pano", "placa"]: for p in ["peito", "pes", "cabeca"]: r.append(p + "_" + m)
+		return r + ["escudo_a", "capa", "bolsa", "comida", "pocao_energia"]
 	for l in ARMAS: for v in ["_a", "_b"]: r.append(l + v)
 	for p in PARTES: for m in TIPOS_ARM: r.append(p + "_" + m)
 	r += ["escudo_a", "escudo_b", "capa", "bolsa", "kit", "comida", "pocao_vida", "pocao_energia"] + MONTARIAS.keys()
