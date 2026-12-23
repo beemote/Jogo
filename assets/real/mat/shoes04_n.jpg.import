@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqr0sn342smif"
 path.s3tc="res://.godot/imported/shoes04_n.jpg-acf3c6dea8902f8f8bfa74047ee47d0e.s3tc.ctex"
+path.etc2="res://.godot/imported/shoes04_n.jpg-acf3c6dea8902f8f8bfa74047ee47d0e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/mat/shoes04_n.jpg"
-dest_files=["res://.godot/imported/shoes04_n.jpg-acf3c6dea8902f8f8bfa74047ee47d0e.s3tc.ctex"]
+dest_files=["res://.godot/imported/shoes04_n.jpg-acf3c6dea8902f8f8bfa74047ee47d0e.s3tc.ctex", "res://.godot/imported/shoes04_n.jpg-acf3c6dea8902f8f8bfa74047ee47d0e.etc2.ctex"]
 
 [params]
 

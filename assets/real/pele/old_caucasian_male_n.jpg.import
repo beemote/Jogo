@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbdbkqw1c8d14"
 path.s3tc="res://.godot/imported/old_caucasian_male_n.jpg-6c2d441637cff7b58edd98089a543a75.s3tc.ctex"
+path.etc2="res://.godot/imported/old_caucasian_male_n.jpg-6c2d441637cff7b58edd98089a543a75.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/pele/old_caucasian_male_n.jpg"
-dest_files=["res://.godot/imported/old_caucasian_male_n.jpg-6c2d441637cff7b58edd98089a543a75.s3tc.ctex"]
+dest_files=["res://.godot/imported/old_caucasian_male_n.jpg-6c2d441637cff7b58edd98089a543a75.s3tc.ctex", "res://.godot/imported/old_caucasian_male_n.jpg-6c2d441637cff7b58edd98089a543a75.etc2.ctex"]
 
 [params]
 

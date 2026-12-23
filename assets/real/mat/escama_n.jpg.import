@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://buruw5ukw3mpl"
 path.s3tc="res://.godot/imported/escama_n.jpg-00ab6f2d3b1c8a7c41d0eed274fba46d.s3tc.ctex"
+path.etc2="res://.godot/imported/escama_n.jpg-00ab6f2d3b1c8a7c41d0eed274fba46d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/mat/escama_n.jpg"
-dest_files=["res://.godot/imported/escama_n.jpg-00ab6f2d3b1c8a7c41d0eed274fba46d.s3tc.ctex"]
+dest_files=["res://.godot/imported/escama_n.jpg-00ab6f2d3b1c8a7c41d0eed274fba46d.s3tc.ctex", "res://.godot/imported/escama_n.jpg-00ab6f2d3b1c8a7c41d0eed274fba46d.etc2.ctex"]
 
 [params]
 

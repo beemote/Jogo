@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brure8rjnv3nt"
 path.s3tc="res://.godot/imported/long01.webp-9d51a0065d4d14abf8413401d4f16b55.s3tc.ctex"
+path.etc2="res://.godot/imported/long01.webp-9d51a0065d4d14abf8413401d4f16b55.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/cabelo/long01.webp"
-dest_files=["res://.godot/imported/long01.webp-9d51a0065d4d14abf8413401d4f16b55.s3tc.ctex"]
+dest_files=["res://.godot/imported/long01.webp-9d51a0065d4d14abf8413401d4f16b55.s3tc.ctex", "res://.godot/imported/long01.webp-9d51a0065d4d14abf8413401d4f16b55.etc2.ctex"]
 
 [params]
 

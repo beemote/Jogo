@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4f0van84nyuo"
 path.s3tc="res://.godot/imported/cabo_r.jpg-4609fca89c3e1556727e419bb39a02a3.s3tc.ctex"
+path.etc2="res://.godot/imported/cabo_r.jpg-4609fca89c3e1556727e419bb39a02a3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/mat/cabo_r.jpg"
-dest_files=["res://.godot/imported/cabo_r.jpg-4609fca89c3e1556727e419bb39a02a3.s3tc.ctex"]
+dest_files=["res://.godot/imported/cabo_r.jpg-4609fca89c3e1556727e419bb39a02a3.s3tc.ctex", "res://.godot/imported/cabo_r.jpg-4609fca89c3e1556727e419bb39a02a3.etc2.ctex"]
 
 [params]
 

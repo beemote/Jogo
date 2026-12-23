@@ -5,6 +5,8 @@ config_version=5
 config/name="Elyndra 3D"
 config/description="MMORPG em 3D: o Elyndra recriado com modelos feitos no Blender."
 run/main_scene="res://inicio.tscn"
+config/icon="res://assets/icone/icone.png"
+config/windows_native_icon="res://assets/icone/icone.ico"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [autoload]
@@ -34,6 +36,7 @@ renderer/rendering_method.mobile="mobile"
 renderer/rendering_method.web="gl_compatibility"
 ; ícones em pixel art nítidos
 textures/canvas_textures/default_texture_filter=2
+textures/vram_compression/import_etc2_astc=true
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
 environment/defaults/default_clear_color=Color(0.027, 0.063, 0.11, 1)

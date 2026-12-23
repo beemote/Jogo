@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brb5fn7y0k8b"
 path.s3tc="res://.godot/imported/eyebrow002.webp-a5cb64d11e1cab353c66d0818114ffd3.s3tc.ctex"
+path.etc2="res://.godot/imported/eyebrow002.webp-a5cb64d11e1cab353c66d0818114ffd3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/cabelo/eyebrow002.webp"
-dest_files=["res://.godot/imported/eyebrow002.webp-a5cb64d11e1cab353c66d0818114ffd3.s3tc.ctex"]
+dest_files=["res://.godot/imported/eyebrow002.webp-a5cb64d11e1cab353c66d0818114ffd3.s3tc.ctex", "res://.godot/imported/eyebrow002.webp-a5cb64d11e1cab353c66d0818114ffd3.etc2.ctex"]
 
 [params]
 

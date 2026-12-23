@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://lul76ryj530b"
 path.s3tc="res://.godot/imported/ouro_r.jpg-270de5cf1352ba9fafb356b09a8bb28d.s3tc.ctex"
+path.etc2="res://.godot/imported/ouro_r.jpg-270de5cf1352ba9fafb356b09a8bb28d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/mat/ouro_r.jpg"
-dest_files=["res://.godot/imported/ouro_r.jpg-270de5cf1352ba9fafb356b09a8bb28d.s3tc.ctex"]
+dest_files=["res://.godot/imported/ouro_r.jpg-270de5cf1352ba9fafb356b09a8bb28d.s3tc.ctex", "res://.godot/imported/ouro_r.jpg-270de5cf1352ba9fafb356b09a8bb28d.etc2.ctex"]
 
 [params]
 

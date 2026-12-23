@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://kb2bmhdjjooc"
 path.s3tc="res://.godot/imported/couro_c.jpg-d20667326eada0457e7a0fac09db8e0e.s3tc.ctex"
+path.etc2="res://.godot/imported/couro_c.jpg-d20667326eada0457e7a0fac09db8e0e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/mat/couro_c.jpg"
-dest_files=["res://.godot/imported/couro_c.jpg-d20667326eada0457e7a0fac09db8e0e.s3tc.ctex"]
+dest_files=["res://.godot/imported/couro_c.jpg-d20667326eada0457e7a0fac09db8e0e.s3tc.ctex", "res://.godot/imported/couro_c.jpg-d20667326eada0457e7a0fac09db8e0e.etc2.ctex"]
 
 [params]
 

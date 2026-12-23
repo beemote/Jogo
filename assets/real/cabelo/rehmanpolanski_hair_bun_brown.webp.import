@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcg2jeunnfw8b"
 path.s3tc="res://.godot/imported/rehmanpolanski_hair_bun_brown.webp-d6e12c89bf23b373ce35220488d4bf02.s3tc.ctex"
+path.etc2="res://.godot/imported/rehmanpolanski_hair_bun_brown.webp-d6e12c89bf23b373ce35220488d4bf02.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/cabelo/rehmanpolanski_hair_bun_brown.webp"
-dest_files=["res://.godot/imported/rehmanpolanski_hair_bun_brown.webp-d6e12c89bf23b373ce35220488d4bf02.s3tc.ctex"]
+dest_files=["res://.godot/imported/rehmanpolanski_hair_bun_brown.webp-d6e12c89bf23b373ce35220488d4bf02.s3tc.ctex", "res://.godot/imported/rehmanpolanski_hair_bun_brown.webp-d6e12c89bf23b373ce35220488d4bf02.etc2.ctex"]
 
 [params]
 

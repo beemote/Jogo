@@ -4,13 +4,15 @@ class_name Entrada
 # conecta ao servidor → entra na conta (e-mail + senha), cria conta ou entra como convidado ("lembrar de mim" guarda a sessão no
 # aparelho: user://sessao.json) → escolhe o LADO (Aerith azul ou Karun vermelho — game.json → faccoes) → escolhe um dos personagens
 # daquele lado (até personagem.porConta na conta) ou cria um (nome + classe inicial) → entra no mundo.
-# Sem conexão: aviso e "Tentar de novo" (não existe jogo sozinho). Quem decide tudo (nome em uso, classe, lado) é o servidor.
+# Antes de tudo: jogar ONLINE ou SOZINHO neste aparelho (o servidor roda dentro do jogo, sem internet e sem conta — comum/rede.gd).
+# Sem conexão: aviso, "Tentar de novo" e "Jogar sozinho". Quem decide tudo (nome em uso, classe, lado) é o servidor.
 # Endereço do servidor: --servidor-url=ws://… > ELY_SERVIDOR > o escolhido no aparelho (tela "sem conexão" → Endereço do servidor) >
 # config/godot.json → rede.servidor.
 
 signal entrou(estado: Dictionary, personagem: Dictionary)
 
 const SESSAO := "user://sessao.json"
+const SESSAO_LOCAL := "user://sozinho/sessao.json"
 var conta := {}
 var lado = null                 # facção escolhida nesta tela
 var aviso := ""                 # por que voltou para cá (conexão caiu, entrou em outro aparelho…): aparece no próximo cartão
@@ -89,7 +91,14 @@ func _ready() -> void:
 	_cartao = PanelContainer.new()
 	centro.add_child(_cartao)
 	get_viewport().size_changed.connect(_ajustar)
-	conectar()
+	if Rede.conectado():
+		conectar()
+	elif Rede.pode_sozinho() and "--sozinho" in OS.get_cmdline_user_args():   # atalho: abre direto no jogo sozinho
+		sozinho()
+	elif not Rede.pode_sozinho() or OS.has_environment("ELY_SERVIDOR") or Array(OS.get_cmdline_user_args()).any(func(a): return a.begins_with("--servidor-url=")):
+		conectar()
+	else:
+		inicio()
 
 func _ajustar() -> void:   # a tela inteira (o pai não é um Control: as âncoras sozinhas não dão tamanho)
 	var t := get_viewport_rect().size
@@ -158,6 +167,27 @@ func _ocupado(on: bool) -> void:
 		b.disabled = on
 
 # ---------------------------------------------------------------- 1) conectar
+func inicio() -> void:
+	_novo()
+	_rotulo("Elyndra", "Logo")
+	_limpar_aviso()
+	_botao("Jogar sozinho neste aparelho", sozinho, true).name = "sozinho"
+	_rotulo("O mundo inteiro no seu aparelho, sem internet e sem conta. Fica salvo aqui.", "Apagado")
+	_botao("Jogar online", conectar).name = "online"
+	_rotulo("Com os outros jogadores, no servidor.", "Apagado")
+
+func sozinho() -> void:
+	_novo()
+	_rotulo("Elyndra", "Logo")
+	_rotulo("Preparando o mundo…", "Apagado")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not await Rede.conectar_local():
+		aviso = "Não deu para abrir o mundo neste aparelho. " + Rede.falha_local
+		inicio()
+		return
+	conectar()
+
 func conectar() -> void:
 	_novo()
 	_rotulo("Elyndra", "Logo")
@@ -180,6 +210,17 @@ func conectar() -> void:
 			personagens()
 			return
 		_guardar_sessao("")
+	if Rede.local:   # sozinho não tem conta: o aparelho é a conta
+		var c := await Rede.pedir("conta:convidado")
+		if c.has("erro"):
+			aviso = str(c.erro)
+			Rede.desconectar()
+			inicio()
+			return
+		conta = c.conta
+		_guardar_sessao(str(c.token))
+		personagens()
+		return
 	login("entrar")
 
 func _limpar_aviso() -> void:
@@ -190,6 +231,8 @@ func sem_conexao(msg: String) -> void:
 	_rotulo("Elyndra", "Logo")
 	_rotulo("%s\nO Elyndra é jogado online, junto com todos: verifique a internet e tente de novo." % msg)
 	_botao("Tentar de novo", conectar, true)
+	if Rede.pode_sozinho():
+		_botao("Jogar sozinho neste aparelho", sozinho)
 	_rotulo("Endereço do servidor (agora: %s)" % url_servidor(), "Apagado")   # teste: o servidor no seu PC (IP da rede) ou o da internet
 	var ed := _campo("ex.: 192.168.0.10 ou meujogo.up.railway.app")
 	ed.name = "endereco"
@@ -197,12 +240,15 @@ func sem_conexao(msg: String) -> void:
 		guardar_servidor(normalizar(ed.text))
 		conectar())
 
+func _arq() -> String:
+	return SESSAO_LOCAL if Rede.local else SESSAO
+
 func _ler_sessao() -> String:
-	var j = JSON.parse_string(FileAccess.get_file_as_string(SESSAO)) if FileAccess.file_exists(SESSAO) else null
+	var j = JSON.parse_string(FileAccess.get_file_as_string(_arq())) if FileAccess.file_exists(_arq()) else null
 	return str(j.get("token", "")) if j is Dictionary else ""
 
 func _guardar_sessao(token: String) -> void:
-	var f := FileAccess.open(SESSAO, FileAccess.WRITE)
+	var f := FileAccess.open(_arq(), FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"token": token}))
 
@@ -274,15 +320,21 @@ func _rodape() -> void:
 	_caixa.add_child(h)
 	var l := Label.new()
 	l.theme_type_variation = "Apagado"
-	l.text = ("Conta de convidado" if conta.get("convidado") else str(conta.get("email", ""))) + " · "
+	l.text = "Jogando sozinho · " if Rede.local else ("Conta de convidado" if conta.get("convidado") else str(conta.get("email", ""))) + " · "
 	h.add_child(l)
 	var b := LinkButton.new()
-	b.text = "Sair da conta"
+	b.text = "Voltar ao início" if Rede.local else "Sair da conta"
 	b.add_theme_color_override("font_color", Tema.CIANO)
 	b.pressed.connect(sair_da_conta)
 	h.add_child(b)
 
 func sair_da_conta() -> void:
+	if Rede.local:
+		Rede.desconectar()
+		conta = {}
+		lado = null
+		inicio()
+		return
 	await Rede.pedir("conta:sair")
 	_guardar_sessao("")
 	conta = {}
@@ -388,7 +440,7 @@ func personagens() -> void:
 		_botao("Trocar de lado", func():
 			lado = null
 			lados())
-	if conta.get("convidado"):
+	if conta.get("convidado") and not Rede.local:
 		_botao("Criar conta (guardar estes personagens com e-mail e senha)", converter)
 	_rodape()
 

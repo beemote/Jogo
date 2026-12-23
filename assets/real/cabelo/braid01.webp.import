@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2ea6sxirh4ht"
 path.s3tc="res://.godot/imported/braid01.webp-69f703ffee1c303c4d39a9f5835e4b54.s3tc.ctex"
+path.etc2="res://.godot/imported/braid01.webp-69f703ffee1c303c4d39a9f5835e4b54.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/cabelo/braid01.webp"
-dest_files=["res://.godot/imported/braid01.webp-69f703ffee1c303c4d39a9f5835e4b54.s3tc.ctex"]
+dest_files=["res://.godot/imported/braid01.webp-69f703ffee1c303c4d39a9f5835e4b54.s3tc.ctex", "res://.godot/imported/braid01.webp-69f703ffee1c303c4d39a9f5835e4b54.etc2.ctex"]
 
 [params]
 

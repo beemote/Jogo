@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce05vc05u52us"
 path.s3tc="res://.godot/imported/old_asian_male.jpg-cd5b9522e7d947dc821c399e4d65a49f.s3tc.ctex"
+path.etc2="res://.godot/imported/old_asian_male.jpg-cd5b9522e7d947dc821c399e4d65a49f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/pele/old_asian_male.jpg"
-dest_files=["res://.godot/imported/old_asian_male.jpg-cd5b9522e7d947dc821c399e4d65a49f.s3tc.ctex"]
+dest_files=["res://.godot/imported/old_asian_male.jpg-cd5b9522e7d947dc821c399e4d65a49f.s3tc.ctex", "res://.godot/imported/old_asian_male.jpg-cd5b9522e7d947dc821c399e4d65a49f.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bd8t3scfqbq31"
 path.s3tc="res://.godot/imported/ponytail01.webp-c699b38342ea28da97d8961f42f5f97a.s3tc.ctex"
+path.etc2="res://.godot/imported/ponytail01.webp-c699b38342ea28da97d8961f42f5f97a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/cabelo/ponytail01.webp"
-dest_files=["res://.godot/imported/ponytail01.webp-c699b38342ea28da97d8961f42f5f97a.s3tc.ctex"]
+dest_files=["res://.godot/imported/ponytail01.webp-c699b38342ea28da97d8961f42f5f97a.s3tc.ctex", "res://.godot/imported/ponytail01.webp-c699b38342ea28da97d8961f42f5f97a.etc2.ctex"]
 
 [params]
 

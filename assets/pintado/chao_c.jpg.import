@@ -4,15 +4,16 @@ importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://c4a7m0ss1rpij"
 path.s3tc="res://.godot/imported/chao_c.jpg-affb8c7c6f8efc2714fdd0465a38f0a5.s3tc.ctexarray"
+path.etc2="res://.godot/imported/chao_c.jpg-affb8c7c6f8efc2714fdd0465a38f0a5.etc2.ctexarray"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/pintado/chao_c.jpg"
-dest_files=["res://.godot/imported/chao_c.jpg-affb8c7c6f8efc2714fdd0465a38f0a5.s3tc.ctexarray"]
+dest_files=["res://.godot/imported/chao_c.jpg-affb8c7c6f8efc2714fdd0465a38f0a5.s3tc.ctexarray", "res://.godot/imported/chao_c.jpg-affb8c7c6f8efc2714fdd0465a38f0a5.etc2.ctexarray"]
 
 [params]
 

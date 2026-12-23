@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://i7togsnuinxi"
 path.s3tc="res://.godot/imported/old_african_male.jpg-390d4c1dea3af456ffd2304bcb326fdb.s3tc.ctex"
+path.etc2="res://.godot/imported/old_african_male.jpg-390d4c1dea3af456ffd2304bcb326fdb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/pele/old_african_male.jpg"
-dest_files=["res://.godot/imported/old_african_male.jpg-390d4c1dea3af456ffd2304bcb326fdb.s3tc.ctex"]
+dest_files=["res://.godot/imported/old_african_male.jpg-390d4c1dea3af456ffd2304bcb326fdb.s3tc.ctex", "res://.godot/imported/old_african_male.jpg-390d4c1dea3af456ffd2304bcb326fdb.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnhsubn4ofyfb"
 path.s3tc="res://.godot/imported/linho_c.jpg-d519beb0c9673d4117b82a72155dffc3.s3tc.ctex"
+path.etc2="res://.godot/imported/linho_c.jpg-d519beb0c9673d4117b82a72155dffc3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/mat/linho_c.jpg"
-dest_files=["res://.godot/imported/linho_c.jpg-d519beb0c9673d4117b82a72155dffc3.s3tc.ctex"]
+dest_files=["res://.godot/imported/linho_c.jpg-d519beb0c9673d4117b82a72155dffc3.s3tc.ctex", "res://.godot/imported/linho_c.jpg-d519beb0c9673d4117b82a72155dffc3.etc2.ctex"]
 
 [params]
 

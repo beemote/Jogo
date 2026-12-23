@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://q28lypkv8ff3"
 path.s3tc="res://.godot/imported/middleage_caucasian_female.jpg-994562181e45f4b22ab57516680f8f8f.s3tc.ctex"
+path.etc2="res://.godot/imported/middleage_caucasian_female.jpg-994562181e45f4b22ab57516680f8f8f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/pele/middleage_caucasian_female.jpg"
-dest_files=["res://.godot/imported/middleage_caucasian_female.jpg-994562181e45f4b22ab57516680f8f8f.s3tc.ctex"]
+dest_files=["res://.godot/imported/middleage_caucasian_female.jpg-994562181e45f4b22ab57516680f8f8f.s3tc.ctex", "res://.godot/imported/middleage_caucasian_female.jpg-994562181e45f4b22ab57516680f8f8f.etc2.ctex"]
 
 [params]
 

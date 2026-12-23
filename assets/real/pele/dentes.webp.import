@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://csbe6yi1ke480"
 path.s3tc="res://.godot/imported/dentes.webp-065653fa04670a0e8a91c8a7f85ea44e.s3tc.ctex"
+path.etc2="res://.godot/imported/dentes.webp-065653fa04670a0e8a91c8a7f85ea44e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/pele/dentes.webp"
-dest_files=["res://.godot/imported/dentes.webp-065653fa04670a0e8a91c8a7f85ea44e.s3tc.ctex"]
+dest_files=["res://.godot/imported/dentes.webp-065653fa04670a0e8a91c8a7f85ea44e.s3tc.ctex", "res://.godot/imported/dentes.webp-065653fa04670a0e8a91c8a7f85ea44e.etc2.ctex"]
 
 [params]
 

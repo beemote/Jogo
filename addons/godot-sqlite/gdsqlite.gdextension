@@ -1,6 +1,6 @@
-; godot-sqlite v4.4 (https://github.com/2shady4u/godot-sqlite, licença MIT em LICENSE.md) — SÓ NO SERVIDOR.
-; Só as versões de computador (Linux = servidor na nuvem; Windows/Mac = testar no PC). O aplicativo do celular e a versão web
-; não usam banco (quem guarda tudo é o servidor), então não levam este complemento.
+; godot-sqlite v4.4 (https://github.com/2shady4u/godot-sqlite, licença MIT em LICENSE.md) — NO SERVIDOR (e no aparelho em "Jogar sozinho").
+; Linux = servidor na nuvem; Windows/Mac/Android = o servidor roda dentro do jogo quando se joga sozinho. A versão web não leva este complemento
+; (lá só existe o jogo online).
 [configuration]
 
 entry_symbol = "sqlite_library_init"
@@ -8,6 +8,8 @@ compatibility_minimum = "4.3"
 
 [libraries]
 
+android.debug.arm64 = "res://addons/godot-sqlite/bin/libgdsqlite.android.template_debug.arm64.so"
+android.release.arm64 = "res://addons/godot-sqlite/bin/libgdsqlite.android.template_release.arm64.so"
 macos.debug = "res://addons/godot-sqlite/bin/libgdsqlite.macos.template_debug.framework"
 macos.release = "res://addons/godot-sqlite/bin/libgdsqlite.macos.template_release.framework"
 windows.debug.x86_64 = "res://addons/godot-sqlite/bin/libgdsqlite.windows.template_debug.x86_64.dll"

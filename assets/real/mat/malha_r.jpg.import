@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6qclpouxohao"
 path.s3tc="res://.godot/imported/malha_r.jpg-e2e28f2905c8a439f8032234440d86fc.s3tc.ctex"
+path.etc2="res://.godot/imported/malha_r.jpg-e2e28f2905c8a439f8032234440d86fc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/mat/malha_r.jpg"
-dest_files=["res://.godot/imported/malha_r.jpg-e2e28f2905c8a439f8032234440d86fc.s3tc.ctex"]
+dest_files=["res://.godot/imported/malha_r.jpg-e2e28f2905c8a439f8032234440d86fc.s3tc.ctex", "res://.godot/imported/malha_r.jpg-e2e28f2905c8a439f8032234440d86fc.etc2.ctex"]
 
 [params]
 

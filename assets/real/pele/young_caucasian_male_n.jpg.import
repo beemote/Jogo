@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgxvf3lhicgck"
 path.s3tc="res://.godot/imported/young_caucasian_male_n.jpg-0b4b2d192a7471bd3d2a21ebd0570f0f.s3tc.ctex"
+path.etc2="res://.godot/imported/young_caucasian_male_n.jpg-0b4b2d192a7471bd3d2a21ebd0570f0f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/pele/young_caucasian_male_n.jpg"
-dest_files=["res://.godot/imported/young_caucasian_male_n.jpg-0b4b2d192a7471bd3d2a21ebd0570f0f.s3tc.ctex"]
+dest_files=["res://.godot/imported/young_caucasian_male_n.jpg-0b4b2d192a7471bd3d2a21ebd0570f0f.s3tc.ctex", "res://.godot/imported/young_caucasian_male_n.jpg-0b4b2d192a7471bd3d2a21ebd0570f0f.etc2.ctex"]
 
 [params]
 

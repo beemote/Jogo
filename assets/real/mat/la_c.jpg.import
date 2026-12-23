@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://e2h1yxppc13"
 path.s3tc="res://.godot/imported/la_c.jpg-03f1710cc449ec0f95453018fb153793.s3tc.ctex"
+path.etc2="res://.godot/imported/la_c.jpg-03f1710cc449ec0f95453018fb153793.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/real/mat/la_c.jpg"
-dest_files=["res://.godot/imported/la_c.jpg-03f1710cc449ec0f95453018fb153793.s3tc.ctex"]
+dest_files=["res://.godot/imported/la_c.jpg-03f1710cc449ec0f95453018fb153793.s3tc.ctex", "res://.godot/imported/la_c.jpg-03f1710cc449ec0f95453018fb153793.etc2.ctex"]
 
 [params]
 

@@ -51,15 +51,19 @@ func _arg(nome: String) -> String:
 func _ready() -> void:
 	var S: Dictionary = Dados.obter("servidor")
 	var G: Dictionary = Dados.godot
-	Engine.max_fps = int(G.get("servidor", {}).get("fpsMax", 60))
+	if not Rede.local:
+		Engine.max_fps = int(G.get("servidor", {}).get("fpsMax", 60))
 	# banco
-	var arq := _arg("banco")
+	var arq := _arg("banco") if not Rede.local else Rede.banco_local
 	if arq == "":
 		arq = OS.get_environment("ELY_DB") if OS.has_environment("ELY_DB") else str(G.get("banco", "user://servidor/elyndra.db"))
 	var e := banco.abrir(arq)
 	if e != "":
 		printerr("[servidor] ", e)
-		get_tree().quit(1)
+		if Rede.local:
+			Rede.falha_local = e
+		else:
+			get_tree().quit(1)
 		return
 	DadosJogo.carregar(banco)   # as regras editadas pelo administrador (dados_jogo) por cima dos arquivos do jogo
 	var n_itens := banco.cadastrar_itens(Dados.obter("items").get("items", {}))
@@ -191,6 +195,8 @@ func _ready() -> void:
 	Rede.limites.merge(S.get("rede", {}), true)
 	Rede.entrou.connect(func(cx): Rede.avisar(cx.id, "ola", {"versao": int(S.get("versaoProtocolo", 1)), "itens": n_itens}))
 	_pedidos()
+	if Rede.local:   # jogando sozinho: não abre porta nenhuma
+		return
 	porta = int(S.get("porta", 8080))
 	if OS.has_environment("PORT"):
 		porta = int(OS.get_environment("PORT"))
@@ -201,6 +207,10 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	print("[servidor] Elyndra na porta %d · banco %s · %d itens cadastrados · %d arquivos de dados" % [porta, banco.arquivo, n_itens, Dados.tabelas.size()])
+
+func gravar_todos() -> void:
+	for cx in mundo.conexoes.values():
+		vivo.gravar(cx)
 
 func _ligar_tempos() -> void:
 	var min := float(backup.cfg().intervaloMin)
