@@ -101,14 +101,19 @@ def h_voa(t): d=h_idle(t); d.update({'@':(0,0,.16+.07*s_(t)),'tronco':(9,0,0),'p
 def h_voa_anda(t): d=h_voa(t); d['tronco']=(26,0,0); d['cabeca']=(-20,0,0); d['perna_d']=(36,0,0); d['perna_e']=(44,0,0); d.update(asas(t,2,42)); return d
 def h_abraca(t): d=h_anda(t,.75,8); d['braco_d']=(-78+6*s_(t),-5,0); d['braco_e']=(-86-6*s_(t),5,0); d['mao_d']=(-8,0,0); d['mao_e']=(-4,0,0); d['tronco']=(8,7*s_(t),0); return d
 def h_preso(t): d=h_idle(t); d.update({'@':(0,0,-.2),'braco_d':(-168,-16,0),'braco_e':(-168,16,0),'mao_d':(-4,0,0),'mao_e':(-4,0,0),'cabeca':(26+4*s_(t),0,0),'perna_d':(-62,0,0),'pe_d':(92,0,0),'perna_e':(-62,0,0),'pe_e':(92,0,0)}); return d
-def q_idle(t): r=s_(t); return {'@':(0,0,.008*r),'corpo':(.6*r,0,0),'pescoco':(3*r,0,0),'cabeca':(4*s_(t,.2),0,7*s_(t,.4)),'rabo':(0,0,16*s_(2*t)),'rabo2':(0,0,16*s_(2*t,-.2)),**asas(t,1,7)}
-def q_anda(t,k=1):
-    p=s_(t); q=s_(t,.25); d={'@':(0,0,.02*k*abs(s_(t,.12))),'corpo':(1.5*k*s_(2*t),0,0),'pescoco':(4*k*s_(2*t),0,0),'cabeca':(-3*k*s_(2*t),0,0),'rabo':(8*k,0,14*p),'rabo2':(0,0,12*q),**asas(t,1,9)}
-    for n,f in(('fd',0),('te',.02),('fe',.5),('td',.52)): d['p_'+n]=(-26*k*s_(t,f),0,0); d['c_'+n]=(max(0,34*k*s_(t,f+.25))*(1 if n[0]=='f' else 1),0,0)
+def _pata(u,apoio,ang,dob):   # apoio: o casco fica no chão e o corpo passa por cima; no ar: dobra, avança e estica
+    u%=1
+    if u<apoio: w=u/apoio; return -ang+2*ang*w,7*math.sin(math.pi*w)
+    w=(u-apoio)/(1-apoio); return ang*math.cos(math.pi*w)+4*math.sin(2*math.pi*w),dob*math.sin(math.pi*w**.72)
+def q_idle(t):   # respira, troca o peso, olha em volta e abana o rabo
+    r=s_(2*t); olha=ch(t,(0,0),(.18,0),(.30,22),(.46,20),(.58,-6),(.68,-16),(.82,-14),(1,0)); p=s_(t); return {'@':(.012*p,0,.008*r),'corpo':(.7*r,1.4*p,0),'pescoco':(3*r+2*s_(t,.1),0,olha*.35),'cabeca':(3*s_(2*t,.2)+ch(t,(0,0),(.55,0),(.62,9),(.70,-4),(.8,0),(1,0)),0,olha*.65),'rabo':(4*s_(2*t),0,14*s_(3*t)),'rabo2':(6*s_(2*t,-.15),0,20*s_(3*t,-.16)),'p_fd':(-1.5*p,-1.4*p,0),'p_fe':(1.5*p,-1.4*p,0),'p_td':(0,-1.4*p,0),'p_te':(0,-1.4*p,0),**asas(t,1,7)}
+def q_anda(t,k=1):   # passo: um casco por vez (trás, frente do mesmo lado, outro lado), o ombro rola e a cabeça marca o compasso
+    d={'@':(.014*k*s_(t,.12),0,.014*k*s_(2*t,.1)),'corpo':(1.6*k*s_(2*t,.05),2.6*k*s_(t,.12),2.2*k*s_(t)),'pescoco':(5*k*s_(2*t,-.08),0,-2.4*k*s_(t)),'cabeca':(-4*k*s_(2*t,-.14),-1.6*k*s_(t,.12),2*s_(t,-.1)),'rabo':(8*k+3*s_(2*t),0,13*s_(t,-.05)),'rabo2':(4*s_(2*t,-.15),0,17*s_(t,-.22)),**asas(t,1,9)}
+    for n,f,a,b in(('td',0,25,30),('fd',.25,24,44),('te',.5,25,30),('fe',.75,24,44)): x,y=_pata(t-f,.62,a*k,b*k); d['p_'+n]=(x,0,0); d['c_'+n]=(y,0,0)
     return d
-def q_corre(t):
-    d={'@':(0,0,.11*max(0,s_(t))),'corpo':(9*s_(t,.2),0,0),'pescoco':(-9*s_(t,.1)+8,0,0),'cabeca':(6*s_(t),0,0),'rabo':(-22,0,10*s_(t)),'rabo2':(-10,0,0),**asas(t,1,20)}
-    for n,f in(('fd',0),('fe',.08),('td',.5),('te',.58)): d['p_'+n]=(-44*s_(t,f),0,0); d['c_'+n]=(max(0,56*s_(t,f+.25)),0,0)
+def q_corre(t):   # galope: trás empurra, voa recolhido, frente recebe; a coluna abre e fecha
+    d={'@':(0,.05*s_(t,-.1),.045+.075*math.cos(2*math.pi*(t-.93))),'corpo':(9*s_(t,-.35),1.5*s_(t),0),'pescoco':(10-11*s_(t,-.40),0,0),'cabeca':(-4+8*s_(t,-.52),0,1.5*s_(t)),'rabo':(-24+12*s_(t,-.55),0,5*s_(t)),'rabo2':(-6+18*s_(t,-.72),0,8*s_(t,-.2)),**asas(t,1,20)}
+    for n,f,a,b in(('te',0,43,62),('td',.11,43,62),('fe',.42,40,82),('fd',.54,42,82)): x,y=_pata(t-f,.30,a,b); d['p_'+n]=(x,0,0); d['c_'+n]=(y,0,0)
     return d
 def q_ataca(t): k=ch(t,(0,0),(.3,-.5),(.5,1),(1,0)); return {'@':(0,-.24*k,.05*max(0,k)),'corpo':(-8*k,0,0),'pescoco':(28*k,0,0),'cabeca':(-14*k,0,14*s_(t)),'mandibula':(ch(t,(0,0),(.3,32),(.52,0),(1,0)),0,0),'p_fd':(-30*k,0,0),'p_fe':(-18*k,0,0),'p_td':(18*k,0,0),'p_te':(18*k,0,0),'rabo':(-20*k,0,0),**asas(t,1,30)}
 def q_dor(t): k=ch(t,(0,0),(.25,1),(1,0)); return {'@':(0,.1*k,0),'corpo':(-7*k,6*k,0),'pescoco':(-22*k,0,0),'cabeca':(-12*k,0,16*k),'p_fd':(-16*k,0,0),'p_fe':(-16*k,0,0)}
@@ -152,7 +157,7 @@ def a_plana(t): r=s_(t); return {'@':(0,0,.05*s_(t,-.25)),'asa_d':(0,30*r,0),'as
 ANIM={
  'humano':{'idle':(2.4,1,9,h_idle),'walk':(.72,1,9,h_anda),'run':(.52,1,9,h_corre),'attack':(.5,0,11,h_espada),'attack_soco':(.46,0,10,h_soco),'attack_garras':(.55,0,11,h_garras),'attack_lanca':(.5,0,10,h_lanca),'attack_cajado':(.6,0,10,h_cajado),'attack_arco':(.6,0,13,h_arco),'hurt':(.34,0,6,h_dor),'death':(.95,0,12,h_morre),
    'sentado':(2.8,1,9,h_senta),'bebendo':(3.6,1,15,h_bebe),'lendo':(4,1,11,h_le),'dormindo':(3.2,1,9,h_dorme),'rezando':(3,1,9,h_reza),'martelando':(.9,1,11,h_martela),'tocando':(1.6,1,17,h_toca),'flauta':(2,1,11,h_flauta),'dancando':(1.2,1,17,h_danca),'acenando':(1.5,1,17,h_acena),'falando':(2.4,1,17,h_fala),'pescando':(3.2,1,17,h_pesca),'montado':(2.4,1,9,h_monta),'colhendo':(1,1,11,h_colhe),'rachando':(.8,1,11,h_racha),'remando':(1.4,1,9,h_rema),'voando':(1.1,1,13,h_voa),'voando_anda':(.8,1,13,h_voa_anda),'zumbi':(1.1,1,9,h_abraca),'preso':(3,1,9,h_preso)},
- 'quad':{'idle':(2.6,1,11,q_idle),'walk':(.8,1,9,q_anda),'run':(.5,1,11,q_corre),'attack':(.5,0,10,q_ataca),'hurt':(.34,0,6,q_dor),'death':(.85,0,10,q_morre),'comendo':(3,1,17,q_come),'deitado':(3,1,9,q_deita),'voando':(1.0,1,13,q_voa)},
+ 'quad':{'idle':(5.2,1,41,q_idle),'walk':(.9,1,25,q_anda),'run':(.56,1,25,q_corre),'attack':(.5,0,10,q_ataca),'hurt':(.34,0,6,q_dor),'death':(.85,0,10,q_morre),'comendo':(5.2,1,41,q_come),'deitado':(5.2,1,41,q_deita),'voando':(1.0,1,13,q_voa)},
  'ave':{'idle':(2.6,1,13,a_idle),'comendo':(2,1,13,a_come),'walk':(.5,1,9,a_anda),'run':(.36,1,9,a_corre),'voando':(.42,1,9,a_voa),'planando':(1.1,1,13,a_plana),'attack':(.45,0,9,a_ataca),'hurt':(.3,0,6,a_ataca),'death':(.7,0,8,a_morre)},
  'gosma':{'idle':(1.5,1,9,g_idle),'walk':(.62,1,9,g_anda),'run':(.46,1,9,g_anda),'attack':(.5,0,10,g_ataca),'hurt':(.32,0,6,g_dor),'death':(.7,0,8,g_morre)},
  'voa':{'idle':(2.4,1,13,v_idle),'walk':(1.4,1,11,v_anda),'run':(1,1,11,v_anda),'attack':(.55,0,10,v_ataca),'hurt':(.34,0,6,v_dor),'death':(.9,0,9,v_morre)},
@@ -162,10 +167,22 @@ ANIM={
  'veiculo':{'idle':(2.6,1,9,w_idle),'walk':(.9,1,13,w_anda),'run':(.55,1,13,w_anda)},
  'coisa':{'idle':(4,1,9,c_idle)},
 }
+def gravado(ob,nome,dur,quadros,B,fps):   # animação que já vem pronta, quadro a quadro (movimento.py)
+    ac=bpy.data.actions.new(nome); ob.animation_data.action=ac; pb=ob.pose.bones; n=len(quadros)
+    for i,d in enumerate(quadros):
+        fr=1+i/(n-1)*dur*fps
+        for p in pb:
+            p.rotation_mode='QUATERNION'; q=(B@Matrix(d[p.name].tolist())@B.transposed()).to_quaternion() if p.name in d else Quaternion()
+            if i and p.rotation_quaternion.dot(q)<0: q=-q
+            p.rotation_quaternion=q; p.keyframe_insert('rotation_quaternion',frame=fr)
+        pb['raiz'].location=B@Vector(d['@'].tolist()); pb['raiz'].keyframe_insert('location',frame=fr)
+    for p in pb: p.location=(0,0,0); p.rotation_quaternion=(1,0,0,0)
+    return ac
 def animar(ob,fam):   # grava todas as animações da família no esqueleto (30 qps)
     fps=30; sc=bpy.context.scene; sc.render.fps=fps; pb=ob.pose.bones; ob.animation_data_create(); nomes={b.name for b in ob.data.bones}
     B=Matrix(((1,0,0),(0,0,1),(0,-1,0))); acs=[]     # mundo → osso (x igual; y do osso = z; z do osso = −y)
     for nome,(dur,rep,n,f) in ANIM[fam].items():
+        if n==0: acs.append(gravado(ob,nome,dur,f(),B,fps)); continue
         ac=bpy.data.actions.new(nome); ob.animation_data.action=ac; acs.append(ac)
         usados=set()
         for i in range(n):
@@ -186,17 +203,17 @@ def animar(ob,fam):   # grava todas as animações da família no esqueleto (30 
     return {n:[a[0],a[1]] for n,a in ANIM[fam].items()}
 
 # ---------- GENTE (corpo real, ~1,8 m): aproveita os gestos da família "humano" e acrescenta peito, pescoço, tornozelo, passo de verdade e pé no chão
-def ossos_gente(p):
-    l=[('raiz',None,(0,0,0)),('quadril','raiz',(0,0,.95)),('tronco','quadril',(0,0,1.03)),('peito','tronco',(0,0,1.2)),('pescoco','peito',(0,0,1.5)),('cabeca','pescoco',(0,0,1.6)),('mandibula','cabeca',(0,-.02,1.62)),('capa','peito',(0,.12,1.42)),('capa2','capa',(0,.16,.9)),('cauda','quadril',(0,.12,.95)),('cauda2','cauda',(0,.4,.8))]
-    for k,s in(('d',-1),('e',1)): l+=[('braco_'+k,'peito',(s*.18,0,1.42)),('mao_'+k,'braco_'+k,(s*.22,0,1.14)),('punho_'+k,'mao_'+k,(s*.25,-.02,.9)),('arma_'+k,'punho_'+k,(s*.25,-.03,.82)),('perna_'+k,'quadril',(s*.1,0,.93)),('pe_'+k,'perna_'+k,(s*.1,0,.5)),('tornozelo_'+k,'pe_'+k,(s*.1,0,.08)),('asa_'+k,'peito',(s*.1,.13,1.35)),('ponta_'+k,'asa_'+k,(s*.9,.16,1.5))]
+def ossos_gente(p):   # medidas de um herói já estilizado (real.py: ESTILO)
+    l=[('raiz',None,(0,0,0)),('quadril','raiz',(0,0,1.099)),('tronco','quadril',(0,.029,1.203)),('peito','tronco',(0,.026,1.357)),('pescoco','peito',(0,-.022,1.763)),('cabeca','pescoco',(0,-.064,1.835)),('mandibula','cabeca',(0,-.091,1.838)),('capa','peito',(0,.174,1.585)),('capa2','capa',(0,.23,1.2)),('capa3','capa2',(0,.27,.82)),('aba_f','quadril',(0,-.13,1.12)),('aba_t','quadril',(0,.14,1.12)),('cauda','quadril',(0,.111,1.119)),('cauda2','cauda',(0,.531,.919))]
+    for k,s in(('d',-1),('e',1)): l+=[('ombro_'+k,'peito',(s*.03,-.02,1.60)),('braco_'+k,'ombro_'+k,(s*.276,-.031,1.639)),('mao_'+k,'braco_'+k,(s*.337,-.023,1.324)),('punho_'+k,'mao_'+k,(s*.371,-.079,1.026)),('arma_'+k,'punho_'+k,(s*.342,-.103,.87)),('perna_'+k,'quadril',(s*.131,.003,1.099)),('pe_'+k,'perna_'+k,(s*.146,-.036,.603)),('tornozelo_'+k,'pe_'+k,(s*.174,-.001,.107)),('dedos_'+k,'tornozelo_'+k,(s*.19,-.17,.03)),('asa_'+k,'peito',(s*.087,.186,1.524)),('ponta_'+k,'asa_'+k,(s*.817,.276,1.774))]
     return l
 OSSOS['gente']=ossos_gente
 def _chao(d):   # quanto o quadril sobe ou desce para o pé de apoio ficar no chão
     m=9; r=math.radians
     for k in 'de':
-        a1=d.get('quadril',(0,))[0]+d.get('perna_'+k,(0,))[0]; a2=a1+d.get('pe_'+k,(0,))[0]; a3=a2+d.get('tornozelo_'+k,(0,))[0]; z=-.43*math.cos(r(a1))-.42*math.cos(r(a2))
-        for y,h in((.06,-.08),(-.17,-.08)): m=min(m,z+y*math.sin(r(a3))+h*math.cos(r(a3)))
-    return -.93-m
+        a1=d.get('quadril',(0,))[0]+d.get('perna_'+k,(0,))[0]; a2=a1+d.get('pe_'+k,(0,))[0]; a3=a2+d.get('tornozelo_'+k,(0,))[0]; z=-.496*math.cos(r(a1))-.496*math.cos(r(a2))
+        for y,h in((.06,-.107),(-.22,-.107)): m=min(m,z+y*math.sin(r(a3))+h*math.cos(r(a3)))
+    return -1.099-m
 def _gente(f,solta=False,arma=True):
     def g(t):
         d=dict(f(t)); o={}
@@ -241,3 +258,4 @@ def g_parado(t):   # respira, passa o peso de uma perna para a outra, olha em vo
 _SOLTA={'sentado','dormindo','rezando','montado','remando','voando','voando_anda','death','pescando','preso','lendo','bebendo','colhendo'}
 ANIM['gente']={n:(a[0],a[1],max(a[2],13),_gente(a[3],n in _SOLTA)) for n,a in ANIM['humano'].items()}
 ANIM['gente'].update(idle=(5.2,1,27,g_parado),walk=(.95,1,25,g_passo),run=(.62,1,25,lambda t:g_passo(t,True)))
+import golpes; ANIM['gente'].update(golpes.lista(ossos_gente({})))   # andar, correr, golpes e gestos com movimento gravado

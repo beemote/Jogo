@@ -24,6 +24,8 @@ Javali, Leão, Vassoura, Nuvem, Pégaso, Lobo Alado, Grifo, Fênix, Dragão de G
 - Chão: `blender/pintar_chao.py` (lajes, relva e terra traço a traço) e `blender/pintado.py` → `assets/pintado/`. Praça das vilas e beiradas: `cliente/mundo3d/terreno.gd`.
 - Peças: cada face escolhe uma pincelada (`MAT` em `blender/malha.py`), quina chanfrada clara; os `.glb` não trazem normais, a luz é por face em `modelo.gdshader`.
 - Pessoas: `blender/real.py` e `gente_real.py`. Corpo e roupa de base: dados CC0 do MakeHuman e do ara3d-data. Fotos de base das pinturas: Poly Haven (CC0).
+- Armaduras: `blender/armadura.py` (chapa com friso, ombreira, saiote, tabardo, murça, saia, capa, pele), `forja.py` (elmos e armas) e `conjuntos.py` (quem veste o quê: receita de cada herói; guarda, skin e povo saem das cores da ficha).
+- Movimento das pessoas: `blender/movimento.py` passa movimentos gravados (Quaternius, Universal Animation Library 1 e 2, CC0) para o nosso esqueleto; `golpes.py` lista os golpes. No jogo, `cliente/mundo3d/corpo_vivo.gd` mistura andar/trotar/correr pela velocidade real, bate andando, inclina nas curvas e balança capa e panos. Números e o movimento de cada habilidade: `dados/mundo3d.json` → `movimento`.
 - Bichos, monstros, montarias e chefes: receitas em `blender/bichos.py`, `monstro.py` (duas pernas) e `asas.py`; `escultura.py` funde a carne numa forma só, veste mantas e correias, põe pelo, escamas e luz pintada. Material `cliente/real/bicho.gdshader`. Só alguns: `bash blender/gerar_chars.sh '<regex>'`. Foto com criaturas (e cavaleiro): `BICHOS=` em `testes/vista_foto.gd`.
 - Não rodar `gerar.sh` enquanto os personagens são gerados: ele apaga `blender/indice_partes`.
 

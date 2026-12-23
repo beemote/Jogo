@@ -47,20 +47,20 @@ def pacote(n):
 # osso do MakeHuman → osso do jogo
 def _meu(b):
     l='_e' if b.endswith('.L') else '_d'; n=b.split('.')[0]
-    for k,v in (('upperarm','braco'),('lowerarm','mao'),('wrist','punho'),('metacarpal','punho'),('finger','punho'),('upperleg','perna'),('lowerleg','pe'),('foot','tornozelo'),('toe','tornozelo')):
+    for k,v in (('clavicle','ombro'),('shoulder01','ombro'),('upperarm','braco'),('lowerarm','mao'),('wrist','punho'),('metacarpal','punho'),('finger','punho'),('upperleg','perna'),('lowerleg','pe'),('foot','tornozelo'),('toe','dedos')):
         if n.startswith(k): return v+l
     if n in('root','pelvis','spine05'): return 'quadril'
     if n in('spine04','spine03'): return 'tronco'
-    if n in('spine02','spine01','clavicle','shoulder01','breast'): return 'peito'
+    if n in('spine02','spine01','breast'): return 'peito'
     if n.startswith('neck'): return 'pescoco'
     if n in('jaw','special03','special06') or n.startswith('tongue') or n in('oris04','oris05','oris06','oris07','risorius03','risorius02x'): return 'mandibula'
     return 'cabeca'
-OSSOS=[('raiz',None),('quadril','raiz'),('tronco','quadril'),('peito','tronco'),('pescoco','peito'),('cabeca','pescoco'),('mandibula','cabeca')]+[x for l in 'de' for x in((f'braco_{l}','peito'),(f'mao_{l}',f'braco_{l}'),(f'punho_{l}',f'mao_{l}'),(f'arma_{l}',f'punho_{l}'),(f'perna_{l}','quadril'),(f'pe_{l}',f'perna_{l}'),(f'tornozelo_{l}',f'pe_{l}'),(f'asa_{l}','peito'),(f'ponta_{l}',f'asa_{l}'))]+[('capa','peito'),('capa2','capa'),('cauda','quadril'),('cauda2','cauda')]
+OSSOS=[('raiz',None),('quadril','raiz'),('tronco','quadril'),('peito','tronco'),('pescoco','peito'),('cabeca','pescoco'),('mandibula','cabeca')]+[x for l in 'de' for x in((f'ombro_{l}','peito'),(f'braco_{l}',f'ombro_{l}'),(f'mao_{l}',f'braco_{l}'),(f'punho_{l}',f'mao_{l}'),(f'arma_{l}',f'punho_{l}'),(f'perna_{l}','quadril'),(f'pe_{l}',f'perna_{l}'),(f'tornozelo_{l}',f'pe_{l}'),(f'dedos_{l}',f'tornozelo_{l}'),(f'asa_{l}','peito'),(f'ponta_{l}',f'asa_{l}'))]+[('capa','peito'),('capa2','capa'),('capa3','capa2'),('aba_f','quadril'),('aba_t','quadril'),('cauda','quadril'),('cauda2','cauda')]
 NM=[o for o,_ in OSSOS]
 def bl(v): v=np.asarray(v); return np.stack([v[...,0],-v[...,2],v[...,1]],-1)*.1   # dm, Y para cima → m, Z para cima, olhando para −Y
 
 # ESTILO: proporção heroica (cabeça pequena, ombro largo, antebraço, mão, canela e pé grandes), com luz pintada na cor do vértice
-ESTILO={'quadril':(1.06,1.08,1),'tronco':(1.08,1.08,1.0),'peito':(1.24,1.18,1.02),'pescoco':(1.3,1.3,.62),'cabeca':(1.13,1.12,1.08),'mandibula':(1.13,1.12,1.08),**{f'{b}_{l}':v for l in 'de' for b,v in dict(braco=(1.22,1.22,1.0),mao=(1.42,1.42,.98),punho=(1.42,1.42,1.3),arma=(1.3,1.3,1.2),perna=(1.12,1.12,.93),pe=(1.30,1.30,.93),tornozelo=(1.36,1.26,1.25),asa=(1,1,1),ponta=(1,1,1)).items()},'capa':(1.3,1.1,.95),'capa2':(1.4,1.1,.94),'cauda':(1,1,1),'cauda2':(1,1,1)}
+ESTILO={'quadril':(1.06,1.08,1),'tronco':(1.08,1.08,1.0),'peito':(1.24,1.18,1.02),'pescoco':(1.3,1.3,.62),'cabeca':(1.13,1.12,1.08),'mandibula':(1.13,1.12,1.08),**{f'{b}_{l}':v for l in 'de' for b,v in dict(ombro=(1.24,1.18,1.02),dedos=(1.36,1.26,1.25),braco=(1.22,1.22,1.0),mao=(1.42,1.42,.98),punho=(1.42,1.42,1.3),arma=(1.3,1.3,1.2),perna=(1.21,1.21,.93),pe=(1.30,1.30,.93),tornozelo=(1.36,1.26,1.25),asa=(1,1,1),ponta=(1,1,1)).items()},'capa':(1.3,1.1,.95),'capa2':(1.4,1.1,.94),'capa3':(1.4,1.1,.94),'aba_f':(1.06,1.08,.94),'aba_t':(1.06,1.08,.94),'cauda':(1,1,1),'cauda2':(1,1,1)}
 def estilizar(V,W,j):
     H={};N={}
     for n,p in OSSOS:
@@ -87,6 +87,7 @@ def pintar(V,F,CO,forca=1.):   # claro nas quinas, escuro nos vãos e embaixo: a
     k=1+forca*(.24*c*(c>0)+.34*c*(c<0)+.10*up+.34*(z-.65)); return np.clip(CO*k[:,None],0,1)
 
 class Gente:
+    enxuga=.5   # quanto tira de triângulos das peças duras
     def __init__(s,sem,fem=False,idade='young',musc=0.,peso=0.,alt=0.,raca=(('caucasian',1.),),rosto=1.,extra=()):
         s.r=random.Random(sem); V=base()[0].copy(); g='female' if fem else 'male'; s.fem=fem; s.idade=idade
         def ap(n,k):
@@ -121,7 +122,7 @@ class Gente:
         J=s.J; s.eixo={}
         for l,L in(('d','.R'),('e','.L')): s.eixo['braco_'+l]=[J['upperarm01'+L],J['lowerarm01'+L],J['wrist'+L]]; s.eixo['perna_'+l]=[J['upperleg01'+L],J['lowerleg01'+L],J['foot'+L]]
         W=s.WM; ib=lambda *n: sum(W[:,NM.index(x)] for x in n); s.classe=np.zeros(len(s.V),int)   # 0 tronco 1/2 braço d/e 3/4 perna d/e 5 mão 6 pé 7 cabeça/pescoço
-        A=np.stack([ib('quadril','tronco','peito'),ib('braco_d','mao_d'),ib('braco_e','mao_e'),ib('perna_d','pe_d'),ib('perna_e','pe_e'),ib('punho_d','punho_e'),ib('tornozelo_d','tornozelo_e'),ib('cabeca','pescoco','mandibula')],1); s.classe=A.argmax(1)
+        A=np.stack([ib('quadril','tronco','peito','ombro_d','ombro_e'),ib('braco_d','mao_d'),ib('braco_e','mao_e'),ib('perna_d','pe_d'),ib('perna_e','pe_e'),ib('punho_d','punho_e'),ib('tornozelo_d','tornozelo_e','dedos_d','dedos_e'),ib('cabeca','pescoco','mandibula')],1); s.classe=A.argmax(1)
         s.t=np.zeros(len(s.V))
         for k,c in(('braco_d',1),('braco_e',2),('perna_d',3),('perna_e',4)):
             m=s.classe==c; s.t[m]=s.ao_longo(k,s.V[m])
@@ -262,9 +263,9 @@ class Gente:
     def juntas(s):   # onde fica cada osso do jogo, depois da pose
         P=s.JP; c=lambda b: P[b]; j={'raiz':(0,0,0),'quadril':(P['upperleg01.L']+P['upperleg01.R'])/2*np.array([0,1,1]),'tronco':c('spine04'),'peito':c('spine02'),'pescoco':c('neck01'),'cabeca':c('head'),'mandibula':c('jaw')}
         for l,L in(('d','.R'),('e','.L')):
-            m=np.mean([P[f'finger{n}-1'+L]*.62+P[f'finger{n}-3'+L]*.38 for n in(2,3,4,5)],0); j.update({'braco_'+l:c('upperarm01'+L),'mao_'+l:c('lowerarm01'+L),'punho_'+l:c('wrist'+L),'arma_'+l:m,'perna_'+l:c('upperleg01'+L),'pe_'+l:c('lowerleg01'+L),'tornozelo_'+l:c('foot'+L)})
+            m=np.mean([P[f'finger{n}-1'+L]*.62+P[f'finger{n}-3'+L]*.38 for n in(2,3,4,5)],0); j.update({'ombro_'+l:c('clavicle'+L),'dedos_'+l:c('toe2-1'+L),'braco_'+l:c('upperarm01'+L),'mao_'+l:c('lowerarm01'+L),'punho_'+l:c('wrist'+L),'arma_'+l:m,'perna_'+l:c('upperleg01'+L),'pe_'+l:c('lowerleg01'+L),'tornozelo_'+l:c('foot'+L)})
             sx=-1 if l=='d' else 1; o=c('spine01'); j['asa_'+l]=o+np.array([sx*.07,.11,0]); j['ponta_'+l]=o+np.array([sx*.8,.2,.25])
-        o=c('spine01'); j['capa']=o+np.array([0,.1,.06]); j['capa2']=j['capa']+np.array([0,.06,-.55]); j['cauda']=j['quadril']+np.array([0,.1,.02]); j['cauda2']=j['cauda']+np.array([0,.42,-.2]); return {k:tuple(float(x) for x in v) for k,v in j.items()}
+        o=c('spine01'); j['capa']=o+np.array([0,.1,.06]); j['capa2']=j['capa']+np.array([0,.05,-.40]); j['capa3']=j['capa2']+np.array([0,.04,-.40]); j['aba_f']=j['quadril']+np.array([0,-.12,.03]); j['aba_t']=j['quadril']+np.array([0,.13,.03]); j['cauda']=j['quadril']+np.array([0,.1,.02]); j['cauda2']=j['cauda']+np.array([0,.42,-.2]); return {k:tuple(float(x) for x in v) for k,v in j.items()}
     def objeto(s,nome='M',escala=1.0):
         j=s.juntas(); s.zmax=0
         def pesos(p):
@@ -272,7 +273,7 @@ class Gente:
             if isinstance(p['w'],str): w[:,NM.index(p['w'])]=1; return w
             return p['w'] if p['w'].shape[1]==len(NM) and p['livre'] else p['w']@s.meu
         VV,j2=estilizar(np.concatenate([p['v'] for p in s.partes]),np.concatenate([pesos(p) for p in s.partes]),j); k=0
-        for p in s.partes: p['w2']=pesos(p); n=len(p['v']); p['v']=VV[k:k+n]; k+=n; p['cor']=pintar(p['v'],p['f'],p['cor'],.35 if p['mat'][:4] in('pele','olho','sobr','cili','dent') else 1.)
+        for p in s.partes: p['w2']=pesos(p); n=len(p['v']); p['v']=VV[k:k+n]; k+=n; p['cor']=pintar(p['v'],p['f'],p['cor'],.35 if p['mat'][:4] in('pele','olho','sobr','cili','dent') else .55 if p.get('fixo') else 1.)
         j=j2; ad=bpy.data.armatures.new('R'); ob=bpy.data.objects.new('R',ad); bpy.context.scene.collection.objects.link(ob); bpy.context.view_layer.objects.active=ob; bpy.ops.object.mode_set(mode='EDIT'); eb={}
         for n,p in OSSOS: b=ad.edit_bones.new(n); b.head=[x*escala for x in j[n]]; b.tail=(b.head[0],b.head[1],b.head[2]+.1); b.roll=0; b.parent=eb[p] if p else None; eb[n]=b
         bpy.ops.object.mode_set(mode='OBJECT'); mats=[]; V=[];F=[];U=[];MI=[];CO=[];WW=[]; k=0
@@ -288,17 +289,18 @@ class Gente:
             t=W[i,o4[i]]; t=t/t.sum()
             for a,x in zip(o4[i],t):
                 if x>.01: g[a].add([i],float(x),'REPLACE')
-        a_=len(me.polygons); bpy.context.view_layer.objects.active=o; o.select_set(True); L0=set();L1=set(); k=0   # menos polígonos: roupa e corpo bem menos, cabeça só um pouco, olhos e barba não mexe
+        a_=len(me.polygons); bpy.context.view_layer.objects.active=o; o.select_set(True); L0=set();L1=set();L2=set(); k=0   # menos polígonos: roupa e corpo bem menos, cabeça só um pouco, olhos e barba não mexe
         for p in s.partes:
             n=len(p['v']); hd=p['w2'][:,[NM.index('cabeca'),NM.index('mandibula')]].sum(1)
-            if not(p['mat'][:4] in('olho','sobr','cili','dent','barb') or n<150):
+            if p.get('fixo') is True and n>=60: L2.update(range(k,k+n))
+            if not(p['mat'][:4] in('olho','sobr','cili','dent','barb') or n<150 or p.get('fixo')):
                 for i in range(n): (L0 if hd[i]<.3 else L1).add(k+i)
             k+=n
         gs=[]
-        for nm,L in(('_a',L0),('_b',L1)): gr=o.vertex_groups.new(name=nm); gr.add(list(L),1.0,'REPLACE'); gs.append(gr.index)
-        for nm,gi,corta in(('_a',gs[0],.80),('_b',gs[1],.62)):
+        for nm,L in(('_a',L0),('_b',L1),('_c',L2)): gr=o.vertex_groups.new(name=nm); gr.add(list(L),1.0,'REPLACE'); gs.append(gr.index)
+        for nm,gi,corta in(('_a',gs[0],.80),('_b',gs[1],.62),('_c',gs[2],s.enxuga)):
             li={v.index for v in o.data.vertices for x in v.groups if x.group==gi and x.weight>.5}; tt=[len(q.vertices)-2 for q in o.data.polygons]; so=sum(t for t,q in zip(tt,o.data.polygons) if all(v in li for v in q.vertices))
             if so: dc=o.modifiers.new('D','DECIMATE'); dc.ratio=1-corta*so/sum(tt); dc.vertex_group=nm; bpy.ops.object.modifier_apply(modifier='D')
-        for nm in('_a','_b'): o.vertex_groups.remove(o.vertex_groups[nm])
+        for nm in('_a','_b','_c'): o.vertex_groups.remove(o.vertex_groups[nm])
         s.tris=(a_,sum(len(q.vertices)-2 for q in o.data.polygons))
         md=o.modifiers.new('A','ARMATURE'); md.object=ob; s.alto=float(V[:,2].max()); return ob,o

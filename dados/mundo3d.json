@@ -92,6 +92,129 @@
   "distancia": 78,
   "pequenos": 40
  },
+ "movimento": {
+  "_nota": "Como a gente anda (cliente/mundo3d/corpo_vivo.gd). andaEm/trotaEm/correEm = em que velocidade (m/s) cada passo aparece inteiro; o ritmo das pernas acompanha a velocidade de verdade. inclina* = quanto o corpo deita na curva e na arrancada. vira = rapidez de virar. golpe* = velocidade do golpe. guardaS = segundos em posição de luta depois de bater ou apanhar. pano* = peso e resistência do ar da capa.",
+  "andaEm": 1.2,
+  "trotaEm": 5.6,
+  "correEm": 8.6,
+  "cadencia": 1.08,
+  "cadenciaMax": 1.9,
+  "resposta": 11,
+  "vira": 12,
+  "inclinaCurva": 0.0075,
+  "inclinaArranca": 0.01,
+  "golpeFolga": 1.5,
+  "golpeMin": 1.0,
+  "golpeMax": 1.8,
+  "guardaS": 6,
+  "panoPeso": 18,
+  "panoAr": 2.6,
+  "trocaBicho": 0.2,
+  "bichoAnda": 2.6,
+  "bichoCorre": 5.0,
+  "arrancaS": 0.1,
+  "freiaS": 0.07,
+  "habilidades": {
+   "SKL_TANK_01": "golpe_pesado",
+   "SKL_TANK_05": "golpe_pesado",
+   "SKL_TANK_12": "golpe_pesado",
+   "SKL_BERSERK_01": "golpe_pesado",
+   "SKL_BERSERK_09": "golpe_pesado",
+   "SKL_BERSERK_12": "golpe_pesado",
+   "SKL_TANK_08": "golpe_giro",
+   "SKL_ROGUE_05": "golpe_giro",
+   "SKL_BERSERK_05": "golpe_giro",
+   "SKL_VIBORA_11": "golpe_giro",
+   "SKL_ROGUE_01": "golpe_corte",
+   "SKL_VIBORA_01": "golpe_corte",
+   "SKL_VIBORA_04": "golpe_corte",
+   "SKL_VIBORA_05": "golpe_corte",
+   "SKL_VIBORA_07": "golpe_corte",
+   "SKL_BERSERK_02": "golpe_corte",
+   "SKL_BERSERK_08": "golpe_corte",
+   "SKL_ROGUE_04": "golpe_investida",
+   "SKL_VIBORA_02": "golpe_investida",
+   "SKL_BERSERK_11": "golpe_investida",
+   "SKL_TANK_02": "investida_escudo",
+   "SKL_TANK_06": "escudada",
+   "SKL_TANK_07": "bloqueio",
+   "SKL_TANK_10": "bloqueio",
+   "SKL_TANK_03": "conjurar",
+   "SKL_TANK_04": "conjurar",
+   "SKL_TANK_09": "conjurar",
+   "SKL_TANK_11": "conjurar",
+   "SKL_ROGUE_03": "conjurar",
+   "SKL_ROGUE_07": "conjurar",
+   "SKL_ROGUE_08": "conjurar",
+   "SKL_ROGUE_09": "conjurar",
+   "SKL_BERSERK_03": "conjurar",
+   "SKL_BERSERK_06": "conjurar",
+   "SKL_BERSERK_10": "conjurar",
+   "SKL_ARCHER_03": "conjurar",
+   "SKL_ARCHER_05": "conjurar",
+   "SKL_ARCHER_07": "conjurar",
+   "SKL_ARCHER_08": "conjurar",
+   "SKL_ARCHER_09": "conjurar",
+   "SKL_ICE_MAGE_03": "conjurar",
+   "SKL_ICE_MAGE_04": "conjurar",
+   "SKL_ICE_MAGE_05": "conjurar",
+   "SKL_ICE_MAGE_09": "conjurar",
+   "SKL_ICE_MAGE_10": "conjurar",
+   "SKL_ICE_MAGE_11": "conjurar",
+   "SKL_WARLOCK_02": "conjurar",
+   "SKL_WARLOCK_06": "conjurar",
+   "SKL_ALQ_02": "conjurar",
+   "SKL_ALQ_03": "conjurar",
+   "SKL_ALQ_04": "conjurar",
+   "SKL_ALQ_06": "conjurar",
+   "SKL_ALQ_07": "conjurar",
+   "SKL_ALQ_10": "conjurar",
+   "SKL_ALQ_12": "conjurar",
+   "SKL_BRUXO_02": "conjurar",
+   "SKL_BRUXO_03": "conjurar",
+   "SKL_BRUXO_06": "conjurar",
+   "SKL_BRUXO_07": "conjurar",
+   "SKL_BRUXO_08": "conjurar",
+   "SKL_BRUXO_09": "conjurar",
+   "SKL_BRUXO_10": "conjurar",
+   "SKL_BRUXO_11": "conjurar",
+   "SKL_BRUXO_12": "conjurar",
+   "SKL_DRUIDA_02": "conjurar",
+   "SKL_DRUIDA_03": "conjurar",
+   "SKL_DRUIDA_04": "conjurar",
+   "SKL_DRUIDA_05": "conjurar",
+   "SKL_DRUIDA_06": "conjurar",
+   "SKL_DRUIDA_07": "conjurar",
+   "SKL_DRUIDA_08": "conjurar",
+   "SKL_DRUIDA_09": "conjurar",
+   "SKL_DRUIDA_10": "conjurar",
+   "SKL_DRUIDA_11": "conjurar",
+   "SKL_DRUIDA_12": "conjurar",
+   "SKL_VIBORA_03": "conjurar",
+   "SKL_VIBORA_06": "conjurar",
+   "SKL_VIBORA_09": "conjurar",
+   "SKL_VIBORA_10": "conjurar",
+   "SKL_VIBORA_12": "conjurar",
+   "SKL_BERSERK_04": "salto",
+   "SKL_ARCHER_04": "salto",
+   "SKL_ICE_MAGE_08": "salto",
+   "SKL_SOBREV_03": "rolar",
+   "SKL_VIBORA_08": "rolar",
+   "SKL_SOBREV_09": "rolar",
+   "SKL_SOBREV_02": "colhendo",
+   "SKL_SOBREV_05": "colhendo",
+   "SKL_SOBREV_06": "colhendo",
+   "SKL_SOBREV_08": "colhendo",
+   "SKL_SOBREV_11": "colhendo",
+   "SKL_ALQ_05": "attack_soco",
+   "SKL_ALQ_08": "attack_soco",
+   "SKL_ALQ_09": "attack_soco",
+   "SKL_ALQ_11": "attack_soco",
+   "SKL_BERSERK_07": "attack_soco",
+   "SKL_ROGUE_02": "attack_soco",
+   "SKL_ROGUE_06": "attack_soco"
+  }
+ },
  "personagens": {
   "distancia": 62,
   "nomes": 38
@@ -239,10 +362,330 @@
  },
  "corVida": 0.82,
  "masm": {
-    "lucida": {"tipo": "rocha", "altura": 2.6, "rocha": "#6a6490", "topo": "#9088b8", "tom": "#ffffff", "fundo": "#141028", "sol": "#d8d0ff", "solEnergia": 0.62, "ambiente": "#b8b0e8", "ambienteEnergia": 0.72, "nevoa": 12, "liquido": "#38b8c8", "densidade": 0.34, "enfeites": [["DEC_MOR_COGUMELO_01_v01", 1.0], ["DEC_MOR_COGUMELO_05_v01", 1.0], ["DEC_PAN_COGUMELO_03_v01", 1.0], ["S:assets/masmorras/lucida/bib/ANI_09.png", 0.45], ["S:assets/masmorras/lucida/bib/ANI_03.png", 0.7]], "noChaoDensidade": 0.07, "noChao": [["DEC_MOR_COGUMELO_01_v01", 0.6], ["DEC_PAN_COGUMELO_03_v01", 0.7], ["capim_0", 1, "#58b8a8"], ["capim_1", 1.2, "#7888d8"]], "piso": {"pinta": 13, "medida": 0.125, "torto": 1, "borrao": 5, "vivo": 1.15}, "rodape": 0.6, "focosPasso": 6.5, "focos": [["OBJ_MOR_CRISTAL_03_v01", 0.8, "#c070ff", 4.2, 1.5], ["OBJ_MOR_CRISTAL_06_v01", 0.8, "#58d8f0", 4.2, 1.3], ["OBJ_MOR_CRISTAL_09_v01", 0.8, "#e080ff", 4.2, 1.4]]},
-    "ceu": {"tipo": "ilha", "altura": 6.5, "rocha": "#98949c", "topo": "#b8b0a4", "fundo": "#a8d4f0", "sol": "#fff4dc", "solEnergia": 0.62, "ambiente": "#d0e0ff", "ambienteEnergia": 0.46, "nevoa": 40, "nuvem": ["S:assets/masmorras/ceu/bib/ANI_04.png", "S:assets/masmorras/ceu/bib/ANI_01.png"], "densidade": 0, "enfeites": [["x", 1]], "tom": "#b4c49a", "noChaoDensidade": 0.22, "noChao": [["capim_0", 1.1, "#a8d078"], ["capim_1", 1.1, "#98c888"], ["florzinha_azul", 1], ["florzinha_branca", 1], ["florzinha_amarela", 1]], "piso": {"pinta": 0, "medida": 0.125, "torto": 1, "borrao": 5}},
-    "pedra": {"tipo": "muro", "altura": 2.7, "rocha": "#8a8494", "topo": "#8a8494", "fundo": "#0e0c14", "sol": "#e0e4f0", "solEnergia": 0.55, "ambiente": "#a8b8c4", "ambienteEnergia": 0.72, "nevoa": 12, "liquido": "#2a7a8a", "enfeites": [], "laje": 1.5, "tom": "#ffffff", "piso": {"pinta": 12, "medida": 0.14, "torto": 0.5, "borrao": 5}, "rodape": 0.4, "focosPasso": 7, "focos": [["OBJ_PAN_TOCHA_01_v01", 1.0, "#48dcf0", 5.0, 1.5, 1.95, 1.0]]},
-    "infernal": {"tipo": "rocha", "altura": 2.8, "rocha": "#7a5a50", "topo": "#9a6e5c", "fundo": "#1c0806", "sol": "#ffd0a8", "solEnergia": 0.62, "ambiente": "#e0b0a0", "ambienteEnergia": 0.62, "nevoa": 13, "liquido": "#ff7a1e", "lava": 1, "densidade": 0.28, "enfeites": [["S:assets/masmorras/infernal/bib/ANI_29.png", 0.9], ["S:assets/masmorras/infernal/bib/ANI_34.png", 1.1], ["S:assets/masmorras/infernal/bib/ANI_12.png", 1.0], ["S:assets/masmorras/infernal/bib/ANI_02.png", 0.8]], "piso": {"pinta": 2, "medida": 0.125, "torto": 1, "borrao": 5, "vivo": 1.15}, "rodape": 0.65, "focosPasso": 7.5, "focos": [["OBJ_MOR_CRISTAL_04_v01", 0.8, "#ff4818", 4.4, 1.5], ["OBJ_MOR_CRISTAL_07_v01", 0.8, "#ff3a20", 4.4, 1.5]]},
-    "oceano": {"tipo": "rocha", "altura": 2.4, "rocha": "#6a80a4", "topo": "#8ca4c8", "tom": "#ffffff", "fundo": "#123a62", "sol": "#e0f4ff", "solEnergia": 0.62, "ambiente": "#b0d0ec", "ambienteEnergia": 0.62, "nevoa": 11, "densidade": 0.55, "enfeites": [["S:assets/masmorras/oceano/bib/ANI_09.png", 0.55], ["S:assets/masmorras/oceano/bib/ANI_11.png", 0.6], ["S:assets/masmorras/oceano/bib/ANI_102.png", 0.55], ["S:assets/masmorras/oceano/bib/ANI_01.png", 0.5], ["S:assets/masmorras/oceano/bib/ANI_46.png", 0.55], ["S:assets/masmorras/oceano/bib/ANI_105.png", 0.7], ["S:assets/masmorras/oceano/bib/ANI_119.png", 0.9]], "noChaoDensidade": 0.08, "noChao": [["S:assets/masmorras/oceano/bib/ANI_119.png", 0.5], ["S:assets/masmorras/oceano/bib/ANI_11.png", 0.3], ["S:assets/masmorras/oceano/bib/ANI_46.png", 0.3], ["S:assets/masmorras/oceano/bib/ANI_105.png", 0.35]], "piso": {"pinta": 9, "medida": 0.125, "torto": 1, "borrao": 5}, "rodape": 0.55, "focosPasso": 6.5, "focos": [["OBJ_NEV_CRISTAL_04_v01", 0.8, "#50e0ff", 4.4, 1.2], ["OBJ_NEV_CRISTAL_08_v01", 0.8, "#70b0ff", 4.4, 1.3]]}
+  "lucida": {
+   "tipo": "rocha",
+   "altura": 2.6,
+   "rocha": "#6a6490",
+   "topo": "#9088b8",
+   "tom": "#ffffff",
+   "fundo": "#141028",
+   "sol": "#d8d0ff",
+   "solEnergia": 0.62,
+   "ambiente": "#b8b0e8",
+   "ambienteEnergia": 0.72,
+   "nevoa": 12,
+   "liquido": "#38b8c8",
+   "densidade": 0.34,
+   "enfeites": [
+    [
+     "DEC_MOR_COGUMELO_01_v01",
+     1.0
+    ],
+    [
+     "DEC_MOR_COGUMELO_05_v01",
+     1.0
+    ],
+    [
+     "DEC_PAN_COGUMELO_03_v01",
+     1.0
+    ],
+    [
+     "S:assets/masmorras/lucida/bib/ANI_09.png",
+     0.45
+    ],
+    [
+     "S:assets/masmorras/lucida/bib/ANI_03.png",
+     0.7
+    ]
+   ],
+   "noChaoDensidade": 0.07,
+   "noChao": [
+    [
+     "DEC_MOR_COGUMELO_01_v01",
+     0.6
+    ],
+    [
+     "DEC_PAN_COGUMELO_03_v01",
+     0.7
+    ],
+    [
+     "capim_0",
+     1,
+     "#58b8a8"
+    ],
+    [
+     "capim_1",
+     1.2,
+     "#7888d8"
+    ]
+   ],
+   "piso": {
+    "pinta": 13,
+    "medida": 0.125,
+    "torto": 1,
+    "borrao": 5,
+    "vivo": 1.15
+   },
+   "rodape": 0.6,
+   "focosPasso": 6.5,
+   "focos": [
+    [
+     "OBJ_MOR_CRISTAL_03_v01",
+     0.8,
+     "#c070ff",
+     4.2,
+     1.5
+    ],
+    [
+     "OBJ_MOR_CRISTAL_06_v01",
+     0.8,
+     "#58d8f0",
+     4.2,
+     1.3
+    ],
+    [
+     "OBJ_MOR_CRISTAL_09_v01",
+     0.8,
+     "#e080ff",
+     4.2,
+     1.4
+    ]
+   ]
+  },
+  "ceu": {
+   "tipo": "ilha",
+   "altura": 6.5,
+   "rocha": "#98949c",
+   "topo": "#b8b0a4",
+   "fundo": "#a8d4f0",
+   "sol": "#fff4dc",
+   "solEnergia": 0.62,
+   "ambiente": "#d0e0ff",
+   "ambienteEnergia": 0.46,
+   "nevoa": 40,
+   "nuvem": [
+    "S:assets/masmorras/ceu/bib/ANI_04.png",
+    "S:assets/masmorras/ceu/bib/ANI_01.png"
+   ],
+   "densidade": 0,
+   "enfeites": [
+    [
+     "x",
+     1
+    ]
+   ],
+   "tom": "#b4c49a",
+   "noChaoDensidade": 0.22,
+   "noChao": [
+    [
+     "capim_0",
+     1.1,
+     "#a8d078"
+    ],
+    [
+     "capim_1",
+     1.1,
+     "#98c888"
+    ],
+    [
+     "florzinha_azul",
+     1
+    ],
+    [
+     "florzinha_branca",
+     1
+    ],
+    [
+     "florzinha_amarela",
+     1
+    ]
+   ],
+   "piso": {
+    "pinta": 0,
+    "medida": 0.125,
+    "torto": 1,
+    "borrao": 5
+   }
+  },
+  "pedra": {
+   "tipo": "muro",
+   "altura": 2.7,
+   "rocha": "#8a8494",
+   "topo": "#8a8494",
+   "fundo": "#0e0c14",
+   "sol": "#e0e4f0",
+   "solEnergia": 0.55,
+   "ambiente": "#a8b8c4",
+   "ambienteEnergia": 0.72,
+   "nevoa": 12,
+   "liquido": "#2a7a8a",
+   "enfeites": [],
+   "laje": 1.5,
+   "tom": "#ffffff",
+   "piso": {
+    "pinta": 12,
+    "medida": 0.14,
+    "torto": 0.5,
+    "borrao": 5
+   },
+   "rodape": 0.4,
+   "focosPasso": 7,
+   "focos": [
+    [
+     "OBJ_PAN_TOCHA_01_v01",
+     1.0,
+     "#48dcf0",
+     5.0,
+     1.5,
+     1.95,
+     1.0
+    ]
+   ]
+  },
+  "infernal": {
+   "tipo": "rocha",
+   "altura": 2.8,
+   "rocha": "#7a5a50",
+   "topo": "#9a6e5c",
+   "fundo": "#1c0806",
+   "sol": "#ffd0a8",
+   "solEnergia": 0.62,
+   "ambiente": "#e0b0a0",
+   "ambienteEnergia": 0.62,
+   "nevoa": 13,
+   "liquido": "#ff7a1e",
+   "lava": 1,
+   "densidade": 0.28,
+   "enfeites": [
+    [
+     "S:assets/masmorras/infernal/bib/ANI_29.png",
+     0.9
+    ],
+    [
+     "S:assets/masmorras/infernal/bib/ANI_34.png",
+     1.1
+    ],
+    [
+     "S:assets/masmorras/infernal/bib/ANI_12.png",
+     1.0
+    ],
+    [
+     "S:assets/masmorras/infernal/bib/ANI_02.png",
+     0.8
+    ]
+   ],
+   "piso": {
+    "pinta": 2,
+    "medida": 0.125,
+    "torto": 1,
+    "borrao": 5,
+    "vivo": 1.15
+   },
+   "rodape": 0.65,
+   "focosPasso": 7.5,
+   "focos": [
+    [
+     "OBJ_MOR_CRISTAL_04_v01",
+     0.8,
+     "#ff4818",
+     4.4,
+     1.5
+    ],
+    [
+     "OBJ_MOR_CRISTAL_07_v01",
+     0.8,
+     "#ff3a20",
+     4.4,
+     1.5
+    ]
+   ]
+  },
+  "oceano": {
+   "tipo": "rocha",
+   "altura": 2.4,
+   "rocha": "#6a80a4",
+   "topo": "#8ca4c8",
+   "tom": "#ffffff",
+   "fundo": "#123a62",
+   "sol": "#e0f4ff",
+   "solEnergia": 0.62,
+   "ambiente": "#b0d0ec",
+   "ambienteEnergia": 0.62,
+   "nevoa": 11,
+   "densidade": 0.55,
+   "enfeites": [
+    [
+     "S:assets/masmorras/oceano/bib/ANI_09.png",
+     0.55
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_11.png",
+     0.6
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_102.png",
+     0.55
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_01.png",
+     0.5
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_46.png",
+     0.55
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_105.png",
+     0.7
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_119.png",
+     0.9
+    ]
+   ],
+   "noChaoDensidade": 0.08,
+   "noChao": [
+    [
+     "S:assets/masmorras/oceano/bib/ANI_119.png",
+     0.5
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_11.png",
+     0.3
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_46.png",
+     0.3
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_105.png",
+     0.35
+    ]
+   ],
+   "piso": {
+    "pinta": 9,
+    "medida": 0.125,
+    "torto": 1,
+    "borrao": 5
+   },
+   "rodape": 0.55,
+   "focosPasso": 6.5,
+   "focos": [
+    [
+     "OBJ_NEV_CRISTAL_04_v01",
+     0.8,
+     "#50e0ff",
+     4.4,
+     1.2
+    ],
+    [
+     "OBJ_NEV_CRISTAL_08_v01",
+     0.8,
+     "#70b0ff",
+     4.4,
+     1.3
+    ]
+   ]
   }
+ }
 }

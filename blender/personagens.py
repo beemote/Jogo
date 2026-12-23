@@ -24,15 +24,19 @@ def fazer(i):
     if fam=='humano': r['cab']=round(osso.get('pesc',.88)*e,2)
     return r
 def gente(i,anim,e,p):   # pessoa realista (gente_real.py): 1 = 1,75 m; a ficha antiga dizia o tamanho em relação ao herói
-    import gente_real as GR
+    import gente_real as GR, conjuntos
+    est=conjuntos.de(i,p) or {}
     g=GR.humano_real(i,p); g.objeto(); malha.exportar(f'{OC}/{i}.glb',export_skins=True,export_all_influences=False,export_normals=True); V=np.concatenate([np.array(x['v'])[:,:3] for x in g.partes]); ek=1+(e-1)*.8
     r={'fam':'gente','esc':round(ek,3),'alt':round(g.alto*ek,2),'raio':round(.34*ek,2),'cab':round(g.J['neck01'][2]*ek,2)}
+    a=(p.get('arma') or ('',))[0]; a2=(p.get('arma2') or ('',))[0]; j='h' if a in('lanca','tridente','alabarda','foice','cajado','vara') else 'e' if a in('espada','espadao','cimitarra','adaga','serrada','osso','bastarda','machado','martelo','picareta','clava') else ''; pn=('c' if (est.get('capa') if est else p.get('capa')) else '')+(('ft' if est['tipo'] in('placa','pano') or est.get('comp') is not None or est['tipo']=='couro' else '') if est else (p.get('panos_') or ''))   # jeito de carregar a arma e panos soltos (corpo_vivo.gd)
+    if j: r['jeito']=j
+    if pn: r['pano']=pn
     if anim: r['anim']=anim
     return r
 def anims():
     d={}
     for fam in E.ANIM:
-        malha.limpar(); ob=E.armar(fam,{}); d[fam]=E.animar(ob,fam); malha.exportar(f'{OA}/{fam}.glb',export_animations=True,export_animation_mode='ACTIONS',export_force_sampling=False,export_optimize_animation_size=True)
+        malha.limpar(); ob=E.armar(fam,{}); d[fam]=E.animar(ob,fam); fam=='gente' and d[fam].update({'_passos':E.golpes.passos(E.ossos_gente({}))}); malha.exportar(f'{OA}/{fam}.glb',export_animations=True,export_animation_mode='ACTIONS',export_force_sampling=False,export_optimize_animation_size=True)
     return d
 a=sys.argv[1:]
 if a[0]=='anims': json.dump({'familias':anims()},open('indice_partes/anims.json','w'))

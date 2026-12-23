@@ -5,7 +5,7 @@ uniform sampler2D n:hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
 instance uniform vec4 tinta:source_color=vec4(1.0); instance uniform float pisca=0.0;
 void fragment(){
 	vec3 a=texture(c,UV,2.2).rgb; a=mix(a,textureLod(c,UV,7.0).rgb,0.35); a=mix(vec3(dot(a,vec3(0.33))),a,1.25)*1.12; float l=dot(a,vec3(0.3,0.59,0.11)); float fora=clamp(distance(COLOR.rgb,vec3(1.0))*1.4,0.0,1.0);
-	a=mix(a,vec3(l)*1.25,fora*0.8)*COLOR.rgb*vec3(0.90,0.82,0.76); ALBEDO=mix(a*tinta.rgb,vec3(1.0),pisca); ROUGHNESS=0.85; SPECULAR=0.42; NORMAL_MAP=texture(n,UV).rgb; NORMAL_MAP_DEPTH=0.0;
+	a=mix(a,vec3(l)*1.25,fora*0.8)*COLOR.rgb*vec3(1.02,0.82,0.68); ALBEDO=mix(a*tinta.rgb,vec3(1.0),pisca); ROUGHNESS=0.85; SPECULAR=0.42; NORMAL_MAP=texture(n,UV).rgb; NORMAL_MAP_DEPTH=0.0;
 	 EMISSION=vec3(pisca*0.6);
 }
 void light(){

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Refaz personagens, monstros, bichos, montarias, barcos e animações → assets/modelos/{chars,anim} + dados/personagens3d.json   (um argumento = só os ids que casam)
 cd "$(dirname "$0")"; B=${BPY:-/home/user/ferramentas/bl/bin/python}; rm -rf indice_partes; mkdir indice_partes; M=$(mktemp)
-run(){ $B personagens.py "$@" 2>&1 | grep -E "ERRO|OSSO|Error|error:" ; }
+unset x; run(){ $B personagens.py "$@" 2>&1 | grep -E "ERRO|OSSO|Error|error:" ; }
 if [ -n "$1" ]; then for k in 0 1 2 3; do run "$1" $k 4 & done; wait; else run 0 4 & run 1 4 & run 2 4 & (run 3 4; run anims) & wait; fi
 python3 - <<'P'
 import json,glob,os

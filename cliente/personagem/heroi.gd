@@ -68,7 +68,8 @@ func _physics_process(d: float) -> void:
 	var manual := tam > 0.0
 	var corre := _corrida(manual and not dentro and not montado, d)
 	var vel := velocidade_base() * (float(cfg_corrida().get("mult", 1.6)) if corre else 1.0)
-	velocity = v.normalized() * vel * tam if manual else Vector2.ZERO
+	var K3 := CorpoVivo.cfg()   # ganha e perde velocidade em um instante, em vez de ligar e desligar
+	velocity = velocity.move_toward(v.normalized() * vel * tam if manual else Vector2.ZERO, vel * d / maxf(0.001, float(K3.get("arrancaS" if manual else "freiaS", 0.1)))) if not parado else Vector2.ZERO
 	_colisao_macia(velocidade_base(), d)
 	var antes := position
 	move_and_slide()

@@ -234,6 +234,7 @@ func _mexer_atores(d:float)->void:
 		a.position=pos; var dc:=pos.distance_to(_foco); a.visible=dc<longe; a.ligar(a.visible and dc<longe*.75)
 		if not a.visible: continue
 		var ang:float=b.angulo(); a.virar(ang,d,a.has_meta("novo")); if a.has_meta("novo"): a.remove_meta("novo")
+		a.guiado=true; a.mexer(d,0.0 if dc<14 else .033 if dc<24 else .066)
 		var c:Color=b.modulate*(b.sprite.modulate if b.sprite else Color.WHITE); var pi:=clampf((b.pisca_ate-ag)/140.0,0,1)*.7; a.tinta(c,pi)
 
 # ---------------------------------------------------------------- nomes, barras e balões presos na cabeça

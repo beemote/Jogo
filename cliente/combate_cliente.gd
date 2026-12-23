@@ -284,6 +284,7 @@ func _mensagem(t: String, d: Dictionary) -> void:
 			if sk.is_empty():
 				return
 			var mob = jogo.monstros.mobs.get(str(d.get("alvo", ""))) if d.get("alvo") else null
+			o.boneco.golpe = CorpoVivo.da_habilidade(str(sk.get("id", "")))
 			o.boneco.tocar("attack", true)
 			EfeitoFx.habilidade(jogo.monstros.lugar, sk, o.no, mob.no if mob else null, Vector2(float(d.ponto.x), float(d.ponto.y)) + Vector2(0, 5))
 		"jog:golpe":
@@ -438,6 +439,7 @@ func pedir_hab(sk: Dictionary, extra: Dictionary) -> void:
 	if v.length() > 4:
 		jogo.heroi.boneco.dir = Boneco.dir_de(v.x, v.y, jogo.heroi.boneco.dir)
 	if str(sk.get("heroAnim", "attack")) != "none":
+		jogo.heroi.boneco.golpe = CorpoVivo.da_habilidade(str(sk.get("id", "")))
 		jogo.heroi.boneco.tocar(str(sk.get("heroAnim", "attack")) if sk.get("heroAnim") else "attack", true)
 	if x.get("mover") is Dictionary:   # teleporte / bote / rolamento: o servidor já pôs você lá
 		jogo.heroi.por_em(Vector2(float(x.mover.x), float(x.mover.y)))

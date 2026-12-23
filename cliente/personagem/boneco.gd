@@ -68,6 +68,7 @@ var sobe := 0.0             # metros acima do chão (voando, em cima do muro)
 var montado: Boneco = null  # em cima de qual montaria está sentado
 var pose := ""              # pose forçada (sentado, pescando, dormindo…): vale enquanto o personagem está parado
 var pisca_ate := 0          # clarão do golpe até este instante
+var golpe := ""              # o próximo golpe usa este movimento (golpe_giro, golpe_pesado, conjurar…)
 var _vet := Vector2.ZERO    # direção exata do último virar()
 var _vet_dir := ""
 var _extra := 1.0
@@ -163,7 +164,10 @@ func _tocar3d(de_novo := false) -> void:
 	var a = c.get("anims", {}).get(nome)
 	if a is Dictionary and int(a.get("repeat", -1)) != -1:   # golpe/dor/morte: dura o mesmo tempo da folha 2D
 		var t := float(a.get("frames", 1)) / maxf(1.0, float(a.get("fps", 8)))
-		vel = clampf(ator.dur(nome) / maxf(0.1, t), 0.4, 3.0)
+		vel = t if ator.cv else clampf(ator.dur(nome) / maxf(0.1, t), 0.4, 3.0)   # gente: recebe a duração e cuida do ritmo (corpo_vivo.gd)
+		if nome == "attack" and golpe != "":
+			nome = golpe
+			golpe = ""
 	ator.tocar(nome, vel, de_novo)
 
 func posar(p: String) -> void:   # pose parada ("" = nenhuma): sentado, pescando, martelando, dormindo…
