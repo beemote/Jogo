@@ -1,11 +1,11 @@
 extends Node
 ## Tudo que é número, nome e texto do jogo mora aqui.
 
-const NIVEIS := ["", "I", "II", "III", "IV", "V", "VI"]
+const NIVEIS := ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 const QUALIDADE := ["Comum", "Boa", "Notável", "Excelente", "Obra-prima"]
-const COR_NIVEL := [Color.WHITE, Color("a39b92"), Color("c98a55"), Color("5fae5a"), Color("4f8fe8"), Color("a862e8"), Color("f0a830")]
+const COR_NIVEL := [Color.WHITE, Color("a39b92"), Color("c98a55"), Color("5fae5a"), Color("4f8fe8"), Color("a862e8"), Color("f0a830"), Color("e8483a"), Color("d8d0ff")]
 ## cor que pinta as partes de metal/tecido marcadas nos modelos
-const TINTA := [Color.WHITE, Color("8d8a86"), Color("c07c4a"), Color("8fa3b8"), Color("4c86c6"), Color("7a4fc4"), Color("e8b03a")]
+const TINTA := [Color.WHITE, Color("8d8a86"), Color("c07c4a"), Color("8fa3b8"), Color("4c86c6"), Color("7a4fc4"), Color("e8b03a"), Color("c23a30"), Color("d4ccff")]
 const EL := {
 	"aco": [Color("cfe0ff"), Color.WHITE], "fogo": [Color("ff6a1a"), Color("fff0b0")], "gelo": [Color("4fb8ff"), Color("f0fbff")],
 	"raio": [Color("8f6bff"), Color("f4efff")], "vida": [Color("58d860"), Color("f4ffd0")], "sangue": [Color("e8323c"), Color("ffd8c8")],
@@ -14,21 +14,21 @@ const EL := {
 
 ## matéria-prima: nome por nível
 const MAT := {
-	"madeira": ["Madeira", ["", "Galho Seco", "Tora de Cambará", "Tora de Canela", "Tora de Araucária", "Tora de Jacarandá", "Tora de Ipê-áureo"]],
-	"pedra": ["Pedra", ["", "Cascalho", "Pedra-sabão", "Gnaisse", "Quartzito", "Ônix", "Pedra-da-lua"]],
-	"minerio": ["Minério", ["", "Sucata", "Minério de Cobre", "Minério de Ferro", "Minério de Níquel", "Minério de Cobalto", "Solarita Bruta"]],
-	"fibra": ["Fibra", ["", "Capim Seco", "Juta", "Sisal", "Rami", "Seda-de-cipó", "Fio-de-lua"]],
-	"couro": ["Couro", ["", "Retalho de Couro", "Couro Cru", "Couro Grosso", "Couro Pesado", "Couro Selvagem", "Couro Ancestral"]],
-	"tabua": ["Tábuas", ["", "Ripas", "Tábuas de Cambará", "Tábuas de Canela", "Tábuas de Araucária", "Tábuas de Jacarandá", "Tábuas de Ipê-áureo"]],
-	"bloco": ["Blocos", ["", "Blocos Rústicos", "Blocos de Sabão", "Blocos de Gnaisse", "Blocos de Quartzito", "Blocos de Ônix", "Blocos da Lua"]],
-	"barra": ["Barras", ["", "Barras de Sucata", "Barras de Bronze", "Barras de Ferro", "Barras de Aço", "Barras de Cobalto", "Barras de Solarita"]],
-	"tecido": ["Tecido", ["", "Pano Cru", "Tecido de Juta", "Tecido de Sisal", "Tecido de Rami", "Seda Fina", "Seda Lunar"]],
-	"curtido": ["Couro Curtido", ["", "Couro Remendado", "Couro Curtido", "Couro Batido", "Couro Reforçado", "Couro Selvagem Curtido", "Couro Ancestral Curtido"]],
-	"essencia": ["Essência", ["", "Essência Pálida", "Essência Morna", "Essência Clara", "Essência Viva", "Essência Azul", "Essência Solar"]],
-	"peixe": ["Peixe", ["", "Lambari", "Traíra", "Tucunaré", "Dourado", "Pirarucu", "Peixe-da-lua"]],
-	"colheita": ["Colheita", ["", "", "Milho", "Mandioca", "Abóbora", "Café", "Cacau-áureo"]],
-	"criacao": ["Produto de Criação", ["", "", "Ovos", "Leite de Cabra", "Leite de Vaca", "Mel", "Ovos de Ema-áurea"]],
-	"reliquia": ["Relíquia", ["", "", "Relíquia Partida", "Relíquia Fosca", "Relíquia Acesa", "Relíquia Profunda", "Relíquia Solar"]]}
+	"madeira": ["Madeira", ["", "Galho Seco", "Tora de Cambará", "Tora de Canela", "Tora de Araucária", "Tora de Jacarandá", "Tora de Ipê-áureo", "Tora de Pau-brasa", "Tora de Luar"]],
+	"pedra": ["Pedra", ["", "Cascalho", "Pedra-sabão", "Gnaisse", "Quartzito", "Ônix", "Pedra-da-lua", "Pedra-sangue", "Pedra-estrela"]],
+	"minerio": ["Minério", ["", "Sucata", "Minério de Cobre", "Minério de Ferro", "Minério de Níquel", "Minério de Cobalto", "Solarita Bruta", "Rubrita Bruta", "Lumita Bruta"]],
+	"fibra": ["Fibra", ["", "Capim Seco", "Juta", "Sisal", "Rami", "Seda-de-cipó", "Fio-de-lua", "Fibra-de-brasa", "Fibra-aurora"]],
+	"couro": ["Couro", ["", "Retalho de Couro", "Couro Cru", "Couro Grosso", "Couro Pesado", "Couro Selvagem", "Couro Ancestral", "Couro Rubro", "Couro Estelar"]],
+	"tabua": ["Tábuas", ["", "Ripas", "Tábuas de Cambará", "Tábuas de Canela", "Tábuas de Araucária", "Tábuas de Jacarandá", "Tábuas de Ipê-áureo", "Tábuas de Pau-brasa", "Tábuas de Luar"]],
+	"bloco": ["Blocos", ["", "Blocos Rústicos", "Blocos de Sabão", "Blocos de Gnaisse", "Blocos de Quartzito", "Blocos de Ônix", "Blocos da Lua", "Blocos de Pedra-sangue", "Blocos de Estrela"]],
+	"barra": ["Barras", ["", "Barras de Sucata", "Barras de Bronze", "Barras de Ferro", "Barras de Aço", "Barras de Cobalto", "Barras de Solarita", "Barras de Rubrita", "Barras de Lumita"]],
+	"tecido": ["Tecido", ["", "Pano Cru", "Tecido de Juta", "Tecido de Sisal", "Tecido de Rami", "Seda Fina", "Seda Lunar", "Seda de Brasa", "Seda da Aurora"]],
+	"curtido": ["Couro Curtido", ["", "Couro Remendado", "Couro Curtido", "Couro Batido", "Couro Reforçado", "Couro Selvagem Curtido", "Couro Ancestral Curtido", "Couro Rubro Curtido", "Couro Estelar Curtido"]],
+	"essencia": ["Essência", ["", "Essência Pálida", "Essência Morna", "Essência Clara", "Essência Viva", "Essência Azul", "Essência Solar", "Essência Rubra", "Essência Estelar"]],
+	"peixe": ["Peixe", ["", "Lambari", "Traíra", "Tucunaré", "Dourado", "Pirarucu", "Peixe-da-lua", "Peixe-brasa", "Peixe-estrela"]],
+	"colheita": ["Colheita", ["", "", "Milho", "Mandioca", "Abóbora", "Café", "Cacau-áureo", "Pimenta-brasa", "Pitaia-lunar"]],
+	"criacao": ["Produto de Criação", ["", "", "Ovos", "Leite de Cabra", "Leite de Vaca", "Mel", "Ovos de Ema-áurea", "Queijo de Búfala", "Ovos de Ema-lunar"]],
+	"reliquia": ["Relíquia", ["", "", "Relíquia Partida", "Relíquia Fosca", "Relíquia Acesa", "Relíquia Profunda", "Relíquia Solar", "Relíquia Rubra", "Relíquia Estelar"]]}
 const REFINO := {"madeira": "tabua", "pedra": "bloco", "minerio": "barra", "fibra": "tecido", "couro": "curtido"}
 
 ## linhas de arma: nome, elemento, alcance, som, animações, habilidades (Q, W, E) e modelos
@@ -160,8 +160,26 @@ const BICHOS := {
 	"rival": ["Rival", 1.0, 1.0, 5.0, 2.3, 0.45, [], 0.0, "", true], "cacador": ["Caçador de Recompensa", 1.0, 1.0, 5.2, 2.3, 0.45, [], 0.0, "", true], "rei_ferro": ["Rei de Ferro", 1.25, 1.05, 4.0, 3.2, 1.0, ["c_ferro"], 0.0, "urro", true]}
 const HAB_CHEFE := {"rainha_raiz": ["c_espinhos", "c_sementes"], "golem_brasa": ["c_esmaga", "c_brasas"], "sapo": ["c_salto", "c_bafo"], "golem_gelo": ["c_esmaga", "c_gelo"], "ente": ["c_espinhos", "c_sementes"], "rei_ferro": ["c_ferro", "c_laminas", "c_vento", "c_esmaga"]}
 
+## ---- continente: 8 biomas, 8 cidades
+const BIOMAS := ["Mata do Cambará", "Chapada Rubra", "Brejo Fundo", "Serra Branca", "Campina Dourada", "Ipezal", "Cinzal", "Lumeeira"]
+const BASE_BIO := [0, 1, 2, 3, 1, 0, 1, 3]
+const TOM := [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1.26, 0.98, 0.58), Vector3(1.06, 1.02, 0.92), Vector3(0.62, 0.56, 0.60), Vector3(0.72, 0.82, 1.16)]
+const TITULOS := {"forja": ["Ferreiro", "Ferreira"], "fornalha": ["Mestre", "Mestra"], "serraria": ["Seu", "Dona"], "curtume": ["Seu", "Dona"], "tear": ["Tecelão", "Tecelã"], "cantaria": ["Pedreiro", "Pedreira"], "estabulo": ["Vaqueiro", "Vaqueira"], "casa_c": ["Cozinheiro", "Cozinheira"], "arena": ["Mestre", "Mestra"], "mercado": ["Mascate", "Mascate"], "banco": ["Banqueiro", "Banqueira"], "casa_torre": ["Mago", "Maga"], "prefeitura": ["Prefeito", "Prefeita"]}
+## esp: o que a cidade refina melhor; carga: mercadoria que só ela vende; gente: nomes (feminino com *), na ordem de TITULOS
+const CIDADES := {
+	"porto_ipe": {"esp": "madeira", "carga": "Farinha do Ipê", "gente": "Bento Iara* Tomé Zefa* Rosa* Raul Chico Nair* Dário Abel Inês* Anselmo Helena*", "fala": "Porto de rio, casa de quem chega."},
+	"barro_alto": {"esp": "pedra", "carga": "Cerâmica Rubra", "gente": "Damasceno Jurema* Quitéria* Olavo Cida* Zeca Lia* Tião Rita* Farias Elói Morgana* Aparício", "fala": "Olaria, poeira vermelha e gente de palavra."},
+	"palafitas": {"esp": "couro", "carga": "Peixe Defumado", "gente": "Nilo Socorro* Marajó Dalva* Tainá* Ubirajara Janaína* Pedro Iracema* Vado Cleonice* Raoni Amara*", "fala": "Casas altas sobre a água parada."},
+	"santa_nevoa": {"esp": "minerio", "carga": "Queijo da Serra", "gente": "Otto Gertrude* Klaus Berta* Helga* Anton Frida* Bruno Ingrid* Emil Leopoldo Sofia* Augusto", "fala": "O sino toca quando a neblina desce."},
+	"estancia": {"esp": "fibra", "carga": "Erva-mate", "gente": "Gaudêncio Anahí* Laçador Mercedes* Ramona* Ciro Blau Eulália* Neco Bibiana* Honório Zuleica* Rodrigo", "fala": "Campo aberto até onde a vista cansa."},
+	"vila_florada": {"esp": "fibra", "carga": "Mel de Ipê", "gente": "Valdir Flora* Jacinto Violeta* Margarida* Narciso Açucena* Hortência* Silvano Íris* Florêncio Dália* Rosalvo", "fala": "Aqui sempre é tempo de flor."},
+	"forte_cinza": {"esp": "minerio", "carga": "Pólvora Negra", "gente": "Brás Carvoeira* Fuligem Escória* Cinira* Tenório Corvo Brasilina* Sargento Vulcano Faustina* Tição Comandante", "fala": "Último portão antes da terra queimada."},
+	"lumiar": {"esp": "madeira", "carga": "Vidro de Luar", "gente": "Astério Selene* Hélio Aurora* Stella* Órion Nébula* Vesper Alva* Cometa Lúcio Celeste* Lucerna*", "fala": "A noite aqui nunca escurece de todo."}}
+func pessoa(cid: String, of: String) -> Array:   ## [nome com título, é mulher]
+	if OFICINAS.has(of) and (cid == "porto_ipe" or not TITULOS.has(of)): var o: String = OFICINAS[of][1]; return [o, o.split(" ")[0] in ["Dona", "Mestra", "Tecelã", "Cozinheira", "Banqueira", "Prefeita", "Corretora"]]
+	var g: String = CIDADES[cid].gente.split(" ")[TITULOS.keys().find(of)]; var f := g.ends_with("*"); return [TITULOS[of][1 if f else 0] + " " + g.trim_suffix("*"), f]
 const REGIOES := ["Mata do Cambará", "Chapada Rubra", "Brejo Fundo", "Serra Branca"]
-const PERIGO := [["Segura", Color("6fd06a")], ["Segura", Color("6fd06a")], ["Segura", Color("6fd06a")], ["Arriscada", Color("f0c23a")], ["Arriscada", Color("f0c23a")], ["Mortal", Color("ff5a48")], ["Mortal", Color("ff5a48")]]
+const PERIGO := [["Segura", Color("6fd06a")], ["Segura", Color("6fd06a")], ["Segura", Color("6fd06a")], ["Arriscada", Color("f0c23a")], ["Arriscada", Color("f0c23a")], ["Mortal", Color("ff5a48")], ["Mortal", Color("ff5a48")], ["Mortal", Color("ff5a48")], ["Mortal", Color("ff5a48")]]
 
 ## oficinas da cidade
 const OFICINAS := {
@@ -181,9 +199,9 @@ const RIVAIS := [["Zé Faísca", "espada_a", "couro", 1, 1], ["Tina Flecheira", 
 	["Dama Geada", "gelo_b", "pano", 4, 1], ["Dupla do Trovão", "raio_a", "pano", 4, 2], ["Capitão Ferreira", "espada_b", "placa", 5, 1], ["Sombra de Aruanda", "adagas_c", "couro", 5, 1], ["Os Três Tições", "fogo_b", "pano", 6, 3], ["Aurora Invicta", "espada_c", "placa", 6, 1]]
 ## sítio: preço, canteiros, currais, ajudantes
 const SITIO := [[0, 0, 0, 0], [600, 4, 1, 0], [6000, 6, 2, 1], [40000, 8, 4, 3]]
-const CRIAR := ["", "", "Galinhas", "Cabras", "Vacas", "Abelhas", "Emas-áureas"]
-const T_PLANTA := [0, 0, 240, 420, 660, 960, 1320]    ## segundos de verdade, mesmo com o jogo fechado
-const T_CRIAR := [0, 0, 360, 540, 840, 1200, 1680]
+const CRIAR := ["", "", "Galinhas", "Cabras", "Vacas", "Abelhas", "Emas-áureas", "Búfalas", "Emas-lunares"]
+const T_PLANTA := [0, 0, 240, 420, 660, 960, 1320, 1620, 1980]    ## segundos de verdade, mesmo com o jogo fechado
+const T_CRIAR := [0, 0, 360, 540, 840, 1200, 1680, 2100, 2580]
 const T_POTRO := 1800
 const T_AJUDA := 600
 ## feitos: nome, descrição, o que conta, quanto, prêmio
@@ -256,9 +274,9 @@ const TALENTOS := {
 	"Combate": {"espada": "Espadas", "machado": "Machados", "martelo": "Martelos", "adagas": "Adagas", "arco": "Arcos", "fogo": "Fogo", "gelo": "Gelo", "raio": "Raio", "vida": "Vida", "placa": "Placa", "couro_a": "Couro", "pano": "Pano"},
 	"Coleta": {"c_madeira": "Lenhador", "c_pedra": "Pedreiro", "c_minerio": "Minerador", "c_fibra": "Colhedor", "c_couro": "Coureiro", "c_peixe": "Pescador", "c_sitio": "Lavrador"},
 	"Ofício": {"o_refino": "Refino", "o_forja": "Forja", "o_serraria": "Carpintaria", "o_curtume": "Couraria", "o_tear": "Costura", "o_cantaria": "Ferramentas", "o_casa_c": "Cozinha"}}
-const PEDE := [0, 0, 0, 4, 10, 18, 28]  ## talento mínimo por nível de item
+const PEDE := [0, 0, 0, 4, 10, 18, 28, 33, 38]  ## talento mínimo por nível de item
 
-func xp_para(n: int) -> int: return int(60.0 * pow(1.16, n) * (1.0 + n * 0.25))
+func xp_para(n: int) -> int: return int(60.0 * pow(1.16, mini(n, 28)) * (1.0 + n * 0.25))   ## depois do 28 a subida fica reta
 
 func taxa(t: int) -> int: return 0 if t == 1 else 6 * t * t
 

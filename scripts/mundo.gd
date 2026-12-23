@@ -66,7 +66,7 @@ const LADOS := {"N": Vector2(0, -1), "S": Vector2(0, 1), "L": Vector2(1, 0), "O"
 const OPOSTO := {"N": "S", "S": "N", "L": "O", "O": "L"}
 ## onde se aparece ao chegar por um lado do mapa
 func chegada(l: String) -> Vector3:
-	for s in saidas: if s.l == l: var v: Vector2 = -LADOS[l] * 8.0 if not eh_porto() else LADOS[l] * 4.0; return perto_livre(Vector3(s.x + v.x, 0, s.z + v.y), 10)
+	for s in saidas: if s.l == l: var v: Vector2 = -LADOS[l] * 8.0 if not eh_porto() else LADOS[l] * -5.0; return perto_livre(Vector3(s.x + v.x, 0, s.z + v.y), 10)
 	return perto_livre(Vector3(0, 0, 6.5) if eh_cidade() else Vector3(dados.centro[0], 0, dados.centro[1]), 14)
 ## próxima saída a tomar para chegar numa zona (busca em largura no grafo); "" se já está nela
 static func caminho_zonas(de: String, para: String) -> Array:
@@ -165,7 +165,7 @@ func _espalha(nome: String, L: Array) -> void:
 			var y: float = o[4] if o.size() > 4 else h(o[0], o[1])
 			if nome in Dados.OFICINAS or nome.begins_with("casa") or nome in ["muralha", "torre", "portao", "fonte"]: y = 2.0 if eh_cidade() and maxf(absf(o[0]), absf(o[1])) < 50 else h(o[0], o[1]) - 0.05
 			mm.set_instance_transform(i, Transform3D(b, Vector3(o[0], y, o[1]) - c))
-			if nome in ["poste", "fogueira", "forja", "fornalha", "casa_c", "cristal"]: luzes.append([Vector3(o[0], y + (2.5 if nome == "poste" else 1.4), o[1]), Color("7fd0ff") if nome == "cristal" else Color("ffb060"), nome == "fogueira"])
+			if nome in ["poste", "fogueira", "forja", "fornalha", "casa_c", "cristal", "cristal_luz"]: luzes.append([Vector3(o[0], y + (2.5 if nome == "poste" else 1.4), o[1]), Color("7fd0ff") if nome == "cristal" else Color("c79bff") if nome == "cristal_luz" else Color("ffb060"), nome == "fogueira"])
 		var r := MultiMeshInstance3D.new(); r.multimesh = mm; r.position = c
 		if nome in Pecas.FOLHA or nome == "seixos": r.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; r.visibility_range_end = 62
 		add_child(r)

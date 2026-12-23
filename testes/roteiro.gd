@@ -16,6 +16,7 @@ func comeca(arma := "espada_a", t := 1, tp := "placa") -> void:
 	Jogo.vaga = 9; Jogo.visto_fim = true; Jogo.novo("Aurora", {"cabelo": "cabelo_longo", "cor_cabelo": 4, "barba": false, "pele": 1})
 	Jogo.equip = {"arma": Jogo.it(arma, t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t), "comida": {"id": "comida", "t": t, "e": 0, "q": 0, "n": 5}, "pocao": {"id": "pocao_vida", "t": t, "e": 0, "q": 0, "n": 5}, "montaria": Jogo.it("cavalo", 3), "kit": Jogo.it("kit", t)}
 	for k in Dados.TALENTOS.Combate: Jogo.talentos[k] = [Dados.PEDE[t] + 2, 0.0]
+	Jogo.zona = Mundo.zona.id; Jogo.cidade = "porto_ipe"; Jogo.lugar = [0.0, 9.0]; if Mundo.zona.tipo != "cidade": Jogo.chega = "="; Jogo.lugar = P.mundo.dados.centro
 	Jogo.visto_fim = true; Jogo.tempo = float(arg("hora", "0.45")); P.inicio.entra()
 func vai(x: float, z: float) -> void: var p: Vector3 = P.mundo.perto_livre(Vector3(x, 0, z)); p.y = P.mundo.chao(p.x, p.z); P.jogador.position = p; P.foco = p; P.jogador.parar()
 func _ready() -> void:
@@ -119,3 +120,9 @@ func p17() -> void:  # armas de relíquia na mão
 	fim()
 func p18() -> void:  # habilidades das relíquias
 	await arena("espada_c", 5, "placa"); await magias([["esp_coroa", [0.45]], ["mac_fome", [0.5]], ["mar_vulcao", [1.4]], ["ada_breu", [0.8]], ["arc_encanto", [0.6]], ["fog_sol", [1.0, 1.5]], ["gel_lanca", [0.7]], ["rai_ceu", [0.42]], ["vid_mata", [0.6]]], "esqueleto"); fim()
+func pz() -> void:   # um mapa do continente: praça/centro, saída e mapas
+	var z: String = Mundo.zona.id; comeca("espada_b", mini(8, Mundo.zona.t), "placa"); await espera(1.2); await foto(z + "_a"); var s: Dictionary = P.mundo.saidas[0]; var d: Vector2 = Mundo.LADOS[s.l]
+	vai(s.x - d.x * 5, s.z - d.y * 5); await espera(1.4); await foto(z + "_saida")
+	if Mundo.zona.tipo != "cidade": var r = P.mundo.recursos[P.mundo.recursos.size() / 2]; vai(r.p.x + 2, r.p.z + 2); await espera(1.2); await foto(z + "_mato")
+	if "--janelas" in OS.get_cmdline_user_args(): P.hud.janela("mapa"); await espera(0.5); await foto(z + "_mapa"); P.hud.janela("mapa", "continente"); await espera(0.5); await foto(z + "_cont")
+	fim()

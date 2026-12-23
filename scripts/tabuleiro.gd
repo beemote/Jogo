@@ -19,7 +19,7 @@ func _ready() -> void:
 		var n = Dados.TALENTOS[g].size(); var am = -PI / 2 + TAU * (i + (n - 1) / 2.0) / tot; nos.append({"p": Vector2(cos(am), sin(am)) * 215, "r": 54.0, "k": "", "t": 0, "g": g, "de": Vector2.ZERO})
 		for k in Dados.TALENTOS[g]:
 			var a = -PI / 2 + TAU * i / tot; var d = Vector2(cos(a), sin(a)); nos.append({"p": d * 480, "r": 37.0, "k": k, "t": 0, "g": g, "de": Vector2(cos(am), sin(am)) * 215}); i += 1
-			for t in range(3, 7): nos.append({"p": d * (480 + 95 * (t - 2)), "r": 27.0, "k": k, "t": t, "g": g, "de": d * (480 + 95 * (t - 3))})
+			for t in range(3, 9): nos.append({"p": d * (480 + 95 * (t - 2)), "r": 27.0, "k": k, "t": t, "g": g, "de": d * (480 + 95 * (t - 3))})
 		i += 1
 func _tela(p: Vector2) -> Vector2: return size / 2 + (p + desvio) * zoom
 func icone(k: String, t: int) -> Texture2D:
@@ -43,7 +43,7 @@ func _gui_input(e: InputEvent) -> void:
 func muda_zoom(f: float) -> void: zoom = clampf(zoom * f, 0.27, 1.3); queue_redraw()
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("17131f")); var c0 = _tela(Vector2.ZERO)
-	for r in [215, 480, 575, 670, 765, 860]: draw_arc(c0, r * zoom, 0, TAU, 128, Color(1, 0.86, 0.6, 0.07), 1.5, true)
+	for r in [215, 480, 575, 670, 765, 860, 955, 1050]: draw_arc(c0, r * zoom, 0, TAU, 128, Color(1, 0.86, 0.6, 0.07), 1.5, true)
 	for n in nos:
 		var on = n.k == "" or n.t == 0 or Jogo.niv(n.k) >= Dados.PEDE[n.t]; draw_line(_tela(n.de), _tela(n.p), Color(CORES[n.g], 0.85) if on else Color(1, 1, 1, 0.13), 4.0 if on else 2.0, true)
 	var fo = get_theme_default_font()

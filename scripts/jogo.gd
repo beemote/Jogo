@@ -13,7 +13,24 @@ var nome := "Viajante"
 var visual := {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": false, "pele": 1}
 var reis := 80.0
 var mochila: Array = []
-var banco: Array = []
+var bancos := {}           ## um cofre por cidade
+var banco: Array:
+	get:
+		if not bancos.has(cidade_aqui()): bancos[cidade_aqui()] = []
+		return bancos[cidade_aqui()]
+	set(v): bancos[cidade_aqui()] = v
+var zona := "porto_ipe"    ## mapa onde o personagem está
+var cidade := "porto_ipe"  ## última cidade: é para lá que se volta
+var visitadas: Array = ["porto_ipe"]
+var vistas := {"porto_ipe": 1}   ## mapas já pisados
+var chega := ""            ## lado por onde se entra no mapa (C = praça)
+var rumo := ""             ## destino marcado no mapa do continente
+var renome := {}
+var avisou_mortal := false
+var viajando := false      ## a cena recarregou por causa de uma viagem
+var leva := {}             ## o que atravessa a viagem: energia, estados, montado
+func cidade_aqui() -> String: return Mundo.zona.id if Mundo.eh_cidade() else cidade
+func tumulo_aqui() -> bool: return not tumulo.is_empty() and tumulo.get("zona", "porto_ipe") == Mundo.zona.get("id", "porto_ipe")
 var equip := {}
 var talentos := {}
 var escolha := {}          ## linha de arma -> [q, w]
@@ -42,13 +59,14 @@ var jogando := false
 func _ready() -> void: ler_opcoes()
 
 func novo(n: String, v: Dictionary) -> void:
-	nome = n; visual = v; reis = 80.0; mochila = []; banco = []; talentos = {}; escolha = {}; missao = 0; missao_n = 0; mercado = {}; tempo = 0.32; dia = 1; lugar = [0.0, 9.0]; vida_salva = -1.0; tumulo = {}
+	nome = n; visual = v; reis = 80.0; mochila = []; bancos = {}; zona = "porto_ipe"; cidade = "porto_ipe"; visitadas = ["porto_ipe"]; vistas = {"porto_ipe": 1}; chega = ""; rumo = ""; renome = {}; avisou_mortal = false; leva = {}; talentos = {}; escolha = {}; missao = 0; missao_n = 0; mercado = {}; tempo = 0.32; dia = 1; lugar = [0.0, 9.0]; vida_salva = -1.0; tumulo = {}
 	contagem = {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}; arena = 0; feitos = []; chefes = {}; visto_fim = false; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
 	equip = {"arma": it("espada_a", 1), "peito": it("peito_couro", 1), "pes": it("pes_couro", 1)}
 	por("comida", 1, 3); por("pocao_vida", 1, 3); novos_contratos()
 
 func it(id: String, t: int, e := 0, q := 0) -> Dictionary: return {"id": id, "t": t, "e": e, "q": q, "n": 1}
 
+func leva_carga() -> bool: return mochila.any(func(i): return i.id == "carga")
 func vagas() -> int:
 	var v := 32
 	if equip.has("bolsa"): v += 4 * int(equip.bolsa.t)
@@ -190,14 +208,16 @@ func comprar(i: Dictionary, n: int) -> bool:
 	if k == 0: aviso.emit("Mochila cheia", Color("ff8a6a")); Som.toca("erro"); return false
 	reis -= preco(i, true) * k; mexe_preco(i, k, true); Som.toca("moeda"); mudou.emit(); return true
 
-func devolve() -> float: return 0.15 + 0.004 * niv("o_refino")  ## chance de não gastar material (bônus da cidade)
+## chance de não gastar material: talento, especialidade da cidade e renome
+func devolve(mat := "") -> float: return 0.12 + 0.004 * niv("o_refino") + (0.15 if mat != "" and Dados.CIDADES[cidade_aqui()].esp == mat else 0.0) + 0.01 * nivel_renome()
+func nivel_renome(c := "") -> int: return mini(10, int(sqrt(float(renome.get(c if c != "" else cidade_aqui(), 0)) / 10.0)))
 func refinar(mat: String, t: int, vezes: int) -> int:
 	var f := 0
 	var out: String = Dados.REFINO[mat]
 	for k in vezes:
 		if tem(mat, t) < 2 or (t > 2 and tem(out, t - 1) < 1) or reis < t: break
 		if por(out, t, 1) == 0: aviso.emit("Mochila cheia", Color("ff8a6a")); break
-		var volta := randf() < devolve()
+		var volta := randf() < devolve(mat)
 		tira(mat, t, 1 if volta else 2)
 		if t > 2: tira(out, t - 1, 1)
 		reis -= t; f += 1; xp("o_refino", 3.0 * pow(1.75, t - 1)); conta("refinar", out, 1, t)
@@ -287,7 +307,7 @@ func novos_contratos() -> void:
 	var alto := 1
 	if equip.has("arma"): alto = int(equip.arma.t)
 	for k in 3:
-		var t := clampi(alto + randi_range(-1, 1), 1, 6)
+		var t := clampi(alto + randi_range(-1, 1), 1, 8)
 		if k == 0: contratos.append({"n": "Limpar as estradas", "t": "matar", "a": "", "niv": t, "q": 12, "feito": 0, "r": int(150 * pow(1.9, t - 1)), "pago": false})
 		else:
 			var a: String = ["madeira", "pedra", "minerio", "fibra", "couro"].pick_random()
@@ -357,10 +377,10 @@ func ajuda_pega(k: int) -> void:
 	a.em = agora(); ganhou.emit({"id": a.m, "t": t}, c); Som.toca("item"); mudou.emit()
 
 # ---------------------------------------------------------------- salvar
-const CAMPOS := ["nome", "visual", "reis", "mochila", "banco", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem", "primeira", "no_pouso", "sitio", "arena", "feitos", "chefes", "visto_fim"]
+const CAMPOS := ["nome", "visual", "reis", "mochila", "bancos", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem", "primeira", "no_pouso", "sitio", "arena", "feitos", "chefes", "visto_fim", "zona", "cidade", "visitadas", "vistas", "chega", "rumo", "renome", "avisou_mortal"]
 func salvar() -> void:
 	if not jogando: return
-	var d := {"versao": 3}
+	var d := {"versao": 4}
 	for c in CAMPOS: d[c] = get(c)
 	var tmp := ARQ % vaga + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -377,14 +397,16 @@ func carregar(v: int) -> bool:
 	vaga = v
 	var zero := {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}
 	arena = 0; feitos = []; chefes = {}; visto_fim = false; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
+	bancos = {}; zona = "porto_ipe"; cidade = "porto_ipe"; visitadas = ["porto_ipe"]; vistas = {"porto_ipe": 1}; chega = ""; rumo = ""; renome = {}; avisou_mortal = false; leva = {}
 	for c in CAMPOS: if d.has(c): set(c, d[c])
+	if d.has("banco"): bancos["porto_ipe"] = d.banco   # até a 1.0 havia um cofre só
 	contagem = zero.merged(contagem, true); arena = int(arena); sitio.nv = int(sitio.nv)
 	if int(d.get("versao", 1)) < 2: missao = Dados.M_ANTIGA[clampi(int(missao), 0, 17)]; missao_n = 0; no_pouso = false
 	if int(d.get("versao", 1)) < 3:
 		missao = Dados.M_V2[clampi(int(missao), 0, Dados.M_V2.size() - 1)]
 		for k in Dados.MISSOES.size(): if k < missao and Dados.MISSOES[k].t == "chefe": chefes[Dados.MISSOES[k].a] = 1
 	missao = int(missao); missao_n = int(missao_n); dia = int(dia)
-	for l in [mochila, banco, equip.values()]: for i in l: for k in ["t", "e", "q", "n"]: i[k] = int(i.get(k, 0))
+	for l in [mochila, equip.values()] + bancos.values(): for i in l: for k in ["t", "e", "q", "n"]: i[k] = int(i.get(k, 0))
 	for k in talentos: talentos[k][0] = int(talentos[k][0])
 	return true
 func apagar(v: int) -> void: DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ % v))

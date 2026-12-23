@@ -86,7 +86,7 @@ func entrar() -> void: jogo.visible = true; (jogo.find_child("nome", true, false
 func _mudou() -> void: l_reis.text = Dados.dinheiro(Jogo.reis); l_forca.text = "Força %d" % Jogo.numeros().forca; if jan and jan.has_method("refaz") and jan.is_inside_tree(): jan.call_deferred("refaz")
 func _missao() -> void:
 	if Jogo.missao < Dados.MISSOES.size(): var m: Dictionary = Dados.MISSOES[Jogo.missao]; l_miss_t.text = m.n; l_miss.text = m.d + ("\n%d / %d" % [mini(Jogo.missao_n, m.q), m.q] if m.q > 1 and m.t != "arma" else "")
-	else: l_miss_t.text = "Lenda de Porto Ipê"; l_miss.text = "Você terminou a trilha principal. Masmorras, arena, sítio e contratos continuam."
+	else: l_miss_t.text = "Lenda do Ferrovento"; l_miss.text = "Você terminou a trilha principal. Masmorras, arena, sítio e contratos continuam."
 func _talento(k: String, n: int) -> void:
 	for g in Dados.TALENTOS: if Dados.TALENTOS[g].has(k): avisa("%s subiu para o nível %d" % [Dados.TALENTOS[g][k], n], Color("a8f08a")); Som.toca("nivel", 0.8); if P.jogador: P.efe.aura(P.jogador, "luz")
 func avisa(t: String, c: Color) -> void:
@@ -148,7 +148,8 @@ class Camada extends Control:
 			if n.titulo != "": _t(fo, s, n.titulo, 17, Color("ffe2a0")); _t(fo, s + Vector2(0, 16), n.nome, 13, Color("d8d0c0"))
 			else: _t(fo, s, n.nome, 14, Color("a8d0ff"))
 		for b in P.baus:
-			if b.cheio and b.get("titulo", "") != "" and b.p.distance_to(J.position) < 22: var s = cam.unproject_position(b.p + Vector3(0, b.get("alt", 0.8) + 0.5, 0)); if tela.has_point(s): _t(fo, s, b.titulo, 16, Color("ffe2a0")); if b.tipo == "entrada": _t(fo, s + Vector2(0, 17), "Nível " + Dados.NIVEIS[b.t], 13, Dados.COR_NIVEL[b.t].lightened(0.6))
+			if b.cheio and b.get("titulo", "") != "" and b.p.distance_to(J.position) < 22: var s = cam.unproject_position(b.p + Vector3(0, b.get("alt", 0.8) + 0.5, 0)); if tela.has_point(s): _t(fo, s, b.titulo, 16, Color("ffe2a0")); if b.tipo == "viagem": _t(fo, s + Vector2(0, 17), b.sub, 13, b.cor)
+			if b.cheio and b.tipo == "entrada" and b.p.distance_to(J.position) < 22: var s = cam.unproject_position(b.p + Vector3(0, b.get("alt", 0.8) + 0.5, 0)); _t(fo, s + Vector2(0, 17), "Nível " + Dados.NIVEIS[b.t], 13, Dados.COR_NIVEL[b.t].lightened(0.6))
 		for c in P.criaturas:
 			if c.morto: if c.couro > 0 and c.dist(J) < 9: _t(fo, cam.unproject_position(c.position + Vector3(0, 0.8, 0)), "Esfolar", 14, Color("e8c890"))
 			if c.morto: continue
@@ -183,9 +184,9 @@ class Mini extends Control:
 	func _process(_d: float) -> void:
 		if P.jogador == null: return
 		if mat.get_shader_parameter("m") == null and P.mundo.mapa_tex: mat.set_shader_parameter("m", P.mundo.mapa_tex)
-		var i = P.mundo.inst; mat.set_shader_parameter("m", i.mapa if i else P.mundo.mapa_tex); mat.set_shader_parameter("z", 640 * 0.13 / Instancia.LADO if i else 0.13)
-		mat.set_shader_parameter("c", Vector2(P.jogador.position.x - Instancia.ORI.x, P.jogador.position.z - Instancia.ORI.y) / Instancia.LADO if i else Vector2((P.jogador.position.x + 320) / 640, (P.jogador.position.z + 320) / 640)); queue_redraw()
-	func _pt(p: Vector3) -> Vector2: var v = Vector2(p.x - P.jogador.position.x, p.z - P.jogador.position.z).rotated(PI / 4) / (640 * 0.13) * size.x; return size / 2 + v
+		var i = P.mundo.inst; mat.set_shader_parameter("m", i.mapa if i else P.mundo.mapa_tex); mat.set_shader_parameter("z", 83.2 / (Instancia.LADO if i else Mundo.T))
+		mat.set_shader_parameter("c", Vector2(P.jogador.position.x - Instancia.ORI.x, P.jogador.position.z - Instancia.ORI.y) / Instancia.LADO if i else Vector2((P.jogador.position.x + Mundo.M) / Mundo.T, (P.jogador.position.z + Mundo.M) / Mundo.T)); queue_redraw()
+	func _pt(p: Vector3) -> Vector2: var v = Vector2(p.x - P.jogador.position.x, p.z - P.jogador.position.z).rotated(PI / 4) / 83.2 * size.x; return size / 2 + v
 	func _draw() -> void:
 		if P.jogador == null: return
 		var c = size / 2; var lim = size.x * 0.44
@@ -193,8 +194,9 @@ class Mini extends Control:
 		for a in P.criaturas: if not a.morto: var q = _pt(a.position); if q.distance_to(c) < lim: draw_circle(q, 5.0 if a.chefe != "" else 2.8, Color("ff4a3a") if a.bravo else Color("ffd04a"))
 		for n in P.npcs: if n.of != "": var q = _pt(n.p); if q.distance_to(c) < lim: draw_circle(q, 3.6, Color("241a10")); draw_circle(q, 2.6, Color("7fe0ff"))
 		for b in P.baus: if b.cheio and b.tipo in ["entrada", "saida"]: var q = _pt(b.p); if q.distance_to(c) < lim: draw_circle(q, 5, Color("1a1024")); draw_circle(q, 3.8, Color("b08aff"))
+		for b in P.baus: if b.tipo == "viagem": var q = _pt(b.p); q = c + (q - c).limit_length(lim); draw_circle(q, 5, Color("101418")); draw_circle(q, 3.8, b.cor)
 		if P.guia.has("p"): var q = _pt(P.guia.p); q = c + (q - c).limit_length(lim); draw_circle(q, 6.5, Color("2a1804")); draw_circle(q, 5, Color("ffd14a"))
-		if not Jogo.tumulo.is_empty(): var q = _pt(Vector3(Jogo.tumulo.x, 0, Jogo.tumulo.z)); q = c + (q - c).limit_length(lim); draw_circle(q, 5, Color("fff0a0"))
+		if Jogo.tumulo_aqui(): var q = _pt(Vector3(Jogo.tumulo.x, 0, Jogo.tumulo.z)); q = c + (q - c).limit_length(lim); draw_circle(q, 5, Color("fff0a0"))
 		var y: float = P.jogador.rotation.y - PI / 4; var f = Vector2(sin(y), cos(y)); var l = Vector2(f.y, -f.x); draw_colored_polygon([c + f * 9, c - f * 6 + l * 6, c - f * 3, c - f * 6 - l * 6], Color.WHITE); draw_texture_rect(Estilo.tex("res://hud/mini.png"), Rect2(Vector2.ZERO, size), false)
 class Joystick extends Control:
 	var P

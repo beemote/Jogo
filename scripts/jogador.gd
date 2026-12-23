@@ -119,7 +119,7 @@ func _process(d: float) -> void:
 		volta -= d; toca("invocar", 0.5)
 		if volta <= 0: volta = -1; P.ir_cidade()
 		elif direcao.length() > 0.1: volta = -1; P.hud.barra_acao("", 0)
-		else: P.hud.barra_acao("Voltando a Porto Ipê", 1.0 - volta / 6.0)
+		else: P.hud.barra_acao("Voltando para " + Mundo.zonas[Jogo.cidade].nome, 1.0 - volta / 6.0)
 		return
 	if montando > 0:
 		montando -= d; P.hud.barra_acao("Montando", 1.0 - montando / 1.4)
