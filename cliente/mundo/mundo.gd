@@ -34,9 +34,16 @@ func _ready() -> void:
 func _process(_d: float) -> void:
 	atualizar()
 	var n := por_quadro
-	while n > 0 and _fila.size():
-		_montar(_fila.pop_front())
-		n -= 1
+	for k in _fila.slice(0, 3):   # as contas do pedaço rodam fora do fio principal; aqui só entra o que já está pronto
+		var c: PackedStringArray = str(k).split(",")
+		var d = mapa.pedaco(int(c[0]), int(c[1]))
+		var aqui := int(c[0]) == floori(centro.x / T / CH) and int(c[1]) == floori(centro.y / T / CH)   # onde o herói pisa não espera
+		if d == null or aqui or Vista.pedaco_pronto(k, d):
+			_fila.erase(k)
+			_montar(k)
+			n -= 1
+			if n <= 0 or Vista.pronto():
+				break
 
 func atualizar(tudo := false) -> void:
 	var pcx := floori(centro.x / T / CH)

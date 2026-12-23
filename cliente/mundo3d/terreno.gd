@@ -67,12 +67,12 @@ static func _folhas(a)->Array:
 static func cfg(k:String)->Dictionary: return Dados.obter("mundo3d").get(k,{})
 
 # ---------------------------------------------------------------- alturas
-static func _g(mapa:Mapa,cam:String,tx:int,ty:int)->int:
+static func _g(mapa:Vizinhos,cam:String,tx:int,ty:int)->int:
 	if tx<0 or ty<0: return 0
 	var p=mapa.pedaco(tx/CH,ty/CH)
 	if p==null or p[cam].is_empty(): return 0
 	return p[cam][(ty%CH)*CH+tx%CH]
-static func _nivel(mapa:Mapa,cam:String,tx:int,ty:int)->Array:   # [altura do lado norte, altura do lado sul] do ladrilho nesta camada
+static func _nivel(mapa:Vizinhos,cam:String,tx:int,ty:int)->Array:   # [altura do lado norte, altura do lado sul] do ladrilho nesta camada
 	var g:=_g(mapa,cam,tx,ty)
 	if g<=0: return [0.0,0.0]
 	var t:=_tipo[g]
@@ -84,7 +84,7 @@ static func _nivel(mapa:Mapa,cam:String,tx:int,ty:int)->Array:   # [altura do la
 	var n:=float(a+b+1); var H:float=_kit[g][0]; return [H*(1.0-a/n),H*(1.0-(a+1)/n)]
 
 # 4 cantos (NO, NE, SO, SE) por ladrilho; vazio = pedaço plano
-static func alturas(mapa:Mapa,d:Dictionary)->PackedFloat32Array:
+static func alturas(mapa:Vizinhos,d:Dictionary)->PackedFloat32Array:
 	var out:=PackedFloat32Array(); var agua:=false; var V:PackedByteArray=d.V
 	for v in V: if v==0: agua=true; break
 	var rel:bool=not d.R1.is_empty() or (d.BR.size()>0 and _tem_rel(d.BR)) 
@@ -140,10 +140,18 @@ static func _quad(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,e:Vector3,ua:Vect
 		var n:=(t[4]-t[0] as Vector3).cross(t[2]-t[0]).normalized()
 		for k in 3: st.set_normal(n); st.set_uv(t[k*2+1]); st.add_vertex(t[k*2])
 
-# ---------------------------------------------------------------- monta tudo do pedaço: devolve o nó 3D e as alturas
-static func fazer(mapa:Mapa,d:Dictionary)->Dictionary:
-	preparar(mapa.indice)
-	var no:=Node3D.new(); no.name="T_%d_%d"%[d.cx,d.cy]; no.position=Vector3(d.x0,0,d.y0)
+# ---------------------------------------------------------------- monta tudo do pedaço, em 2 passos: as contas (podem rodar fora do fio principal,
+# sem mexer em nós nem na placa de vídeo) e a montagem dos nós (rápida, no fio principal)
+class Vizinhos:   # só leitura: o pedaço e os 8 em volta, já lidos
+	var P:={}
+	func pedaco(cx:int,cy:int)->Variant: return P.get(Vector2i(cx,cy))
+static func vizinhos(mapa:Mapa,d:Dictionary)->Vizinhos:
+	var v:=Vizinhos.new(); v.P[Vector2i(d.cx,d.cy)]=d
+	if d.R1.size() or d.R2.size() or d.BR.size(): for y in [-1,0,1]: for x in [-1,0,1]: if x!=0 or y!=0: v.P[Vector2i(d.cx+x,d.cy+y)]=mapa.pedaco(d.cx+x,d.cy+y)
+	return v
+static func fazer(mapa:Mapa,d:Dictionary)->Dictionary: preparar(mapa.indice); return armar(d,contas(vizinhos(mapa,d),d))
+
+static func contas(mapa:Vizinhos,d:Dictionary)->Dictionary:
 	var alt:=alturas(mapa,d); var st:=SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var img:=pintura(d)
 	if alt.is_empty(): _quad(st,Vector3.ZERO,Vector3(CH,0,0),Vector3(0,0,CH),Vector3(CH,0,CH),Vector2.ZERO,Vector2(1,0),Vector2(0,1),Vector2.ONE)
 	else:
@@ -154,19 +162,33 @@ static func fazer(mapa:Mapa,d:Dictionary)->Dictionary:
 				if pl: while f<CH and alt[(j*CH+f)*4]==h0 and alt[(j*CH+f)*4+1]==h0 and alt[(j*CH+f)*4+2]==h0 and alt[(j*CH+f)*4+3]==h0: f+=1
 				var k2:=(j*CH+f-1)*4
 				_quad(st,Vector3(i,h0,j),Vector3(f,alt[k2+1],j),Vector3(i,alt[k+2],j+1),Vector3(f,alt[k2+3],j+1),Vector2(i,j)/CH,Vector2(f,j)/CH,Vector2(i,j+1)/CH,Vector2(f,j+1)/CH); i=f
-	var mi:=MeshInstance3D.new(); mi.mesh=st.commit(); mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var mt:=ShaderMaterial.new(); mt.shader=load("res://cliente/mundo3d/chao.gdshader")
-	mt.set_shader_parameter("tex",ImageTexture.create_from_image(img)); var idm:=pintura(d,true); _praca(d,idm); idm.convert(Image.FORMAT_R8); mt.set_shader_parameter("ids",ImageTexture.create_from_image(idm)); mt.set_shader_parameter("tinta",load("res://assets/pintado/chao_c.jpg")); mt.set_shader_parameter("grao",Pecas3D.grao()); if is_instance_valid(Vista.riscos): mt.set_shader_parameter("riscos",Vista.riscos.get_texture())
-	mt.set_shader_parameter("vivo",float(Dados.obter("mundo3d").get("corVida",1.1))); mi.material_override=mt; no.add_child(mi)
-	_agua(no,d); var inst:={}   # nome da peça → [[Transform3D, cor], …]
+	var idm:=pintura(d,true); _praca(d,idm); var inst:={}   # nome da peça → [[Transform3D, cor], …]
 	if not alt.is_empty() and (d.R1.size() or d.BR.size()): _morros(mapa,d,alt,inst)
-	_construidos(d,inst); _capim(d,alt,img,inst,idm)
-	for nome in inst: no.add_child(_multi(nome,inst[nome],nome.begins_with("capim") or nome.begins_with("flor") or nome.begins_with("pedrinha")))
-	return {"no":no,"alt":alt,"img":img}
+	_construidos(d,inst); _capim(d,alt,img,inst,idm); idm.convert(Image.FORMAT_R8); var lotes:={}
+	for nome in inst: lotes[nome]=_lote(inst[nome])
+	return {"alt":alt,"img":img,"idm":idm,"chao":st.commit_to_arrays(),"agua":_agua(d),"lotes":lotes}
 
-static func _multi(nome:String,L:Array,mato:bool)->MultiMeshInstance3D:
+static func armar(d:Dictionary,K:Dictionary)->Dictionary:   # devolve o nó 3D e as alturas
+	var no:=Node3D.new(); no.name="T_%d_%d"%[d.cx,d.cy]; no.position=Vector3(d.x0,0,d.y0)
+	var mi:=MeshInstance3D.new(); mi.mesh=_malha_de(K.chao); mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var mt:=ShaderMaterial.new(); mt.shader=load("res://cliente/mundo3d/chao.gdshader")
+	mt.set_shader_parameter("tex",ImageTexture.create_from_image(K.img)); mt.set_shader_parameter("ids",ImageTexture.create_from_image(K.idm)); mt.set_shader_parameter("tinta",load("res://assets/pintado/chao_c.jpg")); mt.set_shader_parameter("grao",Pecas3D.grao()); if is_instance_valid(Vista.riscos): mt.set_shader_parameter("riscos",Vista.riscos.get_texture())
+	mt.set_shader_parameter("vivo",float(Dados.obter("mundo3d").get("corVida",1.1))); mi.material_override=mt; no.add_child(mi)
+	if K.agua.size():
+		var a:=MeshInstance3D.new(); a.name="Agua"; a.mesh=_malha_de(K.agua); a.position.y=float(cfg("agua").get("nivel",-.3)); a.material_override=mat_agua(); a.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; no.add_child(a)
+	for nome in K.lotes: no.add_child(_multi(nome,K.lotes[nome],nome.begins_with("capim") or nome.begins_with("flor") or nome.begins_with("pedrinha")))
+	return {"no":no,"alt":K.alt,"img":K.img}
+static func _malha_de(a:Array)->ArrayMesh: var m:=ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a); return m
+static func _lote(L:Array)->PackedFloat32Array:   # as cópias de uma peça no formato do MultiMesh
+	var b:=PackedFloat32Array(); b.resize(L.size()*16); var i:=0
+	for q in L:
+		var t:Transform3D=q[0]; var c:Color=q[1]; var x:=t.basis.x; var y:=t.basis.y; var z:=t.basis.z; var o:=t.origin
+		b[i]=x.x; b[i+1]=y.x; b[i+2]=z.x; b[i+3]=o.x; b[i+4]=x.y; b[i+5]=y.y; b[i+6]=z.y; b[i+7]=o.y; b[i+8]=x.z; b[i+9]=y.z; b[i+10]=z.z; b[i+11]=o.z; b[i+12]=c.r; b[i+13]=c.g; b[i+14]=c.b; b[i+15]=c.a; i+=16
+	return b
+
+static func _multi(nome:String,L,mato:bool)->MultiMeshInstance3D:
 	var mm:=MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.use_colors=true; mm.mesh=Pecas3D.do_mundo(nome); if mm.mesh==null: mm.mesh=Pecas3D.malha(nome)
-	mm.instance_count=L.size()
-	for i in L.size(): mm.set_instance_transform(i,L[i][0]); mm.set_instance_color(i,L[i][1])
+	if L is Array: L=_lote(L)
+	mm.instance_count=L.size()/16; mm.buffer=L
 	var n:=MultiMeshInstance3D.new(); n.name=nome; n.multimesh=mm; n.material_override=Pecas3D.material()
 	if mato: n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.visibility_range_end=float(cfg("capim").get("distancia",34))+16.0
 	return n
@@ -174,10 +196,10 @@ static func _por(inst:Dictionary,nome:String,t:Transform3D,c:=Color.WHITE)->void
 	if not inst.has(nome): inst[nome]=[]
 	inst[nome].append([t,c])
 
-static func _agua(no:Node3D,d:Dictionary)->void:
+static func _agua(d:Dictionary)->Array:   # superfície da água (vazio = não tem)
 	var V:PackedByteArray=d.V; var tem:=false
 	for v in V: if v==0: tem=true; break
-	if not tem: return
+	if not tem: return []
 	var st:=SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var ult:=Color("4d63a9"); var lava:=0.0; var G:PackedInt32Array=d.G
 	for j in CH:
 		for i in CH:
@@ -187,14 +209,14 @@ static func _agua(no:Node3D,d:Dictionary)->void:
 			if g>0 and _imgs[_src[g]]==null: ult=_cores[_src[g]]; lava=1.0 if _tipo[g]==LAVA else 0.0
 			var P:=[Vector3(i,0,j),Vector3(i+1,0,j),Vector3(i,0,j+1),Vector3(i+1,0,j+1)]
 			for q in [0,1,2,1,3,2]: st.set_normal(Vector3.UP); st.set_color(Color(ult.r,ult.g,ult.b,lava)); st.set_uv2(Vector2(1.0 if v[q] else 0.0,0)); st.add_vertex(P[q])
-	st.index(); var mi:=MeshInstance3D.new(); mi.name="Agua"; mi.mesh=st.commit(); mi.position.y=float(cfg("agua").get("nivel",-.3)); mi.material_override=mat_agua(); mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; no.add_child(mi)
+	st.index(); return st.commit_to_arrays()
 static var _ma:ShaderMaterial
 static func mat_agua()->ShaderMaterial:
 	if _ma==null: _ma=ShaderMaterial.new(); _ma.shader=load("res://cliente/mundo3d/agua3d.gdshader"); _ma.set_shader_parameter("grao",Pecas3D.grao())
 	return _ma
 
 # paredão em volta de tudo que é alto, e a lateral das escadas
-static func _morros(mapa:Mapa,d:Dictionary,alt:PackedFloat32Array,inst:Dictionary)->void:
+static func _morros(mapa:Vizinhos,d:Dictionary,alt:PackedFloat32Array,inst:Dictionary)->void:
 	var viz:={}   # alturas dos ladrilhos de fora do pedaço
 	var alt_de:=func(i:int,j:int)->Array:
 		if i>=0 and j>=0 and i<CH and j<CH: var k:=(j*CH+i)*4; return [alt[k],alt[k+1],alt[k+2],alt[k+3]]

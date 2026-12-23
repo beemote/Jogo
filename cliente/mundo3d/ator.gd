@@ -6,7 +6,7 @@ class_name Ator3D
 
 static var _cenas:={}; static var _libs:={}; static var _esq=load("res://cliente/mundo3d/esqueletos.gd")
 var cid:=""; var alt:=1.6; var raio:=.3; var esq:Skeleton3D; var malha:MeshInstance3D; var ap:AnimationPlayer; var fam:=""; var troca:={}; var _mat:ShaderMaterial; var _sombra:=true
-var vivo:=false; var giro:=0.0; var _anim:=""; var corpo:Node3D; var pisca_ate:=0
+var vivo:=false; var giro:=0.0; var _anim:=""; var corpo:Node3D; var pisca_ate:=0; var _proprio:=false
 
 static func ficha(id:String)->Dictionary: var p=Dados.obter("personagens3d").get("personagens",{}).get(id); return p if p is Dictionary else {}
 static func _cena(cam:String)->PackedScene:
@@ -20,7 +20,7 @@ static func biblioteca(f:String)->AnimationLibrary:
 
 func montar(id:String,extra:=1.0)->bool:
 	if corpo: corpo.queue_free(); corpo=null; ap=null; esq=null; malha=null
-	cid=id; _anim=""; _mat=null; var p:=ficha(id)
+	cid=id; _anim=""; _mat=null; _proprio=false; var p:=ficha(id)
 	if p.is_empty(): return false
 	var c:=_cena("res://assets/modelos/chars/%s.glb"%id)
 	if c==null: return false
@@ -55,6 +55,15 @@ func tocar(nome:String,vel:=1.0,de_novo:=false)->void:
 
 func tinta(c:Color,pisca:=0.0)->void:
 	if malha==null: return
+	if vivo and Real3D.simples():
+		if c==Color.WHITE and pisca<=0 and not _proprio: return
+		if not _proprio:
+			_proprio=true
+			for i in malha.get_surface_override_material_count():
+				var m=malha.get_surface_override_material(i); if m is ShaderMaterial: malha.set_surface_override_material(i,m.duplicate())
+		for i in malha.get_surface_override_material_count():
+			var m=malha.get_surface_override_material(i); if m is ShaderMaterial: m.set_shader_parameter("tinta",c); m.set_shader_parameter("pisca",pisca)
+		return
 	if vivo: malha.set_instance_shader_parameter("tinta",c); malha.set_instance_shader_parameter("pisca",pisca); return
 	if c==Color.WHITE and pisca<=0 and _mat==null: return
 	if _mat==null: _mat=Pecas3D.material().duplicate(); malha.material_override=_mat

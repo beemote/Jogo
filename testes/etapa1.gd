@@ -19,7 +19,7 @@ func _ready() -> void:
 	var origem = JSON.parse_string(FileAccess.get_file_as_string("res://dados/_origem.json"))
 	conf("dados/_origem.json existe (cópia feita por tools/copiar_do_html.py)", origem is Dictionary, origem)
 	conf("todos os JSON leram sem erro", Dados.erros.is_empty(), Dados.erros)
-	var so3d := Dados.tabelas.keys().filter(func(k): return str(k).ends_with("3d"))   # os arquivos do Elyndra 3D (modelos, chão, efeitos…)
+	var so3d := Dados.tabelas.keys().filter(func(k): return str(k).ends_with("3d") or k == "vfx")   # os arquivos do Elyndra 3D (modelos, chão, efeitos…)
 	conf("mesma quantidade de arquivos de dados do HTML (%d) + %d do 3D" % [origem.arquivos, so3d.size()], Dados.tabelas.size() - so3d.size() == int(origem.arquivos), Dados.tabelas.size())
 	var novas: int = Dados.obter("game").vehicles.filter(func(v): return v.get("obter") == "loja").size()   # as montarias novas do 3D (um veículo e um item cada)
 	var a_mais := {"game.vehicles": novas, "items.items": novas}

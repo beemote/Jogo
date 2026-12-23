@@ -24,6 +24,10 @@ static func voar(onde: Node2D, ids: Array, de: Vector2, para, escala := 1.4, vel
 
 # a habilidade inteira, como o HTML: onde tocar (fxAt / o tipo de mira) e com quais números do Estúdio de Habilidades
 static func habilidade(onde: Node2D, sk: Dictionary, heroi: Node2D, alvo: Node2D, ponto: Vector2, olhando_esquerda := false) -> void:
+	var passos: Array = Fx.dados().get("habilidades", {}).get(str(sk.get("id", "")), [])
+	if passos.size():
+		_vfx(onde, passos, sk, heroi, alvo if is_instance_valid(alvo) else null, ponto)
+		return
 	var frames: Array = sk.get("effectFrames", []) if sk.get("effectFrames") is Array and sk.effectFrames.size() else ([sk.icon] if sk.get("icon") else [])
 	var at := str(sk.get("fxAt")) if sk.get("fxAt") is String else "auto"
 	if at == "auto" or at == "":
@@ -49,3 +53,55 @@ static func habilidade(onde: Node2D, sk: Dictionary, heroi: Node2D, alvo: Node2D
 				tocar(onde, frames, ponto, esc, fms, null, desvio, voltas, esp)
 		_:
 			tocar(onde, frames, ponto, esc, fms, null, desvio, voltas, esp)
+
+# a receita nova (dados/vfx.json → habilidades): cada passo é um efeito com lugar e hora
+static func _vfx(onde: Node2D, passos: Array, sk: Dictionary, heroi: Node2D, alvo: Node2D, ponto: Vector2) -> void:
+	if onde == null or not onde.is_inside_tree() or not Vista.pronto() or not is_instance_valid(heroi):
+		return
+	var tr := onde.get_global_transform()
+	for p in passos:
+		if float(p.get("t", 0)) > 0.01:
+			onde.get_tree().create_timer(float(p.t)).timeout.connect(func():
+				if is_instance_valid(onde) and is_instance_valid(heroi):
+					_passo(p, sk, heroi, alvo if is_instance_valid(alvo) else null, tr * ponto))
+		else:
+			_passo(p, sk, heroi, alvo, tr * ponto)
+
+static func _passo(p: Dictionary, sk: Dictionary, heroi: Node2D, alvo: Node2D, ponto: Vector2) -> void:
+	var eu := heroi.global_position
+	var la := alvo.global_position if alvo else ponto
+	var v := la - eu
+	if v.length() < 6:
+		v = {"left": Vector2.LEFT, "right": Vector2.RIGHT, "up": Vector2.UP}.get(str(heroi.boneco.dir), Vector2.DOWN) * 60.0 if "boneco" in heroi else Vector2(60, 0)
+	var dir := Vector3(v.x, 0, v.y).normalized()
+	var o := {"dir": dir, "para": Vista.p3(la if (la - eu).length() > 6 else eu + v)}
+	for k in ["pal", "r", "peca", "bicho", "dur"]:
+		if p.has(k):
+			o[k] = p[k]
+	if p.get("area") and float(sk.get("areaRadiusTiles") if sk.get("areaRadiusTiles") != null else 0) > 0.5:
+		o.r = clampf(float(sk.areaRadiusTiles) * TS / Vista.T, 1.2, 5.0)
+	match str(p.get("o", "eu")):
+		"voa":
+			var n := int(p.get("leque", 1))
+			for i in n:
+				var a := (i - (n - 1) * 0.5) * 0.16
+				var fim: Variant = alvo if alvo and i == n / 2 else eu + v.rotated(a)
+				var dur := maxf(0.09, v.length() / (Hab.n(sk, "fxProjectileSpeed", 11) * TS))
+				Fx.voar(str(p.fx), eu + Vector2(v.normalized().rotated(a) * 14), fim, dur, o, func(px: Vector2):
+					if p.has("imp"):
+						var q := {"dir": dir}
+						if p.has("ri"): q.r = p.ri
+						if p.has("pali") or (p.has("pal") and str(p.imp).begins_with("impacto")): q.pal = p.get("pali", p.get("pal"))
+						Fx.tocar(str(p.imp), Vista.p3(px), q)
+					if p.has("apos") and i == n / 2:
+						Fx.tocar(str(p.apos), Vista.p3(px), {"seguir": alvo if is_instance_valid(alvo) else null}))
+		"alvo":
+			if alvo: o.seguir = alvo
+			Fx.tocar(str(p.fx), Vista.p3(la), o)
+		"mao", "corte":
+			Fx.tocar(str(p.fx), Vista.p3(eu + (v.normalized() * (12.0 if p.o == "corte" else 0.0))), o)
+		"lado":
+			Fx.tocar(str(p.fx), Vista.p3(eu + v.normalized().rotated(1.2) * 52.0), o)
+		_:
+			o.seguir = heroi
+			Fx.tocar(str(p.fx), Vista.p3(eu), o)

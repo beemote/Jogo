@@ -37,6 +37,7 @@ func comecar(j:Node,m)->void:   # o jogo começou: monta o mundo 3D
 	for i in int(cfg("luzes").get("maximo",7)): var o:=OmniLight3D.new(); o.visible=false; o.omni_attenuation=1.3; raiz.add_child(o); _luzes.append(o)
 	zoom("perto"); _riscos_criar()
 func acabar()->void:
+	for q in _contas.keys(): _colher(q)
 	for a in atores: if is_instance_valid(a[1]): a[1].queue_free()
 	atores.clear(); terrenos.clear(); _giram.clear(); _luzes.clear(); flut.clear(); _vaz.clear(); seguidores.clear(); clima_local=null; travar=null; _foco_ok=false
 	if is_instance_valid(raiz): raiz.queue_free()
@@ -46,7 +47,9 @@ func pronto()->bool: return ativo and is_instance_valid(raiz)
 # ---------------------------------------------------------------- posições
 func altura(px:Vector2)->float:   # altura do chão num ponto do mapa (em metros)
 	var x:=px.x/T; var z:=px.y/T; var t=terrenos.get("%d,%d"%[floori(x/32),floori(z/32)])
-	return 0.0 if t==null else Terreno3D.altura_em(t.alt,x-floorf(x/32)*32,z-floorf(z/32)*32)
+	return 0.0 if t==null else maxf(0.0,Terreno3D.altura_em(t.alt,x-floorf(x/32)*32,z-floorf(z/32)*32))   # sobre a água: em cima do píer, não no fundo
+var _treme:=0.0
+func tremer(f:float,onde:Vector3)->void: _treme=minf(.35,maxf(_treme,f*clampf(1.0-onde.distance_to(_foco)/14.0,0,1)))   # tranco da câmera (golpe pesado perto)
 func p3(px:Vector2,sobe:=0.0)->Vector3: return Vector3(px.x/T,altura(px)+sobe,px.y/T)
 func tela(p:Vector3)->Vector2: return cam.unproject_position(p) if cam and not cam.is_position_behind(p) else Vector2(-9999,-9999)
 func chao_em(t:Vector2)->Vector2:   # ponto da tela → ponto do mapa (px)
@@ -106,6 +109,8 @@ func _camera(d:float)->void:
 	var b:=Basis(Vector3.UP,deg_to_rad(g))*Basis(Vector3.RIGHT,-deg_to_rad(inc)); var p:=_foco+b.z*_dist
 	if not travar is Array: p.y=maxf(p.y,altura(Vector2(p.x,p.z)*T)+.6)
 	cam.global_transform=Transform3D(b,p); cam.look_at(_foco)
+	if _treme>.003: _treme*=exp(-d*9.0); cam.h_offset=randf_range(-1,1)*_treme; cam.v_offset=randf_range(-1,1)*_treme
+	elif cam.h_offset!=0.0: _treme=0.0; cam.h_offset=0.0; cam.v_offset=0.0
 
 # ---------------------------------------------------------------- luz do dia, noite, chuva
 func luz_dia(escuro:float,tarde:float,clima:String,fundo=null)->void:
@@ -157,7 +162,18 @@ func _postes(d:float)->void:
 # ---------------------------------------------------------------- pedaços do mapa
 func pedaco(k:String,d:Dictionary)->void:
 	if not pronto() or terrenos.has(k): return
-	var t:=Terreno3D.fazer(mundo.mapa,d); terrenos[k]=t; raiz.add_child(t.no)
+	var t:Dictionary
+	if _contas.has(k): t=Terreno3D.armar(d,_colher(k))
+	else: t=Terreno3D.fazer(mundo.mapa,d)
+	terrenos[k]=t; raiz.add_child(t.no)
+var _contas:={}   # pedaços sendo calculados fora do fio principal: "cx,cy" → [tarefa, resultado]
+func pedaco_pronto(k:String,d:Dictionary)->bool:   # já dá para montar sem engasgar? (se não, manda calcular)
+	if not pronto() or terrenos.has(k): return true
+	if _contas.has(k): return WorkerThreadPool.is_task_completed(_contas[k][0])
+	for q in _contas.keys(): if not q in mundo._fila and WorkerThreadPool.is_task_completed(_contas[q][0]): _colher(q)   # ninguém quer mais
+	if _contas.size()>=2: return false
+	var viz:=Terreno3D.vizinhos(mundo.mapa,d); var res:=[]; _contas[k]=[WorkerThreadPool.add_task(func(): res.append(Terreno3D.contas(viz,d))),res]; return false
+func _colher(k:String)->Dictionary: var q:Array=_contas[k]; WorkerThreadPool.wait_for_task_completion(q[0]); _contas.erase(k); return q[1][0]
 func tirar_pedaco(k:String)->void:
 	if terrenos.has(k): terrenos[k].no.queue_free(); terrenos.erase(k)
 func foto(k:String,on:bool)->void:   # a foto do mapa precisa ver tudo, mesmo longe

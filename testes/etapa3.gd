@@ -54,7 +54,7 @@ func _ready() -> void:
 	Terreno3D.preparar(m.indice)   # o chão 3D do pedaço da vila: malha, pintura e altura
 	var pv = m.pedaco(35, 99)
 	var chao3 := Terreno3D.pintura(pv)
-	conf("chão 3D pintado (%s) e com relevo calculado" % chao3.get_size(), chao3.get_width() == 256 and Terreno3D.alturas(m, pv).size() > 0 and chao3.get_pixel(128, 128).a > 0.9)
+	conf("chão 3D pintado (%s) e com relevo calculado" % chao3.get_size(), chao3.get_width() == 256 and Terreno3D.alturas(Terreno3D.vizinhos(m, pv), pv).size() > 0 and chao3.get_pixel(128, 128).a > 0.9)
 	mundo.centro = Vector2(36272 + 32 * 32 * 6, 101712)
 	mundo.atualizar(true)
 	conf("andando para longe: os pedaços de trás saem (continua 25)", mundo.carregados() <= 25 + 10, mundo.carregados())
