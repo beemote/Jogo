@@ -93,6 +93,8 @@ func _montar() -> void:   # o veículo debaixo do herói (ou nenhum)
 		etiqueta.queue_free()
 		etiqueta = null
 	h.montado = not v.is_empty()
+	h.collision_mask = 0 if v.get("voa") else Mundo.CAMADA_MAPA   # montaria voadora passa por cima de tudo
+	h.voando = v.get("voa") != null
 	if v.is_empty():
 		h.mult = 1.0
 		_barra()
@@ -138,39 +140,21 @@ func acao(k: String) -> void:
 			var hb: Dictionary = Dados.obter("game").get("veiculoBarra", {}).get("habilidades", {}).get(k, {})
 			jogo.avisar(str(hb.get("texto", "Dentro de veículo não dá para usar habilidades.")))
 
-# o personagem sentado em cima (sentarAtor do HTML): seat do veículo na direção, cortado na cintura em riderCrop (usado também pelos outros jogadores)
-static func sentar(hb_: Boneco, m: Boneco, dir4: String) -> void:
-	var c: Dictionary = m.c
-	var seat = c.get("seat", {}).get(m.dir) if c.has("dirs") else null
-	if seat == null:
-		seat = c.get("seat", {}).get(dir4, c.get("seat", {}).get(m.dir))
-	if seat == null or c.get("hideRider", false):
-		hb_.visible = not c.get("hideRider", false)
-		return
-	var sc: float = m.sprite.scale.x
-	var b: Array = c.get("bbox", [0, 0, 32, 32])
-	var X := (float(seat[0]) - (float(b[0]) + float(b[2])) / 2.0) * sc
-	var Y := (float(seat[1]) - (float(b[3]) - 2)) * sc
-	var hb: Array = hb_.c.get("bbox", [0, 22, 32, 47])
-	var hs: float = hb_.sprite.scale.y
-	var crop := roundf(float(hb[1]) + (float(c.get("riderCrop", 42)) - 22.0) / 25.0 * (float(hb[3]) - float(hb[1])))
-	hb_.position = m.position + Vector2(X, Y + ((float(hb[3]) - 2) - crop) * hs)
-	if not hb_.sprite.material is ShaderMaterial:
-		var sh := Shader.new()   # corta o personagem na cintura (o resto fica escondido dentro do veículo)
-		sh.code = "shader_type canvas_item;\nuniform float corte = 9999.0;\nvarying float ly;\nvoid vertex(){ ly = VERTEX.y; }\nvoid fragment(){ if (ly > corte) discard; }"
-		var mat := ShaderMaterial.new()
-		mat.shader = sh
-		hb_.sprite.material = mat
-	(hb_.sprite.material as ShaderMaterial).set_shader_parameter("corte", hb_.sprite.offset.y + crop)
-	hb_.z_index = 1
-	hb_.visible = true
+# o personagem sentado em cima (usado também pelos outros jogadores): a Vista 3D põe o corpo na sela da montaria (Ator3D.sela)
+static func sentar(hb_: Boneco, m: Boneco, _dir4: String) -> void:
+	hb_.position = Vector2.ZERO
+	hb_.visible = not m.c.get("hideRider", false)
+	hb_.montado = m
+	hb_.posar("sentado" if m.ator and m.ator.fam == "veiculo" else "montado")
+
+static func voo(v: Dictionary, mv: bool, antes: float, d: float) -> float:   # altura da montaria voadora: sobe andando, plana baixinho parada
+	return move_toward(antes, (float(v.get("voa", 0)) if mv else 0.9) + 0.18 * sin(Time.get_ticks_msec() / 420.0), d * 4.5) if v.get("voa") else 0.0
 
 static func desmontar(hb_: Boneco) -> void:
 	hb_.position = Vector2.ZERO
-	hb_.z_index = 0
 	hb_.visible = true
-	if hb_.sprite:
-		hb_.sprite.material = null
+	hb_.montado = null
+	hb_.posar("")
 
 func _descer_heroi() -> void:
 	desmontar(jogo.heroi.boneco)
@@ -201,6 +185,7 @@ func _process(d: float) -> void:
 	else:
 		montaria.dir = h.boneco.dir
 	montaria.tocar("walk" if mv else "idle")
+	montaria.sobe = voo(v, mv, montaria.sobe, d)
 	if h.boneco.anim.begins_with("walk") or h.boneco.anim.begins_with("run"):
 		h.boneco.tocar("idle")
 	sentar(h.boneco, montaria, h.boneco.dir)

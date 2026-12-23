@@ -118,33 +118,44 @@ func desenhar(forcar := false) -> void:
 		if not perto.has(id):
 			_apagar(id)
 
-func _sprite(img: String, pos: Vector2, quadro := -1, fw := 32, fh := 32, centro := false) -> Sprite2D:
-	var s := Sprite2D.new()
-	if ResourceLoader.exists("res://" + img):
-		s.texture = load("res://" + img)
-	s.centered = centro
-	s.position = pos
-	if quadro >= 0:
-		s.region_enabled = true
-		s.region_rect = Rect2(quadro * fw, 0, fw, fh)
-	return s
+# uma peça 3D da fazenda (dados/objetos3d.json ou catálogo): nó do mapa no pé dela
+func _peca(pai: Node, id: String, pos: Vector2, esc := 1.0, giro := 0.0) -> Node2D:
+	var no := Node2D.new()
+	no.position = pos
+	no.set_meta("chao3d", true)
+	pai.add_child(no)
+	var n := Pecas3D.criar(id)
+	if n:
+		n.scale = Vector3.ONE * esc
+		n.rotation.y = giro
+		no.set_meta("p3", n)
+		Vista.fixar(no, n)
+	return no
+
+class Terra extends Node2D:   # a terra arada (o chão 3D mostra este desenho): sulcos; escura onde está molhada
+	var n := 8
+	var molhados: Array = []
+	func _draw() -> void:
+		draw_rect(Rect2(0, 0, n * 32, n * 32), Color("#8a5a38"))
+		for k in n * 2:
+			draw_rect(Rect2(0, k * 16 + 9, n * 32, 6), Color("#6e4428"))
+			draw_rect(Rect2(0, k * 16 + 2, n * 32, 3), Color("#a06c44"))
+		for q in molhados:
+			draw_rect(Rect2(q.x * 32 + 1, q.y * 32 + 1, 30, 30), Color(0.20, 0.11, 0.07, 0.62))
 
 func _montar(f: Dictionary) -> Node2D:
 	var raiz := Node2D.new()   # o chão (embaixo de tudo)
 	var X := float(f.x) * T
 	var Y := float(f.y) * T
 	var n := int(f.size)
-	var chao := _sprite(str(FA().get("soil", {}).get("arado", "")), Vector2(X, Y))
-	chao.region_enabled = true
-	chao.region_rect = Rect2(0, 0, n * T, n * T)
-	chao.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	chao.z_index = -95
+	var chao := Terra.new()
+	chao.n = n
+	chao.position = Vector2(X, Y)
 	raiz.add_child(chao)
 	var objs := Node2D.new()   # cerca, espantalho, plantas: no Y-sort dos objetos do mapa
 	jogo.mundo.objetos.add_child(objs)
 	raiz.set_meta("objs", objs)
 	raiz.tree_exiting.connect(func(): if is_instance_valid(objs): objs.queue_free())
-	var cerca := str(FA().get("pecas", {}).get("cerca", {}).get("image", ""))
 	if FA().get("cercaAuto", {}).get("ligado") != false:   # cerca branca por fora, porteira embaixo no meio (fenceRing)
 		var x0 := int(f.x) - 1
 		var y0 := int(f.y) - 1
@@ -160,49 +171,30 @@ func _montar(f: Dictionary) -> Node2D:
 			pecas.append([x0, y, 3])
 			pecas.append([x1, y, 2])
 		for pc in pecas:
-			var no := Node2D.new()
-			no.position = Vector2(pc[0] * T, pc[1] * T + 24)   # profundidade = y + 24 (como o HTML)
-			var s := _sprite(cerca, Vector2(0, -24), int(pc[2]))
-			no.add_child(s)
-			objs.add_child(no)
-		var pt: Dictionary = FA().get("pecas", {}).get("portaoCima", {})
-		var pn := Node2D.new()
-		pn.position = Vector2(gx * T, y1 * T + 24)
-		pn.add_child(_sprite(str(pt.get("image", "")), Vector2(0, -24), 0, int(pt.get("fw", 64)), int(pt.get("fh", 32))))
-		objs.add_child(pn)
+			var canto: bool = int(pc[2]) >= 8
+			_peca(objs, "cerca_branca_c" if canto else ("cerca_branca_v" if int(pc[2]) in [2, 3] else "cerca_branca_h"), Vector2(pc[0] * T + T / 2.0, pc[1] * T + T / 2.0))
+		_peca(objs, "portao_branco", Vector2(gx * T + T, y1 * T + T / 2.0))
 	var Ly: Dictionary = FA().get("plots", {}).get(f.kind, {}).get("layout", {})
 	var es = Ly.get("espantalho")
 	if es is Dictionary:   # espantalho (dono 30/10, 8.434: o de abóbora do pacote, parado, em todas as fazendas — farm.json → espantalhos)
-		objs.add_child(_anim(FA().get("espantalhos", {}).get(es.get("tipo", f.kind), {}), Vector2(X + float(es.x) * T, Y + float(es.y) * T)))
+		_peca(objs, "espantalho", Vector2(X + float(es.x) * T, Y + float(es.y) * T))
 	elif Ly.get("placa") is Dictionary:   # 32×32 e guilda: a placa da fazenda no lugar do espantalho
-		objs.add_child(_anim(FA().get("pecas", {}).get("placa", {}), Vector2(X + float(Ly.placa.x) * T, Y + float(Ly.placa.y) * T)))
+		_peca(objs, "placa_fazenda", Vector2(X + float(Ly.placa.x) * T, Y + float(Ly.placa.y) * T))
 	# prédios (Moinho com as pás girando, Sede da Guilda), enfeites e poço — drawAreas do HTML
-	var CAT: Dictionary = Dados.obter("assets_catalog").get("props", {})
 	for pr in Ly.get("predios", []):
-		var c = CAT.get(pr.get("prop"))
-		if not c is Dictionary or not ResourceLoader.exists("res://" + str(c.get("image", ""))):
-			continue
-		var no := Node2D.new()
-		no.position = Vector2(X + float(pr.x) * T, Y + float(pr.y) * T)
-		var s := _sprite(str(c.image), Vector2(-float(c.get("anchorX", 0.5)) * float(c.width), -float(c.get("anchorY", 1)) * float(c.height)))
-		no.add_child(s)
-		if pr.get("pas") is Dictionary:   # presas no eixo da torre (pas.x/pas.y a partir do canto de cima do desenho), por cima do prédio
-			var pas := _anim(FA().get("pecas", {}).get("pas", {}), s.position + Vector2(float(pr.pas.x), float(pr.pas.y)), true)
-			pas.z_index = 1
-			no.add_child(pas)
-		objs.add_child(no)
+		var id := str(pr.get("prop"))
+		if Pecas3D.info(id).is_empty():   # a torre do moinho
+			id = "moinho_fazenda"
+		var no := _peca(objs, id, Vector2(X + float(pr.x) * T, Y + float(pr.y) * T))
+		if pr.get("pas") is Dictionary and no.has_meta("p3"):   # as pás girando na frente da torre
+			var pas := Pecas3D.criar("pas_moinho")
+			pas.position = Vector3(0, 4.6, 0.45)
+			(no.get_meta("p3") as Node3D).add_child(pas)
+			Vista.girar(pas)
 	for d in Ly.get("enfeites", []):
-		var c2 = CAT.get(d.get("prop"))
-		if c2 is Dictionary and ResourceLoader.exists("res://" + str(c2.get("image", ""))):
-			var no3 := Node2D.new()
-			no3.position = Vector2(X + float(d.x) * T, Y + float(d.y) * T)
-			no3.add_child(_sprite(str(c2.image), Vector2(-float(c2.get("anchorX", 0.5)) * float(c2.width), -float(c2.get("anchorY", 1)) * float(c2.height))))
-			objs.add_child(no3)
-	for w in Ly.get("agua", []):   # poço (dono 30/10, 8.434: o de pedra do pacote, no dobro do tamanho — farm.json → pecas.poco.escala)
-		var pw: Dictionary = FA().get("pecas", {}).get(w.get("tipo", "poco"), {})
-		var aw := _anim(pw, Vector2(X + float(w.x) * T, Y + float(w.y) * T))
-		aw.scale = Vector2.ONE * float(pw.get("escala", 1))
-		objs.add_child(aw)
+		_peca(objs, str(d.get("prop")), Vector2(X + float(d.x) * T, Y + float(d.y) * T))
+	for w in Ly.get("agua", []):
+		_peca(objs, "poco_fazenda", Vector2(X + float(w.x) * T, Y + float(w.y) * T - T * 0.6))
 	# sem passagem: prédios, poço, espantalho, placa e enfeites com colisão (houseColl do HTML; a cerca é só enfeite)
 	var corpo := StaticBody2D.new()
 	corpo.collision_layer = Mundo.CAMADA_MAPA
@@ -226,19 +218,10 @@ func _montar(f: Dictionary) -> Node2D:
 		var cx := X + (float(ij[0]) + 0.5) * T
 		var cy := Y + (float(ij[1]) + 0.5) * T
 		if molhada(rec, cr):
-			var m := _sprite(str(FA().get("soil", {}).get("molhado", "")), Vector2(cx, cy), -1, 32, 32, true)
-			m.z_index = -94
-			raiz.add_child(m)
-		var st: Array = cr.get("stages", [])
-		if st.size():
-			var no2 := Node2D.new()
-			no2.position = Vector2(cx, cy + 12)
-			var sp := _sprite(str(st[etapa(rec, cr)]), Vector2.ZERO, -1, 32, 32, true)
-			if sp.texture:
-				sp.offset = Vector2(0, -sp.texture.get_height() / 2.0 - 2)
-			no2.add_child(sp)
+			chao.molhados.append(Vector2(int(ij[0]), int(ij[1])))
+		if (cr.get("stages", []) as Array).size():
+			var no2 := _peca(objs, "cult_%s_%d" % [str(rec.get("crop")), etapa(rec, cr)], Vector2(cx, cy), 1.0, float((int(ij[0]) * 7 + int(ij[1]) * 3) % 6))
 			no2.set_meta("planta", k)
-			objs.add_child(no2)
 	# animais soltos nesta fazenda (andam à toa dentro dela; quem decide alimento e produto é o servidor)
 	var AN: Dictionary = jogo.itens.get("fazenda", {}).get("animais", {}) if jogo.itens.get("fazenda") is Dictionary else {}
 	for aid in AN:
@@ -261,26 +244,6 @@ func _montar(f: Dictionary) -> Node2D:
 	raiz.add_child(nome)
 	jogo.mundo.add_child(raiz)
 	return raiz
-
-# peça animada da fazenda (espantalho, placa, poço, pás): image com quadros lado a lado de fw×fh; pé no ponto (ou o centro, com centro)
-func _anim(E: Dictionary, pos: Vector2, centro := false) -> AnimatedSprite2D:
-	var a := AnimatedSprite2D.new()
-	var sf := SpriteFrames.new()
-	sf.set_animation_speed("default", float(E.get("fps", 4)))
-	if ResourceLoader.exists("res://" + str(E.get("image", ""))):
-		var tex: Texture2D = load("res://" + str(E.image))
-		for i in maxi(1, int(E.get("quadros", 1))):
-			var at := AtlasTexture.new()
-			at.atlas = tex
-			at.region = Rect2(i * float(E.get("fw", tex.get_width())), 0, float(E.get("fw", tex.get_width())), float(E.get("fh", tex.get_height())))
-			sf.add_frame("default", at)
-	a.sprite_frames = sf
-	a.centered = centro
-	if not centro:
-		a.offset = Vector2(-float(E.get("fw", 32)) / 2, -float(E.get("fh", 32)))
-	a.position = pos
-	a.play()
-	return a
 
 # ladrilhos (absolutos) sem passagem da fazenda: prédios, poço, espantalho, placa e enfeites com col (farmBlocked do HTML)
 static func bloqueados(f: Dictionary) -> Array:

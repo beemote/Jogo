@@ -2,7 +2,7 @@
 # Refaz só os móveis das salas (sala_*) e junta no índice dados/modelos3d.json
 cd "$(dirname "$0")"; B=${BPY:-/home/user/ferramentas/bl/bin/python}; rm -rf indice_partes; $B salas.py 2>&1 | grep -v "INFO\|ERROR"
 run(){ $B props.py "$1" 2>&1 | grep -v "INFO\|ERROR Draco\|ERROR Mesh"; }
-run 'sala_[ab].*' & run 'sala_c.*' & run 'sala_[f-p].*' & run 'sala_[t-z].*' & wait
+run 'sala_[ab].*' & run 'sala_c.*' & run 'sala_[f-p].*' & run 'sala_[t-z].*' & run 'masm_.*' & wait
 python3 - <<'P'
 import json,glob
 f='../dados/modelos3d.json'; i=json.load(open(f))

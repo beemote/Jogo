@@ -55,7 +55,7 @@ func _ready() -> void:
 	conf("celular: o menu não encosta na região nem no retrato", not h._menu.get_global_rect().intersects(h._regiao.get_global_rect()) and not h._menu.get_global_rect().intersects(h._unit.get_global_rect()))
 	conf("celular: espada grande (100) com 5 habilidades em arco, 2 poções e correr", b._atk.size.x == 100 and b._botoes.size() == 5 and b._correr.visible and b._pocoes.size() == 2)
 	conf("o rosto do herói recortado no retrato", h._rosto != null)
-	conf("o minimapa desenha o mundo (segunda câmera)", h._mm_vp.world_2d == jogo.get_viewport().world_2d)
+	conf("o minimapa tem o mapa do mundo 3D pintado", h._mm_mundo != null)
 	var rast: Control = jogo._hud.get_node("Rastreador")
 	conf("as missões ficam embaixo do minimapa, dentro da tela, sem tocar a barra", rast.get_child_count() >= 3 and dentro(tela, rast) and rast.global_position.y > h._regiao.get_global_rect().end.y and not (b._botoes + [b._troca, b._atk]).any(func(x): return rast.get_global_rect().intersects(x.get_global_rect())), [rast.get_global_rect(), b.get_global_rect()])
 	conf("celular: o chat fica escondido embaixo com a alça", jogo.chat.global_position.y >= tela.y - 1 and jogo._chat_botao.visible)

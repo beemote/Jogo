@@ -2,6 +2,9 @@
 shader_type spatial;
 render_mode specular_disabled, cull_disabled, shadows_disabled;
 uniform sampler2D grao : filter_linear_mipmap, repeat_enable;
+global uniform vec4 riscos_area;
+uniform sampler2D riscos : filter_linear, repeat_disable;
+vec4 riscado(vec2 p){ vec2 u=(p-riscos_area.xy)/max(riscos_area.zw,vec2(1.0)); return (u.x<0.0||u.y<0.0||u.x>1.0||u.y>1.0)?vec4(0.0):texture(riscos,u); }
 varying vec3 mundo;
 void vertex(){
 	mundo=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
@@ -16,6 +19,7 @@ void fragment(){
 	float beira=UV2.x; float onda=0.5+0.5*sin(t*1.3+a*9.0+(mundo.x+mundo.z)*0.35);
 	float esp=smoothstep(0.30,0.50,beira+0.10*onda+0.22*(c-0.5)); cor=mix(cor,vec3(0.93,0.98,1.0),esp*0.62*(1.0-COLOR.a));
 	ALBEDO=cor; ALPHA=mix(mix(0.93,0.62,smoothstep(0.0,0.5,beira)),0.98,COLOR.a); ROUGHNESS=0.4;
-	EMISSION=cor*COLOR.a*(0.7+0.8*br);
+	EMISSION=cor*COLOR.a*(0.12+0.45*br);
+	vec4 q=riscado(p); vec3 qc=q.rgb/max(q.a,0.01); ALBEDO=mix(ALBEDO,qc,q.a); ALPHA=max(ALPHA,q.a); EMISSION+=qc*q.a*0.35;
 }
 void light(){ DIFFUSE_LIGHT+=(0.45+0.55*clamp(dot(NORMAL,LIGHT),0.0,1.0))*LIGHT_COLOR*mix(1.0,ATTENUATION,0.35)/PI; }

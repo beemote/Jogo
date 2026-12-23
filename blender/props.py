@@ -442,6 +442,7 @@ if __name__=='__main__':
     grupos={}
     for k in ids: grupos.setdefault(pacote(k),[]).append(k)
     for s in usados()['salas']: grupos.setdefault('sala_'+s[0].split('/')[-2],[]).append(s)
+    for s in salas.masm_usados(): grupos.setdefault('masm_'+s[1].split('/')[2],[]).append(s)
     os.makedirs(RAIZ+'/assets/modelos/props',exist_ok=True); IND={}
     for g,l in sorted(grupos.items()):
         if filtro and not filtro.fullmatch(g): continue

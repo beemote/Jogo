@@ -27,7 +27,7 @@ static func fazer(s:Sala)->Node3D:
 		var cf=cores.get(s.chave+"_floor",[150,130,110]); var im:=Image.create(w*4,h*4,false,Image.FORMAT_RGB8)
 		for y in h*4: for x in w*4: im.set_pixel(x,y,Color8(int(cf[0]),int(cf[1]),int(cf[2])).darkened(.10 if (x%4==0 or y%4==0) else 0.0))
 		mt.set_shader_parameter("tex",ImageTexture.create_from_image(im))
-	mt.set_shader_parameter("grao",Pecas3D.grao()); mi.material_override=mt; no.add_child(mi)
+	mt.set_shader_parameter("grao",Pecas3D.grao()); mt.set_shader_parameter("riscos",Vista.riscos.get_texture()); mi.material_override=mt; no.add_child(mi)
 	var inst:={}; var vit:bool=base in C.get("vitral",[]); var portas:=[]
 	for l in r.get("links",[]): portas.append(Vector2(float(l.x),float(l.y))/32)
 	for j in h:
@@ -54,7 +54,7 @@ static func fazer(s:Sala)->Node3D:
 	elif r.get("type")!="mapa": Terreno3D._por(inst,"tapete_saida",Transform3D(Basis(),Vector3(w/2.0,.01,h-.6)))
 	for n in inst: no.add_child(Terreno3D._multi(n,inst[n],false))
 	for q in [Vector3(w*.28,2.3,h*.45),Vector3(w*.72,2.3,h*.45),Vector3(w*.5,2.3,h*.75)]:   # lampiões da sala
-		var o:=OmniLight3D.new(); o.position=q; o.omni_range=maxf(w,h)*.62; o.light_color=Color("ffd9a0"); o.light_energy=.55; o.omni_attenuation=1.1; no.add_child(o)
+		var o:=OmniLight3D.new(); o.position=q; o.omni_range=maxf(w,h)*.62; o.light_color=Color("ffd9a0"); o.light_energy=.32; o.omni_attenuation=1.1; no.add_child(o)
 	return no
 
 static func _solido(s:Sala,i:int,j:int,w:int,h:int)->bool:

@@ -15,6 +15,8 @@ var atores:Array=[]            # [Boneco, Ator3D]
 var terrenos:={}               # "cx,cy" → {no, alt, img}
 var toque:=Vector2.ZERO        # onde a tela foi tocada por último
 var _giram:Array=[]; var _arr:=false; var _arr_p:=Vector2.ZERO; var _luzes:Array=[]; var _t_luz:=0.0; var _t_vaz:=0.0; var _vaz:={}; var _dedos:={}; var _pinca:=0.0
+var clima_local=null            # cores e luz de dentro da masmorra (dados/mundo3d.json → masm)
+var seguidores:Array=[]        # [Node2D, Node3D, altura, gira]: peça 3D que acompanha uma coisa que anda no mapa
 var flut:Array=[]              # números que sobem: [Nome, ponto 3D, y do começo]
 
 func _ready()->void:
@@ -33,10 +35,10 @@ func comecar(j:Node,m)->void:   # o jogo começou: monta o mundo 3D
 	sol=DirectionalLight3D.new(); var S:=cfg("sol"); sol.rotation_degrees=Vector3(float(S.angulo[0]),float(S.angulo[1]),0); sol.shadow_enabled=true; sol.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS; sol.directional_shadow_max_distance=float(S.get("sombraDist",42)); sol.shadow_blur=1.2; sol.shadow_bias=.05; sol.shadow_normal_bias=2.2; sol.shadow_opacity=.78; raiz.add_child(sol)
 	cam=Camera3D.new(); cam.fov=float(cfg("camera").get("campo",46)); cam.far=220; cam.near=.2; raiz.add_child(cam); cam.make_current(); inclina=float(cfg("camera").get("inclina",46)); luz_dia(0,0,"")
 	for i in int(cfg("luzes").get("maximo",7)): var o:=OmniLight3D.new(); o.visible=false; o.omni_attenuation=1.3; raiz.add_child(o); _luzes.append(o)
-	zoom("perto")
+	zoom("perto"); _riscos_criar()
 func acabar()->void:
 	for a in atores: if is_instance_valid(a[1]): a[1].queue_free()
-	atores.clear(); terrenos.clear(); _giram.clear(); _luzes.clear(); flut.clear(); _vaz.clear(); travar=null; _foco_ok=false
+	atores.clear(); terrenos.clear(); _giram.clear(); _luzes.clear(); flut.clear(); _vaz.clear(); seguidores.clear(); clima_local=null; travar=null; _foco_ok=false
 	if is_instance_valid(raiz): raiz.queue_free()
 	raiz=null; cam=null; jogo=null; mundo=null
 func pronto()->bool: return ativo and is_instance_valid(raiz)
@@ -56,6 +58,18 @@ func chao_em(t:Vector2)->Vector2:   # ponto da tela → ponto do mapa (px)
 	return Vector2(q.x,q.z)*T
 func mouse()->Vector2: return chao_em(get_viewport().get_mouse_position())
 func girado(v:Vector2)->Vector2: return v.rotated(-deg_to_rad(giro)) if pronto() else v   # direção do controle → direção no mapa
+
+# ---------------------------------------------------------------- chão desenhado
+# Tudo que o jogo desenha em 2D no mapa (círculo do ataque, área da habilidade, canteiro, trilha da missão…) é fotografado por uma janela 2D
+# em volta da câmera, e o terreno, a água e o piso das salas recebem essa foto (chao.gdshader, agua3d.gdshader, piso.gdshader).
+var riscos:SubViewport
+func _riscos_criar()->void:
+	riscos=SubViewport.new(); riscos.name="ChaoDesenhado"; riscos.size=Vector2i(1024,1024); riscos.transparent_bg=true; riscos.disable_3d=true; riscos.gui_disable_input=true; riscos.world_2d=get_viewport().world_2d; riscos.render_target_update_mode=SubViewport.UPDATE_ALWAYS; raiz.add_child(riscos)
+	Terreno3D.mat_agua().set_shader_parameter("riscos",riscos.get_texture())
+func _riscos_mexer()->void:
+	if not is_instance_valid(riscos): return
+	var m:=clampf(_dist*2.3,26,96); var passo:=m/1024.0; var c:=Vector2(snappedf(_foco.x,passo),snappedf(_foco.z,passo)); var canto:=c-Vector2(m,m)*.5; var px:=1024.0/(m*T)
+	riscos.canvas_transform=Transform2D(Vector2(px,0),Vector2(0,px),-canto*T*px); RenderingServer.global_shader_parameter_set("riscos_area",Vector4(canto.x,canto.y,m,m))
 
 # ---------------------------------------------------------------- câmera
 func zoom(n:String)->void: dist=float(cfg("camera").get("distancias",{}).get(n,15))
@@ -86,7 +100,7 @@ func _girar(v:Vector2)->void:
 func _camera(d:float)->void:
 	var a:=float(cfg("camera").get("alvoAltura",1)); var f:=_foco; var inc:=inclina; var ds:=dist; var g:=giro
 	if travar is Array: f=travar[0]; ds=travar[1]; inc=travar[2]; g=giro*.25
-	elif is_instance_valid(jogo) and is_instance_valid(jogo.heroi): f=p3(jogo.heroi.global_position,a)
+	elif is_instance_valid(jogo) and is_instance_valid(jogo.heroi): f=p3(jogo.heroi.global_position,a+(jogo.heroi.boneco.montado.sobe*.8 if is_instance_valid(jogo.heroi.boneco.montado) else 0.0))
 	if not _foco_ok: _foco=f; _dist=ds; _foco_ok=true
 	var k:=1.0-exp(-d*float(cfg("camera").get("suave",14))); _foco=Vector3(lerpf(_foco.x,f.x,minf(1,k*1.6)),lerpf(_foco.y,f.y,k*.6),lerpf(_foco.z,f.z,minf(1,k*1.6))); _dist=lerpf(_dist,ds,k*.7)
 	var b:=Basis(Vector3.UP,deg_to_rad(g))*Basis(Vector3.RIGHT,-deg_to_rad(inc)); var p:=_foco+b.z*_dist
@@ -105,6 +119,24 @@ func luz_dia(escuro:float,tarde:float,clima:String,fundo=null)->void:
 	var m:=float(F.get(clima,1.0)); env.fog_light_color=hz; env.fog_depth_begin=float(F.inicio)*m+_dist; env.fog_depth_end=float(F.fim)*m+_dist*.6
 	if fundo is Color: env.background_mode=Environment.BG_COLOR; env.background_color=fundo; env.fog_enabled=false
 	else: env.background_mode=Environment.BG_SKY; env.fog_enabled=true
+	if clima_local is Dictionary and not clima_local.is_empty():
+		var K:Dictionary=clima_local; sol.light_color=hexa(K.sol); sol.light_energy=float(K.solEnergia); env.ambient_light_color=hexa(K.ambiente); env.ambient_light_energy=float(K.ambienteEnergia); env.background_mode=Environment.BG_COLOR; env.background_color=hexa(K.fundo); env.fog_enabled=true; env.fog_light_color=hexa(K.fundo); env.fog_depth_begin=_dist+float(K.get("nevoa",12)); env.fog_depth_end=_dist+float(K.get("nevoa",12))*3.0
+# uma peça 3D presa a um nó do mapa (tiro, pet, barco, coisa no chão…): anda com ele, some com ele
+func seguir(no:Node2D,n:Node3D,sobe:=0.0,gira:=0.0)->Node3D:
+	if not pronto(): n.queue_free(); return null
+	raiz.add_child(n); seguidores.append([no,n,sobe,gira]); n.position=p3(no.global_position,sobe); no.set_meta("n3d",n); no.tree_exited.connect(_sumir.bind(n.get_instance_id())); return n
+func fixar(no:Node2D,n:Node3D,sobe:=0.0)->Node3D:   # o mesmo para o que não anda (cerca, planta): custa nada por quadro
+	var r:=seguir(no,n,sobe)
+	if r: seguidores.pop_back(); no.visibility_changed.connect(_ver.bind(n.get_instance_id(),no.get_instance_id()))
+	return r
+func _seguir(d:float)->void:
+	for i in range(seguidores.size()-1,-1,-1):
+		var q:Array=seguidores[i]
+		if not is_instance_valid(q[0]) or not is_instance_valid(q[1]):
+			if is_instance_valid(q[1]): q[1].queue_free()
+			seguidores.remove_at(i); continue
+		if not q[0].is_inside_tree(): continue
+		q[1].visible=q[0].is_visible_in_tree(); q[1].position=p3(q[0].global_position,q[2]); if q[3]!=0.0: q[1].rotate_y(d*q[3])
 func dentro(on:bool)->void:   # num prédio ou masmorra: o mundo de fora some
 	for k in terrenos: terrenos[k].no.visible=not on
 	if raiz and raiz.has_meta("dentro")!=on:
@@ -225,7 +257,7 @@ func caixa(b)->Rect2:   # o retângulo do personagem na tela (para tocar/clicar 
 
 func _process(d:float)->void:
 	if not pronto() or not is_instance_valid(jogo): return
-	_mexer_atores(d); _camera(d); _postes(d); _tampando(d); _etiquetas()
+	_seguir(d); _mexer_atores(d); _camera(d); _riscos_mexer(); _postes(d); _tampando(d); _etiquetas()
 	for i in range(_giram.size()-1,-1,-1):
 		if is_instance_valid(_giram[i]): _giram[i].rotate_object_local(Vector3.BACK,d*.6)
 		else: _giram.remove_at(i)

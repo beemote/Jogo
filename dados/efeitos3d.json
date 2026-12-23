@@ -1,0 +1,2053 @@
+{
+"_nota": "Efeitos 3D das habilidades. regras: a primeira cujo texto aparece no id do quadro 2D (classes.json → effectFrames / fxImpactFrames) decide. tipo: explosao, sobe, corte, circulo, chuva, nevoa, raio, vortice, domo, surge, grito, bicho, marca, projetil. cor/cor2 em hex; peca = modelo de assets/modelos/props/fx.glb; raio em metros; bicho = id de personagens3d.json.",
+"padrao": {
+"tipo": "explosao",
+"cor": "#fff0c0",
+"cor2": "#ffb040",
+"raio": 1.2
+},
+"regras": [
+[
+"BRUXO_ATAQUE_VOO",
+{
+"tipo": "projetil",
+"cor": "#e0a8ff",
+"cor2": "#9040e0",
+"peca": "caveira_fx"
+}
+],
+[
+"ATAQUE_ALQ_VOO",
+{
+"tipo": "projetil",
+"cor": "#c8f0a0",
+"cor2": "#60c040",
+"peca": "frasco"
+}
+],
+[
+"ALQ2_ATQ_VOO",
+{
+"tipo": "projetil",
+"cor": "#c8f0a0",
+"cor2": "#60c040",
+"peca": "frasco"
+}
+],
+[
+"ARQ2_ATQ_VOO",
+{
+"tipo": "projetil",
+"cor": "#f0e0c0",
+"cor2": "#a0d8a0",
+"peca": "flecha"
+}
+],
+[
+"ATAQUE_ARQ_VOO",
+{
+"tipo": "projetil",
+"cor": "#f0e0c0",
+"cor2": "#ffd070",
+"peca": "flecha"
+}
+],
+[
+"CURA_OURO_VOO",
+{
+"tipo": "projetil",
+"cor": "#fff0b0",
+"cor2": "#ffc040",
+"peca": "cruz"
+}
+],
+[
+"CURA_VERDE_VOO",
+{
+"tipo": "projetil",
+"cor": "#d0ffc0",
+"cor2": "#58d868",
+"peca": "cruz"
+}
+],
+[
+"MAGO2_ATAQUE_VOO",
+{
+"tipo": "projetil",
+"cor": "#d8e8ff",
+"cor2": "#6aa0ff",
+"peca": "cristal"
+}
+],
+[
+"ATAQUE_MAGO_VOO",
+{
+"tipo": "projetil",
+"cor": "#d8e8ff",
+"cor2": "#6aa0ff",
+"peca": "cristal"
+}
+],
+[
+"DRUIDA_ATQ_VOO",
+{
+"tipo": "projetil",
+"cor": "#d0ffb0",
+"cor2": "#58c050",
+"peca": "folha_fx"
+}
+],
+[
+"ALQ2_BOMBA_IMP",
+{
+"tipo": "explosao",
+"cor": "#c8f0ff",
+"cor2": "#58b0f0",
+"raio": 2.2,
+"peca": "cristal"
+}
+],
+[
+"ALQ2_BOMBA",
+{
+"tipo": "projetil",
+"cor": "#8ad8ff",
+"cor2": "#58b0f0",
+"peca": "frasco"
+}
+],
+[
+"ALQ2_CAMPO",
+{
+"tipo": "projetil",
+"cor": "#c8f078",
+"cor2": "#78c040",
+"peca": "frasco"
+}
+],
+[
+"ALQ2_CIRCULO",
+{
+"tipo": "circulo",
+"cor": "#a8ffb0",
+"cor2": "#48d870",
+"raio": 2.6,
+"sobe": "cruz"
+}
+],
+[
+"ALQ2_POCAO",
+{
+"tipo": "projetil",
+"cor": "#ff8a9a",
+"cor2": "#e83a5a",
+"peca": "frasco"
+}
+],
+[
+"ALQ2_POCA",
+{
+"tipo": "projetil",
+"cor": "#b8f048",
+"cor2": "#68b020",
+"peca": "frasco"
+}
+],
+[
+"ALQ2_RUNA",
+{
+"tipo": "circulo",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"raio": 1.8
+}
+],
+[
+"ALQ2_SALTITANTE",
+{
+"tipo": "explosao",
+"cor": "#e8b0ff",
+"cor2": "#a050e0",
+"raio": 1.5,
+"peca": "estilhaco"
+}
+],
+[
+"ALQ2_TONICO",
+{
+"tipo": "sobe",
+"cor": "#b8ffc0",
+"cor2": "#50d880",
+"peca": "bolha"
+}
+],
+[
+"ARQ2_CHAMADO",
+{
+"tipo": "surge",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"peca": "espinhos",
+"raio": 1.6
+}
+],
+[
+"ARQ2_DRAGAO",
+{
+"tipo": "bicho",
+"cor": "#b8e0ff",
+"cor2": "#6aa8f0",
+"bicho": "MON_DRAGAO_GELO_v01",
+"n": 1,
+"raio": 3
+}
+],
+[
+"ARQ2_FALCAO",
+{
+"tipo": "bicho",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"bicho": "MON_FENIX_v01",
+"n": 4,
+"raio": 2,
+"escala": 0.35
+}
+],
+[
+"ARQ2_FURIA",
+{
+"tipo": "grito",
+"cor": "#ffb060",
+"cor2": "#f04820",
+"raio": 2.6
+}
+],
+[
+"ARQ2_GAROA",
+{
+"tipo": "chuva",
+"cor": "#c0f060",
+"cor2": "#70b830",
+"peca": "estilhaco",
+"raio": 2.6,
+"n": 26
+}
+],
+[
+"ARQ2_LEQUE",
+{
+"tipo": "explosao",
+"cor": "#fff0c0",
+"cor2": "#e0b060",
+"raio": 1.0,
+"peca": "estilhaco"
+}
+],
+[
+"ARQ2_LOBO",
+{
+"tipo": "bicho",
+"cor": "#b0f0d0",
+"cor2": "#40b080",
+"bicho": "CHR_PET_LOBO_v01",
+"n": 1,
+"raio": 2
+}
+],
+[
+"ARQ2_OLHO",
+{
+"tipo": "marca",
+"cor": "#ffe060",
+"cor2": "#f0a020",
+"peca": "mira"
+}
+],
+[
+"ARQ2_SALTO",
+{
+"tipo": "explosao",
+"cor": "#e0c090",
+"cor2": "#a07040",
+"raio": 2.0,
+"peca": "pedra"
+}
+],
+[
+"ARSENAL",
+{
+"tipo": "chuva",
+"cor": "#d0e8ff",
+"cor2": "#70a0f0",
+"peca": "espada_fx",
+"raio": 2.6,
+"n": 12
+}
+],
+[
+"COLOSSAL",
+{
+"tipo": "vortice",
+"cor": "#ffd890",
+"cor2": "#e07030",
+"raio": 2.8
+}
+],
+[
+"BARREIRA",
+{
+"tipo": "domo",
+"cor": "#b0dcff",
+"cor2": "#5a90f0",
+"raio": 1.2
+}
+],
+[
+"GUERR2_BAL",
+{
+"tipo": "domo",
+"cor": "#ffe0a0",
+"cor2": "#e0a040",
+"raio": 2.4,
+"peca": "escudo_fx"
+}
+],
+[
+"GUERR2_COU",
+{
+"tipo": "sobe",
+"cor": "#ffd8a0",
+"cor2": "#f07050",
+"peca": "cruz"
+}
+],
+[
+"GUERR2_ESP",
+{
+"tipo": "surge",
+"cor": "#d0dcf0",
+"cor2": "#8098c0",
+"peca": "espinhos",
+"raio": 1.6
+}
+],
+[
+"GUERR2_FUR",
+{
+"tipo": "grito",
+"cor": "#ff9060",
+"cor2": "#e02818",
+"raio": 2.4
+}
+],
+[
+"GUERR2_GOLPE",
+{
+"tipo": "explosao",
+"cor": "#ffe8b0",
+"cor2": "#d08040",
+"raio": 2.2,
+"peca": "pedra"
+}
+],
+[
+"GUERR2_GRI",
+{
+"tipo": "grito",
+"cor": "#ffe080",
+"cor2": "#f08020",
+"raio": 3.0
+}
+],
+[
+"GUERR2_GUA",
+{
+"tipo": "surge",
+"cor": "#ffe0a0",
+"cor2": "#c09040",
+"peca": "escudo_fx",
+"raio": 1.6
+}
+],
+[
+"GUERR2_INV",
+{
+"tipo": "raio",
+"cor": "#fff8c0",
+"cor2": "#ffd040",
+"raio": 1.8
+}
+],
+[
+"GUERR2_RIC",
+{
+"tipo": "projetil",
+"cor": "#c0d8ff",
+"cor2": "#7098e0",
+"peca": "escudo_fx"
+}
+],
+[
+"GUERR2_TEM",
+{
+"tipo": "raio",
+"cor": "#e8f4ff",
+"cor2": "#70b0ff",
+"raio": 1.6
+}
+],
+[
+"LADINO2_CORTADOR",
+{
+"tipo": "corte",
+"cor": "#e0b8ff",
+"cor2": "#8040d0",
+"peca": "corte_inteiro",
+"raio": 1.7,
+"n": 3
+}
+],
+[
+"LADINO2_CORTE",
+{
+"tipo": "corte",
+"cor": "#ff90b0",
+"cor2": "#a02058",
+"raio": 1.2,
+"n": 2
+}
+],
+[
+"LADINO2_ESPIRAL",
+{
+"tipo": "corte",
+"cor": "#e8e0ff",
+"cor2": "#9070e0",
+"peca": "corte_inteiro",
+"raio": 2.2,
+"n": 4
+}
+],
+[
+"LADINO2_KUNAI",
+{
+"tipo": "projetil",
+"cor": "#ffc890",
+"cor2": "#e06830",
+"peca": "faca"
+}
+],
+[
+"LADINO2_MIL",
+{
+"tipo": "chuva",
+"cor": "#b8f078",
+"cor2": "#58a030",
+"peca": "faca",
+"raio": 2.2,
+"n": 18
+}
+],
+[
+"LADINO2_NEVOA",
+{
+"tipo": "bicho",
+"cor": "#9070d0",
+"cor2": "#402870",
+"bicho": "CHR_PET_LOBO_v01",
+"n": 3,
+"raio": 2.4
+}
+],
+[
+"LADINO2_SATURACAO",
+{
+"tipo": "vortice",
+"cor": "#ff6080",
+"cor2": "#901030",
+"raio": 1.6
+}
+],
+[
+"LADINO2_SOBE",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 1.3
+}
+],
+[
+"LADINO2_VORTICE",
+{
+"tipo": "vortice",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.6
+}
+],
+[
+"BOLA_FOGO_IMPACTO",
+{
+"tipo": "explosao",
+"cor": "#ffe070",
+"cor2": "#ff5818",
+"raio": 1.9,
+"peca": "chama"
+}
+],
+[
+"MAO_FOGO",
+{
+"tipo": "sobe",
+"cor": "#ffd060",
+"cor2": "#ff6820",
+"peca": "faisca"
+}
+],
+[
+"FOGO",
+{
+"tipo": "projetil",
+"cor": "#ffd860",
+"cor2": "#ff5818",
+"peca": "pedra"
+}
+],
+[
+"COMETA_GELO",
+{
+"tipo": "chuva",
+"cor": "#d8f4ff",
+"cor2": "#60b8f8",
+"peca": "cristal",
+"raio": 2.4,
+"n": 5,
+"grande": 2.4
+}
+],
+[
+"DESTRUICAO",
+{
+"tipo": "circulo",
+"cor": "#ff90e0",
+"cor2": "#a030c0",
+"raio": 3.0,
+"estoura": true
+}
+],
+[
+"ESFERA_GELO_IMP",
+{
+"tipo": "explosao",
+"cor": "#e0f8ff",
+"cor2": "#58b0f0",
+"raio": 1.7,
+"peca": "cristal"
+}
+],
+[
+"GELO",
+{
+"tipo": "projetil",
+"cor": "#d0f0ff",
+"cor2": "#58b0f0",
+"peca": "cristal"
+}
+],
+[
+"IFRITE",
+{
+"tipo": "grito",
+"cor": "#ffd060",
+"cor2": "#ff5010",
+"raio": 2.8,
+"peca": "chama"
+}
+],
+[
+"LAGRIMA",
+{
+"tipo": "marca",
+"cor": "#c090ff",
+"cor2": "#6030c0",
+"peca": "portal"
+}
+],
+[
+"ONDA_ENERGIA",
+{
+"tipo": "grito",
+"cor": "#d0b0ff",
+"cor2": "#8050f0",
+"raio": 2.8
+}
+],
+[
+"RELAMPAGO",
+{
+"tipo": "raio",
+"cor": "#f0f0ff",
+"cor2": "#8a80ff",
+"raio": 1.5
+}
+],
+[
+"SINGULARIDADE",
+{
+"tipo": "vortice",
+"cor": "#b080ff",
+"cor2": "#301060",
+"raio": 2.8
+}
+],
+[
+"TELETRANSPORTE",
+{
+"tipo": "raio",
+"cor": "#d0f0ff",
+"cor2": "#60a0ff",
+"raio": 1.2
+}
+],
+[
+"TRANSLOCACAO",
+{
+"tipo": "sobe",
+"cor": "#c0ffe0",
+"cor2": "#50c8a0",
+"peca": "cruz"
+}
+],
+[
+"SELO",
+{
+"tipo": "circulo",
+"cor": "#c8a0ff",
+"cor2": "#7038d0",
+"raio": 2.4
+}
+],
+[
+"SOSIA",
+{
+"tipo": "nevoa",
+"cor": "#c0a0f0",
+"cor2": "#6040a0",
+"raio": 1.2
+}
+],
+[
+"CURA",
+{
+"tipo": "sobe",
+"cor": "#c8ffb8",
+"cor2": "#58d060",
+"peca": "cruz"
+}
+],
+[
+"TRANSF_DIRECIONAL",
+{
+"tipo": "projetil",
+"cor": "#a8ffd8",
+"cor2": "#30c890",
+"peca": "estilhaco"
+}
+],
+[
+"DIRECTIONAL_IMPACT",
+{
+"tipo": "explosao",
+"cor": "#fff4d0",
+"cor2": "#f0b050",
+"raio": 1.1,
+"peca": "estilhaco"
+}
+],
+[
+"LIGHTNING",
+{
+"tipo": "raio",
+"cor": "#e0c0ff",
+"cor2": "#8030e0",
+"raio": 1.6
+}
+],
+[
+"WARP",
+{
+"tipo": "marca",
+"cor": "#b070ff",
+"cor2": "#401080",
+"peca": "portal"
+}
+],
+[
+"ABSORB",
+{
+"tipo": "vortice",
+"cor": "#ff7090",
+"cor2": "#a01840",
+"raio": 1.4
+}
+],
+[
+"POISON",
+{
+"tipo": "nevoa",
+"cor": "#a8e050",
+"cor2": "#4a8a20",
+"raio": 1.5
+}
+],
+[
+"STYLIZED_EXPLOSION_001",
+{
+"tipo": "chuva",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"peca": "flecha",
+"raio": 2.8,
+"n": 22
+}
+],
+[
+"STYLIZED_EXPLOSION_002",
+{
+"tipo": "explosao",
+"cor": "#e090ff",
+"cor2": "#5a1090",
+"raio": 3.0,
+"peca": "pedra"
+}
+],
+[
+"SKULL",
+{
+"tipo": "surge",
+"cor": "#c8f0a0",
+"cor2": "#5a8a40",
+"peca": "caveira_fx",
+"raio": 1.0,
+"n": 1
+}
+],
+[
+"SYMBOL_ALERT",
+{
+"tipo": "marca",
+"cor": "#ff7050",
+"cor2": "#d02010",
+"peca": "mira"
+}
+],
+[
+"SYMMETRICAL_EXPLOSION",
+{
+"tipo": "surge",
+"cor": "#e0e0e8",
+"cor2": "#a07050",
+"peca": "armadilha",
+"raio": 0.9,
+"n": 1
+}
+],
+[
+"SYMMETRICAL_IMPACT",
+{
+"tipo": "projetil",
+"cor": "#fff0c0",
+"cor2": "#e0a040",
+"peca": "flecha"
+}
+],
+[
+"ICO_",
+{
+"tipo": "sobe",
+"cor": "#fff0b0",
+"cor2": "#f0b040",
+"peca": "faisca"
+}
+],
+[
+"MAGO2_MAO_ARCANO",
+{
+"tipo": "sobe",
+"cor": "#e8b0ff",
+"cor2": "#a050e0",
+"peca": "faisca"
+}
+],
+[
+"CUSTOM_MARTELO",
+{
+"tipo": "explosao",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 2.2,
+"peca": "pedra"
+}
+],
+[
+"EXPLOSAO_HEROICA_EXPLOSAO",
+{
+"tipo": "raio",
+"cor": "#e8f4ff",
+"cor2": "#70b0ff",
+"raio": 2.0
+}
+],
+[
+"EXPLOSAO_HEROICA_PARTIDA",
+{
+"tipo": "nevoa",
+"cor": "#e0c090",
+"cor2": "#a07040",
+"raio": 1.0
+}
+],
+[
+"EXPLOSAO_HEROICA_TONTO",
+{
+"tipo": "marca",
+"cor": "#fff080",
+"cor2": "#f0c030",
+"peca": "mira"
+}
+],
+[
+"EGIDE_EXPLOSAO",
+{
+"tipo": "grito",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 2.6
+}
+],
+[
+"EGIDE_CONJURA",
+{
+"tipo": "circulo",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.6
+}
+],
+[
+"EGIDE_QUEBRA",
+{
+"tipo": "explosao",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.6,
+"peca": "estilhaco"
+}
+],
+[
+"EGIDE_CARGA",
+{
+"tipo": "domo",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.3,
+"peca": "escudo_fx"
+}
+],
+[
+"PROVOCACAO_GRITO",
+{
+"tipo": "grito",
+"cor": "#ffe080",
+"cor2": "#f08020",
+"raio": 3.0
+}
+],
+[
+"PROVOCACAO_ONDA",
+{
+"tipo": "grito",
+"cor": "#ffe080",
+"cor2": "#f08020",
+"raio": 2.4
+}
+],
+[
+"PROVOCACAO_MARCA",
+{
+"tipo": "marca",
+"cor": "#ff9060",
+"cor2": "#e02818",
+"peca": "mira"
+}
+],
+[
+"PROVOCACAO_DESAFIO",
+{
+"tipo": "sobe",
+"cor": "#ff9060",
+"cor2": "#e02818",
+"peca": "chama"
+}
+],
+[
+"PROVOCACAO_MURO",
+{
+"tipo": "surge",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.6,
+"peca": "escudo_fx"
+}
+],
+[
+"TROVAO_RAIO",
+{
+"tipo": "raio",
+"cor": "#e8f4ff",
+"cor2": "#70b0ff",
+"raio": 1.7
+}
+],
+[
+"TROVAO_CARGA",
+{
+"tipo": "sobe",
+"cor": "#e8f4ff",
+"cor2": "#70b0ff",
+"peca": "estilhaco"
+}
+],
+[
+"TROVAO_PORTADOR",
+{
+"tipo": "vortice",
+"cor": "#e8f4ff",
+"cor2": "#70b0ff",
+"raio": 1.1
+}
+],
+[
+"LANCAR_ESCUDO_IMPACTO",
+{
+"tipo": "explosao",
+"cor": "#c0d8ff",
+"cor2": "#7098e0",
+"raio": 1.3,
+"peca": "estilhaco"
+}
+],
+[
+"LANCAR_ESCUDO_ESCUDO",
+{
+"tipo": "projetil",
+"cor": "#c0d8ff",
+"cor2": "#7098e0",
+"peca": "escudo_fx"
+}
+],
+[
+"GUERR2_VOR_IMPACTO",
+{
+"tipo": "vortice",
+"cor": "#ffd890",
+"cor2": "#e07030",
+"raio": 2.8
+}
+],
+[
+"GUERR2_VOR_CONJURA",
+{
+"tipo": "circulo",
+"cor": "#ffd890",
+"cor2": "#e07030",
+"raio": 2.0
+}
+],
+[
+"GUERR2_VOR_TERREMOTO",
+{
+"tipo": "surge",
+"cor": "#e0c090",
+"cor2": "#a07040",
+"raio": 2.4,
+"peca": "espinhos",
+"n": 7
+}
+],
+[
+"IRA_GLADIADOR_EXPLOSAO",
+{
+"tipo": "grito",
+"cor": "#ff9060",
+"cor2": "#e02818",
+"raio": 2.4
+}
+],
+[
+"IRA_GLADIADOR_CONJURA",
+{
+"tipo": "circulo",
+"cor": "#ff9060",
+"cor2": "#e02818",
+"raio": 1.8
+}
+],
+[
+"IRA_GLADIADOR_AURA",
+{
+"tipo": "sobe",
+"cor": "#ff9060",
+"cor2": "#e02818",
+"peca": "chama"
+}
+],
+[
+"IRA_GLADIADOR_ADRENALINA",
+{
+"tipo": "sobe",
+"cor": "#ff9060",
+"cor2": "#e02818",
+"peca": "faisca"
+}
+],
+[
+"ARMADURA_VIVA_CONJURA",
+{
+"tipo": "circulo",
+"cor": "#ffd8a0",
+"cor2": "#f07050",
+"raio": 1.5,
+"sobe": "cruz"
+}
+],
+[
+"ARMADURA_VIVA_SURGE",
+{
+"tipo": "surge",
+"cor": "#ffd8a0",
+"cor2": "#f07050",
+"raio": 1.2,
+"peca": "escudo_fx",
+"n": 3
+}
+],
+[
+"ARMADURA_VIVA_ARMADURA",
+{
+"tipo": "domo",
+"cor": "#ffd8a0",
+"cor2": "#f07050",
+"raio": 1.2
+}
+],
+[
+"DEFENSORES_ESTATUA",
+{
+"tipo": "surge",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.8,
+"peca": "escudo_fx",
+"n": 4
+}
+],
+[
+"DEFENSORES_SURGE",
+{
+"tipo": "circulo",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 2.0
+}
+],
+[
+"DEFENSORES_SOME",
+{
+"tipo": "nevoa",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.4
+}
+],
+[
+"GUERR2_CHU_ESPADA",
+{
+"tipo": "chuva",
+"cor": "#d0e8ff",
+"cor2": "#70a0f0",
+"raio": 2.6,
+"peca": "espada_fx",
+"n": 14
+}
+],
+[
+"GUERR2_CHU_POEIRA",
+{
+"tipo": "nevoa",
+"cor": "#e0c090",
+"cor2": "#a07040",
+"raio": 1.8
+}
+],
+[
+"CONTRA_ATAQUE_ONDA",
+{
+"tipo": "corte",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.8,
+"peca": "corte_inteiro",
+"n": 2
+}
+],
+[
+"ATAQUE_SOMBRAS_CORTE",
+{
+"tipo": "corte",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.3,
+"n": 2
+}
+],
+[
+"LADINO2_MAO_LAMINA",
+{
+"tipo": "sobe",
+"cor": "#a070f0",
+"cor2": "#402080",
+"peca": "faisca"
+}
+],
+[
+"LADINO2_FUMACA",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 1.1
+}
+],
+[
+"LADINO2_IMPACTO",
+{
+"tipo": "explosao",
+"cor": "#ffc890",
+"cor2": "#e06830",
+"raio": 1.0,
+"peca": "estilhaco"
+}
+],
+[
+"LAMINA_CREPUSCULO_KUNAI",
+{
+"tipo": "projetil",
+"cor": "#ffc890",
+"cor2": "#e06830",
+"peca": "faca"
+}
+],
+[
+"LAMINA_CREPUSCULO_FUMACA",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 1.1
+}
+],
+[
+"LAMINA_CREPUSCULO_IMPACTO",
+{
+"tipo": "explosao",
+"cor": "#ffc890",
+"cor2": "#e06830",
+"raio": 1.0,
+"peca": "estilhaco"
+}
+],
+[
+"LADINO2_PES",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 0.7
+}
+],
+[
+"LADINO2_APARECE",
+{
+"tipo": "explosao",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.2,
+"peca": "faisca"
+}
+],
+[
+"INVISIBILIDADE_SOBE",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 1.4
+}
+],
+[
+"INVISIBILIDADE_PES",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 0.7
+}
+],
+[
+"INVISIBILIDADE_APARECE",
+{
+"tipo": "explosao",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.2,
+"peca": "faisca"
+}
+],
+[
+"PASSO_SOMBRAS",
+{
+"tipo": "vortice",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.5
+}
+],
+[
+"ESPIRAL_LAMINAS",
+{
+"tipo": "corte",
+"cor": "#e8e0ff",
+"cor2": "#9070e0",
+"raio": 2.2,
+"peca": "corte_inteiro",
+"n": 4
+}
+],
+[
+"MIL_LAMINAS",
+{
+"tipo": "chuva",
+"cor": "#b8f078",
+"cor2": "#58a030",
+"raio": 2.2,
+"peca": "faca",
+"n": 18
+}
+],
+[
+"LADINO2_DRENO",
+{
+"tipo": "vortice",
+"cor": "#ff6080",
+"cor2": "#901030",
+"raio": 1.2
+}
+],
+[
+"SATURACAO_FUMACA",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 1.4
+}
+],
+[
+"SATURACAO_DRENO",
+{
+"tipo": "vortice",
+"cor": "#ff6080",
+"cor2": "#901030",
+"raio": 1.2
+}
+],
+[
+"LADINO2_MAO_SOMBRA",
+{
+"tipo": "sobe",
+"cor": "#a070f0",
+"cor2": "#402080",
+"peca": "estilhaco"
+}
+],
+[
+"LADINO2_SAIDA",
+{
+"tipo": "raio",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.0
+}
+],
+[
+"LADINO2_SOME",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 1.1
+}
+],
+[
+"LADINO2_FURIA",
+{
+"tipo": "grito",
+"cor": "#ff6080",
+"cor2": "#901030",
+"raio": 2.0
+}
+],
+[
+"LADINO2_TONTO",
+{
+"tipo": "marca",
+"cor": "#e0b8ff",
+"cor2": "#8040d0",
+"peca": "mira"
+}
+],
+[
+"CORTA_ALMA_CORTADOR",
+{
+"tipo": "corte",
+"cor": "#e0b8ff",
+"cor2": "#8040d0",
+"raio": 1.7,
+"peca": "corte_inteiro",
+"n": 3
+}
+],
+[
+"CORTA_ALMA_SAIDA",
+{
+"tipo": "raio",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.0
+}
+],
+[
+"CORTA_ALMA_SOME",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 1.1
+}
+],
+[
+"CORTA_ALMA_FURIA",
+{
+"tipo": "grito",
+"cor": "#ff6080",
+"cor2": "#901030",
+"raio": 2.0
+}
+],
+[
+"LADINO2_MORCEGO",
+{
+"tipo": "bicho",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 2.2,
+"bicho": "MOB_FANTASMA_01_v01",
+"n": 4,
+"escala": 0.45
+}
+],
+[
+"LADINO2_ESTOURO",
+{
+"tipo": "explosao",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.6,
+"peca": "estilhaco"
+}
+],
+[
+"PACOTE_SOMBRIO_NEVOA",
+{
+"tipo": "nevoa",
+"cor": "#7058a0",
+"cor2": "#302048",
+"raio": 2.2
+}
+],
+[
+"PACOTE_SOMBRIO_MORCEGO",
+{
+"tipo": "bicho",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 2.2,
+"bicho": "MOB_FANTASMA_01_v01",
+"n": 4,
+"escala": 0.45
+}
+],
+[
+"PACOTE_SOMBRIO_ESTOURO",
+{
+"tipo": "explosao",
+"cor": "#a070f0",
+"cor2": "#402080",
+"raio": 1.6,
+"peca": "estilhaco"
+}
+],
+[
+"FLECHA_FANTASMA_IMPACTO",
+{
+"tipo": "explosao",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"raio": 1.5,
+"peca": "estilhaco"
+}
+],
+[
+"FLECHA_FANTASMA_VOO",
+{
+"tipo": "projetil",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"peca": "flecha"
+}
+],
+[
+"FLECHA_FANTASMA_RASTRO",
+{
+"tipo": "nevoa",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"raio": 0.8
+}
+],
+[
+"TIRO_MULTIPLO_ACERTO",
+{
+"tipo": "explosao",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.0,
+"peca": "estilhaco"
+}
+],
+[
+"TIRO_MULTIPLO_VOO",
+{
+"tipo": "projetil",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"peca": "flecha"
+}
+],
+[
+"EVOCACAO_CAST",
+{
+"tipo": "circulo",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"raio": 1.8
+}
+],
+[
+"EVOCACAO_LUZ",
+{
+"tipo": "sobe",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"peca": "faisca"
+}
+],
+[
+"EVOCACAO_ANEL",
+{
+"tipo": "grito",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"raio": 1.8
+}
+],
+[
+"EVOCACAO_SOME",
+{
+"tipo": "nevoa",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"raio": 1.2
+}
+],
+[
+"EVOCACAO_GARRA",
+{
+"tipo": "corte",
+"cor": "#8affc0",
+"cor2": "#30b070",
+"raio": 1.2,
+"n": 3
+}
+],
+[
+"SALTO_GOLPE",
+{
+"tipo": "explosao",
+"cor": "#e0c090",
+"cor2": "#a07040",
+"raio": 2.0,
+"peca": "pedra"
+}
+],
+[
+"SALTO_RASTRO",
+{
+"tipo": "nevoa",
+"cor": "#e0c090",
+"cor2": "#a07040",
+"raio": 0.8
+}
+],
+[
+"SALTO_POUSO",
+{
+"tipo": "grito",
+"cor": "#e0c090",
+"cor2": "#a07040",
+"raio": 2.0,
+"peca": "pedra"
+}
+],
+[
+"SALTO_ARMADILHA_EXPLOSIVA",
+{
+"tipo": "surge",
+"cor": "#ffd060",
+"cor2": "#ff6820",
+"raio": 0.9,
+"peca": "armadilha",
+"n": 1
+}
+],
+[
+"SALTO_ARMADILHA_CONGELANTE",
+{
+"tipo": "surge",
+"cor": "#d8f4ff",
+"cor2": "#58b0f0",
+"raio": 0.9,
+"peca": "armadilha",
+"n": 1
+}
+],
+[
+"SALTO_EXPLOSAO",
+{
+"tipo": "explosao",
+"cor": "#ffe070",
+"cor2": "#ff5818",
+"raio": 1.9,
+"peca": "chama"
+}
+],
+[
+"TEMPESTADE_ARCO",
+{
+"tipo": "chuva",
+"cor": "#e8f4ff",
+"cor2": "#70b0ff",
+"raio": 2.6,
+"peca": "flecha",
+"n": 20
+}
+],
+[
+"TEMPESTADE_CARGA",
+{
+"tipo": "marca",
+"cor": "#ffe060",
+"cor2": "#f0a020",
+"peca": "mira"
+}
+],
+[
+"CHUVA_ACIDA_NEVOA",
+{
+"tipo": "nevoa",
+"cor": "#b8f048",
+"cor2": "#68b020",
+"raio": 2.4
+}
+],
+[
+"CHUVA_ACIDA_CARGA",
+{
+"tipo": "sobe",
+"cor": "#b8f048",
+"cor2": "#68b020",
+"peca": "bolha"
+}
+],
+[
+"CHUVA_ACIDA_QUEDA",
+{
+"tipo": "chuva",
+"cor": "#b8f048",
+"cor2": "#68b020",
+"raio": 2.6,
+"peca": "estilhaco",
+"n": 26
+}
+],
+[
+"CHUVA_ACIDA_IMPACTO",
+{
+"tipo": "explosao",
+"cor": "#b8f048",
+"cor2": "#68b020",
+"raio": 1.0,
+"peca": "bolha"
+}
+],
+[
+"FURIA_ESPIRITO_RUGIDO",
+{
+"tipo": "grito",
+"cor": "#ffb060",
+"cor2": "#f04820",
+"raio": 2.6
+}
+],
+[
+"FURIA_ESPIRITO_AURA",
+{
+"tipo": "sobe",
+"cor": "#ffb060",
+"cor2": "#f04820",
+"peca": "chama"
+}
+],
+[
+"FURIA_ESPIRITO_MARCA",
+{
+"tipo": "marca",
+"cor": "#ffb060",
+"cor2": "#f04820",
+"peca": "mira"
+}
+],
+[
+"SENHOR_CEUS_NEVOA",
+{
+"tipo": "nevoa",
+"cor": "#b8e0ff",
+"cor2": "#6aa8f0",
+"raio": 2.6
+}
+],
+[
+"SENHOR_CEUS_DRAGAO",
+{
+"tipo": "bicho",
+"cor": "#b8e0ff",
+"cor2": "#6aa8f0",
+"raio": 3,
+"bicho": "MON_DRAGAO_GELO_v01",
+"n": 1
+}
+],
+[
+"CACA_FALCAO_CORUJA",
+{
+"tipo": "bicho",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 2,
+"bicho": "MON_FENIX_v01",
+"n": 3,
+"escala": 0.35
+}
+],
+[
+"CACA_FALCAO_FALCAO",
+{
+"tipo": "bicho",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 2,
+"bicho": "MON_FENIX_v01",
+"n": 4,
+"escala": 0.35
+}
+],
+[
+"CACA_FALCAO_ACERTO",
+{
+"tipo": "corte",
+"cor": "#ffe8b0",
+"cor2": "#e0a040",
+"raio": 1.0,
+"n": 2
+}
+],
+[
+"ALQ2_RAIO_PROJETIL",
+{
+"tipo": "projetil",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"peca": "cristal"
+}
+],
+[
+"ALQ2_RAIO_IMPACTO",
+{
+"tipo": "raio",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"raio": 1.3
+}
+],
+[
+"ALQ2_RAIO_CONJURA",
+{
+"tipo": "sobe",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"peca": "faisca"
+}
+],
+[
+"CIRCULO_TRANSMUT_CIRCULO",
+{
+"tipo": "circulo",
+"cor": "#b8ffc0",
+"cor2": "#50d880",
+"raio": 2.6,
+"sobe": "cruz"
+}
+],
+[
+"CIRCULO_TRANSMUT_COLUNA",
+{
+"tipo": "sobe",
+"cor": "#b8ffc0",
+"cor2": "#50d880",
+"peca": "cruz"
+}
+],
+[
+"ELIXIR_VIDA_SURGE",
+{
+"tipo": "sobe",
+"cor": "#b8ffc0",
+"cor2": "#50d880",
+"peca": "bolha"
+}
+],
+[
+"ELIXIR_VIDA_CONJURA",
+{
+"tipo": "circulo",
+"cor": "#b8ffc0",
+"cor2": "#50d880",
+"raio": 1.4
+}
+],
+[
+"ELIXIR_VIDA_AURA",
+{
+"tipo": "sobe",
+"cor": "#b8ffc0",
+"cor2": "#50d880",
+"peca": "cruz"
+}
+],
+[
+"PODER_ANTIGO_SURGE",
+{
+"tipo": "surge",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"raio": 1.4,
+"peca": "cristal",
+"n": 5
+}
+],
+[
+"PODER_ANTIGO_CONJURA",
+{
+"tipo": "circulo",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"raio": 1.8
+}
+],
+[
+"PODER_ANTIGO_AURA",
+{
+"tipo": "sobe",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"peca": "faisca"
+}
+],
+[
+"PODER_ANTIGO_ESPADA",
+{
+"tipo": "surge",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"raio": 1.0,
+"peca": "espada_fx",
+"n": 1
+}
+],
+[
+"PODER_ANTIGO_ONDA",
+{
+"tipo": "grito",
+"cor": "#ffd070",
+"cor2": "#ff8a30",
+"raio": 2.4
+}
+],
+[
+"MISTURA_ACIDA_FRASCO",
+{
+"tipo": "projetil",
+"cor": "#b8f048",
+"cor2": "#68b020",
+"peca": "frasco"
+}
+],
+[
+"MISTURA_ACIDA_ESTOURO",
+{
+"tipo": "explosao",
+"cor": "#b8f048",
+"cor2": "#68b020",
+"raio": 1.8,
+"peca": "bolha"
+}
+],
+[
+"MISTURA_ACIDA_NEVOA",
+{
+"tipo": "nevoa",
+"cor": "#b8f048",
+"cor2": "#68b020",
+"raio": 2.0
+}
+],
+[
+"ALQ2_REDOMA_APLICA",
+{
+"tipo": "domo",
+"cor": "#b0f0ff",
+"cor2": "#50b0e0",
+"raio": 1.3
+}
+],
+[
+"ALQ2_REDOMA_CONJURA",
+{
+"tipo": "circulo",
+"cor": "#b0f0ff",
+"cor2": "#50b0e0",
+"raio": 1.4
+}
+],
+[
+"ALQ2_REDOMA_TRAS",
+{
+"tipo": "vortice",
+"cor": "#b0f0ff",
+"cor2": "#50b0e0",
+"raio": 1.1
+}
+],
+[
+"ALQ2_REDOMA_FRENTE",
+{
+"tipo": "vortice",
+"cor": "#b0f0ff",
+"cor2": "#50b0e0",
+"raio": 1.1
+}
+],
+[
+"ALQ2_REDOMA_QUEBRA",
+{
+"tipo": "explosao",
+"cor": "#b0f0ff",
+"cor2": "#50b0e0",
+"raio": 1.4,
+"peca": "estilhaco"
+}
+],
+[
+"MISTURA_INSTAVEL_ESTOURO",
+{
+"tipo": "explosao",
+"cor": "#e8b0ff",
+"cor2": "#a050e0",
+"raio": 1.6,
+"peca": "estilhaco"
+}
+],
+[
+"MISTURA_INSTAVEL_TRAS",
+{
+"tipo": "vortice",
+"cor": "#e8b0ff",
+"cor2": "#a050e0",
+"raio": 1.0
+}
+],
+[
+"MISTURA_INSTAVEL_FRENTE",
+{
+"tipo": "vortice",
+"cor": "#e8b0ff",
+"cor2": "#a050e0",
+"raio": 1.0
+}
+],
+[
+"MISTURA_INSTAVEL_FRASCO",
+{
+"tipo": "projetil",
+"cor": "#e8b0ff",
+"cor2": "#a050e0",
+"peca": "frasco"
+}
+],
+[
+"FRASCO_NITROGENIO_FRASCO",
+{
+"tipo": "projetil",
+"cor": "#d8f4ff",
+"cor2": "#58b0f0",
+"peca": "frasco"
+}
+],
+[
+"FRASCO_NITROGENIO_RASTRO",
+{
+"tipo": "nevoa",
+"cor": "#d8f4ff",
+"cor2": "#58b0f0",
+"raio": 0.7
+}
+],
+[
+"FRASCO_NITROGENIO_ESTOURO",
+{
+"tipo": "explosao",
+"cor": "#d8f4ff",
+"cor2": "#58b0f0",
+"raio": 2.2,
+"peca": "cristal"
+}
+],
+[
+"ALQ2_OFERENDA_SUBIDA",
+{
+"tipo": "sobe",
+"cor": "#ff6080",
+"cor2": "#901030",
+"peca": "cruz"
+}
+],
+[
+"ALQ2_OFERENDA_GOLPE",
+{
+"tipo": "explosao",
+"cor": "#ff6080",
+"cor2": "#901030",
+"raio": 1.4,
+"peca": "faisca"
+}
+],
+[
+"FAZER_POCOES_VOO",
+{
+"tipo": "projetil",
+"cor": "#c8f078",
+"cor2": "#78c040",
+"peca": "frasco"
+}
+],
+[
+"FAZER_POCOES_POUSO",
+{
+"tipo": "explosao",
+"cor": "#c8f078",
+"cor2": "#78c040",
+"raio": 0.9,
+"peca": "bolha"
+}
+],
+[
+"FAZER_POCOES_CHAO",
+{
+"tipo": "circulo",
+"cor": "#c8f078",
+"cor2": "#78c040",
+"raio": 0.9,
+"sobe": "bolha"
+}
+],
+[
+"FAZER_POCOES_PEGAR",
+{
+"tipo": "sobe",
+"cor": "#b8ffc0",
+"cor2": "#50d880",
+"peca": "cruz"
+}
+],
+[
+"ALQ2_TURBILHAO_PISO",
+{
+"tipo": "vortice",
+"cor": "#a8f0e0",
+"cor2": "#38a8a0",
+"raio": 2.6
+}
+],
+[
+"ALQ2_TURBILHAO_LUZ",
+{
+"tipo": "sobe",
+"cor": "#a8f0e0",
+"cor2": "#38a8a0",
+"peca": "faisca"
+}
+],
+[
+"ALQ2_TURBILHAO_STUN",
+{
+"tipo": "marca",
+"cor": "#fff080",
+"cor2": "#f0c030",
+"peca": "mira"
+}
+]
+]
+}

@@ -6,7 +6,7 @@ class_name ChaoCliente
 signal mensagem(t: String)
 
 var jogo: Jogo
-var itens := {}   # id → { d (dados do servidor), no (Sprite2D) }
+var itens := {}   # id → { d (dados do servidor), no (Node2D) }
 
 func _init(j: Jogo) -> void:
 	jogo = j
@@ -31,18 +31,29 @@ func por(x: Dictionary) -> void:
 	var id := int(x.id)
 	tirar(id)
 	var def := Regras.item(Dados.tabelas, x.slot.id)
-	var s := Sprite2D.new()
-	s.texture = ItensUI.icone(str(def.get("icon", "")))
-	if s.texture:
-		s.scale = Vector2.ONE * (22.0 / maxf(s.texture.get_width(), s.texture.get_height()))
-	s.offset = Vector2(0, -s.texture.get_height() / 2.0) if s.texture else Vector2.ZERO
+	var s := Node2D.new()
 	s.position = Vector2(float(x.x), float(x.y))
 	s.set_meta("chao", id)
 	jogo.mundo.objetos.add_child(s)
-	if x.get("agua"):   # boiando
-		var tw := s.create_tween().set_loops()
-		tw.tween_property(s, "offset:y", s.offset.y - 3, 0.9).set_trans(Tween.TRANS_SINE)
-		tw.tween_property(s, "offset:y", s.offset.y, 0.9).set_trans(Tween.TRANS_SINE)
+	# em 3D: a bolsa (ou o pacote boiando) com o ícone do item em cima, girando devagar
+	var n := Pecas3D.criar("pacote" if x.get("agua") or str(x.slot.id).contains("PACOTE") else "saco_item")
+	if n:
+		n.scale = Vector3.ONE * 1.3
+		var ic := Sprite3D.new()
+		ic.texture = ItensUI.icone(str(def.get("icon", "")))
+		if ic.texture:
+			ic.pixel_size = 0.55 / maxf(ic.texture.get_width(), ic.texture.get_height())
+		ic.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		ic.position.y = 0.95
+		n.add_child(ic)
+		var tw := ic.create_tween().set_loops()
+		tw.tween_property(ic, "position:y", 1.08, 0.9).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(ic, "position:y", 0.95, 0.9).set_trans(Tween.TRANS_SINE)
+		if x.get("agua"):
+			var tb := n.create_tween().set_loops()
+			tb.tween_property(n, "rotation:z", 0.16, 1.1).set_trans(Tween.TRANS_SINE)
+			tb.tween_property(n, "rotation:z", -0.16, 1.1).set_trans(Tween.TRANS_SINE)
+		Vista.seguir(s, n, -0.28 if x.get("agua") else 0.0)
 	itens[id] = {"d": x, "no": s}
 
 func tirar(id: int) -> void:

@@ -163,6 +163,7 @@ func _process(d: float) -> void:
 			elif not o.montaria.c.has("dirs"):
 				o.montaria.dir = o.dir
 			o.montaria.tocar("walk" if o.anim == "walk" or o.anim == "run" or (o.alvo != null and (o.alvo - o.no.position).length() > 1) else "idle")
+			o.montaria.sobe = VeiculosCliente.voo(VeiculosCliente.def(o.veic), o.montaria.anim.begins_with("walk"), o.montaria.sobe, d)
 			o.boneco.tocar("idle")
 			VeiculosCliente.sentar(o.boneco, o.montaria, o.dir)
 		if o.barco and o.bd is Dictionary:
@@ -208,8 +209,7 @@ func _barco(o: Dictionary, b) -> void:
 	o.boneco.visible = o.barco == null
 	var sobe := 0.0
 	if o.barco:
-		var E: Dictionary = o.barco.E
-		sobe = maxf(0.0, float(E.get("fh", E.get("quadro", 96))) * float(E.get("origem", [0.5, 0.5])[1]) * Barco.escala(E) * 0.55 - o.boneco.altura)
+		sobe = maxf(0.0, o.barco.altura_nome() * 32.0 - o.boneco.altura)
 	for k in ["nome", "guilda", "titulo", "balao", "simbolo"]:
 		var nd: Node2D = o[k]
 		if not nd.has_meta("y0"):

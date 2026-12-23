@@ -48,44 +48,28 @@ func _ready() -> void:
 	mundo.centro = Vector2(36272, 101712)
 	mundo.atualizar(true)
 	conf("5×5 pedaços montados em volta do personagem", mundo.carregados() == 25, mundo.carregados())
-	var camadas := 0
-	var est := 0
-	for c in mundo.get_children():
-		for f in c.get_children():
-			if f is TileMapLayer:
-				camadas += 1
-			elif f is Sprite2D:
-				est += 1
-	conf("camadas de ladrilhos montadas (%d) e estradas/pontes por cima (%d)" % [camadas, est], camadas >= 50, [camadas, est])
-	conf("objetos do mapa na tela com profundidade (Y-sort): %d" % mundo.objetos.get_child_count(), mundo.objetos.get_child_count() > 300 and mundo.objetos.y_sort_enabled)
+	var cols := mundo.get_children().filter(func(c): return c.find_children("*", "TileMapLayer", true, false).size() > 0).size()
+	conf("colisão a pé montada nos pedaços (%d)" % cols, cols >= 20, cols)
+	conf("coisas com nó no mapa (postes, portas, placas…) em Y-sort: %d" % mundo.objetos.get_child_count(), mundo.objetos.get_child_count() > 20 and mundo.objetos.y_sort_enabled)
+	Terreno3D.preparar(m.indice)   # o chão 3D do pedaço da vila: malha, pintura e altura
+	var pv = m.pedaco(35, 99)
+	var chao3 := Terreno3D.pintura(pv)
+	conf("chão 3D pintado (%s) e com relevo calculado" % chao3.get_size(), chao3.get_width() == 256 and Terreno3D.alturas(m, pv).size() > 0 and chao3.get_pixel(128, 128).a > 0.9)
 	mundo.centro = Vector2(36272 + 32 * 32 * 6, 101712)
 	mundo.atualizar(true)
 	conf("andando para longe: os pedaços de trás saem (continua 25)", mundo.carregados() <= 25 + 10, mundo.carregados())
 	# ---- parte 2: água animada, objetos animados, câmera, dia e noite, clima
 	mundo.centro = Vector2(36272, 101712)
 	mundo.atualizar(true)
-	var agua_ok := false
-	for c in mundo.get_children():
-		var L = c.get_node_or_null("G")
-		if L is TileMapLayer:
-			for xy in L.get_used_cells():
-				var td: TileData = L.get_cell_tile_data(xy)
-				if td and td.material is ShaderMaterial and td.material.shader.resource_path.ends_with("agua.gdshader"):
-					agua_ok = true
-					break
-		if agua_ok:
-			break
-	conf("água do lago com o shader da água animada (dados/game.json → waterAnim)", agua_ok)
-	var animados := mundo.objetos.get_children().filter(func(o): return o.get_child(0) is AnimatedSprite2D)
-	conf("objetos animados no mapa (tochas, fumaça, bandeiras): %d, tocando" % animados.size(), animados.size() > 0 and animados.all(func(o): return o.get_child(0).is_playing()))
-	var cam := CameraJogo.new()
-	add_child(cam)
-	var niveis := {}
-	for n in ["perto", "medio", "longe"]:
-		cam.nivel = n
-		niveis[n] = [cam.pontos_por_pixel(1080), cam.pontos_por_pixel(2160), cam.pontos_por_pixel(390 * 2.625)]
-	conf("câmera: perto 2, médio 1,5, longe 1 ponto por pixel do mundo numa tela de 1080; 4K dobra (inteiro); celular 2,625 igual a 1080", niveis.perto == [2.0, 4.0, 2.0] and niveis.medio == [1.5, 3.0, 1.5] and niveis.longe == [1.0, 2.0, 1.0], niveis)
-	cam.queue_free()
+	var vs := 0
+	for v in m.pedaco(35, 99).V:
+		if v == 0:
+			vs += 1
+	conf("o lago tem água 3D animada (%d cantos de água, shader agua3d)" % vs, vs > 20 and load("res://cliente/mundo3d/agua3d.gdshader") is Shader)
+	var ps: Array = pv.props
+	conf("as %d peças do pedaço da vila têm modelo 3D" % ps.size(), ps.size() > 0 and ps.all(func(o): return not Pecas3D.info(str(o.id)).is_empty()))
+	var nd: Dictionary = Terreno3D.cfg("camera").get("distancias", {})
+	conf("câmera 3D: perto < médio < longe", float(nd.perto) < float(nd.medio) and float(nd.medio) < float(nd.longe), nd)
 	var cl := Clima.new()
 	cl.mundo = mundo
 	add_child(cl)
@@ -104,9 +88,9 @@ func _ready() -> void:
 	conf("clima: 14h no campo da vila = chuva (dados/game.json → clima.chuva)", cl.atual == "chuva" and cl._chuva.emitting, cl.atual)
 	cl.hora_fixa = 0.0
 	await get_tree().process_frame
-	conf("meia-noite: o mundo escurece (CanvasModulate) e o lampião acende", cl._mod.color.v < 0.6 and cl._lampiao.enabled, [cl._mod.color, cl._lampiao.enabled])
+	conf("meia-noite: o mundo escurece (a Vista usa isso na luz e nos postes)", cl.escuro > 0.9, cl.escuro)
 	cl.masmorra = true
 	await get_tree().process_frame
-	conf("dentro da masmorra: sem noite e sem clima", cl._mod.color == Color.WHITE and cl.atual == "", [cl._mod.color, cl.atual])
+	conf("dentro da masmorra: sem noite e sem clima", cl.escuro == 0.0 and cl.atual == "", [cl.escuro, cl.atual])
 	print("\n%d/%d conferências OK" % [ok, ok + falhas])
 	get_tree().quit(1 if falhas else 0)

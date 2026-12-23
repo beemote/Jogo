@@ -205,6 +205,8 @@ func _sair(cx: Dictionary) -> Dictionary:   # desce e o veículo fica parado ond
 	var v := dirigindo(cx)
 	if v == "":
 		return {"erro": "Você não está dirigindo."}
+	if def(v).get("voa") and not naval.terra(float(cx.pos.x), float(cx.pos.y)):   # montaria voadora: só pousa em terra firme
+		return {"erro": "Pouse em terra firme para descer."}
 	ch.veicEstacionado = {"vid": v, "x": roundi(float(cx.pos.x)), "y": roundi(float(cx.pos.y)), "desde": agora()}
 	ch.vehicle = null
 	cx.pos.erase("veic")
@@ -221,6 +223,8 @@ func _guardar(cx: Dictionary) -> Dictionary:   # Retirar: some e volta para a ja
 		var falta: int = naval._retirar_longe_falta(estacionado(ch))
 		if falta > 0:
 			return {"erro": "Retirar de longe libera em %d min (ou monte nele e retire na hora)." % ceili(falta / 60000.0)}
+	if v != "" and def(v).get("voa") and not naval.terra(float(cx.pos.x), float(cx.pos.y)):
+		return {"erro": "Pouse em terra firme para retirar."}
 	if v != "":
 		encerrar(cx, "%s retirou o veículo: você desceu." % cx.pers.nome)
 		cx.pos.erase("veic")

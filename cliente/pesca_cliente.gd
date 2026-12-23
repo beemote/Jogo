@@ -14,11 +14,10 @@ var spots := {}          # id → { x, y, fase, ate }
 var _vis := {}           # id → { no, sig }
 var pescando := {}       # { sp, tx, ty, t0, bite, roll, vara, boia, mordida_t, escapa_t }
 var jogo_ui: Control     # o minijogo (null = fechado)
-var _linha: Line2D
-var _vara: Sprite2D
-var _boia: AnimatedSprite2D
+var _linha: MeshInstance3D
+var _vara: Node3D
+var _boia: Node3D
 var _vis_t := 0.0
-static var _folhas := {}
 
 func _init(j: Jogo) -> void:
 	jogo = j
@@ -34,27 +33,6 @@ func _ready() -> void:
 
 static func FI() -> Dictionary:
 	return Dados.tabelas.get("fishing", {})
-
-# quadros de uma folha de efeito (assets_catalog.effects: fw × fh em fila), de "de" até de+n
-static func folha(id: String, n := -1, fps := 8.0, loop := true, de := 0) -> SpriteFrames:
-	var k := "%s|%d|%d|%s|%d" % [id, n, roundi(fps), loop, de]
-	if _folhas.has(k):
-		return _folhas[k]
-	var e = Dados.obter("assets_catalog").get("effects", {}).get(id)
-	var sf: SpriteFrames = null
-	if e is Dictionary and ResourceLoader.exists("res://" + str(e.image)):
-		var tex: Texture2D = load("res://" + str(e.image))
-		sf = SpriteFrames.new()
-		sf.set_animation_speed("default", fps)
-		sf.set_animation_loop("default", loop)
-		var total := int(e.get("frames", 1))
-		for i in range(de, mini(total, de + (n if n > 0 else total))):
-			var a := AtlasTexture.new()
-			a.atlas = tex
-			a.region = Rect2(i * float(e.fw), 0, float(e.fw), float(e.fh))
-			sf.add_frame("default", a)
-	_folhas[k] = sf
-	return sf
 
 # os cardumes que existem agora (sem os sumidos), com a posição e a fase do servidor
 func lista() -> Array:
@@ -151,31 +129,20 @@ func lancar() -> void:
 		if fish.id == x.peixe:
 			pescando.roll = {"fish": fish, "kg": x.kg, "lv": int(x.lv), "value": x.value}
 
-func _montar_linha(rod: Dictionary) -> void:
-	var V: Dictionary = FI().get("visual", {})
-	_linha = Line2D.new()
-	_linha.width = 1.0
-	_linha.default_color = Color(0.118, 0.118, 0.176, 0.85)
-	_linha.z_index = 30
-	jogo.mundo.objetos.add_child(_linha)
-	_boia = AnimatedSprite2D.new()
-	_boia.sprite_frames = folha(str(V.get("boia", "")), 8, 6, true, 0)
-	_boia.offset = Vector2(0, -2)
-	_boia.z_index = 29
-	if _boia.sprite_frames:
-		_boia.play()
-	jogo.mundo.objetos.add_child(_boia)
-	var tex_vara = folha(str(rod.get("naMao", "")), 1, 1, false)
-	if tex_vara:
-		_vara = Sprite2D.new()
-		_vara.texture = tex_vara.get_frame_texture("default", 0)
-		_vara.offset = Vector2(-27 + 16, -26 + 16)
-		_vara.z_index = 31
-		jogo.mundo.objetos.add_child(_vara)
-
-func _mao() -> Vector2:   # de onde sai a vara (rodHand do HTML)
-	var o: Array = {"left": [-7, -14], "right": [7, -14], "up": [6, -18], "down": [-7, -12]}.get(jogo.heroi.boneco.dir, [0, -14])
-	return jogo.heroi.pos() + Vector2(o[0], o[1])
+func _montar_linha(_rod: Dictionary) -> void:
+	if not Vista.pronto():
+		return
+	_linha = MeshInstance3D.new()
+	_linha.mesh = ImmediateMesh.new()
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color("#f0f4ff")
+	_linha.material_override = m
+	_linha.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_boia = Pecas3D.criar("boia")
+	_vara = Pecas3D.criar("vara")
+	for n in [_linha, _boia, _vara]:
+		Vista.raiz.add_child(n)
 
 func _process(d: float) -> void:
 	_vis_t += d
@@ -188,26 +155,29 @@ func _process(d: float) -> void:
 		parar(false)
 		return
 	var agora := Time.get_ticks_msec()
-	# a linha: ponta da vara → boia (no arremesso a boia voa num arco por 550 ms)
-	var h := _mao()
+	# a linha: ponta da vara → boia (no arremesso a boia voa num arco por 550 ms; com o peixe ela afunda)
 	var alvo := Vector2(pescando.tx, pescando.ty)
-	var mira := Vector2((h.x + alvo.x) / 2, minf(h.y, alvo.y) - 34)
-	var ang := (mira - h).angle()
-	var ponta := h + Vector2(cos(ang), sin(ang)) * 34
 	var u := clampf((agora - int(pescando.t0)) / 550.0, 0, 1)
-	var b := ponta.lerp(alvo, u) - Vector2(0, sin(u * PI) * 50)
-	if is_instance_valid(_vara):
-		_vara.position = h
-		_vara.rotation = ang - atan2(-25, -25)
-	if is_instance_valid(_boia):
-		_boia.position = b
-	if is_instance_valid(_linha):
-		var meio := Vector2((ponta.x + b.x) / 2, maxf(ponta.y, b.y) + (0 if u < 1 else 12))
-		var pts := PackedVector2Array()
-		for k in 11:
-			var t := k / 10.0
-			pts.append((1 - t) * (1 - t) * ponta + 2 * (1 - t) * t * meio + t * t * (b - Vector2(0, 4)))
-		_linha.points = pts
+	if is_instance_valid(_boia) and is_instance_valid(jogo.heroi.boneco.ator):
+		if u >= 1:
+			jogo.heroi.boneco.posar("pescando")
+		var a: Ator3D = jogo.heroi.boneco.ator
+		var frente := Vector3(sin(a.giro), 0, cos(a.giro))
+		_vara.position = a.position + frente * 0.42 + Vector3(0, 0.95, 0)
+		_vara.rotation.y = a.giro
+		var ponta: Vector3 = _vara.position + frente * 1.15 + Vector3(0, 1.0, 0)
+		var agua := Vector3(alvo.x / 32.0, float(Terreno3D.cfg("agua").get("nivel", -0.3)) + 0.04, alvo.y / 32.0)
+		var t := agora / 1000.0
+		agua.y += -0.16 + 0.10 * sin(t * 17.0) if pescando.bite else 0.03 * sin(t * 2.6)
+		_boia.position = ponta.lerp(agua, u) + Vector3(0, sin(u * PI) * 1.4, 0)
+		_boia.rotation.x = 0.2 * sin(t * (15.0 if pescando.bite else 2.0))
+		var im: ImmediateMesh = _linha.mesh
+		im.clear_surfaces()
+		im.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
+		for k in 15:
+			var q := k / 14.0
+			im.surface_add_vertex(ponta.lerp(_boia.position + Vector3(0, 0.2, 0), q) - Vector3(0, sin(q * PI) * 0.35 * u * (0.2 if pescando.bite else 1.0), 0))
+		im.surface_end()
 	if jogo_ui != null:
 		return
 	if not pescando.bite and agora >= int(pescando.mordida_t):
@@ -216,12 +186,7 @@ func _process(d: float) -> void:
 			return
 		pescando.bite = true
 		pescando.escapa_t = agora + 4000
-		var V: Dictionary = FI().get("visual", {})
-		if is_instance_valid(_boia):
-			var sf := folha(str(V.get("boia", "")), 4, 7, true, 8)
-			if sf:
-				_boia.sprite_frames = sf
-				_boia.play()
+		Efeito3D.tocar({"tipo": "surge", "cor": "#ffffff", "cor2": "#8ad0ff", "raio": 0.7, "peca": "bolha"}, alvo, 1.0, 0.6)
 		TextoFlutuante.mostrar(jogo.mundo.objetos, alvo - Vector2(0, 22), "!", Color("#ffd24a"), 24)
 	elif pescando.bite and agora >= int(pescando.get("escapa_t", agora + 1)):
 		mensagem.emit("O peixe escapou…")
@@ -280,6 +245,7 @@ func parar(ganho: bool) -> void:
 	if jogo_ui != null:
 		jogo_ui.get_parent().queue_free()
 		jogo_ui = null
+	jogo.heroi.boneco.posar("")
 	if jogo.heroi.boneco.anim.begins_with("attack"):
 		jogo.heroi.boneco.tocar("idle")
 
@@ -304,33 +270,32 @@ func _desenhar(forcar := false) -> void:
 		if o == null:
 			var aberto: bool = sp.fase == "aberto"
 			var sc := float(V.get("escalaRio", 0.7)) if sp.get("env") == "Rio" else 1.0
-			var no := Node2D.new()
+			var no := Cardume.new()   # os anéis na água são desenhados; os peixes nadam em roda
 			no.position = c
-			no.z_index = -90   # por cima da água e do chão, embaixo dos personagens
-			var alfa := 1.0 if aberto else float(V.get("fechadoAlpha", 0.75))
-			if aberto or V.get("cardumeFechado") != false:
-				var a := AnimatedSprite2D.new()
-				a.sprite_frames = folha(str(V.get("cardume", "")), 16, 9 if aberto else 6)
-				a.scale = Vector2.ONE * 1.3 * sc
-				a.modulate.a = alfa
-				if a.sprite_frames:
-					a.play()
-					a.frame = randi() % 16
-				no.add_child(a)
-			var w := AnimatedSprite2D.new()
-			w.sprite_frames = folha(str(V.get("ondas", "")), 12, 10 if aberto else 7)
-			w.scale = Vector2.ONE * 1.9 * sc
-			w.modulate.a = alfa
-			if w.sprite_frames:
-				w.play()
-				w.frame = randi() % 12
-			no.add_child(w)
+			no.raio = 34.0 * sc
+			no.aberto = aberto
 			jogo.mundo.add_child(no)
+			if aberto or V.get("cardumeFechado") != false:
+				var pk := Pecas3D.criar("cardume", false)
+				if pk:
+					pk.scale = Vector3.ONE * sc * (1.0 if aberto else 0.7)
+					Vista.seguir(no, pk, float(Terreno3D.cfg("agua").get("nivel", -0.3)) + 0.02, 1.1 if aberto else 0.5)
 			_vis[sp.id] = {"no": no, "sig": sig}
 	for id in _vis.keys():
 		if not perto_ids.has(id):
 			_vis[id].no.queue_free()
 			_vis.erase(id)
+
+class Cardume extends Node2D:   # ondas na água em volta do cardume
+	var raio := 34.0
+	var aberto := true
+	func _process(_d: float) -> void:
+		queue_redraw()
+	func _draw() -> void:
+		var t := Time.get_ticks_msec() / 1600.0
+		for k in 3:
+			var q := fposmod(t + k / 3.0, 1.0)
+			draw_arc(Vector2.ZERO, raio * (0.35 + q), 0, TAU, 36, Color(0.92, 0.98, 1.0, (0.75 if aberto else 0.35) * (1.0 - q)), 2.5, true)
 
 # ---------------------------------------------------------------- o minijogo (painel fixo na tela)
 class Minijogo extends Control:

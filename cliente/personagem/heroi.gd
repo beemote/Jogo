@@ -20,6 +20,8 @@ var cansado := false
 var correndo := false
 var parado := false          # morto, conversando, julgamento… (não anda)
 var mult := 1.0              # outros efeitos de velocidade (Etapas 5–9: carga, comida, lentidão, Pressa…)
+var limite := Rect2()
+var voando := false          # montaria voadora: sem colisão com o mapa (só a beirada dele)
 var montado := false         # num veículo de terra: sem corrida (a velocidade vem do veículo — cliente/veiculos_cliente.gd)
 var circulos := Callable()   # quem está perto para a colisão macia: () -> [[posição, raio, id], …] (cliente/personagem/outros.gd)
 var jid := ""                # o meu id no servidor (desempate de quem vai para que lado)
@@ -70,6 +72,8 @@ func _physics_process(d: float) -> void:
 	_colisao_macia(velocidade_base(), d)
 	var antes := position
 	move_and_slide()
+	if voando and limite.size.x > 0:
+		position = position.clamp(limite.position, limite.end)
 	if manual:
 		boneco.virar(v.x, v.y)
 		if not boneco.ocupado():

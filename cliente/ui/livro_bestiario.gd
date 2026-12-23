@@ -155,28 +155,17 @@ func _desenhar() -> void:
 	_alvo([272, 12, 14, 12], fechar)
 
 func _icone(e: Dictionary, x: float, y: float, on: bool) -> void:
-	var tex: Texture2D = _t("assets/ui/bestiario/icones/UI_BES_ICO_%s_v01.png" % e.familia) if e.familia in ICONES else null
 	var R := _r(x, y, POS.ico, POS.ico)
-	if tex:
-		_tela.draw_texture_rect(tex, R, false, Color.WHITE if on else Color(0.2, 0.2, 0.22))
-	else:   # quem não tem arte no pacote: o 1º quadro do monstro do jogo
-		_tela.draw_rect(R, Color8(0x8b, 0x8d, 0x97) if on else Color8(0x2a, 0x2b, 0x30))
-		_retrato(e, R.grow(-_k), on)
+	_tela.draw_rect(R, Color8(0x8b, 0x8d, 0x97) if on else Color8(0x5a, 0x5c, 0x6a))
+	_retrato(e, R.grow(-_k), on)
 
 func _retrato(e: Dictionary, R: Rect2, on: bool) -> void:
 	var d := MonstrosCliente.desenho(str(e.nome), int(e.ref.m.get("level", 1)), e.ref.rid)
-	var C := Boneco.dados(str(d.get("id", "")))
-	var A = C.get("anims", {}).get("idle") if C.get("anims", {}).get("idle") else (C.get("anims", {}).values()[0] if C.get("anims", {}).size() else null)
-	var tex: Texture2D = _t(str(A.image)) if A is Dictionary else null
+	var tex := Retrato3D.foto(str(d.get("id", "")))   # foto do modelo 3D
 	if tex == null:
 		return
-	var n := maxi(1, int(A.get("frames", 1)))
-	var lin := str(C.get("dirOrder", "DULR")).length()
-	var fw := tex.get_width() / float(n)
-	var fh := tex.get_height() / float(lin)
-	var s := minf(R.size.x / fw, R.size.y / fh)
-	var dst := Rect2(R.position + Vector2((R.size.x - fw * s) / 2, R.size.y - fh * s), Vector2(fw, fh) * s)
-	_tela.draw_texture_rect_region(tex, dst, Rect2(0, 0, fw, fh), Color.WHITE if on else Color(0, 0, 0, 0.35))
+	var l := minf(R.size.x, R.size.y)
+	_tela.draw_texture_rect(tex, Rect2(R.position + Vector2((R.size.x - l) / 2, R.size.y - l), Vector2(l, l)), false, Color.WHITE if on else Color(0.05, 0.05, 0.09, 0.85))
 
 func _compendio() -> void:
 	var por := 24
@@ -230,12 +219,7 @@ func _registro() -> void:
 	if lado == "ficha":
 		var M: Dictionary = POS.monstro
 		var R := _r(M.cx - M.w / 2.0, M.base - M.h, M.w, M.h)
-		var tex: Texture2D = _t("assets/ui/bestiario/monstros/UI_BES_MON_%s_v01.png" % e.familia) if e.familia in MONSTROS else (_t(str(Dados.obter("game").get("bestiario", {}).get("retratos", {}).get(e.familia, ""))) if Dados.obter("game").get("bestiario", {}).get("retratos", {}).get(e.familia) else null)
-		if tex:
-			var s := minf(R.size.x / tex.get_width(), R.size.y / tex.get_height())
-			_tela.draw_texture_rect(tex, Rect2(R.position + Vector2((R.size.x - tex.get_width() * s) / 2, R.size.y - tex.get_height() * s), tex.get_size() * s), false, Color.WHITE if on else Color(0, 0, 0, 0.35))
-		else:
-			_retrato(e, R, on)
+		_retrato(e, R, on)
 	else:
 		var Dd: Dictionary = POS.dir
 		var k := kills(e.nome)

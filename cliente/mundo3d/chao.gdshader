@@ -4,6 +4,9 @@ render_mode specular_disabled;
 uniform sampler2D tex : filter_linear, repeat_disable;
 uniform sampler2D grao : filter_linear_mipmap, repeat_enable;
 uniform float vivo = 1.0;
+global uniform vec4 riscos_area;
+uniform sampler2D riscos : filter_linear, repeat_disable;
+vec4 riscado(vec2 p){ vec2 u=(p-riscos_area.xy)/max(riscos_area.zw,vec2(1.0)); return (u.x<0.0||u.y<0.0||u.x>1.0||u.y>1.0)?vec4(0.0):texture(riscos,u); }
 varying vec3 mundo;
 void vertex(){ mundo=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
 void fragment(){
@@ -13,5 +16,6 @@ void fragment(){
 	float l=dot(c,vec3(0.3,0.59,0.11)); c=mix(vec3(l),c,vivo);
 	c*=0.78+0.24*g+0.16*f;
 	ALBEDO=mix(c,c*vec3(0.55,0.66,0.72),smoothstep(-0.25,-0.75,mundo.y)*step(mundo.y,-0.05)); ROUGHNESS=1.0;
+	vec4 q=riscado(p); vec3 qc=q.rgb/max(q.a,0.01); ALBEDO=mix(ALBEDO,qc,q.a); EMISSION=qc*q.a*0.35;
 }
 void light(){ float l=clamp(dot(NORMAL,LIGHT)*0.6+0.4,0.0,1.0); DIFFUSE_LIGHT+=l*ATTENUATION*LIGHT_COLOR/PI; }

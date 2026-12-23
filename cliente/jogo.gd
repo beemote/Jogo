@@ -89,6 +89,7 @@ func iniciar(estado: Dictionary) -> void:
 	Vista.comecar(self, mundo)   # o mundo em 3D
 	heroi = Heroi.new()
 	heroi.name = "Heroi"
+	heroi.limite = Rect2(64, 64, mundo.mapa.largura_tiles() * 32 - 128, mundo.mapa.altura_tiles() * 32 - 128) if mundo else Rect2()
 	heroi.vestir(str(estado.get("cid", "CHR_HEROI_ESPADA_v01")))
 	heroi.boneco.dir = str(estado.get("dir", "down"))
 	heroi.por_em(Vector2(float(estado.get("x", 0)), float(estado.get("y", 0))))

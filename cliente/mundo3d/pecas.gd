@@ -9,7 +9,7 @@ static var _vaz:ShaderMaterial
 static var _grao:Texture2D
 const PASTA:="res://assets/modelos/props/%s.glb"
 
-static func info(id:String)->Array: return Dados.obter("modelos3d").get(id,[])
+static func info(id:String)->Array: return Dados.obter("modelos3d").get(id,Dados.obter("objetos3d").get(id,[]))
 static func altura(id:String)->float: var i:=info(id); return float(i[1]) if i.size()>1 else 1.0
 
 static func material()->ShaderMaterial:   # um só material para tudo que é parado (a cor vem do vértice)

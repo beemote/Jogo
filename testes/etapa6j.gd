@@ -74,7 +74,7 @@ func _ready() -> void:
 	var msgs := []
 	jogo.mensagem.connect(func(t): msgs.append(t))
 	jogo.interagir()
-	conf("F: lança a linha (boia e linha aparecem)", not jogo.pesca.pescando.is_empty() and is_instance_valid(jogo.pesca._boia) and msgs[-1].begins_with("Linha lançada"), msgs.slice(-1))
+	conf("F: lança a linha (a boia aparece no 3D; sem tela, só a pescaria)", not jogo.pesca.pescando.is_empty() and (is_instance_valid(jogo.pesca._boia) or not Vista.pronto()) and msgs[-1].begins_with("Linha lançada"), msgs.slice(-1))
 	conf("o servidor sorteia o peixe ao lançar", await esperar(func(): return jogo.pesca.pescando.get("roll") != null, 3.0))
 	jogo.interagir()
 	conf("puxar antes da mordida: \"Puxou cedo demais!\" e a linha volta", msgs[-1] == "Puxou cedo demais!" and jogo.pesca.pescando.is_empty(), msgs.slice(-1))

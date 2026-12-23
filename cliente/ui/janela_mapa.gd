@@ -133,7 +133,7 @@ class VistaMapa extends Control:   # o desenho do mapa com arrastar e aproximar
 		J = j
 		clip_contents = true
 		mouse_filter = Control.MOUSE_FILTER_STOP
-		var cam := "res://assets/world/world_detail.png"
+		var cam := "res://assets/mapa/mundo.webp"
 		tex = load(cam) if ResourceLoader.exists(cam) else null
 		var w: Dictionary = Dados.obter("world")
 		WT = float(w.get("widthTiles", 4608))

@@ -36,6 +36,11 @@ lights_and_shadows/directional_shadow/size.mobile=1024
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
 
 [shader_globals]
+
+riscos_area={
+"type": "vec4",
+"value": Vector4(0, 0, 1, 1)
+}
 vento_forca={
 "type": "float",
 "value": 1.0

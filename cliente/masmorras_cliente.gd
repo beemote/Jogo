@@ -23,7 +23,7 @@ var _saida: Node2D
 var _relogio: Label
 var barra_chefe: Control
 var chefe := {}            # chefe:pos (o último)
-var _tex := {}
+var cena3d: Node3D         # a sala em 3D (cliente/mundo3d/masmorra3d.gd)
 
 func _init(j: Jogo) -> void:
 	jogo = j
@@ -83,26 +83,6 @@ func _entradas(d: Dictionary) -> void:
 	_desenhar_entradas()
 
 # ---------------------------------------------------------------- as entradas no mundo
-func _textura(cam: String) -> Texture2D:
-	if not _tex.has(cam):
-		_tex[cam] = load("res://" + cam) if cam != "" and ResourceLoader.exists("res://" + cam) else null
-	return _tex[cam]
-
-func _quadros(img: String, n: int, fw: int, fh: int, fps: float) -> SpriteFrames:
-	var tex := _textura(img)
-	if tex == null:
-		return null
-	var sf := SpriteFrames.new()
-	sf.set_animation_speed("default", fps)
-	sf.set_animation_loop("default", true)
-	var cols := maxi(1, tex.get_width() / maxi(1, fw))
-	for i in maxi(1, n):
-		var a := AtlasTexture.new()
-		a.atlas = tex
-		a.region = Rect2((i % cols) * fw, (i / cols) * fh, fw, fh)
-		sf.add_frame("default", a)
-	return sf
-
 func _desenhar_entradas() -> void:
 	var quer := entradas.duplicate()
 	if missao is Dictionary:
@@ -126,44 +106,20 @@ func _desenhar_entradas() -> void:
 		var img := str(ent.get("image", ent.get("imagem", "")))
 		var alt := 96.0
 		if img != "":
-			var sf := _quadros(img, int(ent.get("frames", 1)), int(ent.get("fw", 64)), int(ent.get("fh", 64)), float(ent.get("fps", 6)))
-			if sf:
-				var s := AnimatedSprite2D.new()
-				s.sprite_frames = sf
-				s.centered = false
-				s.offset = Vector2(-float(ent.get("fw", 64)) / 2, -float(ent.get("fh", 64)))
-				s.scale = Vector2.ONE * float(ent.get("escala", 1))
-				s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-				s.play("default")
-				no.add_child(s)
-				alt = float(ent.get("fh", 120)) * float(ent.get("escala", 1)) + 16
-		if ent.get("tipo") == "redemoinho_mar":   # redemoinho no mar: espiral escura girando + anéis de espuma
-			var r := Redemoinho.new()
-			no.add_child(r)
+			var peca := Pecas3D.criar("S:" + img)
+			if peca:
+				Vista.seguir(no, peca)
+				alt = Pecas3D.altura("S:" + img) * 32
+		no.set_meta("alto3d", alt / 32.0 + 0.3)
+		if ent.get("tipo") == "redemoinho_mar":   # redemoinho no mar, girando
+			Vista.seguir(no, Pecas3D.criar("redemoinho"), 0.0, 2.6)
 		var boss: Dictionary = Dados.obter("bosses").get("chefes", {}).get(def.get("chefe"), {})
 		var nm := Nome.criar(("%s — portal da missão\n(só você vê) · Nv %d" % [def.nome, int(e.get("nivel", 0))]) if k == "_missao" else ("%s\n♛ %s · Nv %d" % [def.nome, boss.get("nome", ""), int(boss.get("nivel", 0))]), 12, Color("#ffd27a"))
-		nm.position = Vector2(0, -alt)
+		nm.position = Vector2.ZERO
 		nm.z_index = 30
 		no.add_child(nm)
 		jogo.mundo.objetos.add_child(no)
 		_nos_ent[k] = no
-
-class Redemoinho extends Node2D:
-	func _process(_d: float) -> void:
-		queue_redraw()
-	func _draw() -> void:
-		var a0 := Time.get_ticks_msec() / 260.0
-		for r in 4:
-			var pts := PackedVector2Array()
-			for k in 41:
-				var t := k / 40.0
-				var ang := a0 + r * PI / 2 + t * PI * 3
-				var rr := 14 + t * 74
-				pts.append(Vector2(cos(ang) * rr, -20 + sin(ang) * rr * 0.55))
-			draw_polyline(pts, Color("#e8f7ff") if r % 2 else Color("#0b3b66"), 5 - r, true)
-		draw_set_transform(Vector2(0, -20), 0, Vector2(1, 0.53))
-		draw_circle(Vector2.ZERO, 17, Color(0.02, 0.1, 0.19, 0.85))
-		draw_set_transform(Vector2.ZERO)
 
 func perto() -> Variant:   # F: entrada perto (a do mar: de barco em cima do redemoinho) / a saída
 	if dentro != null:
@@ -225,29 +181,8 @@ func _montar(def: Dictionary, ox: float, oy: float) -> void:
 	raiz = Node2D.new()
 	raiz.name = "Masmorra"
 	jogo.mundo.add_child(raiz)
-	var TL: Dictionary = def.get("tiles", {})
-	var baixo := CamadasTiles.new(self, TL, def, false)
-	baixo.position = Vector2(ox, oy)
-	baixo.z_index = -50
-	raiz.add_child(baixo)
-	var cima := CamadasTiles.new(self, TL, def, true)
-	cima.position = Vector2(ox, oy)
-	cima.z_index = 60
-	raiz.add_child(cima)
-	for sp in def.get("sprites", []):   # objetos animados (no Y-sort junto do personagem)
-		var sf := _quadros(str(sp.image), int(sp.get("frames", 1)), int(sp.get("fw", 32)), int(sp.get("fh", 32)), float(sp.get("fps", 7)))
-		if sf == null:
-			continue
-		var s := AnimatedSprite2D.new()
-		s.sprite_frames = sf
-		s.centered = false
-		s.offset = Vector2(-float(sp.fw) / 2, -float(sp.fh))
-		s.position = Vector2(ox + float(sp.x), oy + float(sp.y))
-		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		s.play("default")
-		s.frame = randi() % maxi(1, int(sp.get("frames", 1)))
-		s.set_meta("masm", true)
-		jogo.mundo.objetos.add_child(s)
+	cena3d = Masmorra3D.fazer(str(dentro.id), def, ox, oy)
+	jogo.clima.masmorra = true
 	# colisão: casas "#" (linhas juntas num retângulo só) + o pé dos objetos grandes
 	var C := float(def.get("casa", T))
 	var corpo := StaticBody2D.new()
@@ -294,7 +229,10 @@ func _abrir_portao(abrir: bool) -> void:   # o portão da sala do chefe (fecha e
 		if _portao_vis:
 			var v := _portao_vis
 			_portao_vis = null
-			v.create_tween().tween_property(v, "modulate:a", 0.0, 0.7).finished.connect(v.queue_free)
+			for q in Vista.seguidores:   # o portão desce para dentro do chão
+				if is_instance_valid(q[0]) and q[0].get_parent() == v:
+					v.create_tween().tween_method(func(a: float): q[2] = a, 0.0, -3.2, 0.9)
+			get_tree().create_timer(1.0).timeout.connect(v.queue_free)
 			jogo.avisar("Todos os monstros caíram: o portão da sala de ♛ %s abriu!" % Dados.obter("bosses").get("chefes", {}).get(def.chefe, {}).get("nome", ""))
 		return
 	var C := float(def.get("casa", T))
@@ -303,21 +241,26 @@ func _abrir_portao(abrir: bool) -> void:   # o portão da sala do chefe (fecha e
 	_portao = StaticBody2D.new()
 	_portao.collision_layer = Mundo.CAMADA_MAPA
 	_portao.collision_mask = 0
-	_portao_vis = Portao.new()
-	_portao_vis.z_index = 20
+	_portao_vis = Node2D.new()
 	for c in def.get("portao", {}).get("casas", []):
 		var r := Rect2(ox + float(c[0]) * C, oy + float(c[1]) * C, C, C)
 		_retangulo(_portao, r)
-		_portao_vis.casas.append(r)
+		var dl := Vector2(c[0], c[1])   # portão em pé: vira para o lado da passagem
+		var casas: Array = def.portao.casas
+		var deitado: bool = casas.any(func(q): return Vector2(q[0], q[1]) == dl + Vector2(1, 0)) or not casas.any(func(q): return Vector2(q[0], q[1]) == dl + Vector2(0, 1))
+		var no2 := Node2D.new()
+		no2.position = r.get_center()
+		_portao_vis.add_child(no2)
+		var g3 := Pecas3D.criar("portao_masm")
+		if g3:
+			g3.scale = Vector3(C / 32.0, 1, 1)
+			g3.rotation.y = 0.0 if deitado else PI / 2
+			no2.set_meta("g3", g3)
 	raiz.add_child(_portao)
 	raiz.add_child(_portao_vis)
-
-class Portao extends Node2D:
-	var casas: Array = []
-	func _draw() -> void:
-		for r in casas:
-			draw_rect(r, Color(1, 0.64, 0.1, 0.28))
-			draw_rect(r, Color(1, 0.82, 0.48, 0.9), false, 2.0)
+	for n in _portao_vis.get_children():
+		if n.has_meta("g3"):
+			Vista.seguir(n, n.get_meta("g3"))
 
 func _mostrar_saida() -> void:
 	if _saida or dentro == null:
@@ -326,14 +269,13 @@ func _mostrar_saida() -> void:
 	var p: Dictionary = def.get("saidaPos", def.chefePos)
 	_saida = Node2D.new()
 	_saida.position = Vector2(float(dentro.ox) + float(p.x), float(dentro.oy) + float(p.y))
-	var r := Redemoinho.new()
-	r.modulate = Color(0.6, 0.95, 1.0)
-	r.scale = Vector2(0.6, 0.6)
-	_saida.add_child(r)
 	var nm := Nome.criar("Saída (F)", 12, Color("#bff7ff"))
-	nm.position = Vector2(0, -60)
+	_saida.set_meta("alto3d", 2.6)
 	_saida.add_child(nm)
-	raiz.add_child(_saida)
+	jogo.mundo.objetos.add_child(_saida)
+	var pt := Efeito3D.portal(Color("#58d8ff"))
+	if pt:
+		Vista.seguir(_saida, pt, 1.2)
 
 func _process(_d: float) -> void:
 	if dentro == null or _relogio == null:
@@ -352,10 +294,13 @@ func _desmontar() -> void:
 	if raiz:
 		raiz.queue_free()
 		raiz = null
-	for s in jogo.mundo.objetos.get_children():
-		if s.has_meta("masm"):
-			s.queue_free()
-	for n in [_relogio, barra_chefe]:
+	if is_instance_valid(cena3d):
+		cena3d.queue_free()
+	cena3d = null
+	Vista.clima_local = null
+	Vista.cortar()
+	jogo.clima.masmorra = false
+	for n in [_relogio, barra_chefe, _saida]:
 		if n:
 			n.queue_free()
 	_relogio = null
@@ -400,6 +345,7 @@ func _acao(d: Dictionary) -> void:
 			bola.cor = cor
 			bola.position = de
 			jogo.mundo.objetos.add_child(bola)
+			Efeito3D.bola(bola, cor, 0.3)
 			var dur := de.distance_to(alvo) / maxf(1.0, float(sk.get("velocidade", 8)) * T)
 			bola.create_tween().tween_property(bola, "position", alvo, dur).finished.connect(func():
 				bola.queue_free()
@@ -503,7 +449,15 @@ func _forma(F: Dictionary, cor: Color, aviso: float, depois: Callable) -> void: 
 	tw.tween_callback(func():
 		F.dentro = dentro != null and AvisoChao.pega(F, jogo.heroi.pos())
 		depois.call(F)
+		_estouro(F, cor)
 		a.queue_free())
+
+func _estouro(F: Dictionary, cor: Color) -> void:   # o golpe do chefe caindo, em 3D
+	var r := {"tipo": "explosao", "cor": cor.lightened(0.35).to_html(false), "cor2": cor.to_html(false), "raio": 1.0, "peca": "pedra"}
+	match str(F.k):
+		"circulo": Efeito3D.tocar(r.merged({"raio": clampf(float(F.r) / 32.0, 0.8, 5.0)}, true), F.p, 1.0, 0.6)
+		"leque": for k in 3: Efeito3D.tocar(r.merged({"raio": 1.6}, true), F.p + Vector2.from_angle(float(F.ang) + (k - 1) * float(F.meia) * 0.6) * float(F.len) * 0.6, 1.0, 0.5)
+		"linha": for k in 5: Efeito3D.tocar(r.merged({"raio": 1.3}, true), F.p + Vector2.from_angle(float(F.ang)) * float(F.len) * (k + 0.5) / 5.0, 1.0, 0.5)
 
 func _zona(ch: String, p: Vector2, r: float, D: Dictionary, cor: Color) -> void:   # poça de lava (dano por segundo) ou zona de lentidão
 	var z := AvisoChao.new()
@@ -535,8 +489,8 @@ func _tiro(ch: String, sk: Dictionary, de: Vector2, ang: float, vel_tiles: float
 	b.forma = {"k": "bola", "r": raio}
 	b.cor = cor
 	b.position = de
-	b.z_index = 20
 	jogo.mundo.objetos.add_child(b)
+	Efeito3D.bola(b, cor, raio / 22.0)
 	var vel := Vector2.from_angle(ang) * vel_tiles * T
 	var vida := {"t": 0.0}
 	b.tick = func(dt: float):
@@ -718,64 +672,3 @@ class BarraChefe extends Control:   # a vida do chefe no alto da tela
 		draw_rect(r.grow(-2), Color8(0x2a, 0x10, 0x10))
 		var p := clampf(float(c.get("hp", 1)) / maxf(1, float(c.get("max", 1))), 0, 1)
 		draw_rect(Rect2(r.position + Vector2(2, 2), Vector2((r.size.x - 4) * p, r.size.y - 4)), Color8(0xd0, 0x3a, 0x3a))
-
-# ---------------------------------------------------------------- as camadas de tiles do pacote (masmTiles do HTML)
-class CamadasTiles extends Node2D:
-	var Mc: MasmorrasCliente
-	var TL: Dictionary
-	var def: Dictionary
-	var de_cima := false
-	func _init(m: MasmorrasCliente, tl: Dictionary, d: Dictionary, cima: bool) -> void:
-		Mc = m
-		TL = tl
-		def = d
-		de_cima = cima
-		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	func _draw() -> void:
-		var tam := float(TL.get("tam", 16))
-		var esc := float(TL.get("escala", 2))
-		var s := tam * esc
-		var w := int(def.w)
-		var tss: Array = TL.get("tilesets", [])
-		for c in TL.get("camadas", []):
-			if bool(c.get("top", false)) != de_cima:
-				continue
-			var cells: Array = c.get("cells", [])
-			var i := 0
-			while i + 1 < cells.size():
-				var casa := int(cells[i])
-				var g := int(cells[i + 1])
-				i += 2
-				var fh := (g & 0x80000000) != 0
-				var fv := (g & 0x40000000) != 0
-				var fd := (g & 0x20000000) != 0
-				var id := g & 0x1FFFFFFF
-				if id < 1:
-					continue
-				var ts = null
-				for q in tss:
-					if int(q.first) <= id:
-						ts = q
-				if ts == null:
-					continue
-				var tex := Mc._textura(str(ts.image))
-				if tex == null:
-					continue
-				var lo := id - int(ts.first)
-				var cols := maxi(1, int(ts.cols))
-				var src := Rect2((lo % cols) * tam, (lo / cols) * tam, tam, tam)
-				var centro := Vector2((casa % w) * s + s / 2, (casa / w) * s + s / 2)
-				var ex := Vector2(1, 0)
-				var ey := Vector2(0, 1)
-				if fd:
-					ex = Vector2(0, 1)
-					ey = Vector2(1, 0)
-				if fh:
-					ex.x = -ex.x
-					ey.x = -ey.x
-				if fv:
-					ex.y = -ex.y
-					ey.y = -ey.y
-				draw_set_transform_matrix(Transform2D(ex * esc, ey * esc, centro))
-				draw_texture_rect_region(tex, Rect2(-tam / 2, -tam / 2, tam, tam), src)
-		draw_set_transform_matrix(Transform2D.IDENTITY)

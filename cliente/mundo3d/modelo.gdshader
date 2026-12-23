@@ -16,7 +16,7 @@ void vertex(){
 }
 void fragment(){
 	vec3 c=mix(cor*tinta.rgb,pisca.rgb,pisca.a);
-	ALBEDO=c; ROUGHNESS=1.0; EMISSION=c*(luz_propria*1.6+pisca.a*0.6);
+	ALBEDO=c*(1.0-0.14*smoothstep(0.7,1.0,min(c.r,min(c.g,c.b)))); ROUGHNESS=1.0; EMISSION=c*(luz_propria*1.6+pisca.a*0.6);
 	if(tinta.a<0.99){ if(fract(dot(floor(FRAGCOORD.xy),vec2(0.5,0.25))+0.125)>tinta.a) discard; }
 }
 void light(){

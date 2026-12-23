@@ -149,7 +149,7 @@ func _ready() -> void:
 	jogo.interagir()
 	conf("F entra: dirigindo a carroça (o personagem vai sentado em cima)", await esperar(func(): return V.vehicle == "carroca_leve" and V.montaria != null and jogo.heroi.montado, 3.0))
 	await pausa(0.2)
-	conf("…cortado na cintura e acima do veículo", jogo.heroi.boneco.sprite.material is ShaderMaterial and jogo.heroi.boneco.position.y < 0, jogo.heroi.boneco.position)
+	conf("…sentado em cima do veículo (pose da montaria)", jogo.heroi.boneco.montado == V.montaria)
 	conf("…a barra do veículo (Aceleração, Sair, Retirar, No comando)", jogo.combate.barra.veic == ["acelerar", "sair", "guardar", "comando"], jogo.combate.barra.veic)
 	conf("…dirigindo ninguém ataca", "veículo" in str((await Rede.pedir("atacar", {})).get("erro", "")))
 	await B.pedir("admin:ir", {"x": chao.x + 64, "y": chao.y})

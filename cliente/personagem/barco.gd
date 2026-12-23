@@ -1,24 +1,26 @@
 extends Node2D
 class_name Barco
-# O DESENHO DO BARCO (como makeBoat3/boatAnim de src/scenes/OpenWorldScene.js do HTML): folhas de 8 direções (game.json → barcos3).
-#   • tipo = bote / pesqueiro / exploracao / mercante / galeao (items.json → ships[].tipo3); a aparência nova (barcos3.visuais, "pixel") vale
-#     quando o tipo tem visual e visualLigado não é false — senão o desenho antigo (barcos_v3)
-#   • estado = parado / navegando / afundando / atirando (atirando0 bombordo, atirando1 estibordo); dir = N, NE, L, SE, S, SO, O, NO
-#   • a folha tem `quadros` quadros por direção, em fila (linha da direção × quadros), `cols` por linha do arquivo
+# O BARCO (como makeBoat3/boatAnim do HTML): tipos e regras em game.json → barcos3. O desenho é o modelo do Blender
+# (assets/modelos/chars/CHR_NAVIO_*.glb) balançando na água, com a espuma em "V" atrás e a vela virada para onde ele aponta.
+#   • tipo = bote / pesqueiro / exploracao / mercante / galeao (items.json → ships[].tipo3)
+#   • estado = parado / navegando / afundando / atirando (0 bombordo, 1 estibordo); dir = N, NE, L, SE, S, SO, O, NO
 # O nó fica no MEIO do casco (a posição do barco no servidor). Usado pelo meu barco (cliente/naval_cliente.gd) e pelo dos outros (outros.gd).
 
-const FPS := {"navegando": 8, "parado": 4, "afundando": 6, "atirando": 9}
-static var _tex := {}
+const MODELO := {"bote": "CHR_BARCO_01_v01", "pesqueiro": "CHR_NAVIO_PESCA_v01", "exploracao": "CHR_NAVIO_EXPLORACAO_v01", "mercante": "CHR_NAVIO_MERCANTE_v01", "galeao": "CHR_NAVIO_GALEAO_v01"}
+
 
 var tipo := ""
 var E := {}               # a definição do tipo (com a aparência nova por cima)
 var dir := "S"
 var estado := ""
 var lado := 0             # 0 bombordo, 1 estibordo (tiro)
-var sprite: Sprite2D
-var _q := 0.0
-var _folha := {}
-var acabou := Callable()  # chamado quando uma animação que não repete termina (afundando, atirando)
+var ator: Ator3D
+var corpo: Node3D         # onde o modelo e a espuma ficam (balança)
+var _espuma: MeshInstance3D
+var _t := randf() * 9.0
+var _tempo := 0.0         # quanto falta de uma animação que não repete (afundando, atirando)
+var _veloc := 0.0
+var acabou := Callable()  # chamado quando ela termina
 
 static func B() -> Dictionary:
 	return Dados.obter("game").get("barcos3", {})
@@ -47,131 +49,71 @@ static func extra(t: String) -> float:   # alcance a mais (px) dos barcos maiore
 static func tipo_do_navio(item: String) -> String:   # items.json → ships[item].tipo3
 	return str(Dados.obter("items").get("ships", {}).get(item, {}).get("tipo3", ""))
 
-static func _textura(cam: String) -> Texture2D:
-	if not _tex.has(cam):
-		_tex[cam] = load("res://" + cam) if ResourceLoader.exists("res://" + cam) else null
-	return _tex[cam]
-
 func montar(t: String) -> void:
 	tipo = t
 	E = def(t)
-	if sprite == null:
-		sprite = Sprite2D.new()
-		sprite.centered = false
-		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		add_child(sprite)
-	sprite.scale = Vector2.ONE * escala(E)
 	estado = ""
+	if Vista.pronto() and ator == null:
+		corpo = Node3D.new()
+		Vista.raiz.add_child(corpo)
+		ator = Ator3D.new()
+		corpo.add_child(ator)
+		_espuma = MeshInstance3D.new()
+		_espuma.mesh = Pecas3D.malha("espuma")
+		_espuma.material_override = Pecas3D.material()
+		_espuma.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		corpo.add_child(_espuma)
+	if ator:
+		ator.montar(str(MODELO.get(t, MODELO.bote)))
 	tocar("parado", true)
 
+func _exit_tree() -> void:
+	if is_queued_for_deletion() and is_instance_valid(corpo):
+		corpo.queue_free()
+
+func _notification(o: int) -> void:
+	if o == NOTIFICATION_PREDELETE and is_instance_valid(corpo):
+		corpo.queue_free()
+
 func tocar(st: String, forcar := false) -> void:
-	var nome := st
-	if st == "atirando":
-		nome = "atirando%d" % lado if E.get("folhas", {}).has("atirando0") else ""
-		if nome == "":
-			return
-	if nome == estado and not forcar:
+	if st == estado and not forcar:
 		return
-	var f = E.get("folhas", {}).get(nome)
-	if not f is Dictionary:
-		return
-	var tex := _textura(str(f.image))
-	if tex == null:
-		return
-	estado = nome
-	_folha = f
-	_q = 0.0
-	var fw := int(E.get("fw", E.get("quadro", 96)))
-	var fh := int(E.get("fh", E.get("quadro", 96)))
-	sprite.texture = tex
-	sprite.hframes = int(f.get("cols", 1))
-	sprite.vframes = maxi(1, tex.get_height() / fh)
-	var o: Array = E.get("origem", [0.5, 0.5])
-	sprite.offset = -Vector2(fw * float(o[0]), fh * float(o[1]))
-	_quadro()
+	estado = st
+	_tempo = {"afundando": 2.2, "atirando": 0.6}.get(st, 0.0)
+	if st == "atirando" and ator:   # fumaça e clarão no lado do tiro
+		var l := Vector2(NavalServidor.DIRV.get(dir, Vector2(0, 1))).normalized().orthogonal() * (-1.0 if lado == 1 else 1.0)
+		Efeito3D.tocar({"tipo": "explosao", "cor": "#fff0c0", "cor2": "#ff9a30", "raio": 0.9, "peca": "fumaca"}, global_position + l * 44.0, 1.0, 0.5)
 
-func linha() -> int:
-	return maxi(0, (B().get("dirs", []) as Array).find(dir))
-
-func _quadro() -> void:
-	if _folha.is_empty():
-		return
-	var n := int(_folha.get("quadros", 1))
-	var k := mini(int(_q), n - 1)
-	sprite.frame = clampi(linha() * n + k, 0, sprite.hframes * sprite.vframes - 1)
-
-# RASTRO NA ÁGUA (BarcoAgua.js do HTML, dono 31/10): espuma em "V" atrás de todos os barcos — quadros FX_CUSTOM_RASTRO_<força>_<quadro> (o barco
-# aponta para cima e a espuma sai para baixo; gira para a direção); força pela velocidade, aparece/some aos poucos (game.json → barcos3.agua.rastroFx)
-const ANG := {"N": -90, "NE": -45, "L": 0, "SE": 45, "S": 90, "SO": 135, "O": 180, "NO": -135}
-var _rastro: AnimatedSprite2D
-var _rastro_k := ""
-static var _rastros := {}
-
-static func _quadros_rastro(pre: String, forca: int, fps: float) -> SpriteFrames:
-	var k := "%s%d" % [pre, forca]
-	if not _rastros.has(k):
-		var sf := SpriteFrames.new()
-		sf.set_animation_speed("default", fps)
-		for q in range(1, 7):
-			var tex := _textura("assets/effects/custom/FX_CUSTOM_RASTRO_%s%d_%02d_v01.png" % [pre, forca, q])
-			if tex:
-				sf.add_frame("default", tex)
-		_rastros[k] = sf
-	return _rastros[k]
-
-func _rastro_tick(d: float) -> void:
-	var R: Dictionary = B().get("agua", {}).get("rastroFx", {})
-	if B().get("agua", {}).get("ativo") == false or R.get("ativo") == false:
-		return
-	var navegando := estado == "navegando"
-	if _rastro == null:
-		if not navegando:
-			return
-		_rastro = AnimatedSprite2D.new()
-		_rastro.centered = false
-		_rastro.modulate.a = 0.0
-		_rastro.z_index = -1
-		add_child(_rastro)
-		move_child(_rastro, 0)
-	var casco: float = float((E.get("corpo", [56]) as Array)[0]) * float(E.get("escala", 1)) if E.get("corpo") is Array else 56.0 * float(E.get("escala", 1))
-	var forca := clampi(ceili(float(E.get("velocidade", 190)) / float(R.get("velPorForca", 60))), 1, 4)
-	var esc := casco / float(R.get("cascoPorEscala", 30))
-	var fino: bool = esc > float(R.get("finoAcima", 2.5))   # navio grande: o rastro fino (dobro de pixels, metade da escala)
-	var pre := "F_" if fino else ""
-	var k := "%s%d" % [pre, forca]
-	if k != _rastro_k:
-		_rastro_k = k
-		_rastro.sprite_frames = _quadros_rastro(pre, forca, float(R.get("fps", 10)))
-		_rastro.play()
-		var t0 = _rastro.sprite_frames.get_frame_texture("default", 0) if _rastro.sprite_frames.get_frame_count("default") else null
-		if t0:
-			_rastro.offset = -Vector2(t0.get_width() * 0.5, t0.get_height() * 6.0 / 96.0)
-	var alvo := float(R.get("alfa", 1)) if navegando else 0.0
-	_rastro.modulate.a = move_toward(_rastro.modulate.a, alvo, d * 1000.0 / float(R.get("apareceMs", 250) if navegando else R.get("someMs", 600)))
-	var a := deg_to_rad(float(ANG.get(dir, 90)))
-	var med = R.get("popaPx", {}).get(tipo, {}).get(dir) if R.get("popaPx", {}).get(tipo) is Dictionary else null
-	var popa: float = float(med) * escala(E) * float(R.get("popaFr", 0.85)) if med != null else casco * float(R.get("popa", 0.42))
-	_rastro.position = -Vector2(cos(a), sin(a)) * popa + Vector2(0, 0.0 if med != null else casco * float(R.get("linhaAgua", 0.08)))
-	_rastro.rotation = a + PI / 2
-	_rastro.scale = Vector2.ONE * (esc / 2.0 if fino else esc)
+func altura_nome() -> float:   # em metros: o nome fica em cima da vela
+	return ator.alt + 0.2 if ator else 2.0
 
 func _process(d: float) -> void:
-	_rastro_tick(d)
-	if _folha.is_empty():
+	_t += d
+	if _tempo > 0:
+		_tempo -= d
+		if _tempo <= 0 and acabou.is_valid():
+			var f := acabou
+			acabou = Callable()
+			f.call()
+	if not is_instance_valid(corpo):
 		return
-	var n := int(_folha.get("quadros", 1))
-	var repete := estado == "navegando" or estado == "parado"
-	_q += d * float(FPS.get(estado.rstrip("01"), 6))
-	if _q >= n:
-		if repete:
-			_q = fmod(_q, n)
-		else:
-			_q = n - 0.001
-			if acabou.is_valid():
-				var f := acabou
-				acabou = Callable()
-				f.call()
-	_quadro()
+	corpo.visible = is_visible_in_tree()
+	var v: Vector2 = NavalServidor.DIRV.get(dir, Vector2(0, 1))
+	var alvo := atan2(v.x, v.y)
+	var antes := corpo.rotation.y
+	corpo.rotation.y = lerp_angle(antes, alvo, 1.0 - exp(-d * 5.0))
+	var curva := clampf(angle_difference(antes, corpo.rotation.y) / maxf(d, 0.001), -2, 2)
+	var nav := estado == "navegando"
+	_veloc = move_toward(_veloc, 1.0 if nav else 0.0, d * 2.5)
+	var afunda := 0.0 if estado != "afundando" else 1.0 - _tempo / 2.2
+	var g := global_position / 32.0
+	var pequeno := 1.0 if tipo in ["bote", "pesqueiro"] else 0.55
+	corpo.position = Vector3(g.x, float(Terreno3D.cfg("agua").get("nivel", -0.3)) - 0.10 + sin(_t * 1.7) * 0.05 - afunda * 5.0, g.y)
+	ator.rotation = Vector3(-0.05 * _veloc + sin(_t * 1.3) * 0.03 * pequeno + afunda * 0.7, 0, sin(_t * 1.05) * 0.05 * pequeno - curva * 0.10 + afunda * 0.4)
+	_espuma.visible = _veloc > 0.05 and afunda == 0
+	var L: float = {"bote": 3.0, "pesqueiro": 3.3, "exploracao": 6.0}.get(tipo, 7.2)
+	_espuma.position = Vector3(0, 0.16, -L * 0.36)
+	_espuma.scale = Vector3(L * 0.34, 1.5, (1.0 + 0.1 * sin(_t * 9.0)) * _veloc * L * 0.42)
 
 # a direção (das 8) para onde aponta um vetor (driveBoat do HTML)
 static func dir_de(v: Vector2) -> String:

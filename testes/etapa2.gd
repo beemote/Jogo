@@ -154,7 +154,7 @@ func _ready() -> void:
 	conf("o token não fica no banco (só o sha256 dele)", bd.linha("SELECT 1 FROM sessoes WHERE tokenHash = ?", [str(la.get("token", "x"))]) == null and bd.linha("SELECT 1 FROM sessoes WHERE tokenHash = ?", [str(la.get("token", "x")).sha256_text()]) != null)
 	var tipos := bd.linhas("SELECT DISTINCT tipo FROM registros").map(func(r): return r.tipo)
 	conf("registros: cadastro, login errado, personagem, backup, reset e restauração anotados", ["conta:criar", "login:falhou", "pers:criar", "admin:backup", "admin:reset-jogadores", "admin:restaurar-jogadores"].all(func(t): return t in tipos), tipos)
-	conf("os 1.389 itens do jogo cadastrados no banco", int(bd.valor("SELECT COUNT(*) FROM itens")) == 1389)
+	conf("todos os itens do jogo cadastrados no banco", int(bd.valor("SELECT COUNT(*) FROM itens")) == Dados.obter("items").items.size())
 	bd.fechar()
 
 	# ---- limite de contas por IP (servidor com o limite de verdade baixo)

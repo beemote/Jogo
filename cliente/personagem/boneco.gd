@@ -20,7 +20,15 @@ var altura := 0.0           # altura do corpo na tela (bbox × escala) — para 
 static var _cache := {}     # cid → SpriteFrames
 
 static func dados(id: String) -> Dictionary:
-	return Dados.obter("characters").get("characters", {}).get(id, {})
+	var d = Dados.obter("characters").get("characters", {}).get(id)
+	if d is Dictionary:
+		return d
+	if not _so3d.has(id):   # criatura que só existe no 3D (montarias novas): os tempos padrão e a altura do modelo
+		var f := Ator3D.ficha(id)
+		var q := float(f.get("alt", 1.6)) * 16.0
+		_so3d[id] = {} if f.is_empty() else {"frame": q, "bbox": [0, 0, q, q], "anims": {"idle": {"frames": 6, "fps": 6}, "walk": {"frames": 6, "fps": 10}, "run": {"frames": 6, "fps": 12}}}
+	return _so3d[id]
+static var _so3d := {}
 
 static func existe(id: String) -> bool:
 	return not dados(id).get("anims", {}).is_empty()

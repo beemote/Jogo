@@ -48,4 +48,28 @@ for k,r in json.load(open(D+'/dados/interiors.json'))['rooms'].items():
         for q in('floor','wall'):
             c=C['props'].get(r.get(q)); 
             if c: out['sala'][k+'_'+q]=media(Image.open(f"{O}/{c['image']}"))[:3]
+# masmorras: o chão (8 pontos por casa) e o que é cada casa: . piso, # parede, a líquido (água/lava), v vazio (céu)
+os.makedirs(D+'/assets/chao/masm',exist_ok=True); out['masm']={}
+LIQ=('water','lava'); PAR=('wall','reef_ground','reef_elem','rocks','cryst'); FUN=('backg','backr','cloud')
+for k,d in json.load(open(D+'/dados/masmorras.json'))['masmorras'].items():
+    TL=d['tiles']; t=TL['tam']; w,h=d['w'],d['h']; E=8; im=Image.new('RGBA',(w*E,h*E)); ts=[(q['first'],q['cols'],Image.open(O+'/'+q['image']).convert('RGBA')) for q in TL['tilesets']]; ca={}; tem=[set() for _ in range(w*h)]
+    for c in TL['camadas']:
+        if c.get('top'): continue
+        l=Image.new('RGBA',im.size); cs=c['cells']; n=c['nome'].lower(); tp='l' if n.startswith(LIQ) and 'under' not in n else 'f' if n.startswith(FUN) else 'p' if n.startswith(PAR) else 's'
+        for i in range(0,len(cs)-1,2):
+            g=cs[i+1]&0xffffffff; id_=g&0x1fffffff
+            q=[x for x in ts if x[0]<=id_] if id_ else None
+            if not q: continue
+            tem[cs[i]].add('b' if n=='pontes' else tp)
+            if tp=='p' and d['solid'][cs[i]//w][cs[i]%w]=='.': continue   # parede desenhada por cima do piso: vira 3D
+            q=q[-1]; lo=id_-q[0]; kk=(q[0],lo,g>>29)
+            if kk not in ca:
+                a=q[2].crop(((lo%q[1])*t,(lo//q[1])*t,(lo%q[1])*t+t,(lo//q[1])*t+t))
+                if g&0x20000000: a=a.transpose(Image.TRANSPOSE)
+                if g&0x80000000: a=a.transpose(Image.FLIP_LEFT_RIGHT)
+                if g&0x40000000: a=a.transpose(Image.FLIP_TOP_BOTTOM)
+                ca[kk]=a.resize((E,E),Image.BOX)
+            l.paste(ca[kk],((cs[i]%w)*E,(cs[i]//w)*E))
+        im=Image.alpha_composite(im,l)
+    im.convert('RGB').save(f'{D}/assets/chao/masm/{k}.png'); out['masm'][k]=[''.join(('b' if 'b' in tem[j*w+i] else '.') if d['solid'][j][i]!='#' else 'v' if k=='ceu' else 'a' if 'l' in tem[j*w+i] and not tem[j*w+i]&{'s','p'} else '#' for i in range(w)) for j in range(h)]
 json.dump(out,open(D+'/dados/chao3d.json','w'),separators=(',',':')); print(out['ponte'],len(out['cor'])); os.system(f'du -sh {D}/assets/chao; ls {D}/assets/chao | head -40')

@@ -27,6 +27,52 @@ static func visor(tam: Vector2i) -> SubViewport:
 	v.add_child(c)
 	return v
 
+# FOTO de um personagem (rosto do painel, bestiário): a textura já vem na hora (transparente) e recebe a foto uns quadros depois; fica guardada
+static var _fotos := {}
+static func foto(id: String, rosto := false, lado := 96) -> ImageTexture:
+	var k := "%s|%s|%d" % [id, rosto, lado]
+	if _fotos.has(k):
+		return _fotos[k]
+	if not Boneco.existe(id):
+		return null
+	var t := ImageTexture.create_from_image(Image.create(lado, lado, false, Image.FORMAT_RGBA8))
+	_fotos[k] = t
+	_fila.append([t, id, rosto, lado])
+	if not _tirando:
+		_tirar()
+	return t
+
+static var _fila: Array = []   # uma foto por vez, para não pesar
+static var _tirando := false
+static func _tirar() -> void:
+	var arv := Engine.get_main_loop() as SceneTree
+	if arv == null or DisplayServer.get_name() == "headless":
+		_fila.clear()
+		return
+	_tirando = true
+	await arv.process_frame
+	while _fila.size():
+		var p: Array = _fila.pop_front()
+		var v := visor(Vector2i(p[3], p[3]))
+		v.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		arv.root.add_child(v)
+		var a := Ator3D.new()
+		v.add_child(a)
+		a.montar(p[1])
+		a.tocar("idle")
+		a.rotation.y = 0.0 if p[2] else 0.5
+		enquadrar(v, a, p[2])
+		if not p[2]:
+			(v.get_node("Cam") as Camera3D).size = maxf(a.alt * 1.2, minf(a.raio * 2.4, a.alt * 1.7))
+		await arv.process_frame
+		await RenderingServer.frame_post_draw
+		var im := v.get_texture().get_image()
+		if im and not im.is_empty():
+			im.convert(Image.FORMAT_RGBA8)
+			(p[0] as ImageTexture).update(im)
+		v.queue_free()
+	_tirando = false
+
 static func enquadrar(v: SubViewport, a: Ator3D, rosto := false) -> void:   # corpo inteiro (ou só o rosto)
 	var c: Camera3D = v.get_node("Cam")
 	c.current = true

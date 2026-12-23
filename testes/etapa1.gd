@@ -19,7 +19,10 @@ func _ready() -> void:
 	var origem = JSON.parse_string(FileAccess.get_file_as_string("res://dados/_origem.json"))
 	conf("dados/_origem.json existe (cópia feita por tools/copiar_do_html.py)", origem is Dictionary, origem)
 	conf("todos os JSON leram sem erro", Dados.erros.is_empty(), Dados.erros)
-	conf("mesma quantidade de arquivos de dados do HTML (%d)" % origem.arquivos, Dados.tabelas.size() == int(origem.arquivos), Dados.tabelas.size())
+	var so3d := Dados.tabelas.keys().filter(func(k): return str(k).ends_with("3d"))   # os arquivos do Elyndra 3D (modelos, chão, efeitos…)
+	conf("mesma quantidade de arquivos de dados do HTML (%d) + %d do 3D" % [origem.arquivos, so3d.size()], Dados.tabelas.size() - so3d.size() == int(origem.arquivos), Dados.tabelas.size())
+	var novas: int = Dados.obter("game").vehicles.filter(func(v): return v.get("obter") == "loja").size()   # as montarias novas do 3D (um veículo e um item cada)
+	var a_mais := {"game.vehicles": novas, "items.items": novas}
 	var diferentes := []
 	for arq in origem.contagem:
 		var t = Dados.obter(arq)
@@ -28,12 +31,12 @@ func _ready() -> void:
 			if esperado == null:
 				continue
 			var v = t.get(chave) if t is Dictionary else t
-			if not (v is Dictionary or v is Array) or v.size() != int(esperado):
+			if not (v is Dictionary or v is Array) or v.size() - int(a_mais.get("%s.%s" % [arq, chave], 0)) != int(esperado):
 				diferentes.append("%s.%s" % [arq, chave])
 	conf("cada arquivo tem as mesmas quantidades de entradas do HTML", diferentes.is_empty(), diferentes)
-	conf("itens: 1.389 (como no HTML)", Dados.obter("items").get("items", {}).size() == 1389, Dados.obter("items").get("items", {}).size())
+	conf("itens: os do HTML + %d montarias novas" % novas, novas == 10 and Dados.obter("items").get("items", {}).size() == int(origem.contagem.items.items) + novas, Dados.obter("items").get("items", {}).size())
 	conf("a poção de vida média (ITM_POCAO_VIDA_M_v01) existe", Dados.obter("items").items.has("ITM_POCAO_VIDA_M_v01"))
-	conf("desenhos e sons copiados", DirAccess.dir_exists_absolute("res://assets/audio") and DirAccess.dir_exists_absolute("res://assets/sprites"))
+	conf("desenhos e sons copiados", DirAccess.dir_exists_absolute("res://assets/audio") and DirAccess.dir_exists_absolute("res://assets/modelos"))
 	# 2) servidor em outro processo + o jogo conectando
 	var porta := 18000 + randi() % 1000
 	var pid := OS.create_process(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--", "--servidor", "--porta=%d" % porta])

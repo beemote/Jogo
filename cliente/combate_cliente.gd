@@ -241,38 +241,17 @@ func _mostrar_golpe(m: Dictionary, x: Dictionary) -> void:
 # a bolha/flecha do ataque de longe voando até o monstro (ataquePadrao.fxVoo do HTML, ou um risco simples)
 func _projetil(m: Dictionary, ms: int, origem = null, A0 = null) -> void:   # origem/A0: o tiro de OUTRO jogador (todos veem — EfeitosOutros.js)
 	var A: Dictionary = A0 if A0 is Dictionary else ap()
-	var cat: Dictionary = Dados.obter("assets_catalog").get("props", {})
-	var quadros := SpriteFrames.new()
-	quadros.add_animation("voa")
-	quadros.set_animation_speed("voa", 1000.0 / float(A.get("frameMs", 70)))
-	for id in A.get("fxVoo", []):
-		var c = cat.get(str(id).strip_edges())
-		var t = load("res://" + str(c.image)) if c is Dictionary and ResourceLoader.exists("res://" + str(c.image)) else null
-		if t:
-			quadros.add_frame("voa", t)
-	var no := Node2D.new()
-	no.z_index = 30
-	if quadros.get_frame_count("voa") > 0:
-		var s := AnimatedSprite2D.new()
-		s.sprite_frames = quadros
-		s.play("voa")
-		if A.get("tint"):
-			s.modulate = Color.hex((int(A.tint) << 8) | 0xff)
-		no.add_child(s)
-	else:
-		var l := Line2D.new()
-		l.points = PackedVector2Array([Vector2(-6, 0), Vector2(6, 0)])
-		l.width = 2
-		l.default_color = Color8(0xff, 0xe9, 0xa8)
-		no.add_child(l)
-	var de: Vector2 = (origem if origem is Vector2 else jogo.heroi.position) - Vector2(0, 22)
-	no.position = de
-	jogo.monstros.lugar.add_child(no)
-	var para: Vector2 = m.no.position - Vector2(0, m.boneco.altura / 2)
-	no.rotation = (para - de).angle() if A.get("gira") else 0.0
-	var tw := no.create_tween()
-	tw.tween_property(no, "position", para, maxf(0.05, (ms - float(A.get("formaMs", 0))) / 1000.0)).set_delay(float(A.get("formaMs", 0)) / 1000.0)
-	tw.tween_callback(no.queue_free)
+	var r := Efeito3D.receita(A.get("fxVoo", []))
+	if r.is_empty():
+		r = {"tipo": "projetil", "peca": "flecha", "cor": "#ffe9a8", "cor2": "#ffb040"}
+	if A.get("tint"):
+		r = r.merged({"cor2": "#" + Color.hex((int(A.tint) << 8) | 0xff).to_html(false)}, true)
+	var de: Vector2 = origem if origem is Vector2 else jogo.heroi.position
+	var espera := float(A.get("formaMs", 0)) / 1000.0
+	var dur := maxf(0.08, ms / 1000.0 - espera)
+	get_tree().create_timer(maxf(0.01, espera)).timeout.connect(func():
+		if is_instance_valid(m.no):
+			Efeito3D.voar(r, de, m.no, 1.0, dur, func(_p): pass))
 
 # ---------------------------------------------------------------- o que o servidor manda
 func _mensagem(t: String, d: Dictionary) -> void:

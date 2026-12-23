@@ -651,7 +651,7 @@ func disparar(p: Vector2) -> void:
 	jogo.combate.barra.recarga("VEIC_CANHAO", int(x.recargaMs))
 	var de := Vector2(float(x.de.x), float(x.de.y))
 	var ponto := Vector2(float(x.ponto.x), float(x.ponto.y))
-	if no and not a_bordo and no.E.get("folhas", {}).has("atirando0"):   # o galeão atira pelo lado do ponto
+	if no and not a_bordo and tipo in ["exploracao", "mercante", "galeao"]:   # o galeão atira pelo lado do ponto
 		var f: Vector2 = NavalServidor.DIRV.get(no.dir, Vector2(0, 1))
 		no.lado = 1 if f.cross(ponto - de) > 0 else 0
 		no.tocar("atirando", true)
@@ -662,41 +662,19 @@ func disparar(p: Vector2) -> void:
 	jogo.avisar("Canhão: %s (munição: %d)." % ["a bala caiu na água" if x.get("agua") else ("o monstro afundou!" if x.get("morto") else "acertou! −%d" % int(x.dano)), int(x.municao)])
 
 func _bala(de: Vector2, para: Vector2, agua: bool) -> void:   # a bala voa e cai (água ou impacto) — FX do barcos3.fx
-	var FX: Dictionary = Barco.B().get("fx", {})
-	var b := _fx(str(FX.get("bala", "")), de, 2.0, true)
-	if b == null:
-		_fx(str(FX.get("agua" if agua else "impacto", "")), para, 1.6)
+	var fim := func() -> void:
+		Efeito3D.tocar({"tipo": "surge", "cor": "#ffffff", "cor2": "#7ac8ff", "raio": 1.6, "peca": "bolha"} if agua else {"tipo": "explosao", "cor": "#ffe0a0", "cor2": "#ff7a20", "raio": 1.9, "peca": "pedra"}, para, 1.0, 0.7)
+	var bala := Pecas3D.criar("bala_canhao")
+	if bala == null:
 		return
-	var tw := b.create_tween()
-	tw.tween_property(b, "position", para, clampf(de.distance_to(para) / 600.0, 0.15, 0.6))
+	Vista.raiz.add_child(bala)
+	var a := Vista.p3(de, 1.3)
+	var c := Vista.p3(para, 0.0)
+	var tw := bala.create_tween()
+	tw.tween_method(func(q: float): bala.position = a.lerp(c, q) + Vector3(0, sin(q * PI) * a.distance_to(c) * 0.22, 0), 0.0, 1.0, clampf(de.distance_to(para) / 600.0, 0.25, 0.8))
 	tw.tween_callback(func():
-		b.queue_free()
-		_fx(str(FX.get("agua" if agua else "impacto", "")), para, 1.6))
-
-func _fx(id: String, p: Vector2, esc := 1.0, laco := false) -> AnimatedSprite2D:   # efeito do catálogo (folha em fila: frames × fw)
-	var c = Dados.obter("assets_catalog").get("effects", {}).get(id)
-	if not c is Dictionary or not ResourceLoader.exists("res://" + str(c.image)):
-		return null
-	var tex: Texture2D = load("res://" + str(c.image))
-	var sf := SpriteFrames.new()
-	sf.set_animation_speed("default", float(c.get("fps", 12)) if float(c.get("fps", 12)) > 1 else 8.0)
-	sf.set_animation_loop("default", laco)
-	for i in int(c.get("frames", 1)):
-		var a := AtlasTexture.new()
-		a.atlas = tex
-		a.region = Rect2(i * float(c.fw), 0, float(c.fw), float(c.fh))
-		sf.add_frame("default", a)
-	var s := AnimatedSprite2D.new()
-	s.sprite_frames = sf
-	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	s.scale = Vector2.ONE * esc
-	s.position = p
-	s.z_index = 30
-	jogo.mundo.objetos.add_child(s)
-	s.play("default")
-	if not laco:
-		s.animation_finished.connect(s.queue_free)
-	return s
+		fim.call()
+		bala.queue_free())
 
 # ---------------------------------------------------------------- naufrágio
 func afundando(t: String, p: Vector2, d: String) -> void:   # o desenho do navio afundando (e some)
@@ -993,7 +971,7 @@ class MiraCanhao extends Node2D:
 			cancelar()
 			return
 		if not Controles.toque:
-			ponto = dentro(c, get_global_mouse_position())
+			ponto = dentro(c, Vista.mouse() if Vista.pronto() else get_global_mouse_position())
 		else:
 			ponto = dentro(c, ponto)
 		queue_redraw()
@@ -1002,7 +980,7 @@ class MiraCanhao extends Node2D:
 		if c == null:
 			return
 		if e is InputEventScreenTouch or e is InputEventScreenDrag:
-			ponto = dentro(c, get_canvas_transform().affine_inverse() * e.position)
+			ponto = dentro(c, Vista.chao_em(e.position) if Vista.pronto() else get_canvas_transform().affine_inverse() * e.position)
 			if e is InputEventScreenTouch:
 				if e.pressed:
 					_arrastando = true
@@ -1011,7 +989,7 @@ class MiraCanhao extends Node2D:
 					_atirar()
 			get_viewport().set_input_as_handled()
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not Controles.toque:
-			ponto = dentro(c, get_global_mouse_position())
+			ponto = dentro(c, Vista.mouse() if Vista.pronto() else get_global_mouse_position())
 			_atirar()
 			get_viewport().set_input_as_handled()
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:

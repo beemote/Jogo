@@ -231,11 +231,98 @@ R_['torre_magos_oval/raio']=lambda m,E:(setattr(m,'brilho',1),setattr(m,'vento',
 A='vidraria/'
 r(A+'00',lambda m,E:(E(185,145,forno_v),E(94,132,lambda m:(caixote(m,0,0,0,1.2,.8,.7),[m.bola(R(m,-.4,.4),R(m,-.2,.2),.8,.18,'#33343f',jit=.5,sub=0) for _ in range(9)])),E(72,178,lambda m:carrinho(m,1.6,1)),[E(x,y,lambda m:m.torno(0,0,0,[(.17,0),(.17,.7),(0,.9)],7,'#a8603a')) for x,y in((125,130),(103,158),(140,158),(134,166))],E(253,136,lambda m:vit_solto(m,'#d8502c','#f8d85a')),E(296,190,lambda m:vit_solto(m,'#8ac84a','#d8303a',True)),E(40,222,lambda m:chapas(m,('#8fc0e0','#e0a03c','#4f8a48'))),E(20,255,lambda m:caixote(m,0,0,0,.85,.6,1.0)),E(64,240,lambda m:caixote(m,0,0,0,.65,.5,.8)),E(322,255,lambda m:chapas(m,('#d8602c','#8fc0e0','#4f8a48','#e0a03c'))),E(284,262,lambda m:caixote(m,0,0,0,.8,.6,1.1)),E(358,255,lambda m:caixote(m,0,0,0,.65,.5,.8)),E(288,360,lambda m:estante(m,2.1,2.9,'#a8684a','garrafas',2)),E(188,478,balcao_v)))
 r(A+'01',lambda m,E:(estante(m,2.1,2.9,'#a8684a',None,2),[vaso(m,x,.18,z,.22,.7,c,a) for x,z,c,a in((-.5,.3,'#8fc0e0',0),(.5,.3,'#4f8a48',0),(-.5,1.65,'#4a6aa8',0),(.45,1.65,'#d8a03c',1))])); r(A+'02',lambda m,E:vitral_g(m)); r(A+'03',lambda m,E:flor_sala(m,'#c8602c',['#c0d8ff','#e03a34','#58c8f0'])); r(A+'04',lambda m,E:flor_sala(m,'#c8602c',['#4a5ae0','#d060f0','#f08a6a'])); r(A+'05',lambda m,E:(E(70,120,lambda m:mesa(m,1.7,1.0,.8,'#6a4030',pano='#8fb4d8')),E(26,118,lambda m:(bancoc(m,1.4,1.0),vaso(m,-.4,0,.57,.18,.45,'#8fc0e0'),vaso(m,0,.1,.57,.18,.45,'#d8a03c'),vaso(m,.4,0,.57,.18,.45,'#4f8a48'))))); gente(A+'s05',['NPC_VID_MASTER_v01',76,72,0,'']); gente(A+'s06',['NPC_MAGO_MERCADOR_v01',None,None,0,'']); gente(A+'s07',['NPC_CIDADAO_03_v01',None,None,2,''])
+# ================================================================ masmorras (assets/masmorras/<nome>/bib/ANI_nn.png → "<nome>/ANI_nn")
+def q_(nomes,fn): 
+    sala,ns=nomes.split('/'); [R_.__setitem__(f"{sala}/{'ANI_'+n if n[0].isdigit() else n}",fn) for n in ns.split()]
+def brilhos(cor,n=9,verm=False):
+    def f(m,E):
+        w,h=E.fw/32,E.fh/32; m.brilho=1; m.vento=.5
+        for i in range(n): x,z=R(m,-.5,.5)*w,R(m,.1,1)*min(h,3); m.torno(x,R(m,0,.8),z,[(0,-.07),(.035,0),(0,.1)],4,cor); m.entra(x,0,z,ry=90); m.sai()
+        m.brilho=m.vento=0
+    return f
+def petala_runa(m,h,cor='#ff8a3c'): m.torno(0,0,0,[(.12,0),(.3,h*.3),(.26,h*.65),(0,h)],5,'#2a2030'); m.brilho=.9; m.tubo([(-.06,-.29,h*.25),(.08,-.3,h*.38),(-.07,-.27,h*.5),(.06,-.22,h*.62)],.028,cor,4); m.brilho=0
+def olho_runas(n):
+    def f(m,E):
+        m.entra(0,1.2,0); m.bola(0,0,.7,1.75,'#241a34',ry=1.0,rz=.95,sub=2); m.torno(0,0,0,[(2.0,0),(1.6,.3)],14,'#33284a')
+        m.entra(0,-1.0,.85,rx=80); m.cil(0,0,-.1,.62,.12,'#0e0a18',18); m.brilho=1; m.torno(0,0,.0,[(.34,0),(.46,.0),(.46,.05),(.34,.05),(.34,0)],16,'#58c8ff'); m.bola(0,0,.03,.15,'#c8f4ff',rz=.08); [m.caixa(math.cos(a)*.52,math.sin(a)*.52,0,.12,.12,.05,'#58c8ff') for a in(0,1.571,3.142,4.712)]; m.brilho=0; m.sai()
+        for i in range(n): a=math.radians(-78+156*i/(n-1)); m.entra(math.sin(a)*1.75,.15,.75+math.cos(a)*1.25,ry=math.degrees(a),e=1.25); petala_runa(m,1.55); m.sai()
+        m.sai()
+    return f
+def rocha_ceu(m,E): w,h=E.fw/32,E.fh/32; m.vento=0; m.torno(0,.3,.15,[(w*.12,0),(w*.42,h*.3),(w*.46,h*.55),(w*.24,h*.85),(0,h)],6,'#7f9ab8'); m.torno(w*.12,.25,.1,[(w*.05,0),(w*.25,h*.25),(w*.22,h*.45),(0,h*.62)],5,'#5f7a98')
+def nuvem_o(m,E): w=E.fw/32; [m.bola(x*w,.4+R(m,-.2,.2),.75+R(m,0,.3),w*q,'#f2f8ff',ry=w*q*.8,rz=w*q*.62,jit=.08,sub=2) for x,q in((-.32,.17),(-.12,.24),(.12,.27),(.33,.18))]
+def flor_ceu(m,E): m.torno(0,.4,0,[(.5,0),(.4,.15)],9,'#4a3a7a'); [m.folha((0,.4,.12),6.283*i/9,1.5,.42,'#6a78e8' if i%2 else '#8a9af8',1.0,.7,4,.2) for i in range(9)]; m.brilho=.6; m.bola(0,.4,.45,.28,'#ffd890'); m.brilho=0
+def djinn(m,E): c='#e4ecf6'; h=E.fh/32*.62; m.torno(0,.4,0,[(.7,0),(.75,.3),(.5,.45)],10,esc(c,.85)); m.tubo([(0,.4,.4),(.35,.4,.9),(-.3,.4,1.6),(.15,.4,2.4),(0,.4,3.1)],[.18,.34,.42,.5,.42],c,9); m.bola(0,.4,3.5,.72,c,ry=.45,rz=.6); m.tubo([(-.7,.3,3.7),(-.6,-.1,3.2),(.3,-.15,3.3)],.17,esc(c,.93),6); m.tubo([(.7,.3,3.7),(.6,-.12,3.25),(-.3,-.2,3.4)],.17,esc(c,.96),6); m.bola(0,.35,4.5,.4,c,rz=.46); m.torno(0,.4,4.6,[(.44,0),(.5,.2),(.3,.45),(0,.55)],10,esc(c,.9)); m.brilho=.5; m.bola(0,-.1,4.85,.09,'#58c8f8'); m.brilho=0
+def anjo(m,E):
+    c='#eef2fa'; m.cil(0,.8,0,1.5,.5,esc(c,.8),12); m.torno(0,.8,.5,[(1.1,0),(.85,1.0),(.5,2.6),(.62,3.3),(.25,3.9)],12,c); m.bola(0,.75,4.4,.42,c,rz=.5); m.torno(0,.85,4.3,[(.5,-.7),(.5,0),(.4,.5),(0,.62)],10,esc(c,.9))
+    for s in(-1,1):
+        m.tubo([(s*.55,.75,3.6),(s*.9,.4,2.9),(s*1.05,-.05,2.9)],[.2,.15,.1],esc(c,.95),6)
+        for i in range(7): a=math.radians(62-17*i); L=3.6-.28*i; m.placa([(s*.35,1.1,3.3-.1*i),(s*(.35+math.cos(a)*L),1.35,3.3+math.sin(a)*L),(s*(.35+math.cos(a-.17)*L*.93),1.35,3.3+math.sin(a-.17)*L*.93),(s*.35,1.1,3.0-.1*i)],esc(c,1.0-.03*i),.06)
+def arvore_c(m,E):
+    mr='#a8704a'; m.tubo([(0,1,0),(.4,1,1.6),(-.5,1,3.2),(-1.6,1,4.8),(-1.9,1,6.6),(-.6,1,8.2)],[.9,.65,.5,.38,.28,.1],mr,8); m.tubo([(.2,1,1.2),(1.5,1,2.6),(2.6,1,4.4),(2.4,1,6.4),(1.0,1,8.0)],[.55,.42,.34,.25,.08],esc(mr,1.1),7); [m.tubo([(0,1,.3),(math.cos(a)*2.2,1+math.sin(a)*1.6,.05)],[.5,.05],mr,6) for a in[.9*i for i in range(7)]]
+    m.brilho=.35; m.vento=.2; [m.bola(x,y,z,r,'#7ae8c0',jit=.35,sub=2,cima='#c8fff0') for x,y,z,r in((-2.6,1,7.4,1.0),(1.4,.8,8.8,1.05),(3.6,1,6.8,.9),(3.6,.7,4.4,.85),(-3.0,.8,4.4,1.15),(-.2,.6,3.0,.6))]; m.vento=0; m.brilho=.8; m.torno(.2,1,4.6,[(0,0),(.62,1.1),(.5,1.9),(0,3.0)],6,'#48c0f0'); m.brilho=0
+def fogo_verde(alt=1.5,taca=False): return lambda m,E:(m.torno(0,.2,0,[(.3,0),(.1,.12),(.08,alt-.3),(.3 if taca else .16,alt)],8,'#33404a'),fogo(m,0,.2,alt,.34 if taca else .22,('#20c8a0','#a8ffe0')))
+def velas_v(n): 
+    def f(m,E):
+        for i in range(n): a=6.28*i/n; r=0 if n==1 else .22; hh=R(m,.25,.6); x,y=math.cos(a)*r,.3+math.sin(a)*r; m.cil(x,y,0,.1,hh,'#d8e0cc',7); m.brilho=1; m.torno(x,y,hh+.02,[(.02,0),(.06,.08),(0,.22)],5,'#58ffc0'); m.brilho=0
+    return f
+def cabeca_drag(m,E): m.entra(0,.2,1.5,e=1.2); m.bola(0,0,.5,.42,'#4a4450',ry=.4,rz=.38,sub=2); m.caixa(0,-.5,.2,.4,.6,.3,'#4a4450',tx=.75); [m.tubo([(s*.3,.1,.8),(s*.6,.3,1.2),(s*.55,.2,1.6)],[.12,.08,.01],'#6a6068',5) for s in(-1,1)]; m.brilho=.9; [m.bola(s*.2,-.32,.6,.07,'#30e0b0') for s in(-1,1)]; m.brilho=0; m.sai()
+def castelo(m,E):
+    c='#5a5260'; W=11
+    for s in(-1,1):
+        m.caixa(s*W*.42,1.3,0,2.2,2.6,5.2,c); [pedras_muro_(m,s*W*.42,z,2.2,0,c) for z in(.2,1.8,3.4)]; [m.caixa(s*W*.42+x,1.3+y,5.2,.55,.55,.7,esc(c,1.12)) for x in(-.8,0,.8) for y in(-1,1)]
+    m.caixa(0,1.5,0,W*.68,1.5,3.6,esc(c,.92)); [m.caixa(-W*.3+.95*i,1.0,3.6,.55,.55,.6,esc(c,1.12)) for i in range(8)]; [pedras_muro_(m,x,z,1.9,.75,c) for x in(-2.4,2.4) for z in(.2,1.6)]
+    m.perfil([(-1.0,0),(-1.0,1.6),(-.6,2.2),(0,2.45),(.6,2.2),(1.0,1.6),(1.0,0)][::-1],.55,.76,'#3a333e'); m.perfil([(-.8,0),(-.8,1.55),(-.45,2.0),(0,2.2),(.45,2.0),(.8,1.55),(.8,0)][::-1],.45,.6,'#7a4e34'); [m.caixa(0,.42,z,1.5,.06,.12,'#33303a') for z in(.5,1.4)]; m.brilho=.9; [m.bola(s*1.5,.4,2.0,.16,'#30e0b0') for s in(-1,1)]; m.brilho=0
+def pedras_muro_(m,x,z,w,y,c): [m.caixa(x-w*.35+w*.35*i+(.1 if j%2 else 0),y-.03,z+.5*j,w*.31,.1,.42,esc(c,R(m,.95,1.25))) for i in range(3) for j in range(3)]
+def monte_lava(m,E):
+    w=E.fw/32; h=min(1.5,E.fh/32*.45); n=1 if w<3.2 else 3
+    for i in range(n):
+        x=(i-(n-1)/2)*w*.32; q=w*(.46 if n==1 else .27)*(1-.15*(i%2)); y=.7+.4*(i%2); m.torno(x,y,0,[(q,0),(q*.8,h*.45),(q*.5,h*.9),(q*.34,h),(q*.26,h*.8)],10,'#5a3f38',); [m.tubo([(x+math.cos(a)*q*.45,y+math.sin(a)*q*.45,h*.9),(x+math.cos(a)*q,y+math.sin(a)*q,0)],[q*.12,q*.16],'#4a332e',5) for a in[.785*k for k in range(8)]]; m.brilho=1; m.cil(x,y,h*.8,q*.3,.06,'#ffb030',10); m.bola(x,y,h*.86,q*.16,'#ff7a1e',rz=q*.1); m.brilho=0
+def estalag(m,E): w,h=E.fw/32,E.fh/32*.95; [m.torno(x*w,.3+y,0,[(w*q,0),(w*q*.72,h*t*.35),(w*q*.35,h*t*.7),(0,h*t)],7,esc('#7a5a44',R(m,.85,1.1))) for x,y,q,t in((-.08,0,.3,1),(.3,.1,.18,.6),(-.33,.1,.14,.42))]
+def serpente(m,E): m.tubo([(-1.4,.6,.1),(-.6,.3,.25),(.6,.2,.4),(1.1,.6,1.0),(.2,.9,1.7),(-.7,.6,2.3),(-.1,.2,3.1),(.7,.5,3.9),(.3,.7,4.8),(.1,.5,5.6)],[.08,.22,.27,.27,.26,.25,.23,.2,.16,.1],'#c0382c',8); m.torno(.1,.5,5.5,[(.1,0),(.24,.25),(.08,.5)],6,'#8a2620'); fogo(m,.1,.5,5.95,.3); estalag(m,E) if 0 else pedras_escuras(m)
+def pedras_escuras(m,r=1.1): [m.torno(math.cos(a)*r,.6+math.sin(a)*r*.7,0,[(.3,0),(.18,.4),(0,.8)],5,'#3a2a2c') for a in(.4,1.6,2.7,3.9,5.2)]
+def mao(m,E):
+    c='#b8402c'; m.tubo([(0,.8,0),(.1,.8,1.4),(0,.8,2.5)],[.75,.5,.62],c,9); m.bola(0,.8,2.9,.85,c,ry=.5,rz=.7,sub=2)
+    for x,a,L in((-.7,-28,1.9),(-.3,-10,2.5),(.2,6,2.6),(.62,22,2.2)): r=math.radians(a); p=(x,.8,3.3); q=(x+math.sin(r)*L*.6,.6,3.3+math.cos(r)*L*.6); t=(x+math.sin(r)*L*.8,-.1,3.3+math.cos(r)*L); m.tubo([p,q,t],[.24,.19,.12],c,6); m.tubo([t,(t[0]+.05,t[1]-.55,t[2]-.05)],[.12,.004],'#2a1a1c',5)
+    m.tubo([(.8,.7,2.7),(1.5,.3,3.1),(1.7,-.1,3.8)],[.26,.19,.1],c,6); m.tubo([(1.7,-.1,3.8),(1.6,-.5,4.3)],[.1,.004],'#2a1a1c',5); pedras_escuras(m,1.4); m.brilho=.9; m.tubo([(-.3,.35,2.2),(.05,.28,2.8),(-.1,.3,3.2)],.05,'#ffb030',4); m.brilho=0
+def tocha_i(m,E): m.torno(0,.3,0,[(.32,0),(.14,.2),(.12,2.0),(.24,2.4)],7,'#5a2622'); [m.tubo([(math.cos(a)*.2,.3+math.sin(a)*.2,2.2),(math.cos(a)*.38,.3+math.sin(a)*.38,2.75)],[.06,.005],'#2a1a1c',4) for a in(0,1.57,3.14,4.71)]; fogo(m,0,.3,2.35,.4)
+def cabeca_dem(m,E):
+    m.entra(0,1.0,.6,e=1.5); c='#a83428'; m.bola(0,0,1.7,1.0,c,ry=.8,rz=1.1,sub=2,jit=.05); m.caixa(0,-.7,.7,.9,.7,.7,esc(c,.9),tx=1.2); m.brilho=1; [m.bola(s*.42,-.72,1.85,.17,'#ffd040',rz=.1) for s in(-1,1)]; m.brilho=0; [m.tubo([(s*.28,-.95,1.05),(s*.3,-1.05,1.45)],[.09,.005],'#fff0d0',4) for s in(-1,1)]; [m.caixa(x,-1.05,.95,.12,.08,.2,'#fff0d0') for x in(-.12,.12)]
+    for s in(-1,1): m.tubo([(s*.7,0,2.3),(s*2.0,0,2.2),(s*3.3,0,2.7),(s*3.9,0,3.8)],[.36,.3,.2,.01],'#2a2024',8); [ (m.tubo([(s*x,-.2,2.0),(s*x,-.2,1.4)],.02,'#d8c8a0',3),m.bola(s*x,-.2,1.25,.17,cc)) for x,cc in((1.5,'#e8dcc4'),(2.2,'#58c8a0'),(2.9,'#e0a83a'))]
+    m.brilho=1; [fogo(m,x,0,2.55-abs(x)*.05,.22) for x in(-.4,.4)]; m.brilho=0; m.sai(); [m.tubo([(0,.9,.9),(math.cos(a)*2.2,.9+math.sin(a)*.8,.05)],[.35,.03],'#4a2a26',6) for a in(0,.8,1.9,2.6,3.6,4.6,5.6)]
+def porta_caveira(m,E):
+    c='#5a4038'; [m.bola(s*(1.3-.1*i),.9,.45+.75*i,.62,esc(c,R(m,.85,1.2)),jit=.25,sub=1) for s in(-1,1) for i in range(4)]; m.brilho=1; m.perfil([(-.85,0),(-.8,1.9),(0,2.4),(.8,1.9),(.85,0)][::-1],.8,.95,'#ffb838'); m.brilho=.8; m.caixa(0,.75,.3,.8,.05,1.2,'#fff0a0'); m.brilho=0; m.bola(0,.7,3.3,1.15,'#4a342e',ry=.85,rz=.95,sub=2); m.caixa(0,-.0,2.3,1.2,.6,.6,'#4a342e',tx=1.2); [m.bola(s*.42,-.02,3.3,.27,'#140c0e',ry=.2) for s in(-1,1)]; m.brilho=1; [m.bola(s*.42,-.17,3.3,.1,'#ff8a2a') for s in(-1,1)]; m.brilho=0; [m.caixa(-.4+.27*i,-.3,2.2,.17,.1,.3,'#d8c8a8') for i in range(4)]; [m.tubo([(s*.95,.7,3.7),(s*1.9,.7,3.9),(s*2.2,.6,4.8)],[.34,.24,.01],'#2a2024',7) for s in(-1,1)]
+def bolhas(m,E): h=E.fh/32; m.brilho=.35; m.vento=.7; [m.bola(R(m,-.3,.3),.3+R(m,-.2,.2),h*R(m,.15,.95),R(m,.08,.2),'#c8f4f0',sub=2) for _ in range(6)]; m.brilho=m.vento=0
+def alga(c,c2,fina=False):
+    def f(m,E):
+        h=E.fh/32*.85; w=E.fw/32; m.vento=1; n=5 if not fina else 4
+        for i in range(n):
+            a=6.28*i/n; x,y=math.cos(a)*w*.12,.3+math.sin(a)*w*.1; H=h*R(m,.65,1); P=[(x+math.sin(t*4+i)*.14*t+math.cos(a)*w*.3*t,y+math.sin(a)*.2*t,H*t) for t in(0,.25,.5,.75,1)]; m.tubo(P,[.05,.05,.04,.03,.005] if fina else [.04,.035,.03,.02,.004],c,4)
+            if not fina: [[m.folha(P[k],1.57+s*1.57+R(m,-.4,.4),.42,.2,c2,.4,.6,3,.2) for s in(-1,1)] for k in(1,2,3)]+[m.folha(((P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2,(P[k][2]+P[k+1][2])/2),3.1*s,.36,.18,esc(c2,1.12),.4,.6,3,.2) for k in(1,2,3) for s in(0,1)]
+        m.vento=0; m.bola(0,.3,0,w*.22,'#5a7a98',rz=.14,jit=.2)
+    return f
+def fita(m,E): h=E.fh/32*.9; m.vento=1; [m.faixa([m.P((x+math.sin(t*1.4+x)*.2-.2,.3+x*.2,h*q*t/7)) for t in range(8)],[m.P((x+math.sin(t*1.4+x)*.2+.22*(1-t/8),.36+x*.2,h*q*t/7)) for t in range(8)],c,False) for x,q,c in((-.2,1,'#1f7a68'),(.2,.75,'#2f9a80'),(.02,.55,'#186050'))]; m.vento=0
+def respiro(c): return lambda m,E:(m.torno(0,.6,0,[(E.fw/64,0),(E.fw/64*.85,.5),(E.fw/64*.55,.8),(E.fw/64*.4,.72),(E.fw/64*.36,.4)],12,c),m.cil(0,.6,.42,E.fw/64*.36,.02,'#0e1430',12),bolhas(m,E))
+def anemona(m,E): w=E.fw/32*.5; m.torno(0,.5,0,[(w*.5,0),(w*.34,.5),(w*.36,1.1),(w*.5,1.4)],10,'#8a5a6a'); m.vento=.5; [m.folha((0,.5,1.35),6.283*i/n,w*l,.26,c,e_,.9,4,.15) for n,l,c,e_ in((16,1.05,'#e8788a',.5),(12,.85,'#f8a0a8',1.0)) for i in range(n)]; m.vento=0; m.bola(0,.5,1.5,w*.24,'#c8b088',rz=.14)
+def junco(m,E): h=E.fh/32*.85; m.vento=.5; [m.torno(R(m,-.3,.3),.3+R(m,-.2,.2),0,[(.08,0),(.06,h*R(m,.4,.6)),(0,h*R(m,.75,1))],4,esc('#d08a4a',R(m,.85,1.15))) for _ in range(12)]; m.vento=0; m.bola(0,.3,0,.45,'#5a7a98',rz=.12,jit=.2)
+def coral_v(m,E): [m.torno(x,.35,0,[(.2,0),(.26,h*.6),(.2,h),(.1,h*.9)],7,'#c03048') for x,h in((-.25,2.0),(.2,1.4),(.02,.9))]; m.bola(0,.35,0,.5,'#5a7a98',rz=.14,jit=.2)
+q_('lucida/06 03 01 02 11 16 10 12 04 00',brilhos('#8affea',10)); q_('lucida/07 13',olho_runas(7)); q_('lucida/15',olho_runas(5)); q_('lucida/09',lambda m,E:(m.entra(0,.2,.4,ry=-24,e=1.5),petala_runa(m,1.6),m.sai()))
+q_('ceu/39 33 17 16 32 34 41 11 20 29 35',rocha_ceu); q_('ceu/38 08',flor_ceu); q_('ceu/43',djinn); q_('ceu/23',anjo); q_('ceu/04 01 02',nuvem_o); q_('ceu/36',arvore_c)
+q_('pedra/50 17 18 16 72',fogo_verde()); q_('pedra/15',fogo_verde(1.1,True)); q_('pedra/07 86 13 68 60',velas_v(5)); q_('pedra/09 78 49',velas_v(3)); q_('pedra/08',velas_v(1)); q_('pedra/91 37',brilhos('#58ffc0',7)); q_('pedra/39',cabeca_drag); q_('pedra/28 29',lambda m,E:(m.cil(0,.3,.01,.42,.03,'#0c0a18',12),m.torno(0,.3,0,[(.42,0),(.55,0),(.52,.12),(.42,.12)],12,'#5a5260'))); q_('pedra/75',lambda m,E:(bau(m,2.1,1.5,'#7a5236','#5a98b8',True),[m.bola(s*1.2,-.3,.12,.42,OURO,rz=.25,jit=.5) for s in(-1,1)])); q_('pedra/20 21 47',lambda m,E:(m.entra(0,.35,.95,rx=80),m.cil(0,0,-.15,.85,.3,'#5a4a4e',14),m.torno(0,0,.15,[(.6,0),(.75,.0),(.7,.1),(.6,.1)],14,'#6a5a5e'),setattr(m,'brilho',.8),[m.bola(s*.26,.14,.2,.1,'#30e0b0') for s in(-1,1)],setattr(m,'brilho',0),m.caixa(0,-.3,.12,.5,.12,.12,'#33282c'),m.sai()))
+q_('pedra/74',lambda m,E:(m.caixa(0,.5,0,1.2,1.0,.7,'#5f6470'),m.torno(0,.5,.7,[(.5,0),(.4,.9),(.5,1.5),(.2,1.9)],9,'#8a90a0'),m.bola(0,.5,2.8,.32,'#8a90a0',rz=.38),m.tubo([(-.45,.4,2.1),(0,.0,1.7),(.45,.4,2.1)],.13,'#7a8090',6))); q_('pedra/61',lambda m,E:(m.caixa(0,.6,0,1.7,1.1,.8,'#6a7080'),m.caixa(0,.6,.8,1.85,1.25,.2,'#8a90a0',tx=.9,ty=.85))); q_('pedra/entrada',castelo)
+q_('infernal/13 37 12 08 09 35 30 32',monte_lava); q_('infernal/29 36 15 34 28 16',estalag); q_('infernal/38',serpente); q_('infernal/05 02',brilhos('#ffb030',9)); q_('infernal/33',mao); q_('infernal/18 25',tocha_i); q_('infernal/31 fundo_chefe',cabeca_dem); q_('infernal/entrada',porta_caveira)
+q_('oceano/83 80 81 82 96 118',bolhas); q_('oceano/09 107 11 100',alga('#2f7a5a','#48c090')); q_('oceano/119 31 114',alga('#4a7a3a','#6aa04a',True)); q_('oceano/115 86',respiro('#4a5a88')); q_('oceano/92 108',respiro('#4a88b8')); q_('oceano/104',respiro('#a8c8d0')); q_('oceano/01 116 00 113',anemona); q_('oceano/46 45',junco); q_('oceano/105',coral_v); q_('oceano/102 64',fita)
+def chave(img): return img.split('interiors/')[1][:-4] if 'interiors/' in img else img.split('masmorras/')[1][:-4].replace('bib/','')
+def masm_usados():
+    M=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../dados/masmorras.json')))['masmorras']; U={}
+    for d in M.values():
+        for s in d['sprites']+[d['entrada']]:
+            if s.get('image'): U['S:'+s['image']]=['S:'+s['image'],s['image'],s['fw'],s['fh']]
+    return list(U.values())
 def fazer(img,fw,fh):
-    k=img.split('interiors/')[1][:-4]; m=Malha(k); f=R_.get(k)
+    k=chave(img); m=Malha(k); f=R_.get(k)
     if f: f(m,Em(m,fw,fh)); m.ao(.45); return m,'ok'
     return m,('gente' if k in GENTE else 'vazio' if k in VAZIO else 'FALTA')
 if __name__=='__main__':
     D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); U={u[1].split('interiors/')[1][:-4] for u in json.load(open(D+'/blender/usados.json'))['salas']}; C=json.load(open(D+'/dados/personagens3d.json'))['personagens']
-    print('sem receita:',sorted(U-set(R_)-set(GENTE)-VAZIO)); print('nome errado:',sorted((set(R_)|set(GENTE)|VAZIO)-U)); print('cid errado:',sorted({g[0] for l in GENTE.values() for g in l if not C.get(g[0])}))
+    U|={chave(u[1]) for u in masm_usados()}; print('sem receita:',sorted(U-set(R_)-set(GENTE)-VAZIO)); U|={chave(u[1]) for u in masm_usados()}; print('nome errado:',sorted((set(R_)|set(GENTE)|VAZIO)-U)); print('cid errado:',sorted({g[0] for l in GENTE.values() for g in l if not C.get(g[0])}))
     p=lambda k:'assets/interiors/'+k+'.png'; json.dump({'gente':{p(k):v for k,v in sorted(GENTE.items())},'parede':sorted('S:'+p(k) for k in PAREDE)},open(D+'/dados/salas3d.json','w'),separators=(',',':'),ensure_ascii=False)

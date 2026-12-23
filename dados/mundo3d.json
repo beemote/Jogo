@@ -1,19 +1,353 @@
 {
  "_nota": "Tudo do visual 3D: câmera, luz do dia e da noite, neblina, morros, capim, distância dos objetos. 1 ladrilho do mapa = 1 metro.",
- "camera": {"distancias": {"perto": 10.5, "medio": 15, "longe": 21}, "inclina": 46, "inclinaMin": 18, "inclinaMax": 72, "campo": 46, "giroMouse": 0.35, "giroDedo": 0.32, "tecla": [81, 69], "giroTecla": 110, "alvoAltura": 1.0, "suave": 14},
- "sol": {"cor": "#fff0d8", "energia": 0.80, "angulo": [-50, 34], "sombraDist": 42},
- "ambiente": {"cor": "#c8d4f0", "energia": 0.54},
- "ceu": {"cima": "#5b9fe0", "horizonte": "#cfe6f4", "chao": "#a9c8a4"},
- "noite": {"sol": "#8fa8ff", "solEnergia": 0.24, "ambiente": "#5468b4", "ambienteEnergia": 0.42, "cima": "#0a1030", "horizonte": "#27356a"},
- "tarde": {"sol": "#ffa458", "horizonte": "#ffb37a"},
- "neblina": {"inicio": 42, "fim": 82, "chuva": 0.75, "areia": 0.45},
- "luzes": {"maximo": 7, "alcance": 7.5, "cor": "#ffb45a", "energia": 1.6, "heroi": 7.0},
- "relevo": {"baixo": 1.9, "alto": 2.7},
- "agua": {"nivel": -0.3, "fundo": -0.85},
- "capim": {"porPedaco": 1300, "distancia": 34, "biomas": {"floresta": 1, "campo": 1, "pantano": 0.9, "praia": 0.08, "neve": 0.12, "mortos": 0.35, "amaldicoada": 0.25, "deserto": 0.05, "rochoso": 0.08, "vulcao": 0}, "flores": 0.05},
- "objetos": {"distancia": 78, "pequenos": 40},
- "personagens": {"distancia": 62, "nomes": 38},
- "salas": {"inclina": 52, "margem": 1.12, "altura": 2.7, "luz": 1.0, "vitral": ["capela", "mansao"], "fora": ["arena", "acampamento"],
-  "estilo": {"ferraria": "pedra", "mansao": "nobre", "guilda": "pedra", "vidraria": "pedra", "capela": "nobre", "cabana_cacador": "madeira", "taverna": "lisa", "biblioteca": "pedra", "prisao": "tijolo", "cela": "tijolo", "torre_magos": "magica", "pescador": "madeira", "casa": "lisa", "moinho": "madeira", "julgamento": "tijolo", "cozinheiro": "lisa"}},
- "corVida": 1.0
+ "camera": {
+  "distancias": {
+   "perto": 10.5,
+   "medio": 15,
+   "longe": 21
+  },
+  "inclina": 46,
+  "inclinaMin": 18,
+  "inclinaMax": 72,
+  "campo": 46,
+  "giroMouse": 0.35,
+  "giroDedo": 0.32,
+  "tecla": [
+   81,
+   69
+  ],
+  "giroTecla": 110,
+  "alvoAltura": 1.0,
+  "suave": 14
+ },
+ "sol": {
+  "cor": "#fff0d8",
+  "energia": 0.8,
+  "angulo": [
+   -50,
+   34
+  ],
+  "sombraDist": 42
+ },
+ "ambiente": {
+  "cor": "#c8d4f0",
+  "energia": 0.54
+ },
+ "ceu": {
+  "cima": "#5b9fe0",
+  "horizonte": "#cfe6f4",
+  "chao": "#a9c8a4"
+ },
+ "noite": {
+  "sol": "#8fa8ff",
+  "solEnergia": 0.24,
+  "ambiente": "#5468b4",
+  "ambienteEnergia": 0.42,
+  "cima": "#0a1030",
+  "horizonte": "#27356a"
+ },
+ "tarde": {
+  "sol": "#ffa458",
+  "horizonte": "#ffb37a"
+ },
+ "neblina": {
+  "inicio": 42,
+  "fim": 82,
+  "chuva": 0.75,
+  "areia": 0.45
+ },
+ "luzes": {
+  "maximo": 7,
+  "alcance": 7.5,
+  "cor": "#ffb45a",
+  "energia": 1.6,
+  "heroi": 7.0
+ },
+ "relevo": {
+  "baixo": 1.9,
+  "alto": 2.7
+ },
+ "agua": {
+  "nivel": -0.3,
+  "fundo": -0.85
+ },
+ "capim": {
+  "porPedaco": 1300,
+  "distancia": 34,
+  "biomas": {
+   "floresta": 1,
+   "campo": 1,
+   "pantano": 0.9,
+   "praia": 0.08,
+   "neve": 0.12,
+   "mortos": 0.35,
+   "amaldicoada": 0.25,
+   "deserto": 0.05,
+   "rochoso": 0.08,
+   "vulcao": 0
+  },
+  "flores": 0.05
+ },
+ "objetos": {
+  "distancia": 78,
+  "pequenos": 40
+ },
+ "personagens": {
+  "distancia": 62,
+  "nomes": 38
+ },
+ "salas": {
+  "inclina": 52,
+  "margem": 1.12,
+  "altura": 2.7,
+  "luz": 1.0,
+  "vitral": [
+   "capela",
+   "mansao"
+  ],
+  "fora": [
+   "arena",
+   "acampamento"
+  ],
+  "estilo": {
+   "ferraria": "pedra",
+   "mansao": "nobre",
+   "guilda": "pedra",
+   "vidraria": "pedra",
+   "capela": "nobre",
+   "cabana_cacador": "madeira",
+   "taverna": "lisa",
+   "biblioteca": "pedra",
+   "prisao": "tijolo",
+   "cela": "tijolo",
+   "torre_magos": "magica",
+   "pescador": "madeira",
+   "casa": "lisa",
+   "moinho": "madeira",
+   "julgamento": "tijolo",
+   "cozinheiro": "lisa"
+  }
+ },
+ "corVida": 1.0,
+ "masm": {
+  "lucida": {
+   "tipo": "rocha",
+   "altura": 2.6,
+   "rocha": "#6a6490",
+   "topo": "#9088b8",
+   "tom": "#ffffff",
+   "fundo": "#141028",
+   "sol": "#d8d0ff",
+   "solEnergia": 0.62,
+   "ambiente": "#b8b0e8",
+   "ambienteEnergia": 0.72,
+   "nevoa": 12,
+   "liquido": "#38b8c8",
+   "densidade": 0.34,
+   "enfeites": [
+    [
+     "DEC_MOR_COGUMELO_01_v01",
+     1.0
+    ],
+    [
+     "DEC_MOR_COGUMELO_05_v01",
+     1.0
+    ],
+    [
+     "DEC_PAN_COGUMELO_03_v01",
+     1.0
+    ],
+    [
+     "S:assets/masmorras/lucida/bib/ANI_09.png",
+     0.45
+    ],
+    [
+     "S:assets/masmorras/lucida/bib/ANI_03.png",
+     0.7
+    ]
+   ],
+   "noChaoDensidade": 0.07,
+   "noChao": [
+    [
+     "DEC_MOR_COGUMELO_01_v01",
+     0.6
+    ],
+    [
+     "DEC_PAN_COGUMELO_03_v01",
+     0.7
+    ],
+    [
+     "capim_0",
+     1,
+     "#58b8a8"
+    ],
+    [
+     "capim_1",
+     1.2,
+     "#7888d8"
+    ]
+   ]
+  },
+  "ceu": {
+   "tipo": "ilha",
+   "altura": 6.5,
+   "rocha": "#98949c",
+   "topo": "#b8b0a4",
+   "fundo": "#a8d4f0",
+   "sol": "#fff4dc",
+   "solEnergia": 0.62,
+   "ambiente": "#d0e0ff",
+   "ambienteEnergia": 0.46,
+   "nevoa": 40,
+   "nuvem": [
+    "S:assets/masmorras/ceu/bib/ANI_04.png",
+    "S:assets/masmorras/ceu/bib/ANI_01.png"
+   ],
+   "densidade": 0,
+   "enfeites": [
+    [
+     "x",
+     1
+    ]
+   ],
+   "tom": "#b4c49a",
+   "noChaoDensidade": 0.22,
+   "noChao": [
+    [
+     "capim_0",
+     1.1,
+     "#a8d078"
+    ],
+    [
+     "capim_1",
+     1.1,
+     "#98c888"
+    ],
+    [
+     "florzinha_azul",
+     1
+    ],
+    [
+     "florzinha_branca",
+     1
+    ],
+    [
+     "florzinha_amarela",
+     1
+    ]
+   ]
+  },
+  "pedra": {
+   "tipo": "muro",
+   "altura": 2.7,
+   "rocha": "#8a8494",
+   "topo": "#8a8494",
+   "fundo": "#0e0c14",
+   "sol": "#e0e4f0",
+   "solEnergia": 0.55,
+   "ambiente": "#a8b8c4",
+   "ambienteEnergia": 0.72,
+   "nevoa": 12,
+   "liquido": "#2a7a8a",
+   "enfeites": [],
+   "laje": 1.5,
+   "tom": "#ffffff"
+  },
+  "infernal": {
+   "tipo": "rocha",
+   "altura": 2.8,
+   "rocha": "#7a5a50",
+   "topo": "#9a6e5c",
+   "fundo": "#1c0806",
+   "sol": "#ffd0a8",
+   "solEnergia": 0.62,
+   "ambiente": "#e0b0a0",
+   "ambienteEnergia": 0.62,
+   "nevoa": 13,
+   "liquido": "#ff7a1e",
+   "lava": 1,
+   "densidade": 0.28,
+   "enfeites": [
+    [
+     "S:assets/masmorras/infernal/bib/ANI_29.png",
+     0.9
+    ],
+    [
+     "S:assets/masmorras/infernal/bib/ANI_34.png",
+     1.1
+    ],
+    [
+     "S:assets/masmorras/infernal/bib/ANI_12.png",
+     1.0
+    ],
+    [
+     "S:assets/masmorras/infernal/bib/ANI_02.png",
+     0.8
+    ]
+   ]
+  },
+  "oceano": {
+   "tipo": "rocha",
+   "altura": 2.4,
+   "rocha": "#6a80a4",
+   "topo": "#8ca4c8",
+   "tom": "#ffffff",
+   "fundo": "#123a62",
+   "sol": "#e0f4ff",
+   "solEnergia": 0.62,
+   "ambiente": "#b0d0ec",
+   "ambienteEnergia": 0.62,
+   "nevoa": 11,
+   "densidade": 0.55,
+   "enfeites": [
+    [
+     "S:assets/masmorras/oceano/bib/ANI_09.png",
+     0.55
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_11.png",
+     0.6
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_102.png",
+     0.55
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_01.png",
+     0.5
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_46.png",
+     0.55
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_105.png",
+     0.7
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_119.png",
+     0.9
+    ]
+   ],
+   "noChaoDensidade": 0.08,
+   "noChao": [
+    [
+     "S:assets/masmorras/oceano/bib/ANI_119.png",
+     0.5
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_11.png",
+     0.3
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_46.png",
+     0.3
+    ],
+    [
+     "S:assets/masmorras/oceano/bib/ANI_105.png",
+     0.35
+    ]
+   ]
+  }
+ }
 }

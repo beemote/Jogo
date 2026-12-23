@@ -151,7 +151,8 @@ static func fazer(mapa:Mapa,d:Dictionary)->Dictionary:
 				var k2:=(j*CH+f-1)*4
 				_quad(st,Vector3(i,h0,j),Vector3(f,alt[k2+1],j),Vector3(i,alt[k+2],j+1),Vector3(f,alt[k2+3],j+1),Vector2(i,j)/CH,Vector2(f,j)/CH,Vector2(i,j+1)/CH,Vector2(f,j+1)/CH); i=f
 	var mi:=MeshInstance3D.new(); mi.mesh=st.commit(); mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var mt:=ShaderMaterial.new(); mt.shader=load("res://cliente/mundo3d/chao.gdshader")
-	mt.set_shader_parameter("tex",ImageTexture.create_from_image(img)); mt.set_shader_parameter("grao",Pecas3D.grao()); mt.set_shader_parameter("vivo",float(Dados.obter("mundo3d").get("corVida",1.1))); mi.material_override=mt; no.add_child(mi)
+	mt.set_shader_parameter("tex",ImageTexture.create_from_image(img)); mt.set_shader_parameter("grao",Pecas3D.grao()); if is_instance_valid(Vista.riscos): mt.set_shader_parameter("riscos",Vista.riscos.get_texture())
+	mt.set_shader_parameter("vivo",float(Dados.obter("mundo3d").get("corVida",1.1))); mi.material_override=mt; no.add_child(mi)
 	_agua(no,d); var inst:={}   # nome da peça → [[Transform3D, cor], …]
 	if not alt.is_empty() and (d.R1.size() or d.BR.size()): _morros(mapa,d,alt,inst)
 	_construidos(d,inst); _capim(d,alt,img,inst)
@@ -159,7 +160,8 @@ static func fazer(mapa:Mapa,d:Dictionary)->Dictionary:
 	return {"no":no,"alt":alt,"img":img}
 
 static func _multi(nome:String,L:Array,mato:bool)->MultiMeshInstance3D:
-	var mm:=MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.use_colors=true; mm.mesh=Pecas3D.do_mundo(nome); mm.instance_count=L.size()
+	var mm:=MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.use_colors=true; mm.mesh=Pecas3D.do_mundo(nome); if mm.mesh==null: mm.mesh=Pecas3D.malha(nome)
+	mm.instance_count=L.size()
 	for i in L.size(): mm.set_instance_transform(i,L[i][0]); mm.set_instance_color(i,L[i][1])
 	var n:=MultiMeshInstance3D.new(); n.name=nome; n.multimesh=mm; n.material_override=Pecas3D.material()
 	if mato: n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.visibility_range_end=float(cfg("capim").get("distancia",34))+16.0

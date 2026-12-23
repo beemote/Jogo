@@ -43,7 +43,8 @@ var mm_span := 40.0              # ladrilhos de lado no minimapa (+/−)
 var _unit: Control
 var _regiao: Control
 var _mm_vp: SubViewport
-var _mm_cam: Camera2D
+var _mm_mapa: Node2D
+var _mm_mundo: Texture2D
 var _mm_tex: TextureRect
 var _mm_t := 0.0
 var _info := {"nome": "—", "zona": "", "verde": true, "coords": "0, 0", "sub": "", "lv": ""}
@@ -109,9 +110,9 @@ func _montar_regiao() -> void:
 	_mm_vp.size = Vector2i(172, 172)
 	_mm_vp.transparent_bg = false
 	_mm_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
-	_mm_vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
-	_mm_cam = Camera2D.new()
-	_mm_vp.add_child(_mm_cam)
+	_mm_mapa = Node2D.new()   # o mundo pintado (assets/mapa/mundo.webp) e, por cima, as fotos dos pedaços em volta
+	_mm_mapa.draw.connect(_desenhar_mapinha)
+	_mm_vp.add_child(_mm_mapa)
 	add_child(_mm_vp)
 	_mm_tex = TextureRect.new()
 	_mm_tex.name = "Minimapa"
@@ -243,13 +244,50 @@ func _process(d: float) -> void:
 	_mm_t += d
 	if _mm_t >= 0.15 and jogo and jogo.heroi:   # o minimapa redesenha ~7 vezes por segundo (barato) e o texto da região
 		_mm_t = 0.0
-		if _mm_vp.world_2d != jogo.get_viewport().world_2d:
-			_mm_vp.world_2d = jogo.get_viewport().world_2d
-		_mm_cam.global_position = jogo.heroi.global_position
-		_mm_cam.zoom = Vector2.ONE * (float(_mm_vp.size.x) / (mm_span * 32.0))
+		_mm_mapa.queue_redraw()
 		_mm_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 		_mm_tex.queue_redraw()
 		_atualizar_regiao()
+
+func _desenhar_mapinha() -> void:
+	var lado := float(_mm_vp.size.x)
+	_mm_mapa.draw_rect(Rect2(0, 0, lado, lado), Color("#1b2438"))
+	if jogo == null or jogo.heroi == null:
+		return
+	var esc := lado / mm_span   # pontos por ladrilho
+	var c: Vector2 = jogo.heroi.pos() / 32.0
+	var canto := c - Vector2.ONE * mm_span / 2.0
+	if jogo.sala != null or jogo.masm.dentro != null:   # dentro: o piso onde dá para andar
+		var o := Vector2.ZERO   # canto da grade (px) e o tamanho da casa dela
+		var casa := 32.0
+		var grade: Array = []
+		if jogo.sala != null:
+			o = Vector2.ZERO   # na sala a posição do herói já conta do canto dela
+			grade = jogo.sala.sala.get("solid", []) if jogo.sala.sala.get("solid") is Array else []
+			if grade.is_empty():
+				_mm_mapa.draw_rect(Rect2((o / 32.0 - canto) * esc, Vector2(jogo.sala.W, jogo.sala.H) / 32.0 * esc), Color("#7d8aa8"))
+		else:
+			var def: Dictionary = MasmorrasCliente.M().masmorras.get(str(jogo.masm.dentro.id), {})
+			o = Vector2(float(jogo.masm.dentro.ox), float(jogo.masm.dentro.oy))
+			casa = float(def.get("casa", 32))
+			grade = def.get("solid", [])
+		for j in grade.size():
+			var y := ((o.y + j * casa) / 32.0 - canto.y) * esc
+			if y < -esc * 2 or y > lado:
+				continue
+			var lin := str(grade[j])
+			for i in lin.length():
+				if lin[i] != "#":
+					_mm_mapa.draw_rect(Rect2(((o.x + i * casa) / 32.0 - canto.x) * esc, y, esc * casa / 32.0 + 0.6, esc * casa / 32.0 + 0.6), Color("#7d8aa8"))
+		return
+	if _mm_mundo == null and ResourceLoader.exists("res://assets/mapa/mundo.webp"):
+		_mm_mundo = load("res://assets/mapa/mundo.webp")
+	if _mm_mundo:
+		var k := _mm_mundo.get_width() / float(maxi(1, jogo.mundo.mapa.largura_tiles()))
+		_mm_mapa.draw_texture_rect_region(_mm_mundo, Rect2(0, 0, lado, lado), Rect2(canto * k, Vector2.ONE * mm_span * k))
+	for f in jogo.mundo.fotos.values():
+		if f.tex != null:
+			_mm_mapa.draw_texture_rect(f.tex, Rect2((Vector2(f.x0, f.y0) - canto) * esc, Vector2(f.n, f.n) * esc + Vector2(0.5, 0.5)), false)
 
 func _atualizar_regiao() -> void:
 	var p: Vector2 = jogo.heroi.pos()
@@ -299,55 +337,9 @@ func heroi(cid: String, classe: String, spec: String) -> void:
 		_rosto = rosto(cid)
 	_unit.queue_redraw()
 
-# o rosto do herói recortado do 1º quadro "parado, olhando pra baixo" (drawPortrait do HTML): acha as linhas com pixel, o rosto fica a ~38%
-# da altura do corpo; ampliado 2× (corpo de ~26 px) — o personagem pode ter portrait (imagem pronta), portraitY e portraitZoom
+# o rosto do herói: uma foto do modelo 3D (cliente/mundo3d/retrato.gd)
 static func rosto(cid: String) -> Texture2D:
-	var c := Boneco.dados(cid)
-	if c.is_empty():
-		return null
-	var cam := str(c.get("portrait", c.get("anims", {}).get("idle", {}).get("image", "")))
-	if not ResourceLoader.exists("res://" + cam):
-		return null
-	var t = load("res://" + cam)
-	var im: Image = t.get_image() if t is Texture2D else null
-	if im == null:
-		return null
-	if im.is_compressed():
-		im.decompress()
-	var saida := Image.create(30, 30, false, Image.FORMAT_RGBA8)
-	var F := int(c.get("frame", 64))
-	var fw := int(c.get("frameW", F))
-	if c.get("portrait"):
-		var z := minf(22.0 / im.get_width(), 22.0 / im.get_height())
-		var r := im.duplicate() as Image
-		r.resize(maxi(1, roundi(im.get_width() * z)), maxi(1, roundi(im.get_height() * z)), Image.INTERPOLATE_NEAREST)
-		saida.blend_rect(r, Rect2i(Vector2i.ZERO, r.get_size()), Vector2i(15 - r.get_width() / 2, 15 - r.get_height() / 2 + int(c.get("portraitY", 0))))
-		return ImageTexture.create_from_image(saida)
-	var q := im.get_region(Rect2i(0, 0, mini(fw, im.get_width()), mini(F, im.get_height())))
-	var y0 := -1
-	var y1 := -1
-	for y in q.get_height():
-		for x in q.get_width():
-			if q.get_pixel(x, y).a > 0:
-				if y0 < 0:
-					y0 = y
-				y1 = y + 1
-				break
-	if y0 < 0:
-		return null
-	var fy := floori(y0 + 0.38 * (y1 - y0))
-	var x0 := q.get_width()
-	var x1 := 0
-	for y in range(maxi(0, fy - 4), mini(q.get_height(), fy + 4)):
-		for x in q.get_width():
-			if q.get_pixel(x, y).a > 0:
-				x0 = mini(x0, x)
-				x1 = maxi(x1, x + 1)
-	var z2 := int(c.get("portraitZoom", clampi(roundi(52.0 / (y1 - y0)), 1, 3)))
-	var g := q.duplicate() as Image
-	g.resize(q.get_width() * z2, q.get_height() * z2, Image.INTERPOLATE_NEAREST)
-	saida.blend_rect(g, Rect2i(Vector2i.ZERO, g.get_size()), Vector2i(roundi(15 - (x0 + x1) / 2.0 * z2), roundi(15 - fy * z2) + int(c.get("portraitY", 0))))
-	return ImageTexture.create_from_image(saida)
+	return Retrato3D.foto(cid, true, 128)
 
 func _desenhar_unit() -> void:
 	Tema.quadro(_unit, Rect2(Vector2.ZERO, _unit.size))
