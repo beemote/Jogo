@@ -6,7 +6,7 @@ class_name Ator3D
 
 static var _cenas:={}; static var _libs:={}; static var _esq=load("res://cliente/mundo3d/esqueletos.gd")
 var cid:=""; var alt:=1.6; var raio:=.3; var esq:Skeleton3D; var malha:MeshInstance3D; var ap:AnimationPlayer; var fam:=""; var troca:={}; var _mat:ShaderMaterial; var _sombra:=true
-var giro:=0.0; var _anim:=""; var corpo:Node3D; var pisca_ate:=0
+var vivo:=false; var giro:=0.0; var _anim:=""; var corpo:Node3D; var pisca_ate:=0
 
 static func ficha(id:String)->Dictionary: var p=Dados.obter("personagens3d").get("personagens",{}).get(id); return p if p is Dictionary else {}
 static func _cena(cam:String)->PackedScene:
@@ -27,7 +27,8 @@ func montar(id:String,extra:=1.0)->bool:
 	corpo=c.instantiate(); add_child(corpo); corpo.scale=Vector3.ONE*float(p.esc)*extra; alt=float(p.alt)*extra; raio=float(p.raio)*extra; fam=str(p.fam); troca=p.get("anim",{})
 	var cc:Dictionary=_esq.corpo(corpo); esq=cc.esq; malha=cc.malha
 	if malha:
-		if fam=="gente": Real3D.vestir(malha)
+		var q0:=malha.mesh.surface_get_material(0); vivo=fam=="gente" or (q0!=null and q0.resource_name.begins_with("bicho"))
+		if vivo: Real3D.vestir(malha)
 		else: malha.material_override=Pecas3D.material()
 		malha.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if _sombra else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; malha.extra_cull_margin=1.5; malha.layers=2
 	if esq:
@@ -54,7 +55,7 @@ func tocar(nome:String,vel:=1.0,de_novo:=false)->void:
 
 func tinta(c:Color,pisca:=0.0)->void:
 	if malha==null: return
-	if fam=="gente": malha.set_instance_shader_parameter("tinta",c); malha.set_instance_shader_parameter("pisca",pisca); return
+	if vivo: malha.set_instance_shader_parameter("tinta",c); malha.set_instance_shader_parameter("pisca",pisca); return
 	if c==Color.WHITE and pisca<=0 and _mat==null: return
 	if _mat==null: _mat=Pecas3D.material().duplicate(); malha.material_override=_mat
 	_mat.set_shader_parameter("tinta",c); _mat.set_shader_parameter("pisca",Color(1,1,1,pisca))

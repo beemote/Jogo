@@ -9,6 +9,12 @@ func _ready() -> void:
 	var p0:=L.split(";")[0].split(",")
 	jogo.iniciar({"cid": Boneco.do_heroi(OS.get_environment("CLASSE") if OS.has_environment("CLASSE") else "mage"), "x": float(p0[0]), "y": float(p0[1])})
 	print("montou em ",Time.get_ticks_msec()-t0," ms")
+	if OS.get_environment("BICHOS")!="":   # BICHOS="id:anim:dx:dy:giro,…" → criaturas em volta do primeiro lugar (metros)
+		for q in OS.get_environment("BICHOS").split(","):
+			var b:=q.split(":"); var a3:=Ator3D.new(); Vista.raiz.add_child(a3)
+			if a3.montar(b[0]): a3.position=Vista.p3(Vector2(float(p0[0]),float(p0[1]))+Vector2(float(b[2]),float(b[3]))*Vista.T); a3.virar(deg_to_rad(float(b[4])),0,true); a3.tocar(b[1])
+			if b.size()>5:   # sexto campo: quem vai montado
+				var c3:=Ator3D.new(); Vista.raiz.add_child(c3); c3.montar(b[5]); c3.tocar("montado"); await get_tree().process_frame; c3.position=a3.sela()-Vector3(0,.50*c3.alt/1.6,0); c3.virar(deg_to_rad(float(b[4])),0,true)
 	for l in L.split(";"):
 		var p:=l.split(","); jogo.heroi.por_em(Vector2(float(p[0]),float(p[1]))); jogo.mundo.centro=jogo.heroi.position; t0=Time.get_ticks_msec(); jogo.mundo.atualizar(true)
 		Vista.giro=float(p[2]); Vista.inclina=float(p[3]); Vista.dist=float(p[4]); Vista.cortar(); jogo.clima.hora_fixa=float(p[5]); jogo.hud.visible=p.size()>6; jogo._hud.visible=p.size()>6

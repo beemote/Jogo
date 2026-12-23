@@ -2,17 +2,22 @@
 import sys,os,json,re
 import numpy as np
 from ficha import *
-import esqueleto as E, malha
-D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); OC=D+'/assets/modelos/chars'; OA=D+'/assets/modelos/anim'; os.makedirs(OC,exist_ok=True); os.makedirs(OA,exist_ok=True); os.makedirs('indice_partes',exist_ok=True)
+import esqueleto as E, malha, escultura as ES
+D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); OC=os.environ.get('SAI') or D+'/assets/modelos/chars'; OA=D+'/assets/modelos/anim'; os.makedirs(OC,exist_ok=True); os.makedirs(OA,exist_ok=True); os.makedirs('indice_partes',exist_ok=True)
 GENTE=re.compile(r'^(CHR|NPC)_|GOBLIN|ORC_|VAMPIRO|BOSS_MALGRATH_v|BOSS_MORPHEIA_v')   # quem tem corpo de pessoa; os monstros de corpo próprio seguem a ficha
+VIVOS={'quad':{},'ave':dict(faces=3400,junta=.06),'aranha':dict(junta=.03),'peixe':dict(faces=1800),'humano':dict(faces=6500,junta=.045),'voa':dict(faces=5200,junta=.03),'planta':dict(junta=.04),'gosma':dict(faces=3000,junta=.09),'veiculo':dict(faces=4200,junta=.03)}   # quem é esculpido (escultura.py)
 def fazer(i):
     fam,anim,e,fn,osso=F[i]; malha.limpar()
     if fam=='humano' and GENTE.search(i): return gente(i,anim,e,osso)
+    if fam=='humano' and 'pele' in osso: e*=1.15   # a cabeça nova é menor: cresce o corpo para a altura continuar a mesma
     m=Malha(i); fn(m)
     if not m.v: return None
-    ob=E.armar(fam,osso); E.vestir(m,ob); nb={b.name for b in ob.data.bones}; fora={b for b in m.vg if b and b not in nb}
+    ob=E.armar(fam,osso)
+    if fam in VIVOS: ES.esculpir(m,ob,i,**VIVOS[fam])
+    else: E.vestir(m,ob)
+    nb={b.name for b in ob.data.bones}; fora={b for b in m.vg if b and b not in nb}
     if fora: print('OSSO QUE NÃO EXISTE',i,fora)
-    malha.exportar(f'{OC}/{i}.glb',export_skins=True,export_all_influences=False)
+    malha.exportar(f'{OC}/{i}.glb',export_skins=True,export_all_influences=False,export_normals=fam in VIVOS)
     xs=[v[0] for v in m.v]; ys=[v[1] for v in m.v]; zs=[v[2] for v in m.v]
     r={'fam':fam,'esc':round(e,3),'alt':round(max(zs)*e,2),'raio':round(min(max(xs)-min(xs),max(ys)-min(ys))*e/2,2)}
     if anim: r['anim']=anim
@@ -32,8 +37,8 @@ def anims():
 a=sys.argv[1:]
 if a[0]=='anims': json.dump({'familias':anims()},open('indice_partes/anims.json','w'))
 else:
-    L=list(F)[int(a[0])::int(a[1])] if len(a)==2 else [i for i in F if re.search(a[0],i)]; R={}
+    L=list(F)[int(a[0])::int(a[1])] if len(a)==2 else [i for i in F if re.search(a[0],i)]; L=L[int(a[1])::int(a[2])] if len(a)==3 else L; R={}
     for i in L:
         try: R[i]=fazer(i)
         except Exception as x: import traceback; print('ERRO',i,repr(x),traceback.extract_tb(x.__traceback__)[-1].line[:200], traceback.extract_tb(x.__traceback__)[-1].lineno)
-    json.dump({'personagens':R},open(f'indice_partes/p{a[0]}.json' if len(a)==2 else 'indice_partes/pr.json','w'))
+    json.dump({'personagens':R},open(f'indice_partes/p{a[0]}.json' if len(a)==2 else f'indice_partes/pr{a[1] if len(a)==3 else 0}.json','w'))

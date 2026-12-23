@@ -11,6 +11,7 @@ static func material(nome:String)->Material:
 	if _m.has(nome): return _m[nome]
 	var m:=ShaderMaterial.new(); var b:=nome.get_slice("-",0); var x:=nome.get_slice("-",1) if "-" in nome else ""
 	match b:
+		"bicho": m.shader=load("res://cliente/real/bicho.gdshader"); m.set_shader_parameter("pincel",load("res://assets/pintado/peca_c.jpg"))
 		"pele": m.shader=load("res://cliente/real/pele.gdshader"); m.set_shader_parameter("c",t("pele/%s.jpg"%x)); var s:="male" if x.ends_with("_male") else "female"; m.set_shader_parameter("n",t("pele/%s_caucasian_%s_n.jpg"%[x.get_slice("_",0),s]))
 		"cabelo","sobr","cilio","barba":
 			m.shader=load("res://cliente/real/cabelo.gdshader"); m.set_shader_parameter("c",t("cabelo/%s.webp"%x)); m.set_shader_parameter("corte",.32 if b=="cabelo" else .2)

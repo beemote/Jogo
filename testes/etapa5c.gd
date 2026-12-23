@@ -45,7 +45,7 @@ func _ready() -> void:
 	est.cid = est.skin
 	est.faccao = "aerith"
 	var D: Dictionary = Dados.tabelas
-	var st := Combate.status(D, {"classId": "ini_arqueiro", "level": 1})
+	var st := Combate.status(D, {"classId": "ini_arqueiro", "level": 1, "equipment": est.itens.get("equipment", {}), "equipMeta": est.itens.get("equipMeta", {})})   # as peças iniciais sorteiam bônus (às vezes vida máxima)
 	conf("o servidor manda a vida e a mana do personagem (%d/%d, %d/%d) e o nível 1" % [est.hp, est.max, est.mana, est.maxM], int(est.max) == int(st.maxHp) and int(est.hp) == int(st.maxHp) and int(est.maxM) == int(st.maxMana) and int(est.nivel) == 1, est)
 	var jogo := Jogo.new()
 	add_child(jogo)

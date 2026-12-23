@@ -39,7 +39,7 @@ def mat_da_cor(c,area):
 class Malha:
     def __init__(s, semente='x'):
         s.v=[]; s.f=[]; s.c=[]; s.uv=[]; s.g=[]; s.r=random.Random(zlib.crc32(str(semente).encode()))
-        s.M=Matrix(); s.pilha=[]; s.vento=0.0; s.brilho=0.0; s.var=.05; s.osso=None; s.vg=[]; s.liso=False; s.lisos=[]; s.ja=set(); s.mat=None; s.mts=[]; s.quina=.045
+        s.M=Matrix(); s.pilha=[]; s.vento=0.0; s.brilho=0.0; s.var=.05; s.osso=None; s.vg=[]; s.liso=False; s.lisos=[]; s.ja=set(); s.mat=None; s.mts=[]; s.quina=.045; s.mole=None; s.moles=[]; s.pelo={}; s.fios=[]; s.faixas=[]; s.pinta=[]
     # --- transformação
     def entra(s, x=0,y=0,z=0, rz=0,rx=0,ry=0, e=1):
         s.pilha.append(s.M.copy())
@@ -55,7 +55,7 @@ class Malha:
         k=1+s.r.uniform(-s.var,s.var)
         q=frozenset(idx)
         if len(q)<len(idx) or len(q)<3 or q in s.ja: return   # face repetida ou torta: o Blender apagaria e as cores sairiam do lugar
-        s.ja.add(q); s.f.append(tuple(idx)); s.c.append(esc(cor,k)); s.uv.append((s.vento,s.brilho)); s.lisos.append(s.liso); s.mts.append(MAT[s.mat] if s.mat else None)
+        s.ja.add(q); s.f.append(tuple(idx)); s.c.append(esc(cor,k)); s.uv.append((s.vento,s.brilho)); s.lisos.append(s.liso); s.mts.append(MAT[s.mat] if s.mat else None); s.moles.append(s.mole)
     def faixa(s,a,b,cor,fecha=True):
         n=len(a)
         for i in range(n if fecha else n-1): j=(i+1)%n; s.F((a[i],a[j],b[j],b[i]),cor)
