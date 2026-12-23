@@ -2,16 +2,14 @@
 
 RPG de mundo aberto visto de cima, feito em Godot 4.3. Toda a arte sai de scripts do Blender e todos os sons são gerados por programa.
 
-## O que já existe (1.0, um jogador, sem internet)
-- Começo completo: acampamento do tropeiro, sem equipamento, com guia na tela até a cidade e a primeira montaria
-- Cidade de Porto Ipê com 12 oficinas e serviços, e 4 regiões com 6 níveis de perigo
-- Coleta, refino, criação, encantamento, mercado com preços que mudam, banco e contratos
-- 9 linhas de armas, 3 tipos de armadura; a arma e a roupa definem as habilidades
-- Tabuleiro de talentos que sobem pelo uso, 41 missões até o fim da história, montarias, dia e noite e 4 chefes
-- 12 masmorras com salas sorteadas a cada visita, guardião e tesouro, e o Trono de Ferro no final
-- Arena com 12 rivais, caçadores nas terras mortais, 9 armas de relíquia (terceira forma de cada linha)
-- Sítio próprio com lavoura, animais e ajudantes (contam com o jogo fechado), pesca e 21 feitos
-- Controles de computador e de toque; 3 personagens salvos
+## O que já existe (2.0, um jogador, sem internet)
+- Continente de 194 mapas ligados por passagens, 8 biomas e 8 cidades, cada uma com oficinas, mercado, banco, arena, mercadoria e capa próprias
+- Começo completo (acampamento, guia na tela, primeira cidade) e história em dois capítulos, com 66 missões
+- 8 níveis de equipamento, 20 linhas de armas com 8 formas cada, 18 conjuntos de roupa, capas, peças de mão esquerda, 32 montarias, comidas e poções
+- Coleta, refino, criação, encantamento até 4, mercado com preços por cidade, comércio de cargas, caravanas, contratos e renome
+- 390 masmorras sorteadas a cada visita, 80 fendas com saqueadores, 8 guardiões do continente, os 4 chefes da serra, o Trono de Ferro e o Olho do Vendaval
+- Arena com 20 rivais, sítio com lavoura e animais, pesca, tabuleiro de talentos e 32 feitos
+- Controles de computador e de toque; 3 personagens salvos (aceita os salvamentos antigos)
 
 ## Abrir
 Godot 4.3 → Importar → `project.godot`.
@@ -25,7 +23,9 @@ Mouse anda e ataca · Q W E R D F habilidades (segure para mirar) · 1 poção �
 - `arte/comeco.py` roda depois de `mundo.py` (acampamento, bichos iniciais, ruínas)
 - `arte/completo.py <dados> <mundo.json> <bloqueio.png>` roda depois de `comeco.py` (sítio, arena, masmorras, pesca, caçadores) e lê a saída dele
 - `arte/novidades.py` modela masmorra, sítio, pesca e trono
-- `testes/logica.sh <saida> 1 2 3 4 5 6 7 9 10 11 12 13` confere as regras sem abrir janela (12 mede o equilíbrio: `EXTRA=--nv=5`; 9 joga a história: `EXTRA="--arma=arco --de=33 --ate=41"`); a parte 8 (toque) pede `EXTRA=--toque`
+- `scripts/itens.gd` e `scripts/saga.gd` guardam os itens, as criaturas e a história da 2.0; `dados.gd` junta tudo ao abrir
+- `arte/icones2.py` pinta os ícones novos; `arte/enfeites.py` modela os enfeites dos conjuntos; os mapas ficam em `dados/z/`
+- `testes/logica.sh <saida> 1 2 ... 21` confere as regras sem abrir janela (12 mede o equilíbrio: `EXTRA=--nv=5`; 9 joga a história: `EXTRA="--arma=arco --de=33 --ate=41"`); 19 viaja, 20 abre todos os mapas (`EXTRA="--passo=3 --de=0"`), 21 confere o capítulo II; a parte 8 (toque) pede `EXTRA=--toque`
 - `testes/roda.sh <saida> 1 2 ...` joga sozinho e tira fotos
 
 ## Exportar

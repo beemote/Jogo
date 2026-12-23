@@ -14,7 +14,7 @@ func foto(n: String) -> void:
 	get_viewport().get_texture().get_image().save_png(out + "/" + n + ".png"); print("foto ", n, " fps ", Engine.get_frames_per_second(), " draw ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tri ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 func comeca(arma := "espada_a", t := 1, tp := "placa") -> void:
 	Jogo.vaga = 9; Jogo.visto_fim = true; Jogo.novo("Aurora", {"cabelo": "cabelo_longo", "cor_cabelo": 4, "barba": false, "pele": 1})
-	Jogo.equip = {"arma": Jogo.it(arma, t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t), "comida": {"id": "comida", "t": t, "e": 0, "q": 0, "n": 5}, "pocao": {"id": "pocao_vida", "t": t, "e": 0, "q": 0, "n": 5}, "montaria": Jogo.it("cavalo", 3), "kit": Jogo.it("kit", t)}
+	Jogo.contagem["fim2"] = 1; Jogo.equip = {"arma": Jogo.it(arma, t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t), "comida": {"id": "comida", "t": t, "e": 0, "q": 0, "n": 5}, "pocao": {"id": "pocao_vida", "t": t, "e": 0, "q": 0, "n": 5}, "montaria": Jogo.it("cavalo", 3), "kit": Jogo.it("kit", t)}
 	for k in Dados.TALENTOS.Combate: Jogo.talentos[k] = [Dados.PEDE[t] + 2, 0.0]
 	Jogo.zona = Mundo.zona.id; Jogo.cidade = "porto_ipe"; Jogo.lugar = [0.0, 9.0]; if Mundo.zona.tipo != "cidade": Jogo.chega = "="; Jogo.lugar = P.mundo.dados.centro
 	Jogo.visto_fim = true; Jogo.tempo = float(arg("hora", "0.45")); P.inicio.entra()
@@ -152,3 +152,10 @@ func p25() -> void:   # lumiar: passagem, Ventania, fenda, renome
 	comeca("luz_e", 8, "pano"); await espera(0.6); Jogo.missao = Dados.MISSOES.size() - 1; P.hud._missao(); vai(-51, -90); await espera(1.0); await foto("25porta"); var e = P.mundo.dados.entradas.filter(func(x): return x.tipo == "vendaval")[0]; P.hud.janela("entrada", e); await espera(0.4); await foto("25entrada"); P.hud.fechar()
 	P.zoom = 13.0; P.zoom_v = 13.0; P.entrar(e); P.jogador.vida_max = 1e6; P.jogador.vida = 1e6; await espera(0.4); var i = P.mundo.inst; vai(i.fim.x + 3, i.fim.z + 4); await espera(2.4); await foto("25ventania"); P.sair(); await espera(0.3)
 	P.entrar({"tipo": "fenda", "nome": "Fenda Faminta", "t": 7, "reg": 0, "x": e.x, "z": e.z}); P.jogador.vida_max = 1e6; P.jogador.vida = 1e6; await espera(0.4); i = P.mundo.inst; vai(i.fim.x + 3, i.fim.z + 5); await espera(2.2); await foto("25fenda"); P.sair(); Jogo.renome["lumiar"] = 60; P.hud.abre_oficina("prefeitura"); await espera(0.4); await foto("25renome"); fim()
+func p26() -> void:   # habilidades novas em fila (--h=id:atraso,id:atraso)
+	await arena("espada_a", 6, "placa"); var L = []; for x in arg("h").split(","): L.append([x.get_slice(":", 0), [float(x.get_slice(":", 1))]])
+	await magias(L, "esqueleto"); fim()
+func p27() -> void:   # guardião do mapa
+	comeca("arcano_g", 8, "pano_e" if false else "pano"); await espera(0.4); Jogo.missao = 99; P.hud._missao(); var g = null; for x in P.grupos: if x.has("chefe") and not x.get("mini", false): g = x
+	P.jogador.vida_max = 1e6; P.zoom = 17.0; P.zoom_v = 17.0; vai(g.x + 5, g.z + 2); P.jogador.vida = 1e6; await espera(3.2); for c in P.criaturas: if c.chefe != "": P.mira(c)
+	await espera(1.4); await foto(Mundo.zona.id + "_chefe"); fim()

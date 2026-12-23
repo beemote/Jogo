@@ -415,6 +415,7 @@ func _acha_guia() -> Dictionary:
 	return g
 func _zona_boa(m: Dictionary, tt: String) -> String:   ## onde continuar quando não há o que a missão pede neste mapa
 	var n = int(m.t.right(1)) if m.t.right(1).is_valid_int() else 1; if tt in ["matar", "coletar", "ter"] and n >= 5: return _zona_nivel(n)
+	if m.t == "arma": return _zona_nivel(int(m.q))
 	return Jogo.cidade if Jogo.cidade != Mundo.zona.id else "porto_ipe"
 func _zona_nivel(t: int) -> String:
 	var vi = {Mundo.zona.id: 1}; var fila = [Mundo.zona.id]
@@ -538,7 +539,8 @@ func _process(d: float) -> void:
 			if segura_mouse: rel += d; if rel > 0.18: rel = 0.06; clique(get_viewport().get_mouse_position(), false)
 			if tecla_mira != "": mostra_mira(tecla_mira, mira_mundo)
 		_tg -= d; if _tg <= 0: _tg = 0.4; guia = _acha_guia(); if Jogo.missao < Dados.MISSOES.size() and Dados.MISSOES[Jogo.missao].t == "ir" and mundo.na_cidade(jogador.position): Jogo.conta("ir", "cidade", 1)
-		_combate(d); _perto(d, noite); foco = foco.lerp(jogador.position, 1.0 - exp(-9 * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position)
+		_combate(d); _perto(d, noite); var olha = jogador.position; if alvo is Criatura and is_instance_valid(alvo) and not alvo.morto and alvo.chefe != "" and jogador.dist(alvo) < 16: olha = olha.lerp(alvo.position, 0.36)   # contra chefe a câmera enquadra os dois
+		foco = foco.lerp(olha, 1.0 - exp(-(9 if olha == jogador.position else 5) * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position)
 		var a = alvo if alvo and is_instance_valid(alvo) and not alvo.morto and jogador.dist(alvo) < 26 else null; alvo = a; anel_alvo.visible = a != null
 		if a: anel_alvo.position = a.position + Vector3(0, 0.12, 0); anel_alvo.scale = Vector3(a.raio * 2, 1, a.raio * 2)
 	else: foco = Vector3(3 * sin(_t * 0.05), 2, 5 + 2 * cos(_t * 0.04)); zoom = 13.5; mundo.grama(foco); RenderingServer.global_shader_parameter_set("jogador_pos", foco); _luzes(noite)

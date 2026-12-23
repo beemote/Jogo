@@ -200,7 +200,7 @@ arcano_d|Eco|corrente|arcano|elos||
 arcano_e|Marrada|investida|arcano|empurra|A|
 arcano_f|Chama Rosa|sopro|arcano|sopro|Q|
 arcano_g|Mapa das Estrelas|tempestade|arcano|estrela||qtd=16,dano=1.4
-arcano_h|Sobrecarga Ametista|foco|arcano|forca||b:f/8/0.55,b:n/8/6
+arcano_h|Sobrecarga Ametista|foco|arcano|forca||b:f/8/0.7,b:n/8/8
 sombra_q1|Seta Sombria|esfera|sombra|q_tiro|V|
 sombra_q2|Mancha|sombra|sombra|q_area||
 sombra_w1|Medo|caveira|sombra|w_empurra|L|

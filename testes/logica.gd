@@ -255,11 +255,13 @@ func _esquiva() -> bool:  ## recua e sai das áreas marcadas, como faz um jogado
 	return false
 func p12() -> void:  # equilíbrio: cada arma contra um bando do mesmo nível (--nv=N)
 	var t = int(arg("nv", "5")); await arena("espada_a", t, "placa"); var J = P.jogador; var caiu := []; P.grupos.clear(); limpa()
-	for a in ([arg("so")] if arg("so") != "" else Dados.ARMAS.keys()):
-		var tp = {"espada": "placa", "machado": "placa", "martelo": "placa", "arco": "couro", "adagas": "couro"}.get(a, "pano"); var l = "%-8s nv%d" % [a, t]
+	var kk := -1; var fo := arg("forma", "a")
+	for a in (Array(arg("so").split(",")) if arg("so") != "" else Dados.ARMAS.keys()):
+		kk += 1; if kk % int(arg("passo", "1")) != int(arg("de", "0")): continue
+		var tp = "pano" if Dados.ARMAS[a].anim[0] == "conjurar" else ("placa" if a in ["espada", "machado", "martelo", "lanca", "maca"] else "couro"); var l = "%-8s nv%d" % [a, t]
 		for b in [["lobo", 3, false], ["golem", 2, false], ["esqueleto", 3, true]]:
 			P.grupos.clear(); limpa(); await espera(0.1); if J.morto: P.hud.fechar(true); P.renascer(); await espera(0.3)
-			Jogo.equip = {"arma": Jogo.it(a + "_a", t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t), "pocao": {"id": "pocao_vida", "t": t, "e": 0, "q": 0, "n": 5}, "comida": {"id": "comida", "t": t, "e": 0, "q": 0, "n": 5}}
+			Jogo.equip = {"arma": Jogo.it(a + "_" + fo, t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t), "pocao": {"id": "pocao_vida", "t": t, "e": 0, "q": 0, "n": 5}, "comida": {"id": "comida", "t": t, "e": 0, "q": 0, "n": 5}}
 			J.vestir(); vai(100, 60); J.estados.clear(); J.recarga.clear(); J.vida = J.vida_max; J.energia = J.energia_max; for c in bicho(b[0], t, J.position.x + 8, J.position.z, {"n": b[1], "lider": b[2]}): c.agro(J)
 			var s := 0.0; var mn := 1.0
 			while s < 90 and not J.morto and P.criaturas.any(func(c): return not c.morto):
@@ -271,7 +273,7 @@ func p12() -> void:  # equilíbrio: cada arma contra um bando do mesmo nível (-
 				if J.ordem.get("tipo", "") != "bater" and P.criaturas.size() > 0: var m = P.criaturas.filter(func(c): return not c.morto); if m.size() > 0: m.sort_custom(func(x, y): return J.dist(x) < J.dist(y)); P.mira(m[0]); J.mandar({"tipo": "bater", "alvo": m[0]})
 			l += "  | %s %2.0fs %s" % [b[0], s, "CAIU" if J.morto else "mín %d%%" % (mn * 100)]; if J.morto: caiu.append(a + " " + b[0])
 		print(l, "  vida ", int(J.vida_max), " atk ", int(J.atk))
-	print("caiu ", caiu.size(), "/27"); fim()
+	print("caiu ", caiu.size(), ""); fim()
 func p13() -> void:  # "Trocar personagem": sai para o menu e volta, de vários lugares
 	var k: int = Jogo.get_meta("voltas", 0); var a = Dados.ARMAS.keys()[k % 9]; comeca(a + "_c", 5, "placa"); await espera(0.3); vai(4 + k, 9); await espera(0.5)
 	if k % 3 == 1: P.entrar(P.mundo.dados.entradas[2]); await espera(0.4)
@@ -323,3 +325,16 @@ func p20() -> void:  # abre os mapas do continente, um por um (--de=, --passo=)
 	et += 1; if et > fila.size(): print("mapas ", fila.size(), " RUINS ", ruins + maus); fim(); return
 	if et % 10 == 0: print(et, " ", Time.get_ticks_msec() / 1000, " s")
 	P.viajar(fila[et - 1])
+func p21() -> void:   # a guia existe em cada missão do capítulo II: em Porto Ipê e no mapa da missão
+	maus += ruins; ruins = 0; await espera(0.2); var a: int = P.FIM1
+	if et == 0: comeca("espada_a", 6, "placa"); await espera(0.3); Jogo.no_pouso = false; Jogo.visto_fim = true; Jogo.contagem["fim2"] = 1; for k in Saga.MISSOES.size(): Jogo.missao = a + k; Jogo.missao_n = 0; ok(not P._acha_guia().is_empty(), "sem guia em Porto Ipê: " + Saga.MISSOES[k].n)
+	else:
+		var k: int = fila[et - 1]; var m = Saga.MISSOES[k]; Jogo.missao = a + k; Jogo.missao_n = 0; var g = P._acha_guia(); ok(g.has("p"), "sem guia no lugar: " + m.n)
+		if m.t == "falar": ok(P.fala_da_missao("prefeitura"), "ninguém fala: " + m.n); ok(P.hud.jan != null, "sem janela"); P.hud.fechar(true); Jogo.conta("falar", "prefeitura", 1); ok(Jogo.missao == a + k + 1, "não contou: " + m.n)
+		if m.t == "chefe" and m.a != "g_ventania" and g.has("p"):
+			P.jogador.vida_max = 1e7; P.jogador.vida = 1e7; vai(g.p.x + 6, g.p.z + 6); await espera(1.6); var c = null; for x in P.criaturas: if x.chefe != "" and not x.grupo.get("mini", false): c = x
+			ok(c != null, "guardião ausente: " + m.n)
+			if c: P.jogador.vida = 1e7; var n = c.chefe; var vm = c.vida_max; await espera(4.0); print(n, " nv ", c.t, " vida ", int(vm), " tirou ", int(1e7 - P.jogador.vida)); c.vida = 1; P.jogador.bater(c, 9.0); await espera(0.4); ok(Jogo.missao > a + k, "morte não contou: " + n)
+	if et == 0: for k in Saga.MISSOES.size(): if Saga.MISSOES[k].has("zona") and k % 2 == int(arg("de", "0")): fila.append(k)
+	et += 1; if et > fila.size(): print("missões ", fila.size(), " RUINS ", ruins + maus); fim(); return
+	P.viajar(Saga.MISSOES[fila[et - 1]].zona)
