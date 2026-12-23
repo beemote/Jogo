@@ -17,8 +17,8 @@ void fragment(){
 	vec3 cor=COLOR.rgb*(0.72+0.5*a);
 	float br=smoothstep(0.60,0.70,c*0.6+b*0.5); cor=mix(cor,cor*1.35+0.10,br*0.75);
 	float beira=UV2.x; float onda=0.5+0.5*sin(t*1.3+a*9.0+(mundo.x+mundo.z)*0.35);
-	float esp=smoothstep(0.30,0.50,beira+0.10*onda+0.22*(c-0.5)); cor=mix(cor,vec3(0.93,0.98,1.0),esp*0.62*(1.0-COLOR.a));
-	ALBEDO=cor; ALPHA=mix(mix(0.93,0.62,smoothstep(0.0,0.5,beira)),0.98,COLOR.a); ROUGHNESS=0.4;
+	float q0=beira+0.12*onda+0.30*(c-0.5); float esp=smoothstep(0.34,0.46,q0)*(1.0-smoothstep(0.52,0.74,q0)); cor=mix(cor,vec3(0.93,0.98,1.0),esp*0.75*(1.0-COLOR.a));   // um fio de espuma que vai e volta
+	ALBEDO=cor; ALPHA=mix(mix(mix(0.93,0.7,smoothstep(0.0,0.5,beira)),0.38,smoothstep(0.5,0.8,q0)),0.98,COLOR.a); ROUGHNESS=0.4;
 	EMISSION=cor*COLOR.a*(0.12+0.45*br);
 	vec4 q=riscado(p); vec3 qc=q.rgb/max(q.a,0.01); ALBEDO=mix(ALBEDO,qc,q.a); ALPHA=max(ALPHA,q.a); EMISSION+=qc*q.a*0.35;
 }
