@@ -116,7 +116,7 @@ func parte2() -> void:
 			var a := k / 16.0 * TAU
 			var q := (h.pos() / 32).floor() + (Vector2(cos(a), sin(a)) * raio).round()
 			var c := q * 32 + Vector2(16, 16)
-			if m.bloqueado(c.x, c.y) and not m.bloqueado(c.x + 32, c.y) and not m.bloqueado(c.x + 64, c.y) and not m.bloqueado(c.x + 96, c.y + 0) and not m.bloqueado(c.x + 64, c.y - 32) and not m.bloqueado(c.x + 64, c.y + 32):
+			if m.parede(c.x, c.y) and not m.bloqueado(c.x + 32, c.y) and not m.bloqueado(c.x + 64, c.y) and not m.bloqueado(c.x + 96, c.y + 0) and not m.bloqueado(c.x + 64, c.y - 32) and not m.bloqueado(c.x + 64, c.y + 32):
 				alvo = c
 				break
 		if alvo != Vector2.ZERO:

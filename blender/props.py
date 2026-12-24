@@ -332,7 +332,7 @@ def dec_nob(m,w,h,p,k):
     if n in(24,26,28,33,34,35,36): return vasofloreira(m,w,h)
     if n==25: m.entra(-w*.44,0,0); vasofloreira(m,1.1,1.5); m.sai(); return bancomarmore(m,3.7,2.4,False,.6)
     if n==27: return bancomarmore(m,w,h)
-    if n==38: return fonte(m,w,h)
+    if n==38: m.entra(0,1.2,0,e=.72); fonte(m,w,h); m.sai(); return   # menor e recuada: sobra passagem dos dois lados até o portão
     if n in(40,41): return bancomarmore(m,w,h,True)
     m.cil(0,0,0,.05,1.2,'#3a4468',6); m.cil(0,0,1.2,.09,.18,'#5a78b0',5,r1=0); m.torno(0,0,.75,[(.09,0),(.09,.06)],6,'#5a78b0')
 def dec_cac(m,w,h,p,k):

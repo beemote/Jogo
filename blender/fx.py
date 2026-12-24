@@ -26,4 +26,9 @@ ob('faca',lambda m:frente(m,lambda m:(m.torno(0,0,0,[(.09,0),(.06,.35),(0,.6)],4
 ob('frasco',lambda m:(m.torno(0,0,-.25,[(.05,0),(.22,.08),(.24,.22),(.1,.38),(.08,.5)],9,W),m.cil(0,0,.25,.07,.09,'#a8784a',6))); ob('caveira_fx',lambda m:(m.entra(0,.1,-.3,e=2),caveira(m,.24,False,W),m.sai())); ob('escudo_fx',lambda m:(m.perfil([(-.5,.35),(-.4,.6),(0,.7),(.4,.6),(.5,.35),(.42,-.25),(0,-.7),(-.42,-.25)],-.08,.04,W),m.perfil([(-.32,.28),(0,.48),(.32,.28),(.26,-.18),(0,-.45),(-.26,-.18)],-.14,-.08,G_)))
 ob('alerta',lambda m:(m.torno(0,0,.35,[(.07,0),(.16,.5),(.13,.75),(0,.8)],7,W),m.bola(0,0,.12,.13,W,sub=1))); ob('mira',lambda m:(anel(m,.8,.95,24),[m.placa([(math.cos(a)*.55,math.sin(a)*.55,0),(math.cos(a-.07)*1.15,math.sin(a-.07)*1.15,0),(math.cos(a+.07)*1.15,math.sin(a+.07)*1.15,0)],W,0) for a in(0,1.571,3.142,4.712)]))
 ob('armadilha',lambda m:(anel(m,.45,.6,16,.08),[m.torno(math.cos(a)*.52,math.sin(a)*.52,.05,[(.07,0),(0,.32)],4,W) for a in[.524*i for i in range(12)]])); ob('portal',lambda m:frente(m,lambda m:(anel(m,.82,1.0,28,.1),anel(m,.5,.62,24,.06)))); ob('garra',lambda m:[meia(m,1.0,1.2,-40,40,8,(i-1)*.28) for i in range(3)]); ob('cruz',lambda m:(m.caixa(0,0,-.2,.12,.08,.4,W),m.caixa(0,0,-.06,.38,.08,.12,W))); ob('folha_fx',lambda m:m.placa([(0,0,-.16),(.08,0,0),(0,0,.18),(-.08,0,0)],W,.01)); ob('bolha',lambda m:m.bola(0,0,0,.12,W,sub=1))
+def gelo(m):   # bloco de gelo que rompe o chão: lança grande e filhas tortas, cristal de 6 lados com ponta de lado
+    r=m.r
+    for x,y,rx,ry,h,l in((0,0,4,-3,1.0,.17),(.17,.05,-6,22,.66,.115),(-.16,-.04,5,-24,.58,.11),(.03,-.17,24,4,.46,.10),(-.05,.17,-25,-6,.50,.10),(.2,-.13,18,30,.32,.07),(-.2,.13,-18,-32,.30,.07)):
+        m.entra(x,y,-.08,rx=rx,ry=ry,rz=r.uniform(0,60)); m.torno(0,0,0,[(l*.72,0),(l,h*.34),(l*.80,h*.72),(l*.10,h*1.02),(0,h*1.04)],6,W); m.sai()
+ob('gelo_fx',gelo)
 exportar(D+'/assets/modelos/props/fx.glb'); print(len(L),'peças',sum(t for _,t in L),'triângulos')

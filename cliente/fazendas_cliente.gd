@@ -174,6 +174,23 @@ func _montar(f: Dictionary) -> Node2D:
 			var canto: bool = int(pc[2]) >= 8
 			_peca(objs, "cerca_branca_c" if canto else ("cerca_branca_v" if int(pc[2]) in [2, 3] else "cerca_branca_h"), Vector2(pc[0] * T + T / 2.0, pc[1] * T + T / 2.0))
 		_peca(objs, "portao_branco", Vector2(gx * T + T, y1 * T + T / 2.0))
+		# a cerca barra de verdade; se a frente da porteira estiver tapada (pedra, árvore, água), fica só de enfeite para ninguém ficar trancado
+		var M: Mapa = jogo.mundo.mapa
+		if not M.bloqueado((gx + .5) * T, (y1 + 1.5) * T) or not M.bloqueado((gx + 1.5) * T, (y1 + 1.5) * T):
+			var a := Vector2(x0 + .5, y0 + .5) * T
+			var b := Vector2(x1 + .5, y1 + .5) * T
+			var cerca := StaticBody2D.new()
+			cerca.name = "Cerca"
+			cerca.collision_layer = Mundo.CAMADA_MAPA
+			cerca.collision_mask = 0
+			for r in [Rect2(a.x, a.y, b.x - a.x, 6), Rect2(a.x, a.y, 6, b.y - a.y), Rect2(b.x - 6, a.y, 6, b.y - a.y), Rect2(a.x, b.y - 6, gx * T - a.x, 6), Rect2((gx + 2) * T, b.y - 6, b.x - (gx + 2) * T, 6)]:
+				var cc := CollisionShape2D.new()
+				var rr := RectangleShape2D.new()
+				rr.size = r.size
+				cc.shape = rr
+				cc.position = r.get_center()
+				cerca.add_child(cc)
+			raiz.add_child(cerca)
 	var Ly: Dictionary = FA().get("plots", {}).get(f.kind, {}).get("layout", {})
 	var es = Ly.get("espantalho")
 	if es is Dictionary:   # espantalho (dono 30/10, 8.434: o de abóbora do pacote, parado, em todas as fazendas — farm.json → espantalhos)

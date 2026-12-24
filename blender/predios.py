@@ -132,8 +132,14 @@ def prisao(m,w,h,patio=False):
         m.torno(0,cy,H,[(1.6,0),(1.5,2.2)],8,P,rot=.39); [m.caixa(math.cos(a)*1.5,cy+math.sin(a)*1.5,H+2.2,.35,.35,.4,P) for a in[.785*i for i in range(8)]]
         for s in(-1,1):
             L=w/2-r; m.caixa(s*(r+L/2),cy,0,L,.8,2.6,P); [m.caixa(s*(r+L*(i+.5)/9),cy-.25,2.6,L/18,.3,.35,esc(P,1.1)) for i in range(9)]; m.caixa(s*(w/2-.3),cy/2,0,.8,cy,2.6,P); m.caixa(s*(w/2-.3),0,0,1.1,1.1,3.2,esc(P,1.05))
-def grade(m,w,h,cor='#3a4468',pilar=None,passo=.35):
-    hh=h; n=max(1,int(w/passo)); [ (m.cil(-w/2+w*i/n,0,0,.035,hh*.9,cor,5),m.cil(-w/2+w*i/n,0,hh*.9,.06,hh*.1,cor,4,r1=0)) for i in range(n+1)]; [m.caixa(0,0,hh*z,w,.05,.06,cor) for z in(.2,.75)]
+def grade(m,w,h,cor='#3a4468',pilar=None,passo=.35,vao=None):   # vao = largura do portão aberto no meio (cerca comprida sempre tem: por ali se passa)
+    vao=(2.6 if w>12 else 0) if vao is None else vao; hh=h
+    def lance(x0,x1): n=max(1,int((x1-x0)/passo)); [(m.cil(x0+(x1-x0)*i/n,0,0,.035,hh*.9,cor,5),m.cil(x0+(x1-x0)*i/n,0,hh*.9,.06,hh*.1,cor,4,r1=0)) for i in range(n+1)]; [m.caixa((x0+x1)/2,0,hh*z,x1-x0,.05,.06,cor) for z in(.2,.75)]
+    if vao:
+        for s in(-1,1):
+            lance(*sorted((s*w/2,s*vao/2))); m.caixa(s*(vao/2+.02),0,0,.24,.24,hh*1.12,esc(cor,.9)); m.bola(s*(vao/2+.02),0,hh*1.2,.15,'#e0b050',sub=1)
+            m.entra(s*vao/2,.05,0,rz=s*78); L=vao/2-.1; lx=lambda q:-s*q; [m.cil(lx(.12+q*.3),0,.12,.03,hh*(.72+.05*q),cor,5) for q in range(int(L/.3)+1)]; [m.caixa(lx(L/2),0,hh*z,L,.05,.07,cor) for z in(.16,.7)]; m.sai()   # folhas abertas para dentro
+    else: lance(-w/2,w/2)
     if pilar: [ (m.caixa(s*w/2,0,0,.7,.7,hh*1.1,pilar),m.caixa(s*w/2,0,hh*1.1,.9,.9,.16,esc(pilar,1.15))) for s in(-1,1)]
 def moinho(m,w,h):
     m.torno(0,1.9,0,[(1.9,0,'#8d93b8'),(1.75,1.5,'#8d93b8'),(1.65,1.55,'#8a4a34'),(1.15,h*.62,'#a85a3c')],8,'#8a4a34',rot=.39); m.ponta4(0,1.9,h*.62,2.4,2.4,h*.2,'#4a5688',.3,8,.39); porta(m,0,.1,1.0,1.7,'#7a4a28'); janela(m,0,.42,h*.34,.5,.6); m.torno(0,1.9,h*.36,[(1.7,0),(1.75,.1)],8,ESC)

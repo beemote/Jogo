@@ -73,7 +73,7 @@ func pedaco(cx: int, cy: int) -> Variant:
 	var p := {"cx": cx, "cy": cy, "x0": cx * CH, "y0": cy * CH}
 	for c in ["G", "G2", "D", "BR", "BRV", "R1", "R2"]:
 		p[c] = _u32(cru.get(c))
-	for c in ["COL", "BCOL", "nomob", "V"]:
+	for c in ["COL", "CB", "BCOL", "nomob", "V"]:   # COL = tudo que barra, por casa (monstro/servidor) · CB = só terreno, água e muro (o herói bate nisso + na forma exata das peças)
 		p[c] = _u8(cru.get(c))
 	var lista: Array = cru.get("packs", [])
 	var idx := _u8(cru.get("pk"))
@@ -115,6 +115,10 @@ func _no_pedaco(px: float, py: float) -> Array:   # [pedaço, índice do ladrilh
 func bloqueado(px: float, py: float) -> bool:     # colisão a pé (fora do mapa = bloqueado)
 	var r := _no_pedaco(px, py)
 	return true if r.is_empty() else r[0].COL[r[1]] != 0
+
+func parede(px: float, py: float) -> bool:         # só terreno, água e muro (as peças barram pela forma exata, no cliente)
+	var r := _no_pedaco(px, py)
+	return true if r.is_empty() else (r[0].CB[r[1]] if r[0].CB.size() else r[0].COL[r[1]]) != 0
 
 func agua_aberta(px: float, py: float) -> bool:    # onde o barco anda (BCOL = 0)
 	var r := _no_pedaco(px, py)

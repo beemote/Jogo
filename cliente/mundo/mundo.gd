@@ -226,8 +226,44 @@ func _objeto(p: Dictionary) -> Node2D:
 		no.set_meta("pe", float(p.y) - prof)
 		luzes.append(no)
 		no.tree_exiting.connect(func(): luzes.erase(no))
-	Vista.peca(no, str(p.id), Vector2(float(p.x), float(p.y)), esc / maxf(0.01, float(c.get("scale", 1.0) if c.get("scale") else 1.0)))
+	var razao := esc / maxf(0.01, float(c.get("scale", 1.0) if c.get("scale") else 1.0))
+	var corpo := forma_peca(str(p.id), razao)
+	if corpo:
+		corpo.position = Vector2(0, float(p.y) - prof)
+		no.add_child(corpo)
+	Vista.peca(no, str(p.id), Vector2(float(p.x), float(p.y)), razao)
 	return no
+
+# COLISÃO PELA FORMA DO MODELO 3D (dados/pegadas.json, medido em cada modelo por testes/pegadas.gd): círculos (tronco, poste, pedra) e
+# retângulos (casa, muro, cerca). null = passa por cima (grama, flor, erva).
+static var _pegadas: Dictionary = {}
+static var _formas: Dictionary = {}
+static func forma_peca(id: String, razao := 1.0) -> StaticBody2D:
+	if _pegadas.is_empty():
+		_pegadas = JSON.parse_string(FileAccess.get_file_as_string("res://dados/pegadas.json"))
+	if not _pegadas.has(id):
+		return null
+	var chave := "%s*%.3f" % [id, razao]
+	if not _formas.has(chave):   # as formas são compartilhadas por todas as peças iguais
+		var l := []
+		for c in _pegadas[id].get("c", []):
+			var s := CircleShape2D.new()
+			s.radius = float(c[2]) * T * razao
+			l.append([s, Vector2(c[0], c[1]) * T * razao])
+		for r in _pegadas[id].get("r", []):
+			var s := RectangleShape2D.new()
+			s.size = Vector2(maxf(4.0, (float(r[2]) - float(r[0])) * T * razao), maxf(4.0, (float(r[3]) - float(r[1])) * T * razao))
+			l.append([s, Vector2(float(r[0]) + float(r[2]), float(r[1]) + float(r[3])) * .5 * T * razao])
+		_formas[chave] = l
+	var corpo := StaticBody2D.new()
+	corpo.name = "Forma"
+	corpo.collision_layer = CAMADA_MAPA
+	corpo.collision_mask = 0
+	for f in _formas[chave]:
+		var k := corpo.create_shape_owner(corpo)
+		corpo.shape_owner_set_transform(k, Transform2D(0, f[1]))
+		corpo.shape_owner_add_shape(k, f[0])
+	return corpo
 
 var luzes: Array = []  # objetos com luz que estão no mapa agora
 
@@ -237,7 +273,7 @@ var _tileset_col: TileSet
 const CAMADA_MAPA := 1          # camada de física das paredes do mapa e das salas (o herói procura nela)
 
 func _colisao(no: Node2D, d: Dictionary) -> void:
-	var col: PackedByteArray = d.COL
+	var col: PackedByteArray = d.CB if d.get("CB", PackedByteArray()).size() else d.COL
 	if col.is_empty():
 		return
 	if _tileset_col == null:
@@ -280,27 +316,9 @@ func mostrar_objeto(o: Node2D, on: bool) -> void:
 	if o.visible == on:
 		return
 	o.visible = on
-	var c = _cat.props.get(o.get_meta("peca"))
-	if not c is Dictionary or not c.get("collide"):
-		return
-	var x := o.position.x
-	var y := float(o.get_meta("pe_y"))
-	for reg in _pedacos.values():
-		var L = reg.no.get_node_or_null("COL")
-		var x0: float = reg.no.position.x
-		var y0: float = reg.no.position.y
-		if L == null or x < x0 or y < y0 or x >= x0 + CH * T or y >= y0 + CH * T:
-			continue
-		var fw := int(c.get("footprint", [1])[0])
-		var tx := floori((x - x0) / T)
-		var ty := floori((y - y0) / T)
-		for a in fw:
-			var i := tx - (fw >> 1) + a
-			if i >= 0 and i < CH and ty >= 0 and ty < CH:
-				if on:
-					L.set_cell(Vector2i(i, ty), 0, Vector2i.ZERO)
-				else:
-					L.erase_cell(Vector2i(i, ty))
+	var corpo := o.get_node_or_null("Forma") as StaticBody2D
+	if corpo:
+		corpo.collision_layer = CAMADA_MAPA if on else 0
 
 # ---------------------------------------------------------------- NPCs (spawnNpc do HTML)
 var npcs: Array = []   # NPCs e portas montados agora (o jogador procura quem está perto para conversar / entrar — Etapa 4)

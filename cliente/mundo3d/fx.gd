@@ -91,6 +91,8 @@ static func _camadas(no:Node3D,tw:Tween,cs:Array,C:Dictionary)->float:
 		var t:=float(L.get("t",0)); var d:=_tempo(L.get("d",.6),C); fim=maxf(fim,t+d+float(L.get("sobra",0)))
 		match str(L.k):
 			"filme": _filme(no,tw,L,D,t,d)
+			"onda": _onda(no,tw,L,D,t,d)
+			"bola": _bola(no,tw,L,D,t,d)
 			"corte": _corte(no,tw,L,D,t,d)
 			"part": fim=maxf(fim,t+d+_part(no,L,D,t,d))
 			"peca": _peca(no,tw,L,D,t,d)
@@ -126,6 +128,32 @@ static func _filme(no:Node3D,tw:Tween,L:Dictionary,C:Dictionary,t0:float,d:float
 		if L.has("rodar"): var gi:float=m.get_shader_parameter("giro"); tw.tween_method(func(v:float): m.set_shader_parameter("giro",v),gi,gi+deg_to_rad(float(L.rodar))*d,d).set_delay(t)
 		_mostra(tw,n,t); var so:=float(L.get("some",.35))*d; _some(tw,m,t+d-so-float(L.get("entra",0)),so,float(L.get("forca",1)),0.0)
 		if L.has("entra"): m.set_shader_parameter("forca",0.0); tw.tween_method(func(v:float): m.set_shader_parameter("forca",v),0.0,float(L.get("forca",1)),float(L.entra)).set_delay(t)
+# nuvem de bolas em volume (bolha.gdshader): n bolas de raio e·r espalhadas por roda·r. calor 0 poeira · 1 fogo→fumaça · 2 energia. forma: "cupula", "chao" (anel de poeira), "chama"
+static func esfera()->Mesh:
+	if not _malha.has("bolha"): var s:=SphereMesh.new(); s.radius=1; s.height=2; s.radial_segments=32 if bom() else 16; s.rings=18 if bom() else 9; s.custom_aabb=AABB(Vector3(-5,-5,-5),Vector3(10,10,10)); _malha.bolha=s
+	return _malha.bolha
+static func tinta_bola(L:Dictionary,C:Dictionary)->ShaderMaterial:
+	var m:=ShaderMaterial.new(); m.shader=shader("bolha"); m.set_shader_parameter("rampa",C.pal.tex); m.set_shader_parameter("fumo",(C.pal.forte as Color).lerp(C.pal.escuro,.45).lerp(C.pal.fumo,.25) if str(L.get("fumo",""))=="@" else (Color(str(L.fumo)) if L.has("fumo") else C.pal.fumo)); m.set_shader_parameter("tampa",float(L.get("tampa",1))); m.set_shader_parameter("calor",float(L.get("calor",1))); m.set_shader_parameter("brilho",float(L.get("brilho",2.2))); m.set_shader_parameter("claro",claridade()); m.set_shader_parameter("sol",Vista.sol.global_basis.z if is_instance_valid(Vista.sol) else Vector3(.4,.8,.3)); return m
+static func _bola(no:Node3D,tw:Tween,L:Dictionary,C:Dictionary,t:float,d:float)->void:
+	var m:=tinta_bola(L,C); m.render_priority=9; var fm:=str(L.get("forma","cupula")); var ch:=fm=="chama"; var n:=int(L.get("n",12)); if not bom(): n=maxi(3,int(n*.7))
+	var R:float=1.0 if L.get("abs") else float(C.r); var ro:=float(L.get("roda",.55))*R; var e:=float(L.get("e",.5))*R; if float(L.get("calor",1))<.5: e=minf(e,.62)
+	var ps:=float(L.get("passo",.10)); var mm:=MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.use_custom_data=true; mm.use_colors=true; mm.mesh=esfera(); mm.instance_count=n
+	for i in n:
+		var u:=(i+.5)/n; var an:=i*2.39996+randf()*.5; var h:=0.0; var x:=1.0; var k:=randf_range(.62,1.12)
+		match fm:
+			"cupula": h=lerpf(.05,1.0,1.0-u); x=sqrt(maxf(0,1.0-h*h))*(1.0 if i%3 else .45); k*=lerpf(1.0,.72,x); if i==0: x=0.0; k=1.25
+			"chao": h=.05
+			_: x=sqrt(u); h=0.0; k*=lerpf(1.15,.6,x)
+		var p:=Vector3(cos(an)*x,h*float(L.get("alto",.8)),sin(an)*x)*ro
+		mm.set_instance_transform(i,Transform3D(Basis(Vector3.UP,randf()*TAU).scaled(Vector3.ONE*e*k),p*(.35 if not ch else 1.0))); var dr:=p.normalized()*.5+Vector3.ONE*.5; mm.set_instance_color(i,Color(dr.x,dr.y,dr.z)); mm.set_instance_custom_data(i,Color(randf(),(randf() if ch else ps*randf()*(1.0 if i>n/4 else .3)),k,randf_range(.75,1.15)))
+	var g:=MultiMeshInstance3D.new(); g.multimesh=mm; g.material_override=m; g.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; g.position=Vector3(0,float(L.get("y",.35)),0)+(C.dir as Vector3)*float(L.get("frente",0)); g.custom_aabb=AABB(Vector3.ONE*-(ro+e*3),Vector3.ONE*(ro+e*3)*2); no.add_child(g)
+	m.set_shader_parameter("espalha",0.0 if ch else ro*.75); m.set_shader_parameter("sobe",float(L.get("sobe",.6))*(R if ch else 1.0))
+	if ch: m.set_shader_parameter("ciclo",float(L.get("ciclo",1.6))); m.set_shader_parameter("estica",float(L.get("estica",2.0))); g.scale=Vector3.ONE*.05; tw.tween_property(g,"scale",Vector3.ONE,.18).set_delay(t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); tw.tween_property(g,"scale",Vector3(.6,.02,.6),.3).set_delay(t+maxf(.2,d-.3)).set_ease(Tween.EASE_IN)
+	else: tw.tween_method(func(v:float): m.set_shader_parameter("q",v),0.0,1.0,d).set_delay(t)
+	_mostra(tw,g,t)
+static func _onda(no:Node3D,tw:Tween,L:Dictionary,C:Dictionary,t:float,d:float)->void:
+	var m:=ShaderMaterial.new(); m.shader=shader("onda"); m.set_shader_parameter("rampa",C.pal.tex); m.set_shader_parameter("grao",Pecas3D.grao()); m.set_shader_parameter("brilho",float(L.get("brilho",2.0))); m.set_shader_parameter("semente",randf()); m.render_priority=8
+	var n:=_nm(no,quad(true),m); n.position.y=float(L.get("y",.13)); var e:Array=L.get("e",[.5,1.5]); var R:=float(C.r); n.scale=Vector3.ONE*float(e[0])*R; tw.tween_property(n,"scale",Vector3.ONE*float(e[1])*R,d).set_delay(t).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO); tw.tween_method(func(v:float): m.set_shader_parameter("q",v),0.0,1.0,d).set_delay(t).set_ease(Tween.EASE_OUT); _mostra(tw,n,t)
 static func _corte(no:Node3D,tw:Tween,L:Dictionary,C:Dictionary,t:float,d:float)->void:
 	var m:=material("corte",C.pal,L); var ca:=float(L.get("cauda",.85)); var n:=_nm(no,arco(deg_to_rad(float(L.get("arco",200)))),m); m.set_shader_parameter("vira",0.0); m.set_shader_parameter("macio",.0); var g:=_v3(L.get("g",[0,0,0])); var b:=Basis(Vector3.UP,atan2((C.dir as Vector3).x,(C.dir as Vector3).z)+deg_to_rad(g.y))*Basis(Vector3(0,0,1),deg_to_rad(g.z))*Basis(Vector3(1,0,0),deg_to_rad(g.x)); var e:=float(L.get("e",1.2))*float(C.r)
 	if L.get("inv"): b=b*Basis(Vector3(0,0,1),PI)
@@ -139,8 +167,14 @@ static func _part(no:Node3D,L:Dictionary,C:Dictionary,t:float,d:float)->float:  
 	var risco:bool=g=="risco" or L.get("alinha",false); L2.vira=4 if risco else 1
 	if not L2.has("tampa"): L2.tampa=.7 if filme else 0.0
 	var m:=material(g if filme else "grao",C.pal,L2); m.set_shader_parameter("peca",1.0); if g in SOLIDOS: m.set_shader_parameter("solido",1.0); m.set_shader_parameter("tampa",1.0)
-	m.set_shader_parameter("perto",.45 if filme else .12); m.render_priority=11; var p:=CPUParticles3D.new(); p.mesh=quad(); p.material_override=m; p.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var R:float=float(C.r)*float(L.get("raio",1)); var vi:=float(L.get("vida",.7)); p.lifetime=vi; p.amount=maxi(1,int(float(L.get("n",16))*(1.0 if bom() else .6))); p.lifetime_randomness=.45; p.emitting=false
-	var e:=float(L.get("e",.12)); p.scale_amount_min=e*.55; p.scale_amount_max=e*1.25; var c:=Curve.new(); var ec:Array=L.get("curva",[.5,1,0] if not filme else [.45,1,1.25]); c.max_value=2; c.add_point(Vector2(0,ec[0])); c.add_point(Vector2(.3,ec[1])); c.add_point(Vector2(1,ec[2])); p.scale_amount_curve=c
+	m.set_shader_parameter("perto",.45 if filme else .12); m.render_priority=11; var p:=CPUParticles3D.new(); p.mesh=quad(); p.material_override=m; p.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var bola:=g in ["explosao","fumo","fogo"]   # rastro de fogo e de fumaça: bolinhas em volume, não foto
+	if bola:
+		var LB:=L.duplicate(); LB.calor=0.0 if g=="fumo" else (1.0 if (C.pal.cor as Color).r>.8 and (C.pal.cor as Color).b<.5 else 2.0); LB.tampa=clampf(.3+float(L.get("tampa",.7)),.3,1.0)
+		if g=="fumo" and float(L.get("brilho",0))>=.9: LB.fumo="@"
+		var mb:=tinta_bola(LB,C); mb.set_shader_parameter("peca",1.0); p.mesh=esfera(); p.material_override=mb
+	var R:float=float(C.r)*float(L.get("raio",1)); var vi:=float(L.get("vida",.7)); p.lifetime=vi; p.amount=maxi(1,int(float(L.get("n",16))*(1.0 if bom() else .6))); p.lifetime_randomness=.45; p.emitting=false
+	var e:=float(L.get("e",.12))*(.48 if bola else 1.0); p.scale_amount_min=e*.55; p.scale_amount_max=e*1.25; var c:=Curve.new(); var ec:Array=L.get("curva",[.45,1,.55] if bola else [.5,1,0] if not filme else [.45,1,1.25]); c.max_value=2; c.add_point(Vector2(0,ec[0])); c.add_point(Vector2(.3,ec[1])); c.add_point(Vector2(1,ec[2])); p.scale_amount_curve=c
 	if filme: p.anim_speed_min=1; p.anim_speed_max=1
 	var gr:=Gradient.new(); gr.offsets=PackedFloat32Array([0,.12,.65,1]); gr.colors=PackedColorArray([Color(1,1,1,0 if filme else 1),Color(1,1,1,1),Color(1,1,1,.9),Color(1,1,1,0)]); p.color_ramp=gr
 	if not risco: p.angle_min=-180; p.angle_max=180; var w:=float(L.get("rola",90)); p.angular_velocity_min=-w; p.angular_velocity_max=w
@@ -201,7 +235,9 @@ static func _peca(no:Node3D,tw:Tween,L:Dictionary,C:Dictionary,t:float,d:float)-
 	var r:=_solta(C); r.peca=pc; var N:=int(L.get("n",1)); var ro:=float(L.get("roda",0))*float(C.r); var e:=float(L.get("e",1))*(1.0 if L.get("abs") else maxf(.6,float(C.r)*.6)); var y:=float(L.get("y",0)); var mv:=str(L.get("m","surge")); var a0:=randf()*TAU if mv!="leque" else 0.0; var pai:Node3D=no
 	if mv in ["orbita","gira"]: pai=Node3D.new(); no.add_child(pai); tw.tween_property(pai,"rotation:y",float(L.get("vel",5))*d,d).set_delay(t)
 	for i in N:
-		var m:=Efeito3D._mat(r,1.0,.8 if pc in ["escudo_fx","espada_fx"] else 0.0); var g:=_nm(pai,Pecas3D.pacote("fx").get(pc),m); var an:=a0+TAU*i/N+(randf_range(-.25,.25) if mv in ["surge","cai"] else 0.0); var k:=e*(randf_range(.75,1.2) if N>1 and mv in ["surge","cai"] else 1.0); var dd:=ro*(sqrt(randf()) if L.get("solto") else 1.0); var q:=Vector3(sin(an),0,cos(an))*dd; if N>1 or L.has("roda"): pass
+		var m:=Efeito3D._mat(r,1.0,.8 if pc in ["escudo_fx","espada_fx"] else 0.0)
+		if pc=="gelo_fx": m=ShaderMaterial.new(); m.shader=shader("gelo"); m.set_shader_parameter("rampa",C.pal.tex); m.set_shader_parameter("grao",Pecas3D.grao()); m.set_shader_parameter("claro",claridade()); m.set_shader_parameter("sol",Vista.sol.global_basis.z)
+		var g:=_nm(pai,Pecas3D.pacote("fx").get(pc),m); var an:=a0+TAU*i/N+(randf_range(-.25,.25) if mv in ["surge","cai"] else 0.0); var k:=e*(randf_range(.75,1.2) if N>1 and mv in ["surge","cai"] else 1.0); var dd:=ro*(sqrt(randf()) if L.get("solto") else 1.0); var q:=Vector3(sin(an),0,cos(an))*dd; if N>1 or L.has("roda"): pass
 		else: q=Vector3.ZERO
 		q+=(C.dir as Vector3)*float(L.get("frente",0)); var w:=t+float(L.get("passo",.03))*i; g.scale=Vector3.ONE*k; g.rotation.y=an+deg_to_rad(float(L.get("ry",0))); _mostra(tw,g,w)
 		match mv:

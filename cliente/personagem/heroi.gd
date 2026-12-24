@@ -72,6 +72,7 @@ func _physics_process(d: float) -> void:
 	velocity = velocity.move_toward(v.normalized() * vel * tam if manual else Vector2.ZERO, vel * d / maxf(0.001, float(K3.get("arrancaS" if manual else "freiaS", 0.1)))) if not parado else Vector2.ZERO
 	_colisao_macia(velocidade_base(), d)
 	var antes := position
+	_desencalhar(d)
 	move_and_slide()
 	if voando and limite.size.x > 0:
 		position = position.clamp(limite.position, limite.end)
@@ -83,6 +84,31 @@ func _physics_process(d: float) -> void:
 		boneco.tocar("idle")
 	if position != antes:
 		andou.emit(pos())
+
+# Apareceu dentro de uma peça (saiu do jogo ali antes, desceu da montaria, porta colada no prédio): vai para o lugar livre mais perto.
+var _t_encalhe := 0.0
+func _preso(em: Vector2, folga := -3.0) -> bool:
+	var q := PhysicsShapeQueryParameters2D.new()
+	var s := RectangleShape2D.new()
+	s.size = CAIXA + Vector2(folga, folga)
+	q.shape = s
+	q.collision_mask = Mundo.CAMADA_MAPA
+	q.transform = Transform2D(0, em - Vector2(0, CAIXA.y / 2))
+	return get_world_2d().direct_space_state.intersect_shape(q, 1).size() > 0
+
+func _desencalhar(d: float) -> void:
+	_t_encalhe -= d
+	if _t_encalhe > 0.0 or voando or parado or not visible or collision_mask == 0:
+		return
+	_t_encalhe = 0.25
+	if not _preso(position):
+		return
+	for anel in range(1, 26):
+		for a in 16:
+			var p := position + Vector2.from_angle(PI / 2 + TAU * a / 16.0) * anel * 8.0
+			if not _preso(p, 2.0):
+				position = p
+				return
 
 # ---------------------------------------------------------------- colisão macia (colisaoEmpurrao / colisaoAplicar / colisaoAntecipa)
 static func cfg_colisao() -> Dictionary:

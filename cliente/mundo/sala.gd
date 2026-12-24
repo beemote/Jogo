@@ -234,6 +234,31 @@ func _marca(tipo: String, x: float, y: float) -> void:
 	p.add_child(borda)
 	pecas.add_child(p)
 
+# móvel barra pela forma do modelo 3D (Mundo.forma_peca), menos o que fica na parede e o que taparia escada, balcão, porta ou chegada
+func _forma_movel(r: Dictionary, id: String, p: Vector2) -> void:
+	if id in Dados.obter("salas3d").get("parede", []):
+		return
+	var corpo := Mundo.forma_peca(id)
+	if corpo == null:
+		return
+	var livres := []
+	for n in ["spawn", "exit", "npcSpot"]:
+		if r.get(n) is Dictionary and r[n].has("x"):
+			livres.append(Vector2(float(r[n].x), float(r[n].y)))
+	for l in r.get("links", []) + r.get("uses", []):
+		livres.append(Vector2(float(l.get("x", l.get("x0", 0))), float(l.get("y", l.get("y0", 0)))))
+	for k in corpo.get_shape_owners():
+		var t := corpo.shape_owner_get_transform(k).origin + p
+		var f := corpo.shape_owner_get_shape(k, 0)
+		var m: Vector2 = Vector2.ONE * f.radius if f is CircleShape2D else (f as RectangleShape2D).size / 2
+		for q in livres:
+			if Rect2(t - m, m * 2).grow(24).has_point(q):
+				corpo.free()
+				return
+	corpo.position = p
+	corpo.name = "Forma_" + id
+	add_child(corpo)
+
 # ---------------------------------------------------------------- sala "mapa"
 func _montar_mapa() -> void:
 	var r := sala
@@ -256,6 +281,7 @@ func _montar_mapa() -> void:
 	for sp in r.get("sprites", []):
 		if sp.get("prop"):   # móvel do catálogo (velas, relógio, lareira… animados)
 			Sala3D.movel(cena3d, str(sp.prop), float(sp.x), float(sp.y))
+			_forma_movel(r, str(sp.prop), Vector2(float(sp.x), float(sp.y)))
 			continue
 		if sp.get("cid"):   # personagem do pacote (NPC, morador, bicho): desenhado na Etapa 4
 			var e := {"cid": sp.cid, "x": sp.x, "y": sp.y, "row": sp.get("row", 0), "talk": sp.get("talk"), "loja": sp.get("loja"), "bicho": sp.get("bicho"), "escala": sp.get("escala", 1), "ref": sp.get("ref")}

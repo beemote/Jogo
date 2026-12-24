@@ -39,7 +39,14 @@ func _ready() -> void:
 			var pp = m.pedaco(35 + dx, 99 + dy)
 			if pp != null:
 				duros.append_array(pp.props.filter(func(o): return Dados.obter("assets_catalog").props.get(o.id, {}).get("category") in ["arvore", "pedra"] and Dados.obter("assets_catalog").props.get(o.id, {}).get("collide", false)))
-	conf("árvores e pedras que batem (as da foto: %d) bloqueiam no pé" % duros.size(), duros.size() >= 3 and duros.all(func(o): return m.bloqueado(float(o.x), float(o.y) - 16)), duros.map(func(o): return [o.id, o.x, o.y, m.bloqueado(float(o.x), float(o.y) - 16)]))
+	var bate := func(o) -> bool:   # o meio do tronco/pedra (forma medida no modelo 3D) está numa casa que barra
+		var c := Mundo.forma_peca(str(o.id), float(o.get("s", 1.0) if o.get("s") != null else 1.0) / (float(Dados.obter("assets_catalog").props[o.id].get("scale", 1.0)) if o.get("s") != null else 1.0))
+		if c == null:
+			return false
+		var meio := Vector2(float(o.x), float(o.y)) + c.shape_owner_get_transform(c.get_shape_owners()[0]).origin
+		c.free()
+		return m.bloqueado(meio.x, meio.y)
+	conf("árvores e pedras que batem (as da foto: %d) bloqueiam no pé" % duros.size(), duros.size() >= 3 and duros.all(bate), duros.map(func(o): return [o.id, o.x, o.y, m.bloqueado(float(o.x), float(o.y) - 16)]))
 	conf("fora do mapa: bloqueado", m.bloqueado(-10, -10))
 	conf("bloco não assado: sem pedaço (e não trava)", m.pedaco(0, 0) == null or m.pedaco(0, 0) is Dictionary)
 	# ---- montar os pedaços
