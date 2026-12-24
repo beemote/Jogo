@@ -33,4 +33,12 @@ Alvo: metade da tela abaixo de .20, quase nada acima de .65 fora das magias, som
 - Uma ideia estranha por criatura, no mesmo corpo: osso para fora, ferro pregado na carne, membro grande demais, brasa por dentro.
 - Carne dessaturada: cinza e marrom, vermelho só no fundo dos vincos.
 - Tamanho conta: o bruto tem 1,5 a 2 vezes a altura do herói.
+- Corpo pesado: coxa, pescoço e antebraço grossos. Só é magro quem deve ser magro (morto, faminto), e mesmo assim com músculo e costela no lugar.
 - Fica parado respirando, e anuncia o golpe com o corpo todo.
+
+## Movimento
+- Parado nunca é parado: respira, troca o peso de perna, olha em volta, o pano mexe.
+- Todo golpe tem três tempos: preparo (corpo todo recolhe), batida (rápida, o quadril puxa o braço), volta (o peso da arma arrasta).
+- O bruto demora para levantar a arma e quase não para depois de bater.
+- Quem leva golpe reage na hora; quem morre desaba com o peso, não deita.
+- Capa, corrente e saia chegam sempre depois do corpo.

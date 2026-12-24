@@ -28,7 +28,9 @@ def casca(g, f, r, bb, t=.0035, borda=.006, alto=.0035, osso='raiz', cor=None, e
     """Chapa: tudo que está a menos de t da superfície f(P)=0 e dentro do recorte r(P)<0, com lábio saliente na beirada.
     deco(P) -> altura 0..1 da gravação (só vale em cima desta chapa)."""
     def d(P):
-        a, b = f(P), r(P); x = np.maximum(np.abs(a) - t, b)
+        a = f(P); lon = np.abs(a) > t + alto + .03   # longe da chapa não precisa medir o recorte (é a conta cara)
+        if lon.all(): return np.abs(a) - t - alto
+        b = np.full(len(P), .02); pt = ~lon; b[pt] = r(P[pt]); x = np.maximum(np.abs(a) - t, b)
         return np.minimum(x, np.maximum(np.maximum(-a - t, a - t - alto), np.abs(b + borda) - borda)) if borda else x
     def nova(fd, bb, osso, dc):
         g._add(fd, bb, cor, osso, False)
@@ -137,7 +139,9 @@ def malha_de(g):
                 if not a: continue
                 P = np.stack(np.meshgrid(X, Y, Z, indexing='ij'), -1).reshape(-1, 3); d[i:i + B, j:j + B, k:k + B] = aval(g, P, a, b)[0].reshape(len(X), len(Y), len(Z))
     if d.min() > 0: return None
-    v, f, _, _ = marching_cubes(d, 0, spacing=(h, h, h)); return v + lo, f[:, ::-1]
+    v, f, _, _ = marching_cubes(d, 0, spacing=(h, h, h))
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc   # farelo solto no ar sai
+    _, c = cc(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (len(v), len(v))), directed=False); t = np.bincount(c[f[:, 0]], minlength=c.max() + 1); f = f[t[c[f[:, 0]]] >= min(90, t.max())]; u, i = np.unique(f, return_inverse=True); return v[u] + lo, i.reshape(-1, 3)[:, ::-1]
 def lotes(g, P, cel=.10):
     """Texels vizinhos juntos, para só avaliar as peças de perto."""
     I = np.floor((P - P.min(0)) / cel).astype(np.int64); ch = I[:, 0] * 4000000 + I[:, 1] * 2000 + I[:, 2]; o = np.argsort(ch, kind='stable'); c = ch[o]; q = np.nonzero(np.diff(c))[0] + 1
@@ -224,7 +228,51 @@ def pigmento(g, q, N, h, cav, quina, A, cor, ax):
     if getattr(g, 'sangue', 0): k = sst(1 - g.sangue, 1.12 - g.sangue, .5 + .5 * ruido(q * 7, 61) + .25 * mn); c = c * (1 - k)[:, None] + k[:, None] * np.array([.13, .012, .010]); r = r - .30 * k; m = m * (1 - k)
     return np.clip(c, .004, 1), np.clip(r, .18, 1), np.clip(m, 0, 1)
 # ---------------------------------------------------------------- monta e grava
-def esculpe(nome, grupos, tam=2048, escala=1., dens=None, sombra=24):
+def recorta(V, F, GF, foco=None, tam=2048):
+    """Recorte da textura em poucas ilhas grandes: normal alisada -> direção mais próxima -> limpa ilhas miúdas -> projeta."""
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc
+    n = len(F); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); ar = np.linalg.norm(fn, axis=1) + 1e-12; fu = fn / ar[:, None]
+    e = np.sort(np.concatenate((F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]])), 1); fi = np.tile(np.arange(n), 3); o = np.lexsort((e[:, 1], e[:, 0])); e, fi = e[o], fi[o]; k = np.nonzero((e[1:] == e[:-1]).all(1))[0]; a, b = fi[k], fi[k + 1]; k = GF[a] == GF[b]; a, b = a[k], b[k]
+    I, J = np.r_[a, b], np.r_[b, a]; A = coo_matrix((np.ones(len(I)), (I, J)), (n, n)).tocsr(); s = fn.copy()
+    for _ in range(10): s = .4 * s + .6 * (A @ s) / 3
+    D = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if abs(x) + abs(y) + abs(z) in (1, 3)], float); D /= np.linalg.norm(D, axis=1)[:, None]; nd = len(D); nota = uni(s) @ D.T + .5 * (fu @ D.T); proib = fu @ D.T < .12; L = np.where(proib, -9, nota).argmax(1)
+    for _ in range(12): H1 = np.eye(nd, dtype=np.float32)[L]; L = np.where(proib, -9, .55 * nota + .8 * (A @ H1)).argmax(1)
+    for _ in range(6):   # ilha miúda entra na vizinha
+        m = L[I] == L[J]; q, c = cc(coo_matrix((np.ones(m.sum()), (I[m], J[m])), (n, n)), directed=False); t = np.bincount(c); mi = t[c] < 40; m = mi[I] & (c[I] != c[J])
+        if not m.any(): break
+        viz = np.zeros((q, nd)); np.add.at(viz, (c[I[m]], L[J[m]]), t[c[J[m]]] ** .5); mau = np.zeros((q, nd)); np.add.at(mau, c, proib.astype(float)); viz = np.where(mau > .12 * t[:, None], 0, viz); novo = viz.argmax(1); ok = mi & (viz.max(1)[c] > 0); L = np.where(ok, novo[c], L)
+    m = L[I] == L[J]; q, c = cc(coo_matrix((np.ones(m.sum()), (I[m], J[m])), (n, n)), directed=False); uv = np.zeros((n, 3, 2))
+    for d in range(nd):
+        z = D[d]; x = np.cross((0, 0, 1.) if abs(z[2]) < .9 else (0, 1., 0), z); x /= np.linalg.norm(x); y = np.cross(z, x); m = L == d; P = V[F[m]]; uv[m] = np.stack((P @ x, P @ y), -1)
+    lo = np.full((q, 2), 1e9); np.minimum.at(lo, c, uv.min(1)); hi = np.full((q, 2), -1e9); np.maximum.at(hi, c, uv.max(1)); pr = np.zeros(q); np.add.at(pr, c, np.abs(np.cross(uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]))); at = np.zeros(q); np.add.at(at, c, ar); es = np.clip(np.sqrt(at / np.maximum(pr, 1e-9)), 1, 1.6)
+    if foco: ce = np.zeros((q, 3)); np.add.at(ce, c, V[F].mean(1)); ce /= np.bincount(c)[:, None]; es = es * np.where(np.linalg.norm(ce - foco[0], axis=1) < foco[1], foco[2], 1)
+    W = (hi - lo) * es[:, None]; gira = W[:, 0] > W[:, 1]; W[gira] = W[gira][:, ::-1]; U = (uv - lo[c][:, None]) * es[c][:, None, None]; U[gira[c]] = np.stack((U[gira[c]][..., 1], (W[c[gira[c]], 1])[:, None] - U[gira[c]][..., 0]), -1)   # gira sem espelhar
+    # empacota numa grade de ocupação (cabe ilha dentro de vão de ilha)
+    R = 512; mg = 1.; ordem = np.argsort(-W.max(1) * W.min(1) ** .5); porc = [np.nonzero(c == i)[0] for i in range(q)] if q < 3000 else None
+    if porc is None: s_ = np.argsort(c, kind='stable'); porc = np.split(s_, np.cumsum(np.bincount(c))[:-1])
+    from scipy.signal import fftconvolve; from PIL import Image, ImageDraw
+    def tenta(f):
+        oc = np.zeros((R, R), np.float32); pos = np.zeros((q, 2)); ul = {}
+        for i in ordem:
+            t = U[porc[i]] * f; w, h = (np.ceil(W[i] * f + 2 * mg).astype(int) + 1)
+            if w > R or h > R: return None
+            if w * h > 60: im = Image.new('L', (int(w), int(h)), 0); dr = ImageDraw.Draw(im); [dr.polygon([tuple(p + mg) for p in T_], fill=1, outline=1) for T_ in t]; M = np.asarray(im, np.float32); M = np.maximum.reduce([M, np.roll(M, 1, 0), np.roll(M, 1, 1), np.roll(M, -1, 0), np.roll(M, -1, 1)])
+            else: M = np.ones((h, w), np.float32)
+            s = uniform_livre(oc, M, fftconvolve)
+            if s is None: return None
+            y, x = s; oc[y:y + h, x:x + w] = np.maximum(oc[y:y + h, x:x + w], M); pos[i] = (x + mg, y + mg)
+        return pos
+    f0 = R / math.sqrt((at * es ** 2).sum() / 2); melhor = None
+    for k in (.80, .74, .68, .62, .56, .50, .44, .38, .30, .22, .15):
+        p = tenta(f0 * k)
+        if p is not None: melhor = (p, f0 * k); break
+    if melhor is None: return None
+    p, f = melhor; print('ilhas', q, 'uso', round(k * k, 2), flush=True); return ((U * f + p[c][:, None]) / R).reshape(-1, 2)
+def uniform_livre(oc, M, conv):
+    h, w = M.shape; r = conv(oc, M[::-1, ::-1], 'valid') if M.size > 60 else None
+    if r is None: C = np.pad(oc.cumsum(0).cumsum(1), ((1, 0), (1, 0))); r = C[h:, w:] - C[:-h, w:] - C[h:, :-w] + C[:-h, :-w]
+    i = np.nonzero(r.ravel() < .5)[0]; return None if not len(i) else np.unravel_index(i[0], r.shape)
+def esculpe(nome, grupos, tam=2048, escala=1., dens=None, sombra=24, foco=None):
     """DEC=.4 no ambiente = versão leve para celular. grupos -> dict pronto para objeto(): malha, pesos, uv e as três texturas."""
     import time; t0 = time.time(); Vs, Fs, Ws, Ns, GF = [], [], [], [], []; n0 = 0
     for ig, g in enumerate(grupos):
@@ -245,10 +293,10 @@ def esculpe(nome, grupos, tam=2048, escala=1., dens=None, sombra=24):
                 else:
                     for j in js: W[x[j]][os_] = W[x[j]].get(os_, 0) + w[i][j]
         Vs.append(v); Fs.append(f + n0); Ns.append(uni(N)); Ws += W; n0 += len(v); GF.append(np.full(len(f), ig))
-    V, F, N, GF = np.concatenate(Vs), np.concatenate(Fs), np.concatenate(Ns), np.concatenate(GF); print(nome, 'triângulos', len(F), round(time.time() - t0, 1), 's', flush=True)
+    V, F, N, GF = np.concatenate(Vs), np.concatenate(Fs), np.concatenate(Ns), np.concatenate(GF); u_ = np.sort(np.unique(np.sort(F, 1), axis=0, return_index=True)[1]); u_ = u_[(F[u_, 0] != F[u_, 1]) & (F[u_, 1] != F[u_, 2]) & (F[u_, 0] != F[u_, 2])]; F, GF = F[u_], GF[u_]; print(nome, 'triângulos', len(F), round(time.time() - t0, 1), 's', flush=True)
     for w in Ws:
         q = sorted(w.items(), key=lambda t: -t[1])[:4]; s = sum(x for _, x in q); w.clear(); w.update({a: x / s for a, x in q})
-    o = _obj_(nome, V, F); me = o.data; bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.003, area_weight=.4); bpy.ops.object.mode_set(mode='OBJECT')
+    o = _obj_(nome, V, F); me = o.data; assert len(me.polygons) == len(F), 'malha mudou'; uv0 = recorta(V, F, GF, foco, tam); me.uv_layers.new(name='UVMap').data.foreach_set('uv', uv0.ravel().astype(np.float32)); print('recorte', round(time.time() - t0, 1), flush=True)
     me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices([tuple(x) for x in N]); me.calc_tangents(); L = len(me.loops); uv = np.zeros(L * 2); me.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2)
     tg = np.zeros(L * 3); me.loops.foreach_get('tangent', tg); tg = tg.reshape(-1, 3, 3); sg = np.zeros(L); me.loops.foreach_get('bitangent_sign', sg); sg = sg.reshape(-1, 3); F = np.array([p.vertices[:] for p in me.polygons])
     bvh = BVHTree.FromPolygons([Vector(v) for v in V], [tuple(map(int, f)) for f in F]); tm = np.ptp(V, 0).max(); dist = min(max(tm * .14, .06), .6); i = np.arange(sombra); fi = np.arccos(1 - (i + .5) / sombra * .95); th = math.pi * (1 + 5 ** .5) * i; Hs = [Vector(h) for h in np.column_stack((np.cos(th) * np.sin(fi), np.sin(th) * np.sin(fi), np.cos(fi)))]; ao = np.ones(len(V))

@@ -11,6 +11,8 @@ Responda em português do Brasil. O jogo é o Ferrovento: repositório `beemote/
 - A referência ensina o **estilo**. O desenho é nosso: nada de copiar personagem, monstro, nome, marca, símbolo ou imagem de outro jogo, e nenhum arquivo de fora entra no repositório.
 - Pessoas têm proporção real: cerca de 8 cabeças de altura, mão e pé pequenos. Nada de cabeção nem olho grande.
 - Uma silhueta que se lê de longe (galhada, asas no elmo, corcunda, manto) mais um único ponto de brilho.
+- **Corpo não se inventa com cápsula, movimento não se inventa com seno.** O dono recusou os dois ("engessados", "magros e deformados"). Anatomia sai do corpo base; andar, correr, golpear e cair saem de captura de movimento.
+- Nada é aprovado só por foto: olhe a folha de quadros de **cada** animação e entregue filme.
 - Nada de luz pintada na cor. Quem faz a luz é o relevo, a aspereza e o metal.
 
 ## O que perguntar
@@ -18,24 +20,28 @@ Nada, se der para decidir. Basta uma imagem, um vídeo **ou** uma frase. O que f
 
 ## Passo a passo
 1. **Referência, se houver.** Vídeo: `ffmpeg -i v.mp4 -vf "fps=1,scale=640:-1,tile=3x3" f_%02d.png` e olhe todas as folhas. Anote silhueta, camadas de roupa de dentro para fora, materiais, 4 cores e onde brilha. Mapa: anote chão, o que cerca a cena, o que está espalhado, de onde vem a luz. Compare os números com `python3 arte/escultor/mede.py "nome=arquivos"`.
-2. **Escolha o molde:**
-   | Molde | Onde | Serve para |
+2. **Traga as bases gratuitas, uma vez por máquina:** `bash arte/escultor/baixa_base.sh <pasta>` e `source <pasta>/base.env`. São o corpo do MakeHuman (recursos em CC0) e os movimentos da CMU (uso livre, também comercial; crédito: mocap.cs.cmu.edu). Não entram no repositório.
+3. **Escolha o molde** em `monstros.py` (classes de `Molde`, registradas em `FERAS`):
+   | Molde | Serve para | Movimentos |
    |---|---|---|
-   | Herói de placa | `heroi.py` (peito, pes, cabeca, capa, espada) | armaduras, soldados, cavaleiros |
-   | Vidente | `monstros.py` `Vidente` | mantos, magos, cultistas |
-   | Ossudo | `Ossudo` | esqueletos, mortos com armadura |
-   | Carrasco | `Carrasco` | brutos e chefes de dois pés, qualquer tamanho (`bip(...)` monta o esqueleto) |
-   | Carniceiro | `Carniceiro` | bichos de quatro patas |
-   | Cenário | `cenario.py` | muro, arco, coluna, toco, coluna caída, entulho, braseiro, jaula, ossada, árvore, estátua, estandarte, pedras |
-   | Chão | `chaos.py` | lajes, terra, grama, areia (repetem sem emenda) |
-3. **Escreva** a peça nova como função (ou classe em `FERAS`) que devolve uma lista de grupos, um por material. Trabalhe de dentro para fora: corpo, pano, malha, chapa, couro, enfeite, brilho.
-4. **Esculpa e fotografe:**
-   - Herói: `bash arte/escultor/testa.sh <pasta> 1024 peito pes cabeca capa espada` faz `v.png` (frente, costas, perto).
-   - Criatura: `bash arte/escultor/testam.sh <pasta> 1024 nome corpo arma` faz `v_nome.png`. `D`, `Y` = distância e altura da câmera; `D3`, `Y3` = as da foto de perto.
-   - Cenário: `MOD=cenario.py bash arte/escultor/treina.sh <pasta> 1024 muro arco`. Chão: `python arte/escultor/chaos.py <pasta> todos 1024`.
-   - Final: tamanho 2048 para o que aparece de perto.
-5. **Olhe a foto e corrija.** Sempre. Duas ou três voltas é o normal.
-6. **Ponha na cena de verdade:** `bash testes/arena.sh <foto.png> <pasta modelos> <pasta cenário> cam=jogo` (`cam=medio|heroi|perto|fera`, `mapa=ruina|mata`). Precisa do herói, carrasco, ossudo, carniceiro e vidente prontos na pasta de modelos; com `grupo=0` só dos dois primeiros. Filme em movimento: `bash testes/filme_arena.sh <saida.mp4> <modelos> <cenário> 8 1`.
+   | `Guerreiro` | herói, cavaleiro, soldado de placa, capa que voa | parado andar correr golpe1 golpe2 golpe3 girar conjurar dano morrer |
+   | `Vidente` | manto, mago, cultista | parado andar correr conjurar golpe1 golpe2 invocar dano morrer |
+   | `Ossudo` | morto de armadura, corpo seco | parado andar correr golpe1 golpe2 invocar dano morrer |
+   | `Carrasco` | bruto e chefe pesado de dois pés (2,65 m) | parado andar correr golpe1 golpe2 girar invocar dano morrer |
+   | `Carniceiro` | bicho que corre de quatro e levanta para bater | parado andar correr golpe1 golpe2 invocar dano morrer |
+
+   Cenário: `cenario.py` (muro, arco, coluna, toco, caida, entulho, braseiro, jaula, ossada, arvore, estatua, estandarte, pedras). Chão: `chaos.py`. O `heroi.py` antigo só empresta peças (elmo, espada).
+4. **Escreva a classe nova**, nesta ordem:
+   - `CORPO`: mistura de alvos do MakeHuman (idade, músculo, peso, ombro em V), `escala` por osso (engrossar braço, alongar antebraço), `alt` em metros, `punho` para mão fechada na arma. `GRADE`: .006 gente, .009 gigante.
+   - `panos`: fios de osso para capa, saia, corrente e trapo (`fios`, `aneis`). Eles são simulados, não animados à mão.
+   - `corpo`: veste de dentro para fora com `Veste`; uma lista de grupos, um por material.
+   - `animar`: escolha os trechos da captura e corrija mira, mão e boca.
+5. **Esculpa e fotografe:** `bash arte/escultor/testam.sh <pasta> 1024 nome corpo arma` faz `v_nome.png`. `D`, `Y` = distância e altura da câmera; `D3`, `Y3` = as da foto de perto. Cenário: `MOD=cenario.py bash arte/escultor/treina.sh <pasta> 1024 muro arco`. Chão: `python arte/escultor/chaos.py <pasta> todos 1024`. Final em 2048.
+6. **Confira o movimento**, sempre:
+   - Folha: `bash testes/folha.sh <foto.png> <modelo.glb> <pasta> anims=andar,golpe1,morrer nq=8 espada=<arma.glb>`.
+   - De perto, em filme: `bash testes/desfile.sh <saida.mp4> <modelo.glb> <pasta> <pasta cenário> seq=parado:1.5,andar:2,golpe1 espada=<arma.glb>`.
+   - Na cena: `bash testes/arena.sh <foto.png> <modelos> <cenário> cam=jogo` (`cam=medio|heroi|perto|fera`, `mapa=ruina|mata`) e a luta inteira com `bash testes/filme_arena.sh <saida.mp4> <modelos> <cenário> 4 2.7`. Precisa dos cinco moldes na pasta; o roteiro é a tabela `ROT` de `arena.gd`.
+   - Defeitos a procurar: pé patinando, pé afundado, mão solta da arma, arma atravessando o corpo, pano dentro da perna, pose parada demais.
 7. **Entregue** a foto lado a lado com a referência, a cena na câmera do jogo e o que ainda está diferente. Só depois do sim, leve para dentro do jogo e rode os testes dele.
 
 Python com `bpy` 4.2, numpy, scipy, scikit-image e Pillow: defina `PY`. Godot 4.3: defina `GODOT`.
@@ -55,6 +61,34 @@ Materiais: `aco ferro ouro malha couro pano pele carne osso cabelo casca madeira
 | `filigrana('trama'\|'centro'\|'faixa', grossura)` | gravação em `deco`; a cor vem de `folheado` do grupo |
 | `osso=` | nome do osso, ou função que devolve pesos por altura (saia, capa) |
 
+## Vestir o corpo (`corpo.py`, classe `Veste`)
+| Peça | Para quê |
+|---|---|
+| `V.pele(g, inf)` | o próprio corpo, com músculo; `inf` engorda |
+| `V.chapa(g, fora, recorte, ...)` | chapa moldada na anatomia, `fora` metros acima da pele |
+| `V.trecho(a, b, t0, t1, R, ang)` | recorte de braçal e greva ao longo de um osso |
+| `V.parte(ossos...)` | recorte pela parte do corpo |
+| `V.tira(g, pontos, largura)` e `V.corrente(g, pontos)` | cinto, bandoleira e corrente coladas na pele |
+| `V.cola(p, fora)` | leva um ponto à superfície e devolve a normal: é assim que espinho e ombreira nunca flutuam |
+| `V.W` | pesos do corpo; use em tudo que dobra |
+
+## Mexer (`captura.py`, classe `Ator`)
+| Função | Para quê |
+|---|---|
+| `folha(clipe, arquivo)` | folha numerada para escolher o trecho da captura |
+| `A.ciclo(clipe, a, b, mn, mx)` | acha o melhor laço para parado, andar e correr |
+| `A.golpe(clipe, [(quadro, segundo), ...], base)` | golpe com tempo refeito: preparo lento, batida rápida, peso na volta |
+| `segura(A, c, direção)` e `mira(A, c, t0, t1, direção)` | arma firme na mão e apontada para onde deve |
+| `tranco(A, base)` | reação ao golpe |
+| `desaba(A, c, t0, t1, arma=(comprimento, raio))` | na morte, braços e arma caem até o chão |
+| `boca(A, c, graus)` | mandíbula |
+| `Quatro` | quatro apoios com pata presa no chão, para bicho |
+| `finaliza(A, arm, clipes, vento)` | simula os panos e grava |
+
+- Golpe comum dura de 0,9 a 1,2 s no herói e de 1,6 a 1,8 s no bruto. O peso vem do tempo.
+- A velocidade do jogo tem de casar com a passada: `passada()` em `arena.gd` mede. Sem isso o pé patina.
+- Golpe que acerta precisa de resposta no mesmo quadro: `dano` no alvo, faísca ou poeira, tremida curta.
+
 ## O que dá cara de profissional
 - Chapa é `placa`/`membro`/`casca`, nunca cápsula. Cápsula vira massinha.
 - `k=0` em metal e pano; `k` de .01 a .03 em carne e couro.
@@ -65,10 +99,14 @@ Materiais: `aco ferro ouro malha couro pano pele carne osso cabelo casca madeira
 - Mapa: chão calmo no meio, borda cheia e escura, coisa quebrada espalhada em montes, e sombra comprida de algo que está fora da tela.
 - Tudo respira: capim e folha com `mato.gdshader`, fogo com `fogueira.gdshader`, poeira no ar, faíscas, facho de sol.
 - Mata fechada precisa de bem mais luz ambiente que a ruína (1,9 contra 0,30), senão as copas apagam a cena. Meça com `mede.py`: metade da tela entre .14 e .22.
+- Personagem descola do chão com `vulto` em `escultor.gdshader` (1 = luz só dele). Nunca com luz extra na cena: ela clareia o mapa.
 - Um clarão fraco e neutro acompanha o herói para ele nunca sumir na sombra.
 
 ## Limites
 - Celular: esculpa a versão do jogo com `DEC=.4` e textura 1024. A versão cheia é para foto e PC.
 - No máximo 4 esculturas ao mesmo tempo.
 - Peça lenta costuma ser ruído demais dentro da forma: ponha o detalhe fino no material, não no campo.
-- Emenda nas chapas quando o braço sobe muito é normal; confira `golpe2`, `girar` e `correr`.
+- Tufo de pelo no máximo com .10 de comprimento: o campo do corpo só enxerga até aí.
+- A primeira escultura de um corpo novo demora alguns minutos; depois o campo fica guardado em `TMPDIR`.
+- Função criada dentro de laço deve receber as variáveis por valor padrão (`lambda P, a=a:`), senão todas usam a última.
+- Emenda nas chapas quando o braço sobe muito é normal; confira os golpes e a queda.
