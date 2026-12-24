@@ -14,6 +14,7 @@ uniform vec4 estado : source_color = vec4(0.0);
 uniform vec3 brasa : source_color = vec3(1.0);
 uniform float forca_brilho = 4.0;
 uniform float ritmo = 1.5;
+uniform float vulto = 0.0; // 1 = luz de cena só do personagem (chave + contorno): descola do chão sem clarear o mapa
 void fragment() {
 	vec4 t = texture(cor, UV);
 	vec3 m = texture(orm, UV).rgb;
@@ -33,4 +34,9 @@ void fragment() {
 	METALLIC = m.b * 0.82;
 	SPECULAR = 0.45;
 	EMISSION = t.rgb * brasa * b * forca_brilho * (0.85 + 0.15 * sin(TIME * ritmo + UV.x * 7.0)) + vec3(clarao) + vec3(1.0, 0.45, 0.1) * step(r, some + 0.08) * step(0.001, some);
+	vec3 nm = texture(rel, UV).xyz * 2.0 - 1.0;
+	vec3 n = normalize(TANGENT * nm.x + BINORMAL * nm.y + NORMAL * max(nm.z, 0.05));
+	float chave = max(dot(n, normalize(vec3(0.35, 0.62, 0.70))), 0.0);
+	float borda = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0) * clamp(n.y * 0.6 + 0.55, 0.0, 1.0);
+	EMISSION += vulto * m.r * (ALBEDO * (0.05 + 0.40 * chave * chave * vec3(1.0, 0.96, 0.9)) + borda * (0.05 + 0.30 * ALBEDO) * vec3(1.0, 0.82, 0.62));
 }

@@ -84,6 +84,7 @@ func ambiente() -> void:
 	var po := CPUParticles3D.new(); po.amount = 90; po.lifetime = 7; po.preprocess = 7; po.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX; po.emission_box_extents = Vector3(8, 1.6, 8); po.position.y = 1.6; po.gravity = Vector3(.05, .0, .02); po.initial_velocity_min = .1; po.initial_velocity_max = .35; po.direction = Vector3(1, .1, .3); var sm := SphereMesh.new(); sm.radius = .008; sm.height = .016; sm.radial_segments = 4; sm.rings = 2; var bm := StandardMaterial3D.new(); bm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; bm.albedo_color = Color(.55, .42, .27); sm.material = bm; po.mesh = sm; r.add_child(po)
 func boneco(g: String, arma: String, p: Vector3, giro: float, an: String, t: float) -> Node3D:
 	var h := abre(A.mod + '/' + g, A.mod); r.add_child(h); h.position = p; h.rotation_degrees.y = giro; var ap: AnimationPlayer = h.find_children('*', 'AnimationPlayer', true, false)[0]; if not ap.has_animation(an): an = ap.get_animation_list()[0]
+	for m: MeshInstance3D in h.find_children('*', 'MeshInstance3D', true, false): for i in m.mesh.get_surface_count(): m.get_surface_override_material(i).set_shader_parameter('vulto', float(A.get('vulto', '1')))
 	ap.play(an); ap.seek(t, true); ap.speed_scale = 0. if A.filme == '0' else 1.
 	if arma == '': return h
 	var sk: Skeleton3D = h.find_children('*', 'Skeleton3D', true, false)[0]; var ba := BoneAttachment3D.new(); sk.add_child(ba); ba.bone_name = 'arma.R' if sk.find_bone('arma.R') >= 0 else 'arma_R'; ba.add_child(abre(A.mod + '/' + arma, A.mod)); return h
@@ -126,8 +127,8 @@ func ruina() -> void:
 	mato('capim', 3300, 6.2, 17., .8, 1.7); mato('arbusto', 1200, 6.4, 17., 1., 2.1); mato('samambaia', 420, 7.4, 17., .8, 1.6); mato('capim', 60, 2.5, 6.5, .35, .8)
 	espalha('pedra', 420, 1.5, 13., .18, 1.3); espalha('lasca', 300, 1.5, 13., .18, 1.2)
 func gente() -> void:
-	heroi = boneco('heroi.glb', 'espada.glb', Vector3(-.9, .0, 1.1), 125, 'golpe1' if A.cam != 'perto' else 'parado', .16); fera = boneco('carrasco.glb', 'carrasco_arma.glb', Vector3(1.9, .0, -.7), -62, 'golpe2', .32)
-	for q: Array in [['ossudo.glb', 'ossudo_arma.glb', 3.4, 2.4, -118., 'golpe1', .5], ['ossudo.glb', 'ossudo_arma.glb', 1.6, 3.9, -150., 'andar', .3], ['carniceiro.glb', '', -3.6, -.6, 120., 'correr', .2], ['vidente.glb', 'vidente_arma.glb', -2.9, 3.4, 118., 'conjurar', .3]]:
+	heroi = boneco('guerreiro.glb', 'guerreiro_arma.glb', Vector3(-.9, .0, 1.1), float(A.get('gh', '125')), A.get('ah', 'golpe1' if A.cam != 'perto' else 'parado'), float(A.get('th', '.40'))); fera = boneco('carrasco.glb', 'carrasco_arma.glb', Vector3(1.9, .0, -.7), -62, A.get('af', 'golpe1'), float(A.get('tf', '.60')))
+	for q: Array in [['ossudo.glb', 'ossudo_arma.glb', 3.4, 2.4, -118., 'golpe1', .5], ['ossudo.glb', 'ossudo_arma.glb', 1.6, 3.9, -150., 'andar', .3], ['carniceiro.glb', '', -3.6, -.6, 120., 'golpe1', .42], ['vidente.glb', 'vidente_arma.glb', -2.9, 3.4, 118., 'conjurar', .6]]:
 		if A.get('grupo', '1') == '1': var b := boneco(q[0], q[1], Vector3(q[2], alt(q[2], q[3]), q[3]), q[4], q[5], q[6]); b.set_meta('nome', q[0]); bando.append(b)
 	cam = Camera3D.new(); r.add_child(cam); cam.fov = 34; mira(); cam.current = true
 	if A.filme != '0': await filma(); quit(); return
@@ -139,34 +140,68 @@ func mira() -> void:
 	if A.cam == 'fera': al = fera.position + Vector3(0, 1.45, 0); d = 7.5; el = 14.; az = -20.
 	if A.cam == 'medio': d = 9.; el = 40.
 	if A.cam == 'heroi': al = heroi.position + Vector3(0, 1., 0); d = 4.2; el = 30.; az = float(A.get('az', '45'))
+	if A.has('dist'): d = float(A.dist)
+	if A.has('el'): el = float(A.el)
+	if A.has('az'): az = float(A.az)
+	if A.has('alvo'): al.y = float(A.alvo)
 	az = deg_to_rad(az); el = deg_to_rad(el); cam.look_at_from_position(al + Vector3(sin(az) * cos(el), sin(el), cos(az) * cos(el)) * d, al)
 
-func toca(b: Node3D, n: String, v := 1.) -> void:
-	var ap: AnimationPlayer = b.find_children('*', 'AnimationPlayer', true, false)[0]
-	if ap.has_animation(n) and (ap.current_animation != n or not ap.is_playing()): ap.play(n, .15, v)
-func filma() -> void:   # passeio + luta; filme=<início em s>, dura=<s>
-	var t0 := float(A.filme) - .001; var t := -0.; var fim := t0 + float(A.get('dura', '4')); var cx := bando[2]; var os1 := bando[0]; var os2 := bando[1]; var vi := bando[3]; var chute := 0
-	for b: Node3D in [heroi, fera, cx, os1, os2, vi]:
-		var ap: AnimationPlayer = b.find_children('*', 'AnimationPlayer', true, false)[0]
-		for n in ['parado', 'correr', 'andar', 'galope', 'trote']: if ap.has_animation(n): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR
-	print('anims cão: ', cx.find_children('*', 'AnimationPlayer', true, false)[0].get_animation_list())
-	var dt := 1. / 30.
+func ap_de(b: Node3D) -> AnimationPlayer: return b.find_children('*', 'AnimationPlayer', true, false)[0]
+func toca(b: Node3D, n: String, v := 1., recomeca := false) -> void:
+	var ap := ap_de(b)
+	if not ap.has_animation(n): return
+	if recomeca and ap.current_animation == n: ap.stop(true)
+	if recomeca or ap.current_animation != n: ap.play(n, .16)
+	ap.speed_scale = v
+func passada(b: Node3D, n: String) -> float:   # m/s que o pé de apoio anda para trás: casando com isso, o pé não patina
+	var ap := ap_de(b); var sk: Skeleton3D = b.find_children('*', 'Skeleton3D', true, false)[0]; if not ap.has_animation(n): return 1.
+	var L := ap.get_animation(n).length; var pt: Array = []; var v: Array[float] = []
+	for l: String in ['pe.L', 'pe.R', 'pe_L', 'pe_R']:
+		var o := sk.find_bone(l); if o < 0: continue
+		pt = []; ap.play(n)
+		for i in 41: ap.seek(L * i / 40., true); ap.advance(0); pt.append(sk.get_bone_global_pose(o).origin)
+		var mn := 9.; for p: Vector3 in pt: mn = minf(mn, p.y)
+		for i in 40: if pt[i].y < mn + .035 and pt[i + 1].y < mn + .035: v.append(absf(pt[i + 1].z - pt[i].z) / (L / 40.))
+	v.sort(); return maxf(.3, v[v.size() / 2]) * b.scale.x if v.size() else 1.
+func estouro(p: Vector3, tipo: String) -> void:
+	var c := CPUParticles3D.new(); c.one_shot = true; c.explosiveness = 1.; c.position = p; var q := QuadMesh.new(); var m := StandardMaterial3D.new(); m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES; m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.vertex_color_use_as_albedo = true
+	var g := GradientTexture2D.new(); g.fill = GradientTexture2D.FILL_RADIAL; g.fill_from = Vector2(.5, .5); g.fill_to = Vector2(.5, 0); var gr := Gradient.new(); gr.set_color(0, Color.WHITE); gr.set_color(1, Color(1, 1, 1, 0)); g.gradient = gr; m.albedo_texture = g; q.material = m; c.mesh = q; var cr := Gradient.new(); c.color_ramp = cr
+	if tipo == 'faisca': c.amount = 46; c.lifetime = .45; q.size = Vector2(.05, .05); c.spread = 70; c.direction = Vector3(.2, .8, .4); c.initial_velocity_min = 2.; c.initial_velocity_max = 6.5; c.gravity = Vector3(0, -11, 0); m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD; cr.set_color(0, Color(1., .85, .5)); cr.set_color(1, Color(1., .3, .05, 0))
+	else: c.amount = 34; c.lifetime = 1.3; q.size = Vector2(.9, .9); c.spread = 90; c.direction = Vector3(0, .4, 0); c.flatness = .7; c.initial_velocity_min = .8; c.initial_velocity_max = 3.4; c.damping_min = 2.; c.damping_max = 4.; c.gravity = Vector3(0, .3, 0); c.scale_amount_min = .5; c.scale_amount_max = 1.5; cr.set_color(0, Color(.42, .34, .26, .42)); cr.set_color(1, Color(.4, .33, .26, 0))
+	r.add_child(c); c.emitting = true
+	if tipo == 'faisca': var l := OmniLight3D.new(); l.position = p; l.light_color = Color(1., .7, .4); l.light_energy = 2.4; l.omni_range = 3.2; r.add_child(l); l.set_meta('morre', .14); l.add_to_group('clarao')
+## roteiro: ator -> [segundo, movimento, x, z, quem encara]; entre duas linhas ele anda; a velocidade do passo sai da distância
+var ROT := {
+	'her': [[0., 'correr', -5.0, 6.2, 'os1'], [1.45, 'golpe1', -.35, 1.75, 'os1'], [2.35, 'golpe2', -.3, 1.7, 'os1'], [3.25, 'parado', -.3, 1.7, 'car'], [3.6, 'girar', -.3, 1.7, 'car'], [4.72, 'golpe3', .1, 1.35, 'car'], [5.82, 'parado', .1, 1.35, 'car'], [6.93, 'dano', .1, 1.35, 'car'], [7.42, 'parado', -.35, 1.75, 'fer'], [8.0, 'golpe2', -.35, 1.75, 'fer'], [8.9, 'golpe3', -.35, 1.75, 'fer'], [10., 'parado', -.35, 1.75, 'car']],
+	'car': [[0., 'andar', 5.6, -3.4, 'her'], [3.15, 'golpe1', 2.1, -.55, 'her'], [4.06, 'dano', 2.1, -.55, 'her'], [4.66, 'parado', 2.25, -.7, 'her'], [5.22, 'dano', 2.25, -.7, 'her'], [5.9, 'golpe2', 2.25, -.7, 'her'], [7.65, 'parado', 2.25, -.7, 'her'], [8.7, 'golpe1', 2.25, -.7, 'her'], [10.3, 'parado', 2.25, -.7, 'her']],
+	'os1': [[0., 'andar', 2.5, 3.5, 'her'], [1.5, 'parado', 1.0, 2.1, 'her'], [1.8, 'dano', 1.0, 2.1, 'her'], [2.34, 'parado', 1.1, 2.15, 'her'], [2.66, 'morrer', 1.1, 2.15, 'her']],
+	'os2': [[0., 'andar', 4.9, 4.7, 'her'], [5.2, 'parado', 3.2, 2.5, 'her'], [6.2, 'golpe2', 3.2, 2.5, 'her'], [7.5, 'parado', 3.2, 2.5, 'her']],
+	'fer': [[0., 'parado', -5.2, .6, 'her'], [2.6, 'invocar', -5.2, .6, 'her'], [4.55, 'parado', -5.2, .6, 'her'], [6.7, 'correr', -5.2, .6, 'her'], [7.6, 'golpe2', -2.6, 1.1, 'her'], [8.33, 'dano', -2.0, 1.4, 'her'], [8.88, 'parado', -2.2, 1.35, 'her'], [9.38, 'morrer', -2.2, 1.35, 'her']],
+	'vid': [[0., 'parado', -2.3, -1.9, 'her'], [.7, 'conjurar', -2.3, -1.9, 'her'], [2.1, 'parado', -2.3, -1.9, 'her'], [3.5, 'golpe2', -2.3, -1.9, 'her'], [4.7, 'parado', -2.3, -1.9, 'her'], [5.9, 'conjurar', -2.3, -1.9, 'her'], [7.3, 'parado', -2.3, -1.9, 'her'], [8.6, 'invocar', -2.3, -1.9, 'her']]}
+var BATE := [[1.81, 'faisca', 'os1', 1.2], [2.67, 'faisca', 'os1', 1.2], [4.04, 'faisca', 'car', 1.5], [5.2, 'faisca', 'car', 1.4], [6.92, 'poeira', 'her', .1], [8.32, 'faisca', 'fer', 1.], [9.38, 'faisca', 'fer', .9], [9.56, 'poeira', 'her', .1], [9.95, 'poeira', 'fer', .1]]
+func filma() -> void:
+	var t0 := float(A.filme) - .001; var t := -1. / 30.; var fim := t0 + float(A.get('dura', '4')); var at := {'her': heroi, 'car': fera, 'os1': bando[0], 'os2': bando[1], 'fer': bando[2], 'vid': bando[3]}; var ind := {}; var pas := {}; var dt := 1. / 30.; var treme := 0.
+	for n: String in at:
+		ind[n] = -1; var ap := ap_de(at[n]); ap.playback_process_mode = AnimationPlayer.ANIMATION_PROCESS_MANUAL
+		for q in ['andar', 'correr']: pas[n + q] = passada(at[n], q)
+		for q in ['parado', 'correr', 'andar']: if ap.has_animation(q): ap.get_animation(q).loop_mode = Animation.LOOP_LINEAR
+		ap.play('parado')
+	if t0 < .1: print('passadas ', pas)
 	while t < fim:
-		t += dt; var u := clampf(t / 2.2, 0, 1); var p0 := Vector3(-4.6, 0, 7.2); var p1 := Vector3(-.55, 0, .75)
-		if t < 2.2: heroi.position = p0.lerp(p1, u); heroi.rotation.y = atan2(p1.x - p0.x, p1.z - p0.z); toca(heroi, 'correr')
-		else:
-			heroi.rotation_degrees.y = lerpf(heroi.rotation_degrees.y, 122., .2); var k := fmod(t - 2.2, 2.4)
-			if k < .7: toca(heroi, 'golpe1')
-			elif k < 1.5: toca(heroi, 'golpe2')
-			elif k < 2.25: toca(heroi, 'girar')
-			else: toca(heroi, 'parado')
-		fera.position = Vector3(3.6, 0, -1.9).lerp(Vector3(1.75, 0, -.7), clampf(t / 2.4, 0, 1)); var kf := fmod(maxf(0., t - 2.4), 2.2)
-		if t < 2.4: toca(fera, 'andar')
-		elif kf < 1.: toca(fera, 'golpe2')
-		else: toca(fera, 'parado')
-		var a := 3.35 + minf(t, 3.4) * .75; cx.position = Vector3(cos(a) * 4.4 - .2, 0, sin(a) * 4.0 - .4); cx.rotation.y = atan2(-sin(a) * 4.4, cos(a) * 4.0); toca(cx, 'correr' if t < 3.4 else ('golpe1' if fmod(t, 2.4) < 1. else 'parado'))
-		os1.position = Vector3(5.8, 0, 3.4).lerp(Vector3(3.2, 0, 1.9), clampf(t / 5., 0, 1)); toca(os1, 'andar' if t < 5. else 'golpe1'); os2.position = Vector3(2.8, 0, 6.4).lerp(Vector3(1.2, 0, 3.6), clampf(t / 6., 0, 1)); toca(os2, 'andar'); toca(vi, 'conjurar' if fmod(t, 1.8) < .6 else 'parado')
-		var al := heroi.position.lerp(Vector3(.6, 0, .3), .55) + Vector3(0, .9, 0); var d := lerpf(13.5, 10.2, suave(1.5, 5., t)); var el := deg_to_rad(46.); var az := deg_to_rad(45.); cam.look_at_from_position(al + Vector3(sin(az) * cos(el), sin(el), cos(az) * cos(el)) * d, al); luzh.position = heroi.position + Vector3(.3, 2.7, .8)
-		if t < t0:   # adianta sem desenhar
-			for b: Node3D in [heroi, fera, cx, os1, os2, vi]: (b.find_children('*', 'AnimationPlayer', true, false)[0] as AnimationPlayer).advance(dt)
-		else: await process_frame
+		t += dt
+		for n: String in at:
+			var b: Node3D = at[n]; var R: Array = ROT[n]; var i: int = ind[n]; var novo := false
+			while i + 1 < R.size() and R[i + 1][0] <= t + .0001: i += 1; novo = true
+			ind[n] = i; var q: Array = R[i]; var pr: Array = R[mini(i + 1, R.size() - 1)]; var p0 := Vector2(q[2], q[3]); var p1 := Vector2(pr[2], pr[3]); var D: float = maxf(.01, pr[0] - q[0]); var u := clampf((t - q[0]) / D, 0, 1); var anda: bool = q[1] in ['andar', 'correr']
+			var p := p0.lerp(p1, u if anda else suave(0., 1., u)); b.position = Vector3(p.x, alt(p.x, p.y), p.y); var v := 1.
+			if anda: v = p0.distance_to(p1) / D / pas[n + q[1]]
+			if novo: toca(b, q[1], v, true)
+			var alvo: Vector3 = at[q[4]].position; var df := Vector2(p1.x - p0.x, p1.y - p0.y) if anda and u < .85 else Vector2(alvo.x - p.x, alvo.z - p.y)
+			if q[1] != 'morrer': b.rotation.y = lerp_angle(b.rotation.y, atan2(df.x, df.y), 1. if t < .02 else .24)
+			ap_de(b).advance(dt)
+		for e: Array in BATE:
+			if absf(e[0] - t) < dt * .51 and t >= t0 - .6: var a: Node3D = at[e[2]]; var c: Vector3 = a.position if e[2] != 'her' else heroi.position.lerp(fera.position, .35); estouro(c + Vector3(0, e[3], 0), e[1]); treme = .11 if e[1] == 'poeira' else .045
+		for l in get_nodes_in_group('clarao'): l.set_meta('morre', l.get_meta('morre') - dt); if l.get_meta('morre') <= 0: l.queue_free()
+		var al := heroi.position.lerp(Vector3(.3, 0, .6), .6) + Vector3(0, .95, 0); var d := lerpf(12.5, float(A.get('dist', '8.8')), suave(.6, 3.2, t)); var el := deg_to_rad(lerpf(44., 38., suave(1., 4., t))); var az := deg_to_rad(45. - 5. * sin(t * .35)); treme *= .86; al += Vector3(sin(t * 71.), cos(t * 83.), sin(t * 59.)) * treme
+		cam.look_at_from_position(al + Vector3(sin(az) * cos(el), sin(el), cos(az) * cos(el)) * d, al); luzh.position = heroi.position + Vector3(.3, 2.7, .8)
+		if t >= t0: await process_frame

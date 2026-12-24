@@ -1,6 +1,6 @@
 # Nossa skill: criar personagens, monstros e mapas
 
-Tudo o que dá ao Ferrovento o visual sombrio e realista: metal gravado, malha, couro, carne, osso e ruína, esculpidos por programa.
+Tudo o que dá ao Ferrovento o visual sombrio e realista: metal gravado, malha, couro, carne, osso e ruína, esculpidos por programa, com corpo de verdade e movimento capturado de gente de verdade.
 
 ![Ruína](exemplos/ruina.jpg)
 ![Mata](exemplos/mata.jpg)
@@ -19,7 +19,12 @@ A ficha completa está em [COMO_PEDIR.md](.claude/skills/novo-personagem/COMO_PE
 
 ## O que tem aqui
 - `.claude/skills/novo-personagem/`: o passo a passo que o Claude segue
-- `motor/arte/escultor/`: o escultor, o herói, as criaturas, o cenário e os chãos
-- `motor/shaders/` e `motor/testes/`: materiais do Godot, vitrine e arena para fotografar e filmar
+- `motor/arte/escultor/`: o escultor, o corpo (`corpo.py`), o movimento (`captura.py`), os cinco moldes (`monstros.py`), o cenário e os chãos
+- `motor/shaders/` e `motor/testes/`: materiais do Godot, vitrine, folha de quadros, desfile e arena para fotografar e filmar
 
 Os modelos prontos não ficam guardados: os programas refazem tudo. Todos os desenhos são nossos; a referência serviu só para aprender o estilo.
+
+## Bases gratuitas
+`bash motor/arte/escultor/baixa_base.sh <pasta>` baixa as duas; nenhuma fica guardada aqui.
+- **Corpo:** [MakeHuman](https://github.com/makehumancommunity/makehuman), recursos em CC0.
+- **Movimento:** CMU Graphics Lab Motion Capture Database, [mocap.cs.cmu.edu](http://mocap.cs.cmu.edu), uso livre, também comercial. O crédito é pedido por eles e deve aparecer nos créditos do jogo.
