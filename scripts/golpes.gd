@@ -1,5 +1,5 @@
 class_name Golpes
-## As seis habilidades do botão X em tamanho de combate: saem na hora, duram de 1 a 1,7 segundo e não mexem na câmera nem prendem quem lança.
+## As vinte e seis habilidades do botão X em tamanho de combate: saem na hora, duram de 1 a 1,9 segundo e não mexem na câmera nem prendem quem lança.
 ## Usam as mesmas peças do estudo dos vídeos (Supremo e shaders/sup). Quadros a 30 por segundo, começando em 0; medidas em metros.
 static func V(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
 ## no alvo: nasce onde se mirou; senão, em quem lança. segue: acompanha quem lança
@@ -10,9 +10,56 @@ static func jogo(n: int) -> Dictionary: return [
 	{"alvo": true, "golpes": [[4, 0, 0, 4.6, 0.3, ["lento", 1.5, 0.5], 1.6], [11, 0, 0, 4.6, 0.3, null, 1.6], [18, 0, 0, 4.6, 0.3, null, 1.6], [28, 0, 0, 4.8, 2.0, null, -2.0]], "sons": [[0, "arcano", 0.9], [6, "sombra", 0.8], [28, "explosao", 0.9]]},
 	{"golpes": [[7, 0, 3.0, 2.2, 0.5, null, 0], [17, 0, 8.0, 4.2, 2.2, ["lento", 2.5, 0.4], -1.0]], "sons": [[0, "agua", 1.0], [3, "urro", 0.6], [17, "agua", 1.0], [18, "explosao", 0.6]]},
 	{"alvo": true, "golpes": [[4, 0, 0, 4.4, 0.6, ["preso", 1.0, 0], 0], [14, 0, 0, 4.4, 1.5, ["sangra", 4, 0.2], 0, 0.3], [26, 0, 0, 4.4, 0.7, null, 0, 0.3]], "sons": [[0, "sangue", 1.0], [12, "sombra", 0.7], [36, "luz", 0.6]]},
-	{"alvo": true, "golpes": [[3, 0, 0, 3.4, 0.4, ["preso", 0.9, 0], 0], [9, 0, 0, 3.4, 0.4, null, 0], [13, 0, 0, 3.4, 0.4, null, 0], [20, 0, 0, 3.8, 1.8, null, 0]], "sons": [[0, "escudo", 0.9], [7, "bate_luz", 0.7], [11, "bate_luz", 0.7], [20, "explosao", 0.8], [21, "raio", 0.7]]}][n - 1]
+	{"alvo": true, "golpes": [[3, 0, 0, 3.4, 0.4, ["preso", 0.9, 0], 0], [9, 0, 0, 3.4, 0.4, null, 0], [13, 0, 0, 3.4, 0.4, null, 0], [20, 0, 0, 3.8, 1.8, null, 0]], "sons": [[0, "escudo", 0.9], [7, "bate_luz", 0.7], [11, "bate_luz", 0.7], [20, "explosao", 0.8], [21, "raio", 0.7]]},
+	{"segue": true, "golpes": [[2, 0, 0, 4.4, 0.6, null, 1.0], [9, 0, 0, 4.8, 2.2, ["queima", 4, 0.25], -1.5]], "sons": [[0, "fogo", 0.9], [9, "terra", 0.9], [9, "explosao", 0.8]]},
+	{"alvo": true, "golpes": [[6, 0, 0, 3.8, 0.5, ["lento", 1.5, 0.4], 0], [12, 0, 0, 4.4, 2.3, null, -1.0]], "sons": [[0, "arcano", 0.9], [9, "raio", 0.7], [12, "explosao", 0.9]]},
+	{"alvo": true, "golpes": [[12, 0, 0, 4.4, 2.3, ["lento", 3, 0.5], -0.8], [18, 0, 0, 4.2, 0.6, null, 0]], "sons": [[0, "vento", 0.8], [4, "urro", 0.5], [12, "gelo", 1.0], [13, "explosao", 0.6]]},
+	{"alvo": true, "golpes": [[7, 0, 0, 4.4, 0.4, null, 0], [11, 0, 0, 4.4, 0.4, ["lento", 1.5, 0.4], 0], [15, 0, 0, 4.8, 2.2, null, -1.2]], "sons": [[2, "sombra", 0.9], [7, "golpe_1", 0.7], [11, "golpe_2", 0.7], [15, "explosao", 1.0]]},
+	{"segue": true, "golpes": [[4, 0, 0, 4.6, 0.4, null, 0], [12, 0, 0, 5.0, 1.8, null, 0, 0.3], [20, 0, 0, 5.0, 0.6, null, 0, 0.3]], "sons": [[0, "arcano", 0.7], [12, "luz", 1.0], [14, "bate_luz", 0.8]]},
+	{"alvo": true, "golpes": [[12, 0, 0, 4.6, 1.7, ["queima", 4, 0.25], 0], [18, 0, 0, 4.4, 0.6, null, 0], [24, 0, 0, 4.4, 0.6, null, 0]], "sons": [[0, "fogo", 0.7], [12, "explosao", 0.9], [16, "fogo", 0.8], [22, "fogo", 0.8]]},
+	{"segue": true, "golpes": [[3, 0, 0, 4.6, 0.6, null, 0], [9, 0, 0, 5.2, 1.6, null, -1.8], [17, 0, 0, 5.2, 0.6, ["lento", 1.5, 0.35], 0]], "sons": [[0, "vento", 0.8], [9, "luz", 1.0], [11, "bate_luz", 0.8]]},
+	{"golpes": [[7, 0, 2.6, 2.0, 0.8, null, 0], [8, 0, 6.2, 3.8, 0.8, null, 1.0], [13, 0, 5.6, 4.0, 0.6, null, 1.0], [19, 0, 5.6, 4.0, 0.8, null, 0]], "sons": [[0, "sombra", 0.8], [7, "raio", 0.7], [9, "golpe_1", 0.9], [14, "golpe_2", 0.9]]},
+	{"alvo": true, "golpes": [[7, 0, 0, 5.0, 0.6, null, 2.0], [13, 0, 0, 4.8, 2.2, ["lento", 2.5, 0.45], 0]], "sons": [[0, "agua", 1.0], [6, "agua", 0.8], [13, "explosao", 0.7], [13, "agua", 1.0]]},
+	{"alvo": true, "golpes": [[7, 0, 0, 4.2, 1.4, null, 0], [16, 0, 0, 4.4, 1.4, ["sangra", 4, 0.2], -0.8]], "sons": [[0, "luz", 0.7], [7, "gelo", 0.9], [16, "gelo", 0.9], [16, "bate_luz", 0.7]]},
+	{"alvo": true, "golpes": [[15, 0, 0, 4.6, 2.9, ["preso", 0.8, 0], -1.0]], "sons": [[0, "escudo", 0.7], [8, "raio", 0.5], [15, "raio", 1.0], [15, "explosao", 1.0]]},
+	{"alvo": true, "golpes": [[3, 0, 0, 4.4, 0.5, ["preso", 1.0, 0], 0], [12, 0, 0, 4.6, 1.8, ["sangra", 4, 0.2], 0, 0.25], [22, 0, 0, 4.6, 0.5, null, 0, 0.25]], "sons": [[0, "vida", 1.0], [12, "luz", 0.7], [12, "explosao", 0.7]]},
+	{"segue": true, "golpes": [[4, 0, 0, 4.4, 0.4, ["lento", 1.5, 0.35], 0], [10, 0, 0, 4.4, 0.4, null, 1.0], [16, 0, 0, 5.0, 2.1, null, -1.2]], "sons": [[0, "arcano", 0.9], [8, "luz", 0.5], [16, "explosao", 0.8], [16, "luz", 0.8]]},
+	{"alvo": true, "golpes": [[2, 0, 0, 4.2, 0.3, null, 0], [6, 0, 0, 4.2, 0.3, null, 0], [9, 0, 0, 4.2, 0.3, null, 0], [12, 0, 0, 4.6, 1.9, ["sangra", 5, 0.25], 0]], "sons": [[0, "golpe_1", 0.9], [4, "golpe_2", 0.8], [8, "golpe_1", 0.8], [12, "sangue", 1.0], [12, "explosao", 0.7]]},
+	{"alvo": true, "golpes": [[2, 0, 0, 4.2, 0.2, ["lento", 1.0, 0.6], 0], [13, 0, 0, 4.6, 2.6, null, 0]], "sons": [[0, "golpe_1", 0.8], [3, "golpe_2", 0.7], [6, "golpe_1", 0.7], [13, "vento", 1.0], [13, "explosao", 0.8]]},
+	{"alvo": true, "golpes": [[8, 0, 0, 4.8, 1.6, ["queima", 4, 0.25], 0], [18, 0, 0, 4.4, 0.5, null, 0], [28, 0, 0, 4.4, 0.5, null, 0]], "sons": [[0, "fogo", 0.9], [8, "explosao", 1.0], [16, "fogo", 0.7]]},
+	{"segue": true, "golpes": [[4, 0, 0, 4.8, 0.4, ["lento", 2.0, 0.5], 0], [13, 0, 0, 5.2, 2.4, null, -1.4]], "sons": [[0, "escudo", 0.7], [6, "arcano", 0.6], [13, "gelo", 1.0], [13, "explosao", 0.8]]},
+	{"alvo": true, "golpes": [[5, 0, 0, 4.2, 0.3, null, 0], [10, 0, 0, 4.2, 0.3, null, 0], [15, 0, 0, 5.0, 2.3, ["preso", 0.7, 0], -1.2]], "sons": [[0, "raio", 0.7], [6, "raio", 0.6], [15, "raio", 1.0], [15, "explosao", 1.0]]},
+	{"segue": true, "golpes": [[3, 0, 0, 4.6, 0.3, null, 0], [7, 0, 0, 4.6, 0.3, null, 0], [11, 0, 0, 4.6, 0.3, null, 0], [16, 0, 0, 5.0, 2.0, ["queima", 3, 0.2], -1.2]], "sons": [[0, "arcano", 1.0], [5, "bate_luz", 0.6], [10, "bate_luz", 0.6], [16, "explosao", 1.0]]},
+	{"golpes": [[5, 0, 2.2, 2.0, 0.9, null, 0], [6, 0, 5.4, 2.2, 0.9, null, 0], [7, 0, 9.0, 3.0, 1.9, ["preso", 0.6, 0], -1.0]], "sons": [[0, "arcano", 0.6], [5, "explosao", 0.9], [5, "raio", 0.9]]}][n - 1]
+## as vinte do segundo estudo: desenho em Estudo, tons, raio (ou alcance) e quadro do impacto
+const ESTUDO := [
+	["coroa", ["rubro", "brasa", "braseiro", "rubro", "ff5a18"], 4.6, 9, "fogo"],
+	["mira", ["anil", "orla", "nevoa_v", "orla", "7058ff"], 4.2, 12, "arcano"],
+	["dragao", ["gelo", "espuma", "neve", "gelo", "70c8ff"], 4.2, 12, "gelo"],
+	["lancas", ["lapis", "azulado", "fumo_b", "lapis", "3a60ff"], 4.6, 15, "sombra"],
+	["carta", ["ouro", "solar", "poeira", "ouro", "ffd888"], 4.8, 12, "luz"],
+	["vulcao", ["rubro", "brasa", "braseiro", "rubro", "ff5010"], 4.4, 12, "fogo"],
+	["asas", ["ouro", "solar", "poeira", "ouro", "ffe0a0"], 5.0, 9, "luz"],
+	["vazio", ["azulado", "prata", "fumo_b", "azulado", "8090ff"], 9.0, 7, "sombra"],
+	["mares", ["agua", "espuma", "neve", "espuma", "60c8ff"], 4.8, 13, "gelo"],
+	["vidro", ["ouro", "solar", "poeira", "ouro", "ffe8b0"], 4.2, 7, "luz"],
+	["orbital", ["azulado", "anil", "nevoa_v", "azulado", "50a0ff"], 4.2, 15, "raio"],
+	["lotus", ["lotus", "rosa", "nevoa_v", "flor", "ff60d0"], 4.4, 12, "vida"],
+	["astrolabio", ["solar", "estrelas", "nevoa_v", "estrelas", "e8e0b0"], 4.8, 16, "arcano"],
+	["fendas", ["rubi", "carmim", "tinta", "rubi", "ff2030"], 4.4, 12, "sangue"],
+	["fim", ["espectro", "teal", "neve", "espectro", "40ffc8"], 4.4, 13, "vento"],
+	["estrela", ["rubro", "brasa", "braseiro", "rubro", "ff6a18"], 4.6, 8, "fogo"],
+	["relogio", ["prata", "espuma", "neve", "prata", "d8e4ff"], 5.0, 13, "gelo"],
+	["globo", ["anil", "azulado", "nevoa_v", "azulado", "7078ff"], 4.6, 15, "raio"],
+	["prisma", ["azulado", "violeta", "nevoa_v", "orla", "ff5090"], 4.8, 16, "arcano"],
+	["punho", ["ouro", "azulado", "poeira", "ouro", "ffc850"], 10.0, 5, "luz"]]
 static var longe := 1.0   ## 1 é o alcance todo; as rodas e a serpente encurtam para cair onde se mirou
-static func monta(S: Supremo, n: int, quanto := 1.0) -> void: longe = snappedf(clampf(quanto, 0.4, 1.0), 0.1); Supremo._lote = "g%d_%d" % [n, int(longe * 10)]; Supremo._vez = 0; [rodas, foice, astro, serpente, rosa, jaula][n - 1].call(S); Supremo._lote = ""
+static func monta(S: Supremo, n: int, quanto := 1.0) -> void:
+	longe = snappedf(clampf(quanto, 0.4, 1.0), 0.1); Supremo._lote = "g%d_%d" % [n, int(longe * 10)]; Supremo._vez = 0
+	if n <= 6: [rodas, foice, astro, serpente, rosa, jaula][n - 1].call(S)
+	else:
+		var e: Array = ESTUDO[n - 7]; S.F0 = 0; S.F1 = 30; Callable(Estudo, "n_" + e[0]).call(S, e[1], e[2], float(e[3]), {"el": e[4]}); longe = 1.0
+	Supremo._lote = ""
 
 # ---------------------------------------------------------------- 1. três rodas de fogo que saem rolando em leque e estouram no fim
 static func rodas(S: Supremo) -> void:

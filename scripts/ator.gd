@@ -85,7 +85,7 @@ func base(d: float) -> void:
 	if not tufao.is_empty():
 		tufao.t -= d; tufao.p -= d
 		if tufao.p <= 0:
-			tufao.p = 0.35; P.efe.volta(position, tufao.h.r, tufao.h.el); P.atinge_circulo(self, position, tufao.h.r, tufao.h); Som.toca("golpe_0", 0.6, position)
+			tufao.p = 0.35; P.atinge_circulo(self, position, tufao.h.r, tufao.h); Som.toca("golpe_0", 0.6, position)
 		toca("girar", 2.0)
 		if tufao.t <= 0: tufao = {}
 	if not prep.is_empty():
@@ -143,7 +143,7 @@ func lancar(id: String, p: Vector3) -> bool:
 	return true
 func _self(L, h) -> void:
 	for e in L: estado(e[0], e[1], e[2], self)
-	P.efe.aura(self, h.el)
+	P.efe.aura(self, h.el, h)
 func _soltar(id: String, p: Vector3) -> void:
 	var h: Dictionary = Dados.HAB[id]; Som.toca(h.get("som", ""), 0.9, position)
 	if self is Jogador: P.jogador.gastou(id)
@@ -151,8 +151,8 @@ func _soltar(id: String, p: Vector3) -> void:
 		"golpe": P.efe.corte(self, h); P.atinge_cone(self, h)
 		"volta":
 			if h.has("cura"): curar(atk * h.cura); P.cura_aliado(self, h.r, atk * h.cura); P.efe.cura(position, h.r * 0.6)
-			P.efe.volta(position, h.r, h.el); if h.r > 3.4 or h.el == "fogo": P.efe.estouro(position, h.r, h.el, true)
-			if h.r >= 6.5 and h.el == "terra": P.efe.area(position, h.merged({"r": h.r * 0.8}, true)); P.treme(0.5)
+			P.efe.volta(position, h, rotation.y)
+			if h.r >= 6.5 and h.el == "terra": P.treme(0.5)
 			P.atinge_circulo(self, position, h.r, h)
 		"area": P.cai_area(self, p, h)
 		"tiro":
@@ -160,7 +160,7 @@ func _soltar(id: String, p: Vector3) -> void:
 			for k in n: P.atira(self, y + deg_to_rad(h.get("abre", 0.0)) * ((k + 0.5) / n - 0.5) if n > 1 else y, h)
 		"investida", "piscar":
 			if h.t == "piscar":
-				P.efe.chegada(position, h.el); var de = position
+				P.efe.chegada(position, h.el, true); var de = position
 				var v = p - position; var q = p; var k = 1.0
 				while k > 0 and not P.mundo.cabe(q): k -= 0.08; q = position + v * maxf(k, 0)
 				position = Vector3(q.x, P.mundo.chao(q.x, q.z), q.z); P.efe.chegada(position, h.el)
@@ -172,24 +172,24 @@ func _soltar(id: String, p: Vector3) -> void:
 				while k > 0 and not (P.mundo.cabe(q) and (h.get("salto", false) or P.mundo.reta(position, q))): k -= 0.06; q = position + v * maxf(k, 0)
 				var dd = position.distance_to(q); pulo = {"de": position, "a": q, "t": 0.0, "d": clampf(dd / (17.0 if h.get("salto", false) else 24.0), 0.12, 0.6), "alt": minf(dd * 0.3, 2.4) if h.get("salto", false) else 0.0, "h": h, "ja": {}, "id": id}
 				if h.has("est_p"): _self(h.est_p, h)
-				P.efe.poeira(position, 6)
+				Desenho.trilha(P, position, q, h)
 		"buff":
 			if h.get("limpa", false): for k in ["lento", "preso", "sangra", "veneno", "queima", "silencio"]: estados.erase(k)
 			_self(h.est, h)
-		"cura": curar(atk * h.cura); P.cura_aliado(self, 6.0, atk * h.cura * 0.7); P.efe.cura(position)
+		"cura": curar(atk * h.cura); P.cura_aliado(self, 6.0, atk * h.cura * 0.7); Desenho.cura(P, position, 1.6, h.el)
 		"zona": P.zona(self, p, h)
 		"corrente": P.corrente(self, p, h)
 		"suprema": P.suprema(self, h, p)
-		"tufao": tufao = {"t": h.dur, "p": 0.0, "h": h}
+		"tufao": tufao = {"t": h.dur, "p": 0.0, "h": h}; Desenho.tufao(P, self, h)
 func _pular(d: float) -> void:
 	var q = pulo; q.t += d / q.d; var k: float = minf(q.t, 1.0); var a: Vector3 = q.de; var b: Vector3 = q.a; var r = a.lerp(b, k)
 	position = Vector3(r.x, lerpf(P.mundo.chao(a.x, a.z), P.mundo.chao(b.x, b.z), k) + sin(k * PI) * q.alt, r.z)
-	if q.h.get("caminho", false) or q.id == "ada_ceifa": P.atinge_circulo(self, position, 1.5, q.h, q.ja); if Engine.get_process_frames() % 3 == 0: P.efe.en("corte", q.h.el, position + Vector3(0, 0.9, 0), Vector3.ONE * 1.7, 0.3, {"rot": Vector3(0, rotation.y + randf() * 3, 0.3), "forca": 1.8})
+	if q.h.get("caminho", false) or q.id == "ada_ceifa": P.atinge_circulo(self, position, 1.5, q.h, q.ja); pass
 	if k >= 1.0:
 		var h: Dictionary = q.h; pulo = {}
 		if h.get("r", 0) > 0 and h.has("dano"):
-			if h.get("salto", false): P.efe.area(position, h); P.treme(0.35); Som.toca("terra", 0.8, position)
-			else: P.efe.estouro(position, h.r, h.el)
+			Desenho.chega(P, position, h); P.efe._marca_chao(position, h.r, h.el)
+			if h.get("salto", false): P.treme(0.35); Som.toca("terra", 0.8, position)
 			P.atinge_circulo(self, position, h.r, h, q.ja)
 		else: P.efe.poeira(position, 5)
 
@@ -228,7 +228,7 @@ func ferir(v: float, de: Ator, o := {}) -> float:
 	if vida <= 0: vida = 0; morrer(de)
 	return v
 func impacto(eb: String) -> void:   ## som, faísca e brasa de quem levou um golpe
-	Som.toca("acerto_%d" % (randi() % 3) if eb in ["aco", "sangue", "vento", "vida"] else "bate_" + ("luz" if eb == "arcano" else eb), 0.75, position); P.efe.faiscas(position + Vector3(0, alt_corpo * 0.6, 0), Dados.EL[eb][0], 9, 5, 0.35, 0.22, {"abre": 120.0})
+	Som.toca("acerto_%d" % (randi() % 3) if eb in ["aco", "sangue", "vento", "vida"] else "bate_" + ("luz" if eb == "arcano" else eb), 0.75, position); Desenho.bate(P, position + Vector3(0, alt_corpo * 0.6, 0), eb, alt_corpo / 1.8)
 	if eb != "aco": P.efe.brasa(self, eb, (1.7 if eb == "fogo" else 0.9) * (0.45 if P.no_golpe else 1.0), 0.32 if P.no_golpe else 0.95)
 func levou(_de: Ator, _v: float) -> void: pass
 func morrer(_de: Ator) -> void:

@@ -20,10 +20,18 @@ O mesmo jogo, com outras pessoas: conversa, grupo, guilda com cofre, feira entre
 - `scripts/servidor.gd` manda em contas, salvamentos, mapas, túmulos, feira, guildas e torres. Cada jogo cuida da própria vida e mochila, e um dos jogos de cada mapa move as criaturas: **um programa alterado consegue trapacear**, então serve para jogar entre conhecidos; antes de abrir ao público é preciso levar essas contas para o servidor.
 - Provas: `testes/rede.sh <saida> 1 2 3 4 5 6` (um servidor e três jogos por parte) e `testes/carga_rede.gd` (muita gente ao mesmo tempo).
 
-## Habilidades do botão X (3.2)
-Seis habilidades no estilo dos vídeos de referência, em tamanho de combate: saem na hora, duram de 1 a 1,7 segundo, caem onde se mira e não mexem na câmera nem prendem quem lança. A escolha fica em Habilidades.
+## Habilidades (3.3)
+Todas as habilidades de armas, armaduras, criaturas e chefes usam o mesmo motor e o mesmo estilo das do botão X, que agora são 26.
 
-- `scripts/golpes.gd` tem as seis: o desenho e, em `jogo(n)`, dano, sons e onde nasce. Para criar outra, junte peças de `scripts/supremo.gd` (anel, tubo, esfera, coluna, partículas) numa linha do tempo de 30 quadros por segundo.
+- `scripts/desenho.gd`: um desenho por tipo de golpe, magia, zona, aura e arremesso. `DES` diz qual habilidade usa qual; quem não está lá usa o padrão do tipo.
+- `scripts/estudo.gd`: os vinte desenhos do segundo estudo de vídeos. `arte/texturas_estudo.py` gera os selos.
+- Pedir uma nova: `/nova-habilidade` no Claude (`.claude/skills/nova-habilidade/COMO_PEDIR.md`).
+- Fotos: parte 37 (`--de=0 --passo=20` ou `--h=id,id`) e parte 38 (`--hs=7,8`, botão X quadro a quadro). Lista completa: `--roteiro=res://testes/lista.gd`.
+
+## Botão X (3.2)
+Habilidades no estilo dos vídeos de referência, em tamanho de combate: saem na hora, duram de 1 a 1,7 segundo, caem onde se mira e não mexem na câmera nem prendem quem lança. A escolha fica em Habilidades.
+
+- `scripts/golpes.gd` tem todas: o desenho e, em `jogo(n)`, dano, sons e onde nasce. Para criar outra, junte peças de `scripts/supremo.gd` (anel, tubo, esfera, coluna, partículas) numa linha do tempo de 30 quadros por segundo.
 - `shaders/sup/` desenha as peças; `arte/texturas_supremas.py` gera as texturas.
 - `scripts/supremas.gd` guarda o estudo quadro a quadro dos vídeos (versões longas, só para o estúdio): `testes/treino.sh <n> <pasta> <quadros>`.
 - Fotos: `EXTRA="--h=sup_1 --t=0.2,0.6 --anda=ui_right" testes/roda.sh <saida> 34`; demonstração andando e lutando: parte 36.

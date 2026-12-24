@@ -216,5 +216,36 @@ func p36() -> void:   # demonstração: habilidades X soltas em sequência, luta
 	var lados := ["ui_right", "ui_down", "ui_left", "ui_up"]; var i := 0
 	for n in arg("hs", "1,2,3,4,5,6").split(","):
 		var perto = P.criaturas.filter(func(c): return J.dist(c) < 14); if perto.is_empty(): await feras("esqueleto", 5, 5); perto = P.criaturas; for c in perto: c.vida_max = 1e7; c.vida = 1e7
-		var l: String = lados[i % 4]; i += 1; J.recarga.clear(); J.energia = 9999; J.lancar("sup_" + n, perto[0].position); await espera(0.12); Input.action_press(l); await espera(1.3); Input.action_release(l); await espera(0.75)
+		var l: String = lados[i % 4]; i += 1; J.recarga.clear(); J.energia = 9999; J.lancar("sup_" + n if n.is_valid_int() else n, perto[0].position); await espera(0.12); Input.action_press(l); await espera(1.3); Input.action_release(l); await espera(0.75)
 	print("andou ate ", J.position); fim()
+func p37() -> void:   # folhas de contato de todas as habilidades: --de= --passo= (ou --h=id,id): duas fotos de cada, 20 por folha
+	await arena("espada_a", 7, "placa"); await espera(0.3); P.hud.visible = false; var J = P.jogador; J.vida_max = 1e9; J.vida = 1e9; await feras("esqueleto", 5, 3); var C: Array = P.criaturas.duplicate(); var o: Vector3 = J.position
+	var L := []; for id in Dados.HAB: if Dados.HAB[id].t != "suprema": L.append(id)
+	if arg("h") != "": L = Array(arg("h").split(","))
+	else: L = L.slice(int(arg("de", "0")), int(arg("de", "0")) + int(arg("passo", "20")))
+	var F := Image.create(2400, 1000, false, Image.FORMAT_RGB8); var n := 0; var pior := 0
+	for id in L:
+		var h: Dictionary = Dados.HAB[id]; J.pulo = {}; J.tufao = {}; J.estados.clear(); P.zonas.clear(); J.position = o; J.rotation.y = 0.9; J.vida = 1e9; P.foco = o; J.parar()
+		for t in P.tiros: t.no.queue_free(); if t.get("fx") != null and is_instance_valid(t.fx): t.fx.queue_free()
+		P.tiros.clear(); for s in Desenho.acesos: if is_instance_valid(s): s.queue_free()
+		Desenho.acesos.clear(); var longe: float = clampf(h.get("alc", 3.0) * 0.55, 1.5, 5.0); var d := Vector3(sin(0.9), 0, cos(0.9)); if h.t in ["area", "zona"]: longe = minf(2.6, h.get("alc", 0.0))
+		for k in C.size(): var c = C[k]; if is_instance_valid(c): c.vida_max = 1e9; c.vida = 1e9; c.atk = 0; c.espera_atk = 1e9; c.habs = []; c.estados.clear(); c.position = o + d * maxf(longe, 1.8) + Vector3(0.9 * (k - 1), 0, 0.9 * (1 - k)); c.position.y = P.mundo.chao(c.position.x, c.position.z)
+		var p: Vector3 = o + d * longe; p.y = P.mundo.chao(p.x, p.z); var t0 := Time.get_ticks_usec(); if h.has("anim"): J.toca(h.anim, 1.0, 0.8, 0.0)
+		J._soltar(id, p); var us := Time.get_ticks_usec() - t0; pior = maxi(pior, us); var cam := 0; for s in Desenho.acesos: if is_instance_valid(s): cam += s.L.size()
+		var T0: float = h.get("atraso", 0.22 if h.get("fx", "") == "espada" else 0.0); var tt: Array = {"tiro": [0.12, 0.2], "zona": [0.5, 0.9], "tufao": [0.5, 0.6], "buff": [0.25, 0.4], "cura": [0.3, 0.3], "investida": [0.12, 0.3]}.get(h.t, [maxf(0.12, T0 - 0.12) if T0 > 0 else 0.1, 0.28])
+		for q in 2:
+			await espera(tt[q]); await RenderingServer.frame_post_draw; var im: Image = get_viewport().get_texture().get_image(); im.convert(Image.FORMAT_RGB8); var w := im.get_width(); var al := im.get_height(); im = im.get_region(Rect2i(int(w * 0.19), int(al * 0.17), int(w * 0.62), int(al * 0.735))); im.resize(300, 200, Image.INTERPOLATE_BILINEAR); F.blit_rect(im, Rect2i(0, 0, 300, 200), Vector2i(((n % 4) * 2 + q) * 300, (n / 4) * 200))
+		print(n, " ", id, " ", Desenho.desenho(h), " ms ", us / 1000, " camadas ", cam); n += 1
+	F.save_png(out + "/folha_" + arg("de", "x") + ".png"); fim()
+func p38() -> void:   # folhas das habilidades X: --hs=7,8,9 : oito quadros de cada, uma por linha
+	await arena("fogo_h", 7, "placa"); await espera(0.3); P.hud.visible = false; var J = P.jogador; J.vida_max = 1e9; J.vida = 1e9; await feras("esqueleto", 5, 3); var o: Vector3 = J.position; var ls := arg("hs", "7,8,9,10,11").split(",")
+	var F := Image.create(8 * 330, ls.size() * 230, false, Image.FORMAT_RGB8); var n := 0
+	for x in ls:
+		var id := "sup_" + x; var H: Dictionary = Dados.HAB[id]; J.position = o; J.recarga.clear(); J.energia = 9999; J.vida = 1e9; P.foco = o; J.rotation.y = 0.9; J.parar(); var d := Vector3(sin(0.9), 0, cos(0.9)); var dist: float = 3.4 if H.get("sup", 0) not in [14, 26] else 5.6; var tot := 0.0
+		for k in P.criaturas.size(): var c = P.criaturas[k]; c.vida_max = 1e9; c.vida = 1e9; c.atk = 0; c.espera_atk = 1e9; c.habs = []; c.estados.clear(); c.position = o + d * dist + Vector3(1.1 * (k - 1), 0, 1.1 * (1 - k)); c.position.y = P.mundo.chao(c.position.x, c.position.z)
+		await espera(0.1); var t0 := Time.get_ticks_usec(); J.lancar(id, P.criaturas[1].position); var us := Time.get_ticks_usec() - t0; var ant := 0.0
+		for q in 8:
+			var tq: float = [0.15, 0.32, 0.45, 0.58, 0.72, 0.95, 1.25, 1.6][q]; await espera(tq - ant); ant = tq; await RenderingServer.frame_post_draw; var im: Image = get_viewport().get_texture().get_image(); im.convert(Image.FORMAT_RGB8); var w := im.get_width(); var al := im.get_height(); im = im.get_region(Rect2i(int(w * 0.15), int(al * 0.05), int(w * 0.70), int(al * 0.87))); im.resize(330, 230, Image.INTERPOLATE_BILINEAR); F.blit_rect(im, Rect2i(0, 0, 330, 230), Vector2i(q * 330, n * 230)); if arg("ic") != "" and absf(tq - float(arg("ic"))) < 0.01: get_viewport().get_texture().get_image().save_png(out + "/ic_" + x + ".png")
+		await espera(0.6); for c in P.criaturas: tot = maxf(tot, 1e9 - c.vida)
+		print(id, " ms ", us / 1000, " dano/atk ", snappedf(tot / J.atk, 0.01)); n += 1; F.save_png(out + "/x_" + ls[0] + ".png")
+	fim()

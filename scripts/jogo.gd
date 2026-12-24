@@ -153,7 +153,7 @@ func habilidades() -> Dictionary:
 	if equip.has("arma"):
 		var l := Dados.linha(equip.arma.id)
 		var e: Array = escolha.get(l, [0, 0])
-		h["Q"] = Dados.ARMAS[l].q[int(e[0])]; h["W"] = Dados.ARMAS[l].w[int(e[1])]; h["E"] = Dados.ARMAS[l].e[Dados.var_de(equip.arma.id)]; h["X"] = Dados.SUPREMAS[clampi(int(escolha.get("suprema", 0)), 0, 5)]
+		h["Q"] = Dados.ARMAS[l].q[int(e[0])]; h["W"] = Dados.ARMAS[l].w[int(e[1])]; h["E"] = Dados.ARMAS[l].e[Dados.var_de(equip.arma.id)]; h["X"] = Dados.SUPREMAS[clampi(int(escolha.get("suprema", 0)), 0, Dados.SUPREMAS.size() - 1)]
 	for s in [["cabeca", "D"], ["peito", "R"], ["pes", "F"]]: if equip.has(s[0]): h[s[1]] = Dados.HAB_ARM[equip[s[0]].id]
 	return h
 

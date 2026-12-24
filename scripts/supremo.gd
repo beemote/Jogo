@@ -3,14 +3,18 @@ class_name Supremo extends Node3D
 ## O quadro manda em tudo: ir ao quadro N desenha sempre a mesma coisa, então dá para comparar com a referência.
 ## Eixos: a habilidade nasce em (0,0,0) e vai para +Z.
 const RU := preload("res://texturas/sup/ruido4.png")
-const MAPA := {"sangue": preload("res://texturas/sup/circulo_sangue.png"), "arcano": preload("res://texturas/sup/circulo_arcano.png"), "runas": preload("res://texturas/sup/runas.png"), "numeros": preload("res://texturas/sup/numeros.png"), "lua": preload("res://texturas/sup/lua.png")}
+const MAPA := {"sangue": preload("res://texturas/sup/circulo_sangue.png"), "arcano": preload("res://texturas/sup/circulo_arcano.png"), "runas": preload("res://texturas/sup/runas.png"), "numeros": preload("res://texturas/sup/numeros.png"), "lua": preload("res://texturas/sup/lua.png"),
+	"tecno": preload("res://texturas/sup/tecno.png"), "mira": preload("res://texturas/sup/mira.png"), "astro": preload("res://texturas/sup/astro.png"), "relogio": preload("res://texturas/sup/relogio.png"), "carta": preload("res://texturas/sup/carta.png"), "asas": preload("res://texturas/sup/asas.png"), "estrela": preload("res://texturas/sup/estrela.png")}
 const PAL := {
 	"rubro": ["5a0205", "c40a0c", "ff5a1e", "fff3a0"], "rubro2": ["3a0306", "b01016", "ff4a34", "ffd9c8"], "brasa": ["2a0503", "a01a08", "ff7a1c", "fff0a0"],
 	"prata": ["24203a", "6a5fa8", "c9c2f2", "ffffff"], "cinza": ["22222a", "4c4a5c", "8d8a9c", "d8d6e4"], "nanquim": ["000000", "050508", "101018", "2a2a38"],
 	"violeta": ["1c0a3c", "5a22b0", "b07af0", "fff0ff"], "azulado": ["06103c", "1a3ad0", "5a90ff", "f0f6ff"], "carmim": ["2c0410", "b0142a", "ff5a6a", "ffe8f0"], "orla": ["4a0838", "e0308a", "ffa8d8", "fff6fc"], "caco": ["8a82a0", "5a40a0", "a070ff", "f0e0ff"], "nevoa_v": ["150a24", "3c1f66", "6a3fa0", "b28ae0"],
 	"agua": ["18283c", "33566e", "46c4d4", "eaf4fa"], "espuma": ["20262e", "6a7684", "bcc8d4", "fbfdff"], "serpente": ["14141e", "464a62", "aeb4ca", "ffffff"],
 	"sangue": ["240004", "8a0414", "d81c28", "ff5448"], "cipo": ["2a0405", "a81408", "f0501c", "ffa860"], "lua": ["2c0008", "780312", "b80c22", "e02838"], "tinta": ["040001", "160105", "5a0614", "b01828"],
-	"anil": ["07073a", "1c1cc0", "5a78ff", "f2f6ff"], "gelo": ["081e2a", "357c9c", "a4dcec", "ffffff"], "verde": ["04281e", "128a5c", "5ae0a0", "e0fff0"], "rosa": ["30061c", "b02060", "ff70a0", "ffe8f4"], "estrelas": ["03161e", "1c5a70", "8ad0e0", "ffffff"], "teal": ["04282a", "1a8c90", "7aeee4", "f2fffd"], "vidro_c": ["0a1618", "2c4a50", "8fb4b8", "e8ffff"], "braseiro": ["1e0203", "7c0c06", "d63a10", "ff7a34"]}
+	"anil": ["07073a", "1c1cc0", "5a78ff", "f2f6ff"], "gelo": ["081e2a", "357c9c", "a4dcec", "ffffff"], "verde": ["04281e", "128a5c", "5ae0a0", "e0fff0"], "rosa": ["30061c", "b02060", "ff70a0", "ffe8f4"], "estrelas": ["03161e", "1c5a70", "8ad0e0", "ffffff"], "teal": ["04282a", "1a8c90", "7aeee4", "f2fffd"], "vidro_c": ["0a1618", "2c4a50", "8fb4b8", "e8ffff"], "braseiro": ["1e0203", "7c0c06", "d63a10", "ff7a34"],
+	"terra": ["1c0f06", "7a3a12", "e08a34", "ffe8b4"], "poeira": ["1a1510", "4a3c2e", "94806a", "dccbb0"], "ouro": ["3a1e02", "b8680c", "ffc440", "fffbe4"], "breu": ["0a0418", "3a1470", "9048e0", "f0d8ff"], "fumo_b": ["060310", "180a30", "3a1c66", "7a48b8"], "peste": ["0c1a03", "3e7c0a", "a0dc28", "f8ffc0"], "gas": ["0a1204", "28460c", "5c861c", "a8c850"],
+	"vento": ["04262a", "148a84", "6cecd0", "f4fffb"], "folha": ["0a2408", "2c8a24", "8ae050", "f6ffc8"], "neve": ["1c2c38", "5a8098", "b4d8e8", "ffffff"], "aco": ["1a2038", "4a62a8", "b8ccf8", "ffffff"], "flor": ["3a0822", "c02a70", "ff86b8", "fff0f6"],
+	"lapis": ["02020e", "0a14b0", "2c5aff", "c8e4ff"], "rubi": ["140003", "b00812", "ff2c3c", "ffd8dc"], "lotus": ["2a0630", "a81c98", "ff62cc", "ffe8fb"], "espectro": ["021a16", "0c8a70", "34f0c4", "eafff9"], "solar": ["2a1c06", "a07628", "f4d68c", "fffaf0"]}
 static var _sh := {}
 static var _ma := {}
 var L := []           # camadas
@@ -27,6 +31,7 @@ var _rel: ImageTexture = null
 var _rel_a := Vector4.ZERO
 var dono = null
 var segue := false    # acompanha quem lançou
+var ao_fim := Callable()   # quem guarda a habilidade pronta para a próxima vez
 static var _tubos := {}   # malhas caras de fazer ficam guardadas para a próxima vez
 static var _lote := ""
 static var _vez := 0
@@ -35,6 +40,8 @@ func terreno(chao: Callable, raio_m: float, n := 40) -> void:
 	var im := Image.create(n, n, false, Image.FORMAT_RH); var y0 := position.y
 	for j in n: for i in n: im.set_pixel(i, j, Color(chao.call(position.x + ((i + 0.5) / n - 0.5) * raio_m * 2.0, position.z + ((j + 0.5) / n - 0.5) * raio_m * 2.0) - y0, 0, 0))
 	_rel = ImageTexture.create_from_image(im); _rel_a = Vector4(position.x, position.z, raio_m * 2.0, 0.06)
+func assenta() -> void:   ## a habilidade guardada volta em outro lugar: troca o relevo das camadas
+	for d in L: if d.m: d.m.set_shader_parameter("relevo", _rel); d.m.set_shader_parameter("rel_a", _rel_a)
 static func shader(n: String) -> Shader:
 	if not _sh.has(n): _sh[n] = load("res://shaders/sup/%s.gdshader" % n)
 	return _sh[n]
@@ -172,10 +179,13 @@ func luz(cor: String, a: float, b: float, pos: Vector3, raio: float, cur: Dictio
 	var l := OmniLight3D.new(); l.light_color = Color(cor); l.omni_range = raio; l.omni_attenuation = 1.0; l.light_specular = 0.6; _poe(l, a, b, {"pos": pos}, cur)
 func marca(f: float, fn: Callable) -> void: marcas.append([f, fn, false])
 
-static func val(l: Array, f: float):   ## interpola a curva
+static func val(l: Array, f: float):   ## interpola a curva; número e vetor podem se misturar
 	if f <= l[0][0]: return l[0][1] if l[0][1] is Vector3 else float(l[0][1])
 	for k in range(1, l.size()):
-		if f <= l[k][0]: var a = l[k - 1]; var b = l[k]; var x: float = (f - a[0]) / maxf(b[0] - a[0], 0.001); return (a[1] as Vector3).lerp(b[1], x) if a[1] is Vector3 else lerpf(a[1], b[1], x)
+		if f <= l[k][0]:
+			var a = l[k - 1][1]; var b = l[k][1]; var x: float = (f - l[k - 1][0]) / maxf(l[k][0] - l[k - 1][0], 0.001)
+			if a is Vector3 or b is Vector3: return (a if a is Vector3 else Vector3.ONE * a).lerp(b if b is Vector3 else Vector3.ONE * b, x)
+			return lerpf(a, b, x)
 	return l[-1][1] if l[-1][1] is Vector3 else float(l[-1][1])
 func vai(f: float) -> void:
 	q = f
@@ -198,4 +208,6 @@ func _process(dt: float) -> void:
 	vai(q + dt * 30.0 * ritmo)
 	for m in marcas:
 		if not m[2] and q >= m[0]: m[2] = true; m[1].call()
-	if q >= F1: queue_free()
+	if q >= F1:
+		if ao_fim.is_valid(): ao_fim.call(self)
+		else: queue_free()

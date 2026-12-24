@@ -369,7 +369,7 @@ func _habilidades() -> void:
 	var hs = Jogo.habilidades()
 	for t in ["R", "D", "F"]: if hs.has(t): var h = Estilo.h(10); v.add_child(h); h.add_child(Estilo.rot(t, 26, Estilo.OURO, false, true)); h.add_child(_hab(hs[t], true, func(): pass))
 	if hs.has("X"):
-		for k in 3:
+		for k in Dados.SUPREMAS.size() / 2:
 			var h = Estilo.h(10); v.add_child(h); h.add_child(Estilo.rot("X", 26, Estilo.OURO, false, true))
 			for j in 2: var i: int = k * 2 + j; h.add_child(_hab(Dados.SUPREMAS[i], hs.X == Dados.SUPREMAS[i], func(): Jogo.escolha["suprema"] = i; P.aquece_supremas([Dados.SUPREMAS[i]]); Som.toca("equipar"); refaz()))
 func _hab(id: String, on: bool, f: Callable) -> Control:

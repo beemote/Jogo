@@ -213,7 +213,7 @@ func _bate(a: Ator) -> void:
 	await get_tree().create_timer(0.2 if not l.has("tiro") else 0.3).timeout
 	if morto or not is_instance_valid(a) or a.morto: return
 	if l.has("tiro"): P.atira(self, rotation.y, {"n": "", "el": "vento" if l.tiro == "flecha" else l.tiro, "t": "tiro", "dano": 1.0, "alc": 13, "vel": 24, "fx": "flecha" if l.tiro == "flecha" else "", "guia": true, "est": ["lento", 1.4, 0.3], "alvo": a}); Som.toca("flecha" if l.tiro == "flecha" else "golpe_2", 0.7)
-	else: Som.toca("golpe_%d" % (randi() % 3), 0.7); P.efe.en("corte", "aco", position + Vector3(0, 1.0, 0), Vector3((1 if golpe_n % 2 else -1) * l.alc, 1.4, l.alc), 0.24, {"rot": Vector3(0, rotation.y, randf_range(-0.3, 0.3)), "forca": 1.1}); bater(a, 1.0)
+	else: Som.toca("golpe_%d" % (randi() % 3), 0.7); Desenho.basico(P, position, rotation.y, l.alc, 1.0 if golpe_n % 2 else -1.0); bater(a, 1.0)
 func da_conta(r: Dictionary) -> bool: return r.t <= maxi(Jogo.equip.kit.t if Jogo.equip.has("kit") else 0, 1) + 1 and (r.t <= 2 or Jogo.niv("c_" + r.id) >= Dados.PEDE[r.t] - 2)   ## tem ferramenta e talento para colher isto
 func _colhe(r: Dictionary, d: float) -> void:
 	if Jogo.montado: desmontar()

@@ -35,7 +35,7 @@ func _ready() -> void:
 	Rede.P = self; if Rede.dedicado: return
 	toque = OS.has_feature("mobile") or "--toque" in OS.get_cmdline_user_args()
 	cam = Camera3D.new(); cam.fov = 38; cam.near = 1.0; cam.far = 140; add_child(cam); cam.current = true
-	efe = Efeitos.new(); add_child(efe); hud = load("res://scripts/hud.gd").new(); hud.P = self; add_child(hud)
+	efe = Efeitos.new(); add_child(efe); Desenho.efe = efe; Desenho.guarda = {}; Desenho.acesos = []; Desenho.modelos = {}; hud = load("res://scripts/hud.gd").new(); hud.P = self; add_child(hud)
 	inicio = load("res://scripts/inicio.gd").new(); inicio.P = self; add_child(inicio)
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--zona=") and not Jogo.viajando: Jogo.zona = a.get_slice("=", 1)
 	mundo = Mundo.new(); mundo.name = "Mundo"; add_child(mundo)
@@ -312,46 +312,39 @@ func aquece_supremas(so: Array) -> void:   ## desenha um pouco da habilidade atr
 		S.free()
 
 func cai_area(a: Ator, p: Vector3, h: Dictionary) -> void:
-	var atraso: float = h.get("atraso", 0.0); var fx: String = h.get("fx", "")
-	if fx == "meteoro": var m = efe.solido("rochedo", "fogo", p + Vector3(0, 0.3, 0), h.r * 0.5, 0.9, {"cai": Vector3(-7, 15, -4), "queda": atraso, "br": 1.2}); efe.faiscas(Vector3.ZERO, Dados.EL.fogo[0], 60, 1.5, 0.6, 1.2, {"pai": m, "laco": true, "junto": 0.0, "grav": 0.0, "abre": 180.0}).local_coords = false
-	if fx == "espada": efe.solido("lamina", "luz", p + Vector3(0, h.r * 1.75, 0), h.r * 0.75, 0.55, {"cai": Vector3(0, 11, 0), "queda": 0.22, "br": 0.55, "rot": Vector3(PI, 0.6, 0)}); atraso = 0.22
+	var fx: String = h.get("fx", ""); var atraso: float = 0.22 if fx == "espada" else h.get("atraso", 0.0)
+	Desenho.cai(self, p, h, atraso)
 	if atraso > 0:
-		if a.lado == 0: efe.aviso(p, h.r, atraso, 0, 0, Dados.EL[h.el][0])
+		if a.lado == 0 and fx != "meteoro": efe.aviso(p, h.r, atraso, 0, 0, Dados.EL[h.el][0])
 		quedas.append({"t": atraso, "a": a, "p": p, "h": h}); return
 	_cai(a, p, h)
 func _cai(a: Ator, p: Vector3, h: Dictionary) -> void:
-	efe.area(p, h); atinge_circulo(a, p, h.r, h)
+	efe._marca_chao(p, h.r, h.el); atinge_circulo(a, p, h.r, h)
 	if h.r > 3: treme(0.6)
 	if h.get("atraso", 0) > 0: Som.toca("explosao" if h.el == "fogo" else h.som, 1.0, p)
 func atira(a: Ator, y: float, h: Dictionary) -> void:
-	var n = efe.proj(h); n.position = a.position + Vector3(sin(y) * 0.6, 0.25 if h.get("fx", "") == "pedras" else 1.1, cos(y) * 0.6); n.rotation.y = y
-	var fx = null; if h.get("fura", false) and (h.get("tam", 0.35) >= 1.2 or h.get("grande", false)) and h.vel > 16: fx = efe.feixe(n.position, n.position, h.el, clampf(h.tam * 0.75, 0.6, 1.8)); efe.estrela(n.position, h.el, 1.2 + h.tam, 0.4); efe.luz(n.position, h.el, 10, 4, 0.6); treme(0.5); Som.toca("feixe", 1.0, n.position)
+	var n = Desenho.tiro(self, h); n.position = a.position + Vector3(sin(y) * 0.6, 0.25 if h.get("fx", "") == "pedras" else 1.1, cos(y) * 0.6); n.rotation.y = y
+	var fx = null; if h.get("fura", false) and (h.get("tam", 0.35) >= 1.2 or h.get("grande", false)) and h.vel > 16: fx = Desenho.feixe(self, n.position, h.el, clampf(h.tam * 0.75, 0.6, 1.8)); Desenho.bate(self, n.position, h.el, 1.8); treme(0.5); Som.toca("feixe", 1.0, n.position)
 	tiros.append({"no": n, "fx": fx, "de": a.position, "a": a, "y": y, "h": h, "d": 0.0, "ja": {}, "p": 0.0, "lado": a.lado})
 func corrente(a: Ator, p: Vector3, h: Dictionary) -> void:
 	var de = a.position + Vector3(0, 1.2, 0); var ja = {}; var c = p; var r: float = 3.5
 	for k in int(h.saltos) + 1:
 		var m: Ator = null; for o in contra(a): if not ja.has(o) and Vector2(o.position.x - c.x, o.position.z - c.z).length() < r and (m == null or o.position.distance_to(c) < m.position.distance_to(c)): m = o
 		if m == null: break
-		ja[m] = 1; var q = m.position + Vector3(0, m.alt_corpo * 0.6, 0); efe.relampago(de, q); efe.luz(q, "raio", 6, 2, 0.25); de = q; c = m.position; r = h.r; _acerta(a, m, h, c)
-	if ja.is_empty(): efe.relampago(de, p); efe.estouro(p, 1.0, "raio")
+		ja[m] = 1; var q = m.position + Vector3(0, m.alt_corpo * 0.6, 0); efe.relampago(de, q, h.el); de = q; c = m.position; r = h.r; _acerta(a, m, h, c)
+	if ja.is_empty(): efe.relampago(de, p, h.el); efe.estouro(p, 1.0, h.el)
 func zona(a: Ator, p: Vector3, h: Dictionary) -> void:
-	efe.en("disco", h.el, p + Vector3(0, 0.12, 0), Vector3(h.r, 1, h.r), h.dur, {"de": 0.4, "forca": 0.75}); zonas.append({"a": a, "p": p, "h": h, "t": h.dur, "q": 0.1, "fx": 0.0})
-	match h.get("fx", ""):
-		"neve": efe.en("redemoinho", "gelo", p, Vector3(h.r, 1.4, h.r), h.dur, {"gira": 14.0, "forca": 0.6}); var f = efe.faiscas(p + Vector3(0, 4, 0), Color("e8f6ff"), 90, 4, 1.0, 0.25, {"laco": true, "junto": 0.0, "raio": h.r * 0.8, "dir": Vector3(0.5, -1, 0.2), "abre": 20.0, "grav": -5.0}); get_tree().create_timer(h.dur).timeout.connect(f.queue_free)
-		"chamas": var f = efe.faiscas(p + Vector3(0, 0.2, 0), Dados.EL[h.el][0], 60, 2.2, 0.8, 0.8, {"laco": true, "junto": 0.0, "raio": h.r * 0.75, "abre": 15.0, "grav": 2.0, "t0": 1.0, "t1": 0.1}); get_tree().create_timer(h.dur).timeout.connect(f.queue_free)
+	Desenho.zona(self, p, h); zonas.append({"a": a, "p": p, "h": h, "t": h.dur, "q": 0.1, "fx": 0.0})
 func treme(v: float) -> void: tremor = maxf(tremor, v)
 func _combate(d: float) -> void:
 	for q in quedas.duplicate(): q.t -= d; if q.t <= 0: quedas.erase(q); if is_instance_valid(q.a): _cai(q.a, q.p, q.h)
 	for z in zonas.duplicate():
 		z.t -= d; z.q -= d; z.fx -= d; var h: Dictionary = z.h; if not is_instance_valid(z.a): zonas.erase(z); continue
 		if z.fx <= 0:
-			var g = randf() * TAU; var rr = sqrt(randf()) * h.r * 0.9; var p: Vector3 = z.p + Vector3(cos(g), 0, sin(g)) * rr
+			z.fx = 0.5
 			match h.get("fx", ""):
-				"raios": z.fx = 0.13; efe.relampago(p + Vector3(randf(), 12, randf()), p, "raio", 0.2); efe.estouro(p, 1.0, "raio"); Som.toca("raio", 0.45, p)
-				"flechas": z.fx = 0.05; var f = Pecas.inst("arma_flecha"); add_child(f); f.position = p + Vector3(1.5, 9, 0); f.rotation = Vector3(PI, 0, 0.16); f.scale = Vector3.ONE * 1.2; var t = f.create_tween(); t.tween_property(f, "position", p + Vector3(0, 0.5, 0), 0.22); t.tween_interval(0.5); t.tween_callback(f.queue_free)
-				"tremor": z.fx = 0.16; efe.solido("placa", "terra", p, 0.8, 0.4, {"brota": true, "br": 0.0}); efe.poeira(p, 3); tremor = maxf(tremor, 0.22)
-				"neve": z.fx = 0.3; efe.solido("espinho", "gelo", p, 0.45, 0.6, {"brota": true, "br": 0.3})
-				_: z.fx = 1.0
+				"raios": Som.toca("raio", 0.4, z.p)
+				"tremor": tremor = maxf(tremor, 0.22)
 		if z.q <= 0: z.q += h.passo; atinge_circulo(z.a, z.p, h.r, h)
 		if z.t <= 0: zonas.erase(z)
 	for t in tiros.duplicate():
@@ -360,9 +353,9 @@ func _combate(d: float) -> void:
 		if h.get("guia", false):
 			var m = h.get("alvo"); if m == null or not is_instance_valid(m) or m.morto: m = null; if not h.has("alvo"): for o in contra(t.a): if not t.ja.has(o) and n.position.distance_to(o.position) < 9 and (m == null or n.position.distance_to(o.position) < n.position.distance_to(m.position)): m = o
 			if m: t.y = rotate_toward(t.y, atan2(m.position.x - n.position.x, m.position.z - n.position.z), d * (30.0 if h.has("alvo") else 5.0))
-		var passo: float = h.vel * d; t.d += passo; n.position += Vector3(sin(t.y), 0, cos(t.y)) * passo; n.rotation.y = t.y; n.position.y = lerpf(n.position.y, mundo.chao(n.position.x, n.position.z) + (0.1 if h.get("fx", "") == "pedras" else 1.1), minf(1, d * 8)); var fim: bool = t.d > h.alc
-		if t.get("fx") != null and is_instance_valid(t.fx): efe.estica(t.fx, n.position)
-		if h.get("fx", "") == "pedras": t.p -= passo; if t.p <= 0: t.p = 0.85; efe.solido("placa", "terra", n.position - Vector3(0, 0.15, 0), randf_range(0.7, 1.05), 0.7, {"brota": true, "br": 0.0}); efe.poeira(n.position, 3, 0.8)
+		var passo: float = h.vel * d; t.d += passo; Desenho.passa(n, d); n.position += Vector3(sin(t.y), 0, cos(t.y)) * passo; n.rotation.y = t.y; n.position.y = lerpf(n.position.y, mundo.chao(n.position.x, n.position.z) + (0.1 if h.get("fx", "") == "pedras" else 1.1), minf(1, d * 8)); var fim: bool = t.d > h.alc
+		if t.get("fx") != null and is_instance_valid(t.fx): Desenho.estica(t.fx, n.position)
+		if h.get("fx", "") == "pedras": t.p -= passo; if t.p <= 0: t.p = 0.85; Desenho.passo_chao(self, n.position - Vector3(0, 0.1, 0), h.el, t.y)
 		if t.a is Outro and not h.get("fura", false): for o in [h.alvo] if h.get("alvo") != null and is_instance_valid(h.alvo) else criaturas + [jogador]: if not o.morto and Vector2(o.position.x - n.position.x, o.position.z - n.position.z).length() < o.raio + 0.4: fim = true; break
 		for o in contra(t.a):
 			if t.ja.has(o) or fim and not h.get("fura", false): continue
@@ -372,9 +365,9 @@ func _combate(d: float) -> void:
 				_acerta(t.a, o, h, n.position); if not h.get("fura", false): fim = true; break
 		if h.get("alvo") == null and not mundo.livre(n.position.x, n.position.z) and mundo.h(n.position.x, n.position.z) > mundo.agua and not h.get("fura", false): fim = true
 		if fim:
-			if h.has("exp"): efe.area(Vector3(n.position.x, mundo.chao(n.position.x, n.position.z), n.position.z), h.merged({"r": h.exp, "fx": ""}, true)); atinge_circulo(t.a, n.position, h.exp, h); Som.toca("fogo", 0.6, n.position)
-			elif h.n != "": efe.faiscas(n.position, Dados.EL[h.el][0], 12, 4, 0.4, 0.3, {"abre": 180.0})
-			if t.get("fx") != null and is_instance_valid(t.fx): efe.apaga(t.fx)
+			if h.has("exp"): efe.estouro(Vector3(n.position.x, mundo.chao(n.position.x, n.position.z), n.position.z), h.exp, h.el); atinge_circulo(t.a, n.position, h.exp, h); Som.toca("fogo", 0.6, n.position)
+			elif h.n != "": Desenho.bate(self, n.position, h.el, 1.4 if h.get("grande", false) else 1.0)
+			if t.get("fx") != null and is_instance_valid(t.fx): Desenho.apaga(t.fx); efe.racha(t.de, h.tam * 1.1, h.el, 3.8, 1.0, t.y, maxf(t.d, 1.0))
 			elif h.get("fura", false) and h.get("tam", 0.35) >= 0.9 and h.get("fx", "") != "flecha": efe.racha(t.de, h.tam * 1.1, h.el, 3.4, 1.0, t.y, maxf(t.d, 1.0))
 			n.queue_free(); tiros.erase(t)
 
