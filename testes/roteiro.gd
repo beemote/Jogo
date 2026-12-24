@@ -205,3 +205,7 @@ func p34() -> void:   # suprema no mapa: --h=sup_1 --t= segundos --hora=
 	for q in arg("t", "0.6,1.5,2.5,3.5,4.5,5.5").split(","): await espera(float(q) - t0); t0 = float(q); await foto("%s_%s" % [id, q])
 	var L := []; for c in P.criaturas: L.append(int(1e7 - c.vida))
 	print("dano ", L, " atk ", int(J.atk)); fim()
+func p35() -> void:   # botão X e cartas das supremas (EXTRA=--toque para o celular)
+	comeca("fogo_a", 4, "placa"); await espera(0.3); vai(100, 60); await feras("onca", 4, 2); P.mira(P.criaturas[0]); await espera(0.5); await foto("35barra")
+	P.hud.janela("habilidades"); await espera(0.4); await foto("35topo"); for x in P.hud.jan.find_children("*", "ScrollContainer", true, false): x.scroll_vertical = 100000
+	await espera(0.2); await foto("35fim"); fim()

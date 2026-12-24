@@ -161,9 +161,9 @@ func parede(sh: String, pal: String, a: float, b: float, de: Vector3, ate: Vecto
 	var d := ate - de; o = o.duplicate(); o["pos"] = (de + ate) * 0.5; o["rot"] = Vector3(0, -atan2(d.z, d.x), 0); o["esc"] = Vector3(d.length(), alt, 1); return c(sh, "placa", pal, a, b, o, cur)
 ## partículas; vida e atraso em quadros
 func p(n: int, malha_tipo: int, pal: String, a: float, b: float, o := {}, cur := {}) -> Node3D:
-	var pa := {"vida": o.get("vida", b - a) / 30.0, "atraso": o.get("atraso", 0.0) / 30.0}; for k in o: if not k in ["pos", "esc", "rot", "pai", "vida", "atraso", "ord", "pedra"]: pa[k] = o[k]
+	var pa := {"vida": o.get("vida", b - a) / 30.0, "atraso": o.get("atraso", 0.0) / 30.0}; for k in o: if not k in ["pos", "esc", "rot", "pai", "vida", "atraso", "ord", "pedra", "semente"]: pa[k] = o[k]
 	var pedra: bool = o.get("pedra", false); if not pedra: pa["tipo"] = malha_tipo
-	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_custom_data = true; mm.mesh = _malha("pedra" if pedra else "pe"); mm.instance_count = maxi(4, int(n * (0.4 if leve else 1.0))); var r := RandomNumberGenerator.new(); r.seed = L.size() * 77 + 5
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_custom_data = true; mm.mesh = _malha("pedra" if pedra else "pe"); mm.instance_count = maxi(4, int(n * (0.4 if leve else 1.0))); var r := RandomNumberGenerator.new(); r.seed = int(o.get("semente", L.size() * 77 + 5))
 	for k in mm.instance_count: mm.set_instance_transform(k, Transform3D()); mm.set_instance_custom_data(k, Color(r.randf(), r.randf(), r.randf(), r.randf()))
 	mm.custom_aabb = AABB(Vector3.ONE * -60, Vector3.ONE * 120); var i := MultiMeshInstance3D.new(); i.multimesh = mm; i.material_override = mat("lasca" if pedra else "part", pal, pa); return _poe(i, a, b, o, cur)
 ## luz de verdade, que pinta o piso e as pessoas

@@ -20,6 +20,13 @@ O mesmo jogo, com outras pessoas: conversa, grupo, guilda com cofre, feira entre
 - `scripts/servidor.gd` manda em contas, salvamentos, mapas, túmulos, feira, guildas e torres. Cada jogo cuida da própria vida e mochila, e um dos jogos de cada mapa move as criaturas: **um programa alterado consegue trapacear**, então serve para jogar entre conhecidos; antes de abrir ao público é preciso levar essas contas para o servidor.
 - Provas: `testes/rede.sh <saida> 1 2 3 4 5 6` (um servidor e três jogos por parte) e `testes/carga_rede.gd` (muita gente ao mesmo tempo).
 
+## Supremas (3.1)
+Seis habilidades longas, de 6 a 13 segundos, recriadas a partir do estudo quadro a quadro de seis vídeos de referência. Botão X; a escolha fica em Habilidades.
+
+- `scripts/supremo.gd` é o motor: uma linha do tempo em quadros (30 por segundo) onde cada camada tem começo, fim e curvas. `scripts/supremas.gd` tem as seis e, em `jogo(n)`, o dano, o som e a câmera de cada uma.
+- `shaders/sup/` desenha as camadas (anel, tubo, esfera, mar, coluna, relâmpago, partículas); `arte/texturas_supremas.py` gera as texturas.
+- Estúdio de comparação: `testes/treino.sh <n> <pasta> <quadros>`. No mapa: `EXTRA="--h=sup_1 --t=1.6,3.2" testes/roda.sh <saida> 34`.
+
 ## O que já existe
 - Continente de 194 mapas ligados por passagens, 8 biomas e 8 cidades, cada uma com oficinas, mercado, banco, arena, mercadoria e capa próprias
 - Começo completo (acampamento, guia na tela, primeira cidade) e história em dois capítulos, com 66 missões
@@ -33,7 +40,7 @@ O mesmo jogo, com outras pessoas: conversa, grupo, guilda com cofre, feira entre
 Godot 4.3 → Importar → `project.godot`.
 
 ## Controles no computador
-Mouse anda e ataca · Q W E R D F habilidades (segure para mirar) · 1 poção · 2 comida · Espaço ação · G montaria · H volta à cidade
+Mouse anda e ataca · Q W E R D F habilidades e X suprema (segure para mirar) · 1 poção · 2 comida · Espaço ação · G montaria · H volta à cidade
 
 ## Pastas
 - `scripts/` código (`dados.gd` tem os números do jogo, `jogo.gd` as regras)

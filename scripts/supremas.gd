@@ -207,9 +207,9 @@ static func astro(S: Supremo) -> void:
 	# implosão
 	S.p(230, 1, "cinza", 777, 788, {"pos": C + V(0, 0.2, 0), "forma": 2, "area": V(4.6, 0.6, 4.6), "radial": 1.0, "vel": -11.0, "sorte": 0.8, "abre": 0.05, "vida": 10, "atraso": 3, "tam": 0.05, "tam2": 0.02, "estica": 0.10, "forca": 1.0})
 	# clarão e pétalas
-	S.c("halo", "pe", "rosa", 783, 792, {"pos": C + V(0, 0.9, 0) + P * 3.2, "duro": 0.55, "estica_y": 0.40, "opaco": 0.6}, {"esc": [[783, 1.0], [785, 6.0], [792, 6.6]], "forca": [[783, 1.0], [785, 1.6], [788, 1.0], [792, 0.0]]})
-	S.c("halo", "pe", "violeta", 784, 797, {"pos": C + V(0, 1.6, 0) + P * 3.0, "duro": 1.0, "estica_y": 0.75}, {"esc": [[784, 1.5], [786, 6.0], [797, 6.5]], "forca": [[784, 0.9], [786, 1.4], [790, 0.7], [797, 0.0]]})
-	S.c("raios", "pe", "rubro2", 784, 798, {"pos": C + V(0, 0.8, 0), "esc": 11.0, "qtd": 4.0, "fino": 3.6, "baixo": 0.12, "outra": "2050a8", "forca": 1.0, "corre": 0.1}, {"alcance": [[784, 0.5], [787, 1.0], [798, 0.8]], "alfa": [[784, 1], [791, 0.8], [795, 0]]})
+	S.c("halo", "pe", "rosa", 783, 792, {"pos": C + V(0, 2.3, 0) + P * 3.2, "duro": 0.9, "estica_y": 0.40, "opaco": 0.6}, {"esc": [[783, 1.0], [785, 6.0], [792, 6.6]], "forca": [[783, 1.0], [785, 1.3], [787, 0.6], [792, 0.0]]})
+	S.c("halo", "pe", "violeta", 784, 797, {"pos": C + V(0, 2.6, 0) + P * 3.0, "duro": 1.6, "estica_y": 0.60}, {"esc": [[784, 1.5], [786, 6.0], [797, 6.5]], "forca": [[784, 0.9], [786, 1.0], [789, 0.35], [797, 0.0]]})
+	S.c("raios", "pe", "rubro2", 784, 798, {"pos": C + V(0, 0.8, 0), "esc": 11.0, "qtd": 4.0, "fino": 3.6, "baixo": 0.12, "outra": "2050a8", "forca": 1.0, "corre": 0.1}, {"alcance": [[784, 0.5], [787, 1.0], [798, 0.8]], "alfa": [[784, 1], [788, 0.55], [791, 0.4], [795, 0]]})
 	S.luz("a040ff", 784, 850, C + V(0, 2.2, 0), 14.0, {"luz": [[784, 5.0], [791, 4.0], [799, 1.0], [850, 0.4]]})
 	S.c("anel", "chao", "violeta", 786, 806, {"pos": C + V(0, 0.06, 0), "raio": 0.6, "larg": 0.3, "turb": 0.12, "fa": 2.0, "fr": 1.0, "gira": 0.05, "forca": 0.9}, {"esc": [[786, 2.0], [791, 4.5], [806, 5.0]], "come": [[786, 0.1], [806, 1.0]]})
 	var bz := atan2(-P.x, -P.z)
@@ -245,7 +245,7 @@ static func serpente(S: Supremo) -> void:
 	S.p(110, 1, "espuma", 573, 600, {"pos": V(-0.6, 2.1, 4.6), "rot": V(-0.12, -0.04, 0), "forma": 6, "area": V(0.3, 0.3, 4.4), "dir": V(0, 0.1, 1), "abre": 0.15, "vel": 5.0, "vida": 14, "atraso": 13, "tam": 0.03, "tam2": 0.015, "estica": 0.06, "forca": 0.9})
 	S.p(220, 1, "espuma", 587, 604, {"pos": B + V(0, 2.3, 0), "area": Vector3.ONE * 0.6, "radial": 1.0, "vel": 17.0, "freio": 3.5, "vida": 15, "tam": 0.045, "tam2": 0.03, "estica": 0.05, "forca": 0.62}); S.p(208, 6, "espuma", 587, 612, {"pos": B + V(0, 2.2, 0), "area": Vector3.ONE * 1.0, "radial": 1.0, "vel": 5.0, "freio": 3.0, "vida": 24, "tam": 0.25, "tam2": 0.50, "forca": 0.55, "opaco": 0.9, "grav": -2.0})
 	# prisão: bacia de espuma, duas colunas com esfera e correntes
-	var fimp := [[790, 1], [800, 0]]
+	var fimp := [[767, 1], [782, 0]]
 	for t in [[B, 596, 3.0], [B + V(-5.0, 0, 0.4), 612, 1.9], [B + V(5.0, 0, 0.4), 628, 1.9]]:
 		var p: Vector3 = t[0]; var a: float = t[1]; var e: float = t[2]; var al := [[a, 0], [a + 10, 1]] + fimp
 		for k in 4: S.c("anel", "chao", "espuma" if k % 2 else "serpente", a, 800, {"pos": p + V(0, 0.08 + 0.17 * k * e * 0.6, 0), "raio": 0.66, "larg": 0.26, "assim": 1.3, "fa": 2.0, "fr": 0.9, "gira": 0.45 + 0.1 * k, "turb": 0.10, "fibra": 0.7, "forca": 0.62, "opaco": 0.35, "ord": 0.1 * k}, {"esc": [[a, 0.3], [a + 14, e * (1.25 - 0.22 * k)]], "alfa": al})
@@ -269,15 +269,16 @@ static func serpente(S: Supremo) -> void:
 	var cp := [V(-3.9, -1.2, 7.6), V(-5.6, 1.6, 9.2), V(-7.6, 3.7, 11.0), V(-8.0, 4.4, 13.0), V(-5.6, 3.6, 13.6), V(-3.2, 2.6, 11.4), V(-0.4, 1.9, 9.5), V(2.8, 1.9, 9.6), V(5.0, 3.4, 11.4), V(5.4, 6.2, 13.0), V(4.0, 8.4, 13.4), V(1.6, 8.9, 12.8), V(0.1, 7.2, 12.4), V(0, 4.0, 12.3), V(0, 1.0, 12.3), V(0, -2.5, 12.3)]
 	var ma := Supremo.tubo(cp, func(x): return 0.62 * clampf(0.55 + x * 1.2, 0.55, 1.0), 1, 0, 0, 220, 22); var cu: Curve3D = ma.get_meta("c"); var ct: float = ma.get_meta("l"); var kf := []
 	for q in [[707, 0], [713, 1.2], [720, 2.6], [730, 5.0], [740, 7.0], [750, 9.6], [760, 11.6], [768, 14.0], [772, 15.0]]: var i := int(q[1]); kf.append([q[0], cu.get_closest_offset(cp[i].lerp(cp[mini(i + 1, 15)], q[1] - i)) / ct])
-	var rabo := [[707, 0.0], [735, 0.0], [750, 0.16], [762, 0.36], [772, 0.60], [786, 1.0]]
+	var rabo := [[707, 0.0], [735, 0.0], [752, 0.08], [766, 0.16], [774, 0.24], [781, 0.52], [788, 1.0]]
 	S.c("tubo", ma, "serpente", 707, 788, {"modo": 1, "compr": ct, "opaco": 0.8, "forca": 1.5, "ondula": 0.22}, {"fim": kf, "ini": rabo})
 	var tmp := Pecas.cena("cabeca_serpente").instantiate(); var mc: Mesh = Pecas._acha(tmp).mesh; tmp.free(); S.c("tubo", mc, "serpente", 709, 772, {"modo": 1, "compr": 7.0, "opaco": 0.85, "forca": 1.45, "ini": -1.0, "fim": 2.0, "esc": 0.92}, {"fn": func(n: Node3D, f: float) -> void:
 		var x: float = Supremo.val(kf, f) * ct; var o := cu.sample_baked(x, true); var d := (cu.sample_baked(minf(x + 0.3, ct), true) - cu.sample_baked(maxf(x - 0.5, 0), true)).normalized(); var up := Vector3.UP if absf(d.y) < 0.97 else Vector3.FORWARD; n.transform = Transform3D(Basis.looking_at(-d, up).scaled(Vector3.ONE * 1.1), o + d * 0.25)})
 	_agua_cai(S, 706, V(-4.2, 0, 7.8), 1.0, 80); _agua_cai(S, 714, V(-4.2, 0, 7.8), 0.8, 50)
 	S.p(170, 0, "espuma", 712, 775, {"pos": V(-1, 4.0, 11.5), "forma": 6, "area": V(6.5, 4.0, 2.0), "vel": 0.6, "abre": 1.0, "grav": -4.0, "vida": 24, "atraso": 44, "tam": 0.05, "tam2": 0.03, "forca": 1.0})
 	# mergulho: coluna de espuma
-	for k in 3: S.p(390, 6, "espuma", 766 + k * 5, 812, {"pos": B, "forma": 1, "area": V(1.6, 0.3, 1.6), "vel": 9.0 - k, "abre": 0.35, "vida": 36, "atraso": 9, "tam": 0.50, "tam2": 0.95, "estica": 0.03, "grav": -10.0, "forca": 0.80, "opaco": 0.9})
+	for k in 3: S.p(520, 6, "espuma", 765 + k * 5, 814, {"pos": B, "forma": 1, "area": V(1.8 + 1.7 * k, 0.4, 1.8 + 0.8 * k), "vel": 10.5 - 1.6 * k, "abre": 0.45, "vida": 36, "atraso": 9, "tam": 0.62, "tam2": 1.20, "estica": 0.03, "grav": -10.0, "forca": 0.58, "opaco": 0.9})
 	S.p(900, 0, "espuma", 766, 815, {"pos": B, "forma": 1, "area": V(1.8, 0.3, 1.8), "vel": 12.0, "abre": 0.6, "vida": 38, "atraso": 14, "tam": 0.06, "tam2": 0.04, "estica": 0.02, "grav": -12.0, "forca": 0.9}); S.p(90, 2, "espuma", 767, 806, {"pos": B + V(0, 0.4, 0), "forma": 1, "area": V(2.2, 0.8, 2.2), "radial": 0.8, "vel": 3.5, "freio": 1.0, "vida": 34, "atraso": 10, "tam": 1.4, "tam2": 2.6, "forca": 0.91, "opaco": 0.9})
+	S.p(360, 6, "espuma", 768, 806, {"pos": B + V(0, 0.5, 0), "forma": 2, "area": V(3.0, 0.8, 3.0), "radial": 1.0, "vel": 6.0, "freio": 1.4, "abre": 0.3, "vida": 32, "atraso": 10, "tam": 0.75, "tam2": 1.3, "grav": -1.0, "forca": 0.58, "opaco": 0.9})   # anel de espuma que corre rente ao chão
 	# o mar toma o chão
 	S.c("mar", "mar", "agua", 776, 884, {"pos": B + V(0, 0.25, 0), "esc": 24.0, "furo": Vector2(0.0, -12.3 / 24.0), "ord": -4.0}, {"raio": [[776, 0.03], [786, 0.26], [796, 0.58], [806, 0.88], [884, 0.95]], "onda": [[776, 0.05], [788, 0.055], [806, 0.022], [835, 0.010], [884, 0.003]], "espuma": [[776, 1.6], [798, 1.4], [815, 0.6], [835, 0.12], [884, 0]], "furo_r": [[776, 0.0], [798, 0.02], [806, 0.115], [845, 0.10], [866, 0.0]], "alfa": [[776, 0.6], [784, 1], [850, 0.9], [872, 0.35], [884, 0]], "fundo": [[776, 0.9], [850, 0.8], [884, 0.3]]})
 	S.p(800, 0, "espuma", 780, 830, {"pos": B + V(0, 0.6, -5), "forma": 1, "area": V(13, 1.0, 11), "vel": 5.5, "abre": 0.4, "vida": 34, "atraso": 16, "tam": 0.06, "tam2": 0.04, "grav": -9.0, "forca": 1.0}); S.p(208, 6, "espuma", 782, 822, {"pos": V(0, 0.4, 5.0), "forma": 3, "area": V(9, 0.6, 5.0), "dir": V(0, 0.8, -0.8), "abre": 0.3, "vel": 4.5, "vida": 30, "atraso": 10, "tam": 0.50, "tam2": 0.95, "grav": -7.0, "forca": 0.65, "opaco": 0.9})
@@ -406,7 +407,7 @@ static func jaula(S: Supremo) -> void:
 		for h in [0.12, 3.2]: S.c("moldura", "caixa", "anil", 634, 653, {"pos": a0 + V(0, h, 0), "esc": 0.17, "linha": 0.12, "vidro": 0.5, "forca": 1.5, "rot": V(0, 0.5, 0)}, {"alfa": [[634, 0], [637, 1], [642, 1], [649, 0]]})
 		S.parede("moldura", "anil", 696, 716, a0, a1, 0.9, {"linha": 0.02, "vidro": 0.05, "tracejado": 1.0, "cacos": 0.7, "forca": 0.6}, {"alfa": [[696, 0], [701, 1], [716, 0]]})
 	# chuva de números com franja de cor
-	for k in 3: S.p(70, 4, ["rosa", "verde", "azulado"][k], 678, 712, {"pos": P * 2.0 + V(0, 0.5, 0) + lad * 0.05 * k, "forma": 6, "area": V(5.5, 0.6, 4.5), "dir": V(0, -0.3, 0) + P, "vel": 2.6, "abre": 0.15, "vida": 26, "atraso": 8, "tam": 0.22, "tam2": 0.30, "forca": 0.75}, {"alfa": [[678, 0], [684, 1], [698, 0.9], [712, 0]]})
+	for k in 3: S.p(420, 4, ["azulado", "rosa", "verde"][k], 678, [712, 694, 694][k], {"pos": P * 2.0 + V(0, 0.07 + 0.01 * k, 0) + lad * 0.07 * k, "semente": 41, "deita": 1.0, "forma": 6, "area": V(7.0, 0.02, 5.0), "dir": P, "vel": 3.2, "abre": 0.1, "vida": 28, "atraso": 6, "tam": 0.24, "tam2": 0.30, "forca": [0.95, 0.6, 0.6][k]}, {"alfa": [[678, 0], [684, 1], [698, 0.9], [712, 0]] if k == 0 else [[678, 0], [683, 0.9], [688, 0.6], [694, 0]]})
 	S.c("raios", "pe", "azulado", 680, 704, {"pos": P * 4.5 + V(0, 0.2, 0), "esc": 6.0, "qtd": 6.0, "fino": 5.0, "baixo": 0.9, "outra": "a03060", "corte_az": 0.5, "forca": 0.08}, {"alfa": [[680, 0], [687, 1], [704, 0]]})
 	# borda do domínio
 	for k in 4: var d := V(sin(0.35 + k * PI / 2), 0, cos(0.35 + k * PI / 2)); var e := V(d.z, 0, -d.x); for j in 3: S.raio("anil", 688, 850, T + d * (9.0 + j * 0.35) - e * 9.0, T + d * (9.0 + j * 0.35) + e * 9.0, 0.03 + 0.02 * (j % 2), {"ritmo": 5.0, "forca": 0.55}, {"alfa": [[688, 0], [700, 1], [835, 0.8], [850, 0]]})

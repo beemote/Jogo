@@ -643,7 +643,7 @@ func _process(d: float) -> void:
 			if tecla_mira != "": mostra_mira(tecla_mira, mira_mundo)
 		_tg -= d; if _tg <= 0: _tg = 0.4; guia = _acha_guia(); if Jogo.missao < Dados.MISSOES.size() and Dados.MISSOES[Jogo.missao].t == "ir" and mundo.na_cidade(jogador.position): Jogo.conta("ir", "cidade", 1)
 		_combate(d); _perto(d, noite); var olha = jogador.position; if is_instance_valid(alvo) and alvo is Criatura and not alvo.morto and alvo.chefe != "" and jogador.dist(alvo) < 16: olha = olha.lerp(alvo.position, 0.36)   # contra chefe a câmera enquadra os dois
-		var vs = 0.0; for S in supremos: if is_instance_valid(S) and S.dono == jogador and S.q < S.F1 - 40: vs = S.get_meta("vista"); olha = jogador.position.lerp(S.position + S.basis.z.normalized() * S.get_meta("alc") * 0.6, 0.6)
+		var vs = 0.0; for S in supremos: if is_instance_valid(S) and S.dono == jogador and S.q < S.F1 - 40: vs = S.get_meta("vista"); olha = jogador.position.lerp(S.position + S.basis.z.normalized() * S.get_meta("alc") * 0.65, 0.88)
 		_vista_s = vs; _baixa = lerpf(_baixa, 1.0 if vs > 0 else 0.0, 1.0 - exp(-2.2 * d))
 		foco = foco.lerp(olha, 1.0 - exp(-(9 if olha == jogador.position else 5) * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position)
 		var a = alvo if alvo and is_instance_valid(alvo) and not alvo.morto and jogador.dist(alvo) < 26 else null; alvo = a; anel_alvo.visible = a != null

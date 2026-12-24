@@ -7,6 +7,7 @@ uniform float tam = 0.1;
 uniform float tam2 = 0.05;
 uniform float estica = 0.0;   // comprimento do risco por velocidade
 uniform int tipo = 0;         // 0 ponto, 1 fagulha, 2 fumaça, 3 chama, 4 número, 5 estilhaço, 6 respingo
+uniform float deita = 0.0;   // 1: deitado no chão em vez de virado para a câmera
 uniform float macio = 0.0;   // fumaça lisa
 uniform float some = 0.5;     // quando começa a apagar
 uniform sampler2D numeros : filter_linear;
@@ -36,6 +37,7 @@ void vertex() {
 	}
 	if (tipo == 3) comp = 2.3;
 	VERTEX = p + vec3((ex * q.x + ey * q.y * comp) * g, 0.0);
+	if (deita > 0.5) VERTEX = p + (mv[0].xyz * q.x - mv[2].xyz * q.y) / max(esc, 0.0001) * g;
 	NORMAL = vec3(0.0, 0.0, 1.0);
 }
 void fragment() {
