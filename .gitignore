@@ -1,0 +1,5 @@
+.godot/
+__pycache__/
+*.apk
+*.keystore
+servidor/ferrovento-servidor*
