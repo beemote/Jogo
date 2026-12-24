@@ -314,7 +314,7 @@ static func conta(h: Dictionary) -> String:   ## escreve a descrição a partir 
 # ------------------------------------------------------------------ armaduras
 const CONJ := {"placa": ["", "do Guardião", "da Fera", "da Brasa", "do Luar", "do Rei"], "couro": ["", "do Batedor", "do Caçador", "do Cinzeiro", "da Coruja", "do Barão"], "pano": ["", "do Sábio", "do Xamã", "do Piromante", "do Astrônomo", "do Arcebispo"]}
 const MIN_CONJ := [1, 2, 2, 3, 4, 5]
-const COR_CONJ := {"placa": [Color.WHITE, Color(1.15, 1.02, 0.72), Color(0.82, 0.66, 0.52), Color(0.72, 0.42, 0.38), Color(0.78, 0.92, 1.22), Color(1.22, 1.14, 1.05)], "couro": [Color.WHITE, Color(0.70, 0.95, 0.62), Color(1.18, 0.82, 0.55), Color(0.55, 0.50, 0.52), Color(0.68, 0.72, 1.02), Color(1.10, 0.62, 0.66)], "pano": [Color.WHITE, Color(0.62, 0.78, 1.18), Color(0.80, 1.02, 0.58), Color(1.22, 0.52, 0.42), Color(0.62, 0.54, 1.12), Color(1.28, 1.22, 1.08)]}
+const COR_CONJ := {"placa": [Color.WHITE, Color(1.15, 1.02, 0.72), Color(0.82, 0.66, 0.52), Color(0.88, 0.54, 0.48), Color(0.86, 0.98, 1.25), Color(1.45, 1.28, 1.02)], "couro": [Color.WHITE, Color(0.70, 0.95, 0.62), Color(1.18, 0.82, 0.55), Color(0.78, 0.68, 0.70), Color(0.95, 1.0, 1.35), Color(1.45, 0.80, 0.84)], "pano": [Color.WHITE, Color(0.62, 0.78, 1.18), Color(0.80, 1.02, 0.58), Color(1.22, 0.52, 0.42), Color(0.98, 0.82, 1.12), Color(2.1, 1.9, 1.35)]}
 static func conj(id: String) -> int: return maxi(0, FORMAS.find(id.get_slice("_", 2))) if id.get_slice_count("_") > 2 else 0
 static func malha_de(id: String) -> String: return "capa" if id.begins_with("capa") else (id.get_slice("_", 0) + "_" + id.get_slice("_", 1) if conj(id) > 0 else id)
 

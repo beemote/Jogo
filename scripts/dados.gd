@@ -148,6 +148,8 @@ var HAB := {
 	"c_gelo": {"n": "Avalanche", "el": "gelo", "t": "area", "dano": 2.4, "alc": 14, "r": 5.0, "c": 1.4, "cd": 9, "est": ["lento", 3, 0.5], "anim": "invocar", "som": "gelo", "fx": "espinhos", "grande": true}}
 
 ## criaturas: nome, vida x, dano x, velocidade, alcance, raio do corpo, habilidades, couro (0-1), som, bravo?
+## voz de quem não tem gravação própria
+const VOZ := {"lobo_neve": "lobo", "golem_gelo": "golem", "golem_brasa": "golem", "esqueleto_mago": "esqueleto", "rainha_raiz": "ente", "bandido": "gente", "rival": "", "cacador": "gente", "rei_ferro": "chefe", "ventania": "", "monge": "gente", "druida": "gente", "cavaleiro": "gente", "encantado": "", "cervo": "", "capivara": ""}
 var BICHOS := {
 	"cervo": ["Cervo-do-campo", 0.8, 0.7, 4.6, 1.8, 0.5, [], 1.0, "", false], "capivara": ["Capivara", 1.0, 0.6, 3.6, 1.6, 0.5, [], 1.0, "", false],
 	"javali": ["Javali", 1.0, 1.0, 4.4, 1.7, 0.55, ["m_investida"], 1.0, "rosnado", true], "lobo": ["Lobo-guará Sombrio", 0.9, 1.05, 5.4, 1.8, 0.5, ["m_bote"], 1.0, "uivo", true],
@@ -280,6 +282,8 @@ const PEDE := [0, 0, 0, 4, 10, 18, 28, 33, 38]  ## talento mínimo por nível de
 func _init() -> void:
 	MISSOES = MISSOES + Saga.MISSOES; FALAS.merge(Saga.FALAS); RIVAIS = RIVAIS + Saga.RIVAIS; FEITOS = FEITOS + Saga.FEITOS   ## junta as tabelas da 2.0
 	HAB.merge(Itens.habilidades()); HAB.merge(Itens.HAB_BICHO); BICHOS.merge(Itens.BICHOS); HAB_CHEFE.merge(Itens.HAB_CHEFE)
+	for id in HAB.keys():   # cada elemento tem som próprio
+		var h: Dictionary = HAB[id]; if h.get("el", "aco") in ["vento", "luz", "arcano", "veneno", "sangue"] and h.get("som", "") in ["sombra", "escudo", "salto", "golpe_0", "golpe_1", "golpe_2", "vida", "coaxo", "raio"]: HAB[id] = h.merged({"som": h.el}, true)
 	for l in Itens.NOMES:
 		var velha: bool = ARMAS.has(l); var de := 3 if velha else 0; var ms: String = Itens.MAOS.get(l, "")
 		if not velha: ARMAS[l] = Itens.LINHAS[l].merged({"n": [], "e": [], "maos": [], "q": [l + "_q1", l + "_q2"], "w": [l + "_w1", l + "_w2"]})

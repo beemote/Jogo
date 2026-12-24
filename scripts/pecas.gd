@@ -1,4 +1,5 @@
 class_name Pecas
+const FERAS := ["golem", "golem_gelo", "golem_brasa", "lobo", "lobo_neve", "javali", "onca", "urso_neve", "sapo", "tatu", "jacare", "sucuri", "boitata", "touro", "ema_brava", "vespa", "aranha", "escorpiao", "esqueleto", "ente", "rainha_raiz"]   ## criaturas com veios de luz
 ## Carrega os modelos do Blender e troca os materiais pelos nossos shaders.
 static var _mat := {}
 static var _malha := {}
@@ -55,7 +56,7 @@ static func veste(raiz: Node, tinta := Color.WHITE) -> Array:
 		var s := ShaderMaterial.new()
 		if base is BaseMaterial3D and base.albedo_texture: s.shader = load("res://shaders/gente.gdshader"); s.set_shader_parameter("tex", base.albedo_texture)
 		else: s.shader = load("res://shaders/pintado.gdshader")
-		if raiz.scene_file_path.get_file().begins_with("golem"): s.set_shader_parameter("fendas", 1.0)
+		if raiz.scene_file_path.get_file().get_basename() in FERAS: s.set_shader_parameter("fendas", 1.0)
 		s.set_shader_parameter("tinta", tinta); m.material_override = s; r.append(s)
 	return r
 static func anima(raiz: Node) -> AnimationPlayer:

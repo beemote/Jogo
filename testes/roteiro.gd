@@ -126,8 +126,8 @@ func pz() -> void:   # um mapa do continente: praça/centro, saída e mapas
 	if Mundo.zona.tipo != "cidade": var r = P.mundo.recursos[P.mundo.recursos.size() / 2]; vai(r.p.x + 2, r.p.z + 2); await espera(1.2); await foto(z + "_mato")
 	if "--janelas" in OS.get_cmdline_user_args(): P.hud.janela("mapa"); await espera(0.5); await foto(z + "_mapa"); P.hud.janela("mapa", "continente"); await espera(0.5); await foto(z + "_cont")
 	fim()
-func _boneco(arma: String, conj: String, t: int, p: Vector3, capa := "capa") -> void:
-	var c = Pecas.cena("gente").instantiate(); P.add_child(c); p.y = P.mundo.chao(p.x, p.z); c.position = p; c.rotation.y = PI * 0.25; var eq = {"arma": {"id": arma, "t": t, "e": 0}, "capa": {"id": capa, "t": t}}
+func _boneco(arma: String, conj: String, t: int, p: Vector3, capa := "capa", enc := 0) -> void:
+	var c = Pecas.cena("gente").instantiate(); P.add_child(c); p.y = P.mundo.chao(p.x, p.z); c.position = p; c.rotation.y = PI * 0.25; var eq = {"arma": {"id": arma, "t": t, "e": enc}, "capa": {"id": capa, "t": t}}
 	for q in ["cabeca", "peito", "pes"]: eq[q] = {"id": q + "_" + conj, "t": t}
 	Jogador.pinta(c, {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": false, "pele": 1}, eq); Jogador.arma(c.find_children("*", "Skeleton3D", true, false)[0], eq, {}); Pecas.anima(c).play("parado")
 func _fila(L: Array, col: int, d: float) -> void:   ## põe em grade virada para a câmera
@@ -185,3 +185,14 @@ func p30() -> void:   # vídeo de demonstração (rodar com --write-movie)
 		q.olha(alvo.position); q.recarga.clear(); q.energia = 9999.0; q.lancar(id, alvo.position); var s := 0.0
 		while s < t: await get_tree().process_frame; var d := minf(get_process_delta_time(), 0.1); s += d; g.base(d); g.vida = g.vida_max; J.vida = J.vida_max; J.estados.clear(); J.position = Vector3(i.fim.x - 2.5, J.position.y, i.fim.z + 2.5)
 	await solta.call(g, "c_esmaga", J, 3.0); await solta.call(J, "fogo_h", g, 2.0); await solta.call(J, "fog_meteoro", g, 2.8); await solta.call(J, "fog_sopro", g, 1.4); await solta.call(J, "gel_lanca", g, 1.8); await solta.call(J, "rai_tempestade", g, 2.4); await solta.call(J, "luz_a", g, 2.6); fim()
+func p31() -> void:   # vitrine de corpos: --l=lobo,urso,... (luz do jogo, de perto)
+	await arena("espada_a", 6, "placa"); P.hud.visible = false; P.jogador.visible = false; P.zoom = float(arg("zoom", "6")); P.zoom_v = P.zoom
+	for id in arg("l").split(","):
+		for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+		P.grupos.clear(); var J: Vector3 = P.jogador.position; bicho(id, 6, J.x + 0.6, J.z - 0.6); for c in P.criaturas: c.set_process(false); c.set_physics_process(false); c.position = J; c.rotation.y = 0.5
+		P.jogador.vida = P.jogador.vida_max; await espera(0.7); await foto("v_" + id)
+	fim()
+func p32() -> void:   # vitrine do herói: --l=arma:roupa:nivel,...
+	await arena("espada_a", 6, "placa"); P.hud.visible = false; P.jogador.visible = false; P.zoom = float(arg("zoom", "7")); P.zoom_v = P.zoom; var J: Vector3 = P.jogador.position; for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+	var k := 0; for x in arg("l").split(","): var q := x.split(":"); _boneco(q[0], q[1], int(q[2]), J + Vector3((k - 1.5) * 1.25, 0, -(k - 1.5) * 1.25), "capa", int(q[3]) if q.size() > 3 else 0); k += 1
+	await espera(0.8); await foto("w_herois"); fim()

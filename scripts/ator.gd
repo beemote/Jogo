@@ -221,7 +221,7 @@ func ferir(v: float, de: Ator, o := {}) -> float:
 	vida -= v; _clarao = 1.0
 	P.hud.numero(position + Vector3(randf_range(-0.3, 0.3), alt_corpo, 0), str(int(maxf(v, 1))), (Color("ff6a5a") if lado == 0 else (Color("ffd23a") if o.get("crit", false) else Color.WHITE)) if not o.get("mudo", false) else Dados.EL[o.el][0], 1.45 if o.get("crit", false) else (0.8 if o.get("mudo", false) else 1.0))
 	if not o.get("mudo", false):
-		Som.toca("acerto_%d" % (randi() % 3), 0.75, position); P.efe.faiscas(position + Vector3(0, alt_corpo * 0.6, 0), Dados.EL[o.get("el", "aco")][0], 9, 5, 0.35, 0.22, {"abre": 120.0})
+		var eb: String = o.get("el", "aco"); Som.toca("acerto_%d" % (randi() % 3) if eb in ["aco", "sangue", "vento", "vida"] else "bate_" + ("luz" if eb == "arcano" else eb), 0.75, position); P.efe.faiscas(position + Vector3(0, alt_corpo * 0.6, 0), Dados.EL[o.get("el", "aco")][0], 9, 5, 0.35, 0.22, {"abre": 120.0})
 		if o.get("el", "aco") != "aco": P.efe.brasa(self, o.el, 1.7 if o.el == "fogo" else 0.9, 0.95)
 		if tr_anim <= 0 and prep.is_empty() and v > vida_max * 0.06: toca("dano", 1.4, 0.25)
 	levou(de, v)

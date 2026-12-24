@@ -314,10 +314,17 @@ def pintar(d, grupos, tam=1024, fl=(0, .9, -.45), escala=1.):
             luz = luz * (1 - .75 * trinca)
         else:   # pano: trama, dobras a pincel
             tr = np.sin(q[:, 2] * 780) * np.sin((q[:, 0] + q[:, 1]) * 780) * .035; db = fluxo(q, (.05, .05, 1), .035, .30, 5); luz = luz * (1 + .15 * db + .07 * pin) + tr + .06 * fn; q_f = .42
+        if getattr(g, 'veia', None) is not None and mt != 'rocha':   # veios de luz sob a pele: g.veia = (cor, tamanho da malha, quanto cobre 0..1)
+            from scipy.spatial import cKDTree
+            tc, cob = g.veia[1], g.veia[2]; rg = np.random.default_rng(5); t = q + .035 * np.stack([ruido(q * 13, 36 + k) for k in range(3)], 1); lo, hi = q.min(0) - .1, q.max(0) + .1
+            dd, _ = cKDTree(rg.uniform(lo, hi, (max(4, int(np.prod(hi - lo) / tc ** 3)), 3))).query(t, k=2); e1 = dd[:, 1] - dd[:, 0]; onde = sst(-.05, .25, ruido(q * 3.4, 41) - .55 + cob)
+            quente_ = sst(.0105, .003, e1) * onde; borda_ = np.exp(-e1 / .02) * onde * .55; g.brasa = hexa(g.veia[0]); luz = luz * (1 - .6 * sst(.03, .006, e1) * onde)
+        else: quente_ = borda_ = None if mt != 'rocha' else (quente_, borda_)
+        if mt == 'rocha': quente_, borda_ = quente_
         if mt != 'luz':
             ks = 1 - A; luz = luz * (1 - .78 * ks) + quina * q_f * .5; C2 = C * luz[:, None]; frio = np.clip(1.05 - luz, 0, .6)[:, None]; quente = np.clip(luz - 1.02, 0, .5)[:, None]
             C2 = C2 * (1 + frio * np.array([-.16, -.04, .34])) + quente * np.array([.10, .075, .02]); C2 *= (1 - .42 * fundo)[:, None]
-            if mt == 'rocha': C2 = C2 * (1 - np.clip(borda_, 0, 1) * .3)[:, None] + np.outer(borda_ * .55, g.brasa) * .8; C2 = C2 * (1 - quente_)[:, None] + np.outer(quente_, g.brasa)
+            if quente_ is not None: C2 = C2 * (1 - np.clip(borda_, 0, 1) * .3)[:, None] + np.outer(borda_ * .55, g.brasa) * .8; C2 = C2 * (1 - quente_)[:, None] + np.outer(quente_, g.brasa)
             alt = (P[:, 2] - V[:, 2].min()) / max(np.ptp(V[:, 2]), .01); C2 *= (.90 + .16 * alt)[:, None]
         else: C2 = C * luz[:, None]
         IM[m] = np.clip(C2, 0, 1)

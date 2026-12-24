@@ -62,7 +62,9 @@ static func arma(e: Skeleton3D, eq: Dictionary, m: Dictionary) -> void:
 		m[osso] = anexa(e, "arma." + osso); var no = Pecas.inst("arma_" + id, t); m[osso].add_child(no); if id.begins_with("besta"): no.rotation.x = -PI / 2
 		if id.begins_with("adagas") or id.begins_with("luvas"): m["L"] = anexa(e, "arma.L"); m.L.add_child(Pecas.inst("arma_" + id, t))
 		if int(eq.arma.get("e", 0)) > 0:
-			var l = Pecas.efeito("esfera"); var g = MeshInstance3D.new(); g.mesh = l; var s = ShaderMaterial.new(); s.shader = Efeitos.EN; s.set_shader_parameter("ruido", Efeitos.RU); s.set_shader_parameter("modo", 3); s.set_shader_parameter("prog", 0.4); s.set_shader_parameter("forca", 0.35 + 0.35 * eq.arma.e); s.set_shader_parameter("cor", [Color.WHITE, Color("5affa0"), Color("5ab4ff"), Color("d070ff"), Color("ffc84a")][eq.arma.e]); g.material_override = s; g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; g.scale = Vector3(0.16, 0.55, 0.16); g.position.y = 0.75 if not id.begins_with("adagas") else 0.3; m[osso].add_child(g)
+			var s = ShaderMaterial.new(); s.shader = load("res://shaders/encanto.gdshader"); s.set_shader_parameter("ruido", Efeitos.RU); s.set_shader_parameter("forca", 0.35 + 0.25 * eq.arma.e); s.set_shader_parameter("cor", [Color.WHITE, Color("5affa0"), Color("5ab4ff"), Color("d070ff"), Color("ffc84a")][eq.arma.e])
+			for k in ["R", "L"]:
+				if m.has(k): for g in m[k].get_children(): g.material_overlay = s
 	for q in [["cabeca", ["cabeca"]], ["peito", ["braco.L", "braco.R"]]]:   # enfeites dos conjuntos: chifres, penas, ombreiras
 		if not eq.has(q[0]) or Itens.conj(eq[q[0]].id) == 0: continue
 		for o in q[1]:

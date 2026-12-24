@@ -18,7 +18,7 @@ var ruido_t = 0.0
 var enfurecido = false
 const GENTE := ["rival", "cacador", "rei_ferro", "monge", "druida", "cavaleiro", "encantado", "ventania"]
 ## facções: armas, armadura, cor da roupa, cor da pele que brilha
-const FACCAO := {"monge": [["maca_a", "bastao_b", "luz_a", "luz_b"], "pano_f", Color(1.05, 0.95, 0.80)], "druida": [["vida_b", "fera_a", "fera_b", "vida_a"], "pano_c", Color(0.62, 0.92, 0.50)], "cavaleiro": [["espada_b", "lanca_b", "maca_b", "machado_b"], "placa_d", Color(0.55, 0.48, 0.52)], "encantado": [["arcano_b", "gelo_b", "arcano_a", "luvas_h"], "pano_e", Color(0.62, 0.72, 1.35)]}
+const FACCAO := {"monge": [["maca_a", "bastao_b", "luz_a", "luz_b"], "pano_f", Color(1.05, 0.95, 0.80)], "druida": [["vida_b", "fera_a", "fera_b", "vida_a"], "pano_c", Color(0.80, 1.25, 0.62)], "cavaleiro": [["espada_b", "lanca_b", "maca_b", "machado_b"], "placa_d", Color(0.95, 0.78, 0.80)], "encantado": [["arcano_b", "gelo_b", "arcano_a", "luvas_h"], "pano_e", Color(0.95, 1.0, 1.5)]}
 const VISUAL := [{"cabelo": "cabelo_curto", "cor_cabelo": 1, "barba": true, "pele": 2, "extra": ["mascara"]}, {"cabelo": "cabelo_longo", "cor_cabelo": 2, "barba": false, "pele": 1, "extra": ["mascara"]}, {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": true, "pele": 3}]
 func montar(tp: String, nivel: int, g: Dictionary, k: int) -> void:
 	tipo = tp; t = nivel; grupo = g; lado = 1; var b: Array = Dados.BICHOS[tp]; nome = b[0]; chefe = g.get("chefe", ""); lider = g.get("lider", false) and k == 0
@@ -52,7 +52,7 @@ func _gente(tp: String, k: int) -> void:
 	if tp == "cacador": ar = Dados.ARMAS.keys()[s % Dados.ARMAS.size()] + "_" + Itens.FORMAS[[0, 0, 1, 3][(s / 29) % 4] if t < 5 else [0, 1, 3, 4, 5, 2][(s / 29) % 6]]; tipo_a = ["placa", "couro", "pano"][(s / 18) % 3]; v["extra"] = ["mascara"]; v["t"] = t
 	if FACCAO.has(tp): var f: Array = FACCAO[tp]; ar = f[0][k % 4]; tipo_a = f[1]; v["roupa"] = f[2]; if tp == "encantado": v.cor_cabelo = 6; v["fada"] = 1
 	var eq := {"arma": {"id": ar, "t": t, "e": 1 if t > 3 else 0}, "peito": {"id": "peito_" + tipo_a, "t": t}, "pes": {"id": "pes_" + tipo_a, "t": t}, "capa": {"id": "capa", "t": t}}
-	if tp == "rei_ferro": v["roupa"] = Color(0.34, 0.33, 0.40); v.barba = true; v.cabelo = "cabelo_longo"; v.cor_cabelo = 5; eq.capa.t = 5; eq.peito.t = 1; eq.pes.t = 1
+	if tp == "rei_ferro": v["roupa"] = Color(0.80, 0.72, 0.78); v.barba = true; v.cabelo = "cabelo_longo"; v.cor_cabelo = 5; eq.capa.t = 5; eq.peito.t = 1; eq.pes.t = 1
 	elif tp == "ventania": v.cabelo = "cabelo_longo"; v.cor_cabelo = 6; v.barba = false; v.pele = 0; v["fada"] = 1; eq.peito.id = "peito_pano_e"; eq.pes.id = "pes_pano_e"; eq.arma.id = "luz_h"; eq.arma.e = 4; eq.capa.id = "capa_lumiar"
 	elif FACCAO.has(tp):
 		eq["cabeca"] = {"id": "cabeca_" + tipo_a, "t": t}
@@ -64,12 +64,12 @@ func _gente(tp: String, k: int) -> void:
 	if k == 0 and tp == "rival": grupo["nome"] = Dados.RIVAIS[int(grupo.rival)][0]
 func agro(a: Ator, chama := true) -> void:
 	if morto or fase == "volta" or a.morto: return
-	if alvo == null and Dados.BICHOS[tipo][8] != "" and chama: Som.toca(Dados.BICHOS[tipo][8], 0.8, position)
+	if alvo == null and chama: voz("voz")
 	alvo = a; fase = "caca"
 	if chama: for c in P.criaturas: if c != self and c.grupo == grupo and c.fase == "calmo": c.agro(a, false)
 func levou(de: Ator, _v: float) -> void:
 	if de and de.lado == 0: agro(de)
-	if chefe != "" and not enfurecido and vida < vida_max * 0.4 and vida > 0: enfurecido = true; estado("furia", 999, 0.25); estado("ligeiro", 999, 0.3); P.efe.aura(self, "sangue"); P.treme(0.5); Som.toca("urro", 1.0); Jogo.aviso.emit(chefe + " se enfureceu!", Color("ff6a4a"))
+	if chefe != "" and not enfurecido and vida < vida_max * 0.4 and vida > 0: enfurecido = true; estado("furia", 999, 0.25); estado("ligeiro", 999, 0.3); P.efe.aura(self, "sangue"); P.treme(0.5); Som.toca("voz_chefe", 1.0); Jogo.aviso.emit(chefe + " se enfureceu!", Color("ff6a4a"))
 func _process(d: float) -> void:
 	if P == null: return
 	if grupo.has("rival") and P.mundo.inst and P.mundo.inst.conta > 0: toca("parado"); return   # espera a contagem da arena
@@ -127,4 +127,6 @@ func _golpe() -> void:
 	if morto or not is_instance_valid(a) or estados.has("atordoado"): return
 	if dist(a) - a.raio <= alcance + 0.8: bater(a, 1.0)
 	Som.toca("golpe_%d" % (randi() % 3), 0.5, position)
-func morrer(de: Ator) -> void: super.morrer(de); P.criatura_caiu(self)
+func voz(q: String) -> void:
+	var v: String = Dados.VOZ.get(tipo, tipo); if v != "": Som.toca("%s_%s" % [q, v], 0.8 if chefe == "" else 1.0, position, 0.09)
+func morrer(de: Ator) -> void: super.morrer(de); voz("fim"); P.criatura_caiu(self)

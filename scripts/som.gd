@@ -9,6 +9,7 @@ var atual := ""
 var amb: AudioStreamPlayer
 var amb_atual := ""
 var ultimo := {}
+var variam := {}   ## nome -> gravações diferentes do mesmo som
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	for k in 18: var p := AudioStreamPlayer.new(); add_child(p); canais.append(p)
@@ -19,7 +20,8 @@ func pega(n: String) -> AudioStream:
 	return sons[n]
 func toca(n: String, vol := 1.0, onde = null, tom := 0.07) -> void:
 	if n == "": return
-	var s := pega(n)
+	if not variam.has(n): variam[n] = [n] + ["_b", "_c"].map(func(x): return n + x).filter(func(x): return ResourceLoader.exists("res://sons/%s.ogg" % x))
+	var s := pega(variam[n][randi() % variam[n].size()])
 	if s == null: return
 	if onde != null: vol *= clampf(1.25 - Vector2(onde.x, onde.z).distance_to(Vector2(ouvido.x, ouvido.z)) / 24.0, 0, 1)
 	vol *= Jogo.opcoes.sons
