@@ -164,7 +164,7 @@ static func contas(mapa:Vizinhos,d:Dictionary)->Dictionary:
 				_quad(st,Vector3(i,h0,j),Vector3(f,alt[k2+1],j),Vector3(i,alt[k+2],j+1),Vector3(f,alt[k2+3],j+1),Vector2(i,j)/CH,Vector2(f,j)/CH,Vector2(i,j+1)/CH,Vector2(f,j+1)/CH); i=f
 	var idm:=pintura(d,true); _praca(d,idm); var inst:={}   # nome da peça → [[Transform3D, cor], …]
 	if not alt.is_empty() and (d.R1.size() or d.BR.size()): _morros(mapa,d,alt,inst)
-	_construidos(d,inst); _capim(d,alt,img,inst,idm); idm.convert(Image.FORMAT_R8); var lotes:={}
+	_margem(d,inst); _construidos(d,inst); _capim(d,alt,img,inst,idm); idm.convert(Image.FORMAT_R8); var lotes:={}
 	for nome in inst: lotes[nome]=_lote(inst[nome])
 	return {"alt":alt,"img":img,"idm":idm,"chao":st.commit_to_arrays(),"agua":_agua(d),"lotes":lotes}
 
@@ -260,6 +260,24 @@ static func _morros(mapa:Vizinhos,d:Dictionary,alt:PackedFloat32Array,inst:Dicti
 					for q in n: _por(inst,"penhasco_quina_topo" if q==n-1 else "penhasco_quina",Transform3D(Basis(Vector3.UP,float((i*5+j*3+q)%6)).scaled(Vector3(1,s,1)),Vector3(i+.5+Q[0]*.44,mb+q*s,j+.5+Q[1]*.44)),cor.darkened(.10*(n-1-q)))
 			if esc:   # degraus deitados na rampa
 				var inc:=atan2(a[0]-a[2],1.0); _por(inst,"degrau",Transform3D(Basis(Vector3.RIGHT,inc),Vector3(i+.5,(a[0]+a[2])/2+.02,j+.5)),cor.lightened(.2))
+
+static func _margem(d:Dictionary,inst:Dictionary)->void:   # beira da água: pedras e junco quebram a linha reta da margem
+	var V:PackedByteArray=d.V
+	for j in CH:
+		for i in CH:
+			var t:=Vector2.ZERO; var a:=Vector2.ZERO; var nt:=0
+			for q in 4:
+				var k:=Vector2(q&1,q>>1)
+				if V[(j+(q>>1))*33+i+(q&1)]==0: a+=k
+				else: t+=k; nt+=1
+			if nt==0 or nt==4: continue
+			t/=nt; a/=4-nt; var sd:=absi(hash(Vector2i(d.x0+i,d.y0+j))); var bioma:=str(d.packs[j*CH+i]); var ao:=(a-t).normalized(); var la:=Vector2(-ao.y,ao.x)
+			var verde:=bioma in ["campo","floresta","pantano"]; var corp:=Color("8f86a0") if bioma in ["mortos","amaldicoada","vulcao"] else (Color("e8d4ac") if bioma in ["deserto","praia"] else (Color("eef2fa") if bioma=="neve" else Color("d8d4cc")))
+			for n in 2:
+				var s2:=(sd>>(n*9))%512; if s2%10>=7: continue
+				var p:=Vector2(i,j)+t.lerp(a,.42+.03*float(s2%5))+la*((s2%64)/64.0-.5)*.9; var e:=.55+.09*float(s2%9)
+				if verde and s2%10<3: _por(inst,"capimalto_%d"%(s2%3),Transform3D(Basis(Vector3.UP,float(s2%7)).scaled(Vector3(.8,1.15,.8)*e*1.2),Vector3(p.x,-.10,p.y)),Color(.86,1,.82))
+				else: _por(inst,"rochinha_%d"%(s2%4),Transform3D(Basis(Vector3.UP,float(s2%7)).scaled(Vector3(e,e*.8,e)),Vector3(p.x,-.16,p.y)),corp)
 
 static func _construidos(d:Dictionary,inst:Dictionary)->void:   # cercas, muros da prisão e pontes
 	var A:PackedInt32Array=d.BRV if d.BRV.size() else d.BR

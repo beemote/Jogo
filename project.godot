@@ -25,6 +25,10 @@ window/handheld/orientation=4
 
 [importer_defaults]
 
+scene={
+"meshes/create_shadow_meshes": false
+}
+
 texture={
 "compress/lossy_quality": 0.9,
 "compress/mode": 1,

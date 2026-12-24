@@ -90,7 +90,7 @@ func _ready() -> void:
 	_chuva = _particulas(_img_cor(2, 14, Color(0.66, 0.78, 1, 0.8)), 260, 0.7, Vector2(-0.12, 1), 700, 900, Vector2(1, 1))
 	_neve = _particulas(_floco(), 110, 6.0, Vector2(0, 1), 40, 90, Vector2(1, 2.2))
 	_neve.spread = 30
-	_areia = _particulas(_risco(), 110, 0.9, Vector2(1, 0), 1300, 1900, Vector2(1, 2.6))
+	_areia = _particulas(_risco(), 26, 1.1, Vector2(1, 0.05), 1100, 1700, Vector2(0.8, 1.7)); _areia.modulate.a = 0.4   # rajadas finas e poucas
 	_graos = _particulas(_img_cor(3, 2, Color(0.89, 0.71, 0.42, 0.85)), 190, 1.1, Vector2(1, 0.03), 900, 1400, Vector2(0.8, 1.6))
 
 func _retangulo(c: Color) -> ColorRect:
