@@ -35,7 +35,7 @@ func chao() -> void:
 	for j in n: for i in n: var a := j * (n + 1) + i; for q: int in [a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1]: st.add_index(q)
 	st.generate_normals(); var m := MeshInstance3D.new(); m.mesh = st.commit(); var k := ShaderMaterial.new(); k.shader = load('res://shaders/chao_escultor.gdshader')
 	for q in ['cor', 'rel', 'orm']: k.set_shader_parameter('a_' + q, imagem(A.cen + '/ch_lajes_%s.png' % q)); k.set_shader_parameter('b_' + q, imagem(A.cen + '/ch_terra_%s.png' % q)); k.set_shader_parameter('c_' + q, imagem(A.cen + '/ch_grama_%s.png' % q))
-	k.set_shader_parameter('geral', Color(.82, .82, .82)); m.material_override = k; r.add_child(m)
+	k.set_shader_parameter('geral', Color(.97, .97, .97) if A.get('mapa', '') == 'mata' else Color(.82, .82, .82)); m.material_override = k; r.add_child(m)
 func tufo(tipo: String) -> ArrayMesh:
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	if tipo == 'capim':
@@ -78,7 +78,7 @@ func fogo(p: Vector3, e := 1., sombra := false) -> void:
 	var b := CPUParticles3D.new(); b.amount = 26; b.lifetime = 2.2; b.preprocess = 2.; b.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; b.emission_sphere_radius = .22 * e; b.direction = Vector3(.25, 1, 0); b.spread = 22; b.gravity = Vector3(.5, .5, .1); b.initial_velocity_min = .5; b.initial_velocity_max = 1.5; b.scale_amount_min = .5; b.scale_amount_max = 1.2; var sm := SphereMesh.new(); sm.radius = .011; sm.height = .022; sm.radial_segments = 4; sm.rings = 2; var bm := StandardMaterial3D.new(); bm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; bm.albedo_color = Color(3., 1.0, .25); sm.material = bm; b.mesh = sm; b.position = p; r.add_child(b)
 func ambiente() -> void:
 	var w := WorldEnvironment.new(); var e := Environment.new(); w.environment = e; r.add_child(w); var ceu := Sky.new(); var pm := ProceduralSkyMaterial.new(); pm.sky_top_color = Color(.17, .18, .21); pm.sky_horizon_color = Color(.85, .70, .54); pm.ground_horizon_color = Color(.30, .23, .17); pm.ground_bottom_color = Color(.05, .04, .035); ceu.sky_material = pm; e.sky = ceu
-	e.background_mode = Environment.BG_COLOR; e.background_color = Color(.008, .007, .008); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(.50, .50, .56); e.ambient_light_energy = .46 if A.get('mapa', '') == 'mata' else .30; e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY; e.tonemap_mode = Environment.TONE_MAPPER_FILMIC; e.tonemap_white = 3.2; e.glow_enabled = true; e.glow_intensity = .7; e.glow_hdr_threshold = 1.05; e.glow_bloom = .02; e.adjustment_enabled = true; e.adjustment_contrast = 1.08; e.adjustment_saturation = .80
+	e.background_mode = Environment.BG_COLOR; e.background_color = Color(.008, .007, .008); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(.50, .50, .56); e.ambient_light_energy = float(A.get('amb', '1.9' if A.get('mapa', '') == 'mata' else '.30')); e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY; e.tonemap_mode = Environment.TONE_MAPPER_FILMIC; e.tonemap_white = 3.2; e.glow_enabled = true; e.glow_intensity = .7; e.glow_hdr_threshold = 1.05; e.glow_bloom = .02; e.adjustment_enabled = true; e.adjustment_contrast = 1.08; e.adjustment_saturation = .80
 	var s := DirectionalLight3D.new(); s.rotation_degrees = Vector3(-37, -78, 0); s.light_color = Color(1., .87, .72); s.light_energy = 2.15; s.shadow_enabled = true; s.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; s.directional_shadow_max_distance = 34; s.shadow_bias = .04; s.shadow_normal_bias = 1.2; s.shadow_blur = .8; r.add_child(s)
 	var c := CanvasLayer.new(); root.add_child(c); var q := ColorRect.new(); q.set_anchors_preset(Control.PRESET_FULL_RECT); var k := ShaderMaterial.new(); k.shader = load('res://shaders/lente.gdshader'); q.material = k; c.add_child(q)
 	var po := CPUParticles3D.new(); po.amount = 90; po.lifetime = 7; po.preprocess = 7; po.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX; po.emission_box_extents = Vector3(8, 1.6, 8); po.position.y = 1.6; po.gravity = Vector3(.05, .0, .02); po.initial_velocity_min = .1; po.initial_velocity_max = .35; po.direction = Vector3(1, .1, .3); var sm := SphereMesh.new(); sm.radius = .008; sm.height = .016; sm.radial_segments = 4; sm.rings = 2; var bm := StandardMaterial3D.new(); bm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; bm.albedo_color = Color(.55, .42, .27); sm.material = bm; po.mesh = sm; r.add_child(po)
@@ -106,7 +106,7 @@ func folhas() -> ArrayMesh:
 		var m := p + dr * l * .5 + Vector3.UP * .012; faixa(st, p, p, m - s, m + s, c, b * .85, b); faixa(st, m - s, m + s, p + dr * l, p + dr * l, c, b, b)
 	st.generate_normals(); return st.commit()
 func mata() -> void:
-	var fm := folhas(); var k := ShaderMaterial.new(); k.shader = load('res://shaders/mato.gdshader'); k.set_shader_parameter('vento', 1.3); k.set_shader_parameter('claro', 1.5)
+	var fm := folhas(); var k := ShaderMaterial.new(); k.shader = load('res://shaders/mato.gdshader'); k.set_shader_parameter('vento', 1.3); k.set_shader_parameter('claro', 1.7)
 	for q: Array in [[-6.2, -5.2, 1.35, 20], [-9.6, -1.4, 1.5, 140], [-2.4, -9.2, 1.5, 250], [3.6, -7.6, 1.3, 80], [8.6, -4.4, 1.4, 190], [-8.8, 4.6, 1.3, 300], [8.8, 5.4, 1.35, 45], [-13., -6., 1.6, 10], [-7.5, -11., 1.6, 200], [1.5, -13., 1.6, 100]]: copa(q[0], q[1], q[2], q[3], fm, k)
 	poe('caida', -4.4, -3.2, 60); poe('toco', 4.9, -4.2, 60); poe('estatua', -3.2, -6.4, 40, .85); poe('muro', 6.4, 1.2, 100, .9); poe('ossada', -4.2, 2.9, 60); poe('entulho', 6.6, -2.4, 140, .8); poe('entulho', -6.6, .8, 20, .7); poe('braseiro', 3.6, -3.6, 70); fogo(Vector3(3.6, 1.18, -3.6), 1.)
 	mato('capim', 4200, 2.8, 16., .7, 1.6); mato('arbusto', 1500, 4.0, 16., .9, 1.9); mato('samambaia', 1000, 4.6, 16., .7, 1.5); espalha('pedra', 260, 1.5, 13., .18, 1.6); espalha('lasca', 160, 1.5, 9., .18, 1.2)
@@ -152,7 +152,7 @@ func filma() -> void:   # passeio + luta; filme=<início em s>, dura=<s>
 	print('anims cão: ', cx.find_children('*', 'AnimationPlayer', true, false)[0].get_animation_list())
 	var dt := 1. / 30.
 	while t < fim:
-		t += dt; var u := clampf(t / 2.2, 0, 1); var p0 := Vector3(-5.2, 0, 5.4); var p1 := Vector3(-.55, 0, .75)
+		t += dt; var u := clampf(t / 2.2, 0, 1); var p0 := Vector3(-4.6, 0, 7.2); var p1 := Vector3(-.55, 0, .75)
 		if t < 2.2: heroi.position = p0.lerp(p1, u); heroi.rotation.y = atan2(p1.x - p0.x, p1.z - p0.z); toca(heroi, 'correr')
 		else:
 			heroi.rotation_degrees.y = lerpf(heroi.rotation_degrees.y, 122., .2); var k := fmod(t - 2.2, 2.4)
@@ -164,7 +164,7 @@ func filma() -> void:   # passeio + luta; filme=<início em s>, dura=<s>
 		if t < 2.4: toca(fera, 'andar')
 		elif kf < 1.: toca(fera, 'golpe2')
 		else: toca(fera, 'parado')
-		var a := 2.6 + t * .75; cx.position = Vector3(cos(a) * 4.4 - .2, 0, sin(a) * 4.0 - .4); cx.rotation.y = atan2(-sin(a) * 4.4, cos(a) * 4.0); toca(cx, 'correr')
+		var a := 3.35 + minf(t, 3.4) * .75; cx.position = Vector3(cos(a) * 4.4 - .2, 0, sin(a) * 4.0 - .4); cx.rotation.y = atan2(-sin(a) * 4.4, cos(a) * 4.0); toca(cx, 'correr' if t < 3.4 else ('golpe1' if fmod(t, 2.4) < 1. else 'parado'))
 		os1.position = Vector3(5.8, 0, 3.4).lerp(Vector3(3.2, 0, 1.9), clampf(t / 5., 0, 1)); toca(os1, 'andar' if t < 5. else 'golpe1'); os2.position = Vector3(2.8, 0, 6.4).lerp(Vector3(1.2, 0, 3.6), clampf(t / 6., 0, 1)); toca(os2, 'andar'); toca(vi, 'conjurar' if fmod(t, 1.8) < .6 else 'parado')
 		var al := heroi.position.lerp(Vector3(.6, 0, .3), .55) + Vector3(0, .9, 0); var d := lerpf(13.5, 10.2, suave(1.5, 5., t)); var el := deg_to_rad(46.); var az := deg_to_rad(45.); cam.look_at_from_position(al + Vector3(sin(az) * cos(el), sin(el), cos(az) * cos(el)) * d, al); luzh.position = heroi.position + Vector3(.3, 2.7, .8)
 		if t < t0:   # adianta sem desenhar

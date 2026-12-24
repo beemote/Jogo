@@ -3,6 +3,7 @@
 Tudo o que dá ao Ferrovento o visual sombrio e realista: metal gravado, malha, couro, carne, osso e ruína, esculpidos por programa.
 
 ![Ruína](exemplos/ruina.jpg)
+![Mata](exemplos/mata.jpg)
 ![Herói](exemplos/heroi.jpg)
 ![Carrasco](exemplos/carrasco.jpg)
 ![Ossudo, carniceiro e vidente](exemplos/moldes.jpg)
