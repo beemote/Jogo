@@ -11,6 +11,7 @@ uniform float borda = 0.0;    // clareia as beiradas (placa)
 uniform float come = 0.0;
 uniform float base = 1.0;
 uniform float pontas = 0.0;    // some nas duas pontas da parede
+void vertex() { VERTEX = assenta(VERTEX, MODEL_MATRIX); }
 void fragment() {
 	float y = 1.0 - UV.y; float n = n4(vec2(UV.x * reps, y * 0.22 - t * sobe * 0.5)).r; float s = n4(vec2(y * 0.05 - t * sobe * 0.15, UV.x * reps * 0.5)).a; float g = n4(vec2(UV.x * reps, y * 0.7 - t * sobe)).g;
 	float h;

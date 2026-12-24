@@ -8,6 +8,8 @@ uniform float tracejado = 0.0;
 uniform float canto = 0.5;
 uniform float cacos = 0.0;
 uniform float progr = 1.0;    // risca as quinas aos poucos
+uniform float no_chao = 0.0;
+void vertex() { if (no_chao > 0.5) VERTEX = assenta(VERTEX, MODEL_MATRIX); }
 void fragment() {
 	vec2 p = abs(UV * 2.0 - 1.0); float d = 1.0 - max(p.x, p.y); float e = min(p.x, p.y);
 	float h = ss(linha, linha * 0.25, d) * 1.1 + exp(-d / (linha * 2.5)) * 0.35;

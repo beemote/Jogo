@@ -359,7 +359,7 @@ func _missoes() -> void:
 		var m: Dictionary = Dados.MISSOES[k]; if k > Jogo.missao + 1: break
 		var p = Estilo.painel("painel_claro", 18, 10); p.size_flags_horizontal = SIZE_EXPAND_FILL; var q = Estilo.v(2); p.add_child(q); v.add_child(p); v.move_child(p, 0); var feito = k < Jogo.missao; q.add_child(Estilo.rot(("✓ " if feito else "") + m.n, 18, Color("a8f08a") if feito else (Estilo.OURO if k == Jogo.missao else Estilo.FRACO))); if k == Jogo.missao: q.add_child(Estilo.texto(m.d, 560, 15)); q.add_child(Estilo.rot("%d / %d   ·   Prêmio: %s réis" % [mini(Jogo.missao_n, m.q), m.q, Dados.dinheiro(m.r)], 15, Color("ffd76a")))
 func _habilidades() -> void:
-	topo("Habilidades", "A arma define Q, W e E. A roupa define R, D e F."); var v = Estilo.v(8); _rol = Estilo.rola(v, Vector2(820, 470)); cx.add_child(_rol)
+	topo("Habilidades", "A arma define Q, W e E. A roupa define R, D e F. X é a sua suprema: escolha uma."); var v = Estilo.v(8); _rol = Estilo.rola(v, Vector2(820, 470)); cx.add_child(_rol)
 	if Jogo.equip.has("arma"):
 		var l = Dados.linha(Jogo.equip.arma.id); var a: Dictionary = Dados.ARMAS[l]; var e: Array = Jogo.escolha.get(l, [0, 0])
 		for q in 2:
@@ -368,6 +368,10 @@ func _habilidades() -> void:
 		var h = Estilo.h(10); v.add_child(h); h.add_child(Estilo.rot("E", 26, Estilo.OURO, false, true)); h.add_child(_hab(a.e[Dados.var_de(Jogo.equip.arma.id)], true, func(): pass))
 	var hs = Jogo.habilidades()
 	for t in ["R", "D", "F"]: if hs.has(t): var h = Estilo.h(10); v.add_child(h); h.add_child(Estilo.rot(t, 26, Estilo.OURO, false, true)); h.add_child(_hab(hs[t], true, func(): pass))
+	if hs.has("X"):
+		for k in 3:
+			var h = Estilo.h(10); v.add_child(h); h.add_child(Estilo.rot("X", 26, Estilo.OURO, false, true))
+			for j in 2: var i: int = k * 2 + j; h.add_child(_hab(Dados.SUPREMAS[i], hs.X == Dados.SUPREMAS[i], func(): Jogo.escolha["suprema"] = i; P.aquece_supremas([Dados.SUPREMAS[i]]); Som.toca("equipar"); refaz()))
 func _hab(id: String, on: bool, f: Callable) -> Control:
 	var d: Dictionary = Dados.HAB[id]; var p = Estilo.painel("painel_claro", 18, 10); p.custom_minimum_size = Vector2(370, 92); p.modulate = Color.WHITE if on else Color(0.6, 0.58, 0.62); p.mouse_filter = MOUSE_FILTER_PASS; var h = Estilo.h(10); h.mouse_filter = MOUSE_FILTER_IGNORE; p.add_child(h); h.add_child(Estilo.im(Estilo.tex("res://hud/magias/%s.png" % d.ic), 66)); var v = Estilo.v(1); v.mouse_filter = MOUSE_FILTER_IGNORE; h.add_child(v); v.add_child(Estilo.rot(d.n, 18, Dados.EL[d.el][0].lightened(0.35))); v.add_child(Estilo.texto(d.d, 262, 14)); v.add_child(Estilo.rot("Recarga %ss · Energia %d%s" % [d.cd, d.get("en", 0), " · Dano %d" % (P.jogador.atk * d.dano) if d.has("dano") else ""], 13, Estilo.FRACO)); p.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: f.call()); return p
 func _opcoes() -> void:

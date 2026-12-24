@@ -65,11 +65,12 @@ func _barra() -> void:
 		var c = Vector2(-104, -104); _b("", 118, "acao", c)
 		for q in [["Q", 192, 176], ["W", 232, 184], ["E", 272, 176]]: var a = deg_to_rad(q[1] - 8 if q[0] == "Q" else (q[1] if q[0] == "W" else q[1] + 6)); _b(q[0], 88, "magia", c + Vector2(cos(a), sin(a)) * 150)
 		for q in [["R", 186], ["D", 207], ["F", 228], ["pocao", 249], ["comida", 270]]: var a = deg_to_rad(q[1] - 2); _b("" if q[0].length() > 1 else q[0], 64, q[0] if q[0].length() > 1 else "magia", c + Vector2(cos(a), sin(a)) * 252)
+		var ax = deg_to_rad(222); _b("X", 82, "magia", c + Vector2(cos(ax), sin(ax)) * 346)
 		_b("", 58, "montar", Vector2(-52, -444))
 	else:
-		var p = Estilo.painel("faixa", 18, 0); canto(p, Vector2(0.5, 1), Vector2(-388, -84)); p.custom_minimum_size = Vector2(776, 66); p.modulate.a = 0.93; jogo.add_child(p); var x = -340.0
-		for q in [["Q", 80, "magia"], ["W", 80, "magia"], ["E", 80, "magia"], ["R", 66, "magia"], ["D", 66, "magia"], ["F", 66, "magia"], ["1", 60, "pocao"], ["2", 60, "comida"], ["G", 60, "montar"]]:
-			var b = _b(q[0], q[1], q[2], Vector2(0, 0)); canto(b, Vector2(0.5, 1), Vector2(x, -58 - q[1] / 2.0)); b.size = Vector2(q[1], q[1]); x += q[1] + (10 if q[0] not in ["E", "F"] else 22)
+		var p = Estilo.painel("faixa", 18, 0); canto(p, Vector2(0.5, 1), Vector2(-437, -84)); p.custom_minimum_size = Vector2(874, 66); p.modulate.a = 0.93; jogo.add_child(p); var x = -389.0
+		for q in [["Q", 80, "magia"], ["W", 80, "magia"], ["E", 80, "magia"], ["R", 66, "magia"], ["D", 66, "magia"], ["F", 66, "magia"], ["X", 76, "magia"], ["1", 60, "pocao"], ["2", 60, "comida"], ["G", 60, "montar"]]:
+			var b = _b(q[0], q[1], q[2], Vector2(0, 0)); canto(b, Vector2(0.5, 1), Vector2(x, -58 - q[1] / 2.0)); b.size = Vector2(q[1], q[1]); x += q[1] + (10 if q[0] not in ["E", "F", "X"] else 22)
 	var m = Estilo.h(6) if P.toque else Estilo.v(6); canto(m, Vector2(0.5, 0) if P.toque else Vector2(1, 1), Vector2(-168, 10) if P.toque else Vector2(-64, -352)); jogo.add_child(m)
 	for q in MENU:
 		var b = TextureButton.new(); b.texture_normal = BotaoMagia.redondo(Estilo.tex("res://hud/magias/%s.png" % q[1])); b.ignore_texture_size = true; b.stretch_mode = TextureButton.STRETCH_SCALE; b.custom_minimum_size = Vector2(50, 50); b.tooltip_text = q[2]; b.focus_mode = Control.FOCUS_NONE; b.pressed.connect(func(): janela(q[0])); m.add_child(b); var a = Estilo.im(Estilo.tex("res://hud/aro_fino.png"), 50); b.add_child(a)

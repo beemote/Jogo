@@ -129,6 +129,7 @@ func lancar(id: String, p: Vector3) -> bool:
 	if alc > 0 and v.length() > alc: v = v.normalized() * alc
 	if h.t == "area" and alc < 3.5: v = Vector3(sin(rotation.y), 0, cos(rotation.y)) * alc
 	if h.t == "zona" and alc == 0: v = Vector3.ZERO
+	if h.t == "suprema": v = Vector3(sin(rotation.y), 0, cos(rotation.y)) * alc   # a direção vale, a distância é fixa
 	p = position + v; p.y = P.mundo.chao(p.x, p.z); var c: float = h.get("c", 0.0)
 	if h.has("anim"): var cp = 0.55 if anim and anim.has_animation(h.anim) else 0.0; toca(h.anim, 1.0 if c < 0.5 else clampf(0.55 / c, 0.55, 1.0), maxf(c + 0.22, cp), 0.06)
 	if lado == 1 and c > 0:
@@ -179,6 +180,7 @@ func _soltar(id: String, p: Vector3) -> void:
 		"cura": curar(atk * h.cura); P.cura_aliado(self, 6.0, atk * h.cura * 0.7); P.efe.cura(position)
 		"zona": P.zona(self, p, h)
 		"corrente": P.corrente(self, p, h)
+		"suprema": P.suprema(self, h)
 		"tufao": tufao = {"t": h.dur, "p": 0.0, "h": h}
 func _pular(d: float) -> void:
 	var q = pulo; q.t += d / q.d; var k: float = minf(q.t, 1.0); var a: Vector3 = q.de; var b: Vector3 = q.a; var r = a.lerp(b, k)
@@ -228,7 +230,7 @@ func ferir(v: float, de: Ator, o := {}) -> float:
 	return v
 func impacto(eb: String) -> void:   ## som, faísca e brasa de quem levou um golpe
 	Som.toca("acerto_%d" % (randi() % 3) if eb in ["aco", "sangue", "vento", "vida"] else "bate_" + ("luz" if eb == "arcano" else eb), 0.75, position); P.efe.faiscas(position + Vector3(0, alt_corpo * 0.6, 0), Dados.EL[eb][0], 9, 5, 0.35, 0.22, {"abre": 120.0})
-	if eb != "aco": P.efe.brasa(self, eb, 1.7 if eb == "fogo" else 0.9, 0.95)
+	if eb != "aco": P.efe.brasa(self, eb, (1.7 if eb == "fogo" else 0.9) * (0.45 if P.no_golpe else 1.0), 0.32 if P.no_golpe else 0.95)
 func levou(_de: Ator, _v: float) -> void: pass
 func morrer(_de: Ator) -> void:
 	morto = true; estados.clear(); _cor_estado(); prep = {}; tufao = {}; pulo = {}; caminho.clear(); tr_anim = 0; toca("morrer", 1.0, 2.0)

@@ -11,6 +11,7 @@ uniform float come = 0.0;
 uniform float borra = 0.0;    // tinta escorrendo
 uniform float aparece = 1.0;  // do centro para fora
 uniform float pulsa = 0.0;
+void vertex() { if (abs(normalize(MODEL_MATRIX[1].xyz).y) > 0.98) VERTEX = assenta(VERTEX, MODEL_MATRIX); }
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0; float an = t * gira; p = mat2(vec2(cos(an), sin(an)), vec2(-sin(an), cos(an))) * p; float r = length(p); float a = atan(p.y, p.x) / 6.2831853 + 0.5;
 	vec4 w = n4(p * 0.8 + vec2(t * 0.03, 0.1)); vec4 v = n4(p * 2.1 - vec2(0.0, t * 0.05));

@@ -8,9 +8,9 @@ const PAL := {
 	"rubro": ["5a0205", "c40a0c", "ff5a1e", "fff3a0"], "rubro2": ["3a0306", "b01016", "ff4a34", "ffd9c8"], "brasa": ["2a0503", "a01a08", "ff7a1c", "fff0a0"],
 	"prata": ["24203a", "6a5fa8", "c9c2f2", "ffffff"], "cinza": ["22222a", "4c4a5c", "8d8a9c", "d8d6e4"], "nanquim": ["000000", "050508", "101018", "2a2a38"],
 	"violeta": ["1c0a3c", "5a22b0", "b07af0", "fff0ff"], "azulado": ["06103c", "1a3ad0", "5a90ff", "f0f6ff"], "carmim": ["2c0410", "b0142a", "ff5a6a", "ffe8f0"], "orla": ["4a0838", "e0308a", "ffa8d8", "fff6fc"], "caco": ["8a82a0", "5a40a0", "a070ff", "f0e0ff"], "nevoa_v": ["150a24", "3c1f66", "6a3fa0", "b28ae0"],
-	"agua": ["18283c", "33566e", "5fb4cc", "eaf4fa"], "espuma": ["20262e", "6a7684", "bcc8d4", "fbfdff"], "serpente": ["14162c", "4c5284", "aab4dc", "ffffff"],
-	"sangue": ["240004", "8a0414", "e0202c", "ff9a80"], "cipo": ["2a0405", "a81408", "f0501c", "ffa860"], "lua": ["2c0008", "780312", "b80c22", "e02838"], "tinta": ["040001", "160105", "5a0614", "b01828"],
-	"anil": ["07073a", "1c1cc0", "5a78ff", "f2f6ff"], "gelo": ["081e2a", "357c9c", "a4dcec", "ffffff"], "verde": ["04281e", "128a5c", "5ae0a0", "e0fff0"], "rosa": ["30061c", "b02060", "ff70a0", "ffe8f4"], "estrelas": ["03161e", "1c5a70", "8ad0e0", "ffffff"], "teal": ["04282a", "1a8c90", "7aeee4", "f2fffd"], "braseiro": ["1e0203", "7c0c06", "d63a10", "ff7a34"]}
+	"agua": ["18283c", "33566e", "46c4d4", "eaf4fa"], "espuma": ["20262e", "6a7684", "bcc8d4", "fbfdff"], "serpente": ["14141e", "464a62", "aeb4ca", "ffffff"],
+	"sangue": ["240004", "8a0414", "d81c28", "ff5448"], "cipo": ["2a0405", "a81408", "f0501c", "ffa860"], "lua": ["2c0008", "780312", "b80c22", "e02838"], "tinta": ["040001", "160105", "5a0614", "b01828"],
+	"anil": ["07073a", "1c1cc0", "5a78ff", "f2f6ff"], "gelo": ["081e2a", "357c9c", "a4dcec", "ffffff"], "verde": ["04281e", "128a5c", "5ae0a0", "e0fff0"], "rosa": ["30061c", "b02060", "ff70a0", "ffe8f4"], "estrelas": ["03161e", "1c5a70", "8ad0e0", "ffffff"], "teal": ["04282a", "1a8c90", "7aeee4", "f2fffd"], "vidro_c": ["0a1618", "2c4a50", "8fb4b8", "e8ffff"], "braseiro": ["1e0203", "7c0c06", "d63a10", "ff7a34"]}
 static var _sh := {}
 static var _ma := {}
 var L := []           # camadas
@@ -23,6 +23,17 @@ var ritmo := 1.0
 var marcas := []      # [quadro, Callable]: dano, tremor, som
 var perto := Vector3(0, 0, -1)   # direção da câmera, no chão, nos eixos da habilidade
 
+var _rel: ImageTexture = null
+var _rel_a := Vector4.ZERO
+var dono = null
+static var _tubos := {}   # malhas caras de fazer ficam guardadas para a próxima vez
+static var _lote := ""
+static var _vez := 0
+## guarda a altura do chão em volta, para círculos, mar e raízes acompanharem o terreno
+func terreno(chao: Callable, raio_m: float, n := 40) -> void:
+	var im := Image.create(n, n, false, Image.FORMAT_RH); var y0 := position.y
+	for j in n: for i in n: im.set_pixel(i, j, Color(chao.call(position.x + ((i + 0.5) / n - 0.5) * raio_m * 2.0, position.z + ((j + 0.5) / n - 0.5) * raio_m * 2.0) - y0, 0, 0))
+	_rel = ImageTexture.create_from_image(im); _rel_a = Vector4(position.x, position.z, raio_m * 2.0, 0.06)
 static func shader(n: String) -> Shader:
 	if not _sh.has(n): _sh[n] = load("res://shaders/sup/%s.gdshader" % n)
 	return _sh[n]
@@ -31,6 +42,7 @@ static func _malha(n: String) -> Mesh:
 	var m: Mesh
 	match n:
 		"chao": m = PlaneMesh.new(); m.size = Vector2(2, 2)
+		"chao_g": m = PlaneMesh.new(); m.size = Vector2(2, 2); m.subdivide_width = 22; m.subdivide_depth = 22
 		"mar": m = PlaneMesh.new(); m.size = Vector2(2, 2); m.subdivide_width = 72; m.subdivide_depth = 72
 		"pe": m = QuadMesh.new(); m.size = Vector2(2, 2)
 		"placa": m = QuadMesh.new(); m.size = Vector2(1, 1); m.center_offset = Vector3(0, 0.5, 0)
@@ -92,6 +104,7 @@ static func _pedra() -> Mesh:
 	st.generate_normals(); return st.commit()
 ## tubo seguindo pontos: raio por ponto; "tranca" fios torcidos em volta do caminho
 static func tubo(pts: Array, raio: Callable, fios := 1, torce := 0.0, larg := 0.0, passos := 96, lados := 9) -> ArrayMesh:
+	_vez += 1; var ch := "%s_%d" % [_lote, _vez]; if _lote != "" and _tubos.has(ch): return _tubos[ch]
 	var c := Curve3D.new(); c.bake_interval = 0.1
 	for k in pts.size():
 		var a: Vector3 = pts[maxi(k - 1, 0)]; var b: Vector3 = pts[mini(k + 1, pts.size() - 1)]; var tg := (b - a) / 6.0; c.add_point(pts[k], -tg, tg)
@@ -110,7 +123,8 @@ static func tubo(pts: Array, raio: Callable, fios := 1, torce := 0.0, larg := 0.
 			for j in lados + 1: var a := TAU * j / lados; var nn := up * cos(a) + s * sin(a); v.append(cen[i] + nn * r); n.append(nn); u.append(Vector2(k, j / float(lados))); u2.append(Vector2(r, f))
 			if i < passos:
 				for j in lados: var o := b0 + i * (lados + 1) + j; ix.append_array([o, o + 1, o + lados + 1, o + lados + 1, o + 1, o + lados + 2])
-	var m := _arr(v, n, u, ix, u2); m.set_meta("l", l); m.set_meta("c", c); return m
+	var m := _arr(v, n, u, ix, u2); m.set_meta("l", l); m.set_meta("c", c); if _lote != "": _tubos[ch] = m
+	return m
 
 static func mat(sh: String, pal: String, pars := {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new(); m.shader = shader(sh); m.set_shader_parameter("ruido", RU)
@@ -124,9 +138,11 @@ static func mat(sh: String, pal: String, pars := {}) -> ShaderMaterial:
 ## põe uma camada: shader, malha, cores, do quadro a ao quadro b. o: parâmetros do shader + pos/esc/rot; cur: curvas [[quadro, valor], …]
 func c(sh: String, malha, pal: String, a: float, b: float, o := {}, cur := {}) -> Node3D:
 	var pa := o.duplicate(); for k in ["pos", "esc", "rot", "pai", "ord"]: pa.erase(k)
+	if _rel and malha is String and malha == "chao": malha = "chao_g"; if sh == "moldura": pa["no_chao"] = 1.0
 	var i := MeshInstance3D.new(); i.mesh = _malha(malha) if malha is String else malha; i.material_override = mat(sh, pal, pa); return _poe(i, a, b, o, cur)
 func _poe(i: Node3D, a: float, b: float, o: Dictionary, cur: Dictionary) -> Node3D:
 	if i is GeometryInstance3D:
+		if _rel and i.material_override is ShaderMaterial: i.material_override.set_shader_parameter("relevo", _rel); i.material_override.set_shader_parameter("rel_a", _rel_a)
 		i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; i.extra_cull_margin = 60.0; i.sorting_offset = o.get("ord", 0.0)
 	(o.get("pai", self) as Node3D).add_child(i); i.position = o.get("pos", Vector3.ZERO); i.rotation = o.get("rot", Vector3.ZERO)
 	var e = o.get("esc", 1.0); i.scale = e if e is Vector3 else Vector3.ONE * e

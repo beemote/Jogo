@@ -20,6 +20,7 @@ uniform float cheio = 0.0;
 uniform float liso = 0.0;
 uniform float fibra = 0.45;    // separa os fios
 uniform float assim = 3.0;    // borda de fora mais dura que a de dentro
+void vertex() { if (abs(normalize(MODEL_MATRIX[1].xyz).y) > 0.98) VERTEX = assenta(VERTEX, MODEL_MATRIX); }
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float r = length(p);

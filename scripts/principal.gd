@@ -62,7 +62,7 @@ func comecar() -> void:
 	Jogo.leva = {}
 	if Rede.online: on = Online.new(); on.P = self; add_child(on); Rede.joga(Jogo.vaga); on.entra_base(); call_deferred("salva_tudo")
 	hud.entrar(); Jogo.confere_missao(); if Jogo.no_pouso and Jogo.missao == 0: hud.janela("fala", {"q": "abertura", "fim": func(): pass})
-	lugar_atual = ""
+	lugar_atual = ""; if DisplayServer.get_name() != "headless": aquece_supremas([Jogo.habilidades().X])
 func _notification(o: int) -> void:
 	if o == NOTIFICATION_WM_CLOSE_REQUEST or o == NOTIFICATION_APPLICATION_PAUSED: salva_tudo(); if o == NOTIFICATION_WM_CLOSE_REQUEST: get_tree().quit()
 	if o == NOTIFICATION_WM_GO_BACK_REQUEST and hud: hud.voltar()
@@ -283,6 +283,41 @@ func atinge_cone(a: Ator, h: Dictionary) -> void:
 		var v = Vector2(o.position.x - a.position.x, o.position.z - a.position.z); var d = v.length()
 		if d > h.alc + o.raio: continue
 		if d < 1.0 + o.raio or absf(angle_difference(atan2(v.x, v.y), a.rotation.y)) < deg_to_rad(h.ang) + atan2(o.raio, d): _acerta(a, o, h, a.position)
+# ----------------------------------------------------------------- habilidades supremas
+var supremos: Array = []
+var _breu = 0.0   ## a tela escurece para a luz da suprema aparecer
+func suprema(a: Ator, h: Dictionary) -> void:
+	var t0 = Time.get_ticks_msec(); var n: int = h.sup; var J: Dictionary = Supremas.jogo(n); var S = Supremo.new(); S.dono = a; S.position = a.position; S.rotation.y = a.rotation.y; S.scale = Vector3.ONE * float(J.esc)
+	S.perto = Vector3(sin(PI / 4), 0, cos(PI / 4)).rotated(Vector3.UP, -a.rotation.y); S.leve = Jogo.opcoes.get("efeitos", 1.0) < 0.7; S.ritmo = J.ritmo; S.set_meta("vista", J.vista); S.set_meta("alc", h.alc)
+	S.terreno(mundo.chao, 17.0); add_child(S); Supremas.monta(S, n); supremos = supremos.filter(func(x): return is_instance_valid(x)); supremos.append(S)
+	if supremos.size() > 3: supremos.pop_front().queue_free()
+	var base = S.global_transform
+	for g in J.golpes: S.marca(g[0], func():
+		var p: Vector3 = base * Vector3(g[1], 0, g[2]); p.y = mundo.chao(p.x, p.z); if g[4] >= 1.5 and jogador and Vector2(p.x - jogador.position.x, p.z - jogador.position.z).length() < 16: treme(0.75 if g[4] > 2.3 else 0.5)
+		if not is_instance_valid(a): return
+		var f := {"el": h.el, "dano": g[4]}; if g[5] != null: f["est"] = g[5]
+		if g[6] > 0: f["puxa"] = g[6]
+		elif g[6] < 0: f["empurra"] = -g[6]
+		if g.size() > 7: f["suga"] = g[7]
+		no_golpe = true; atinge_circulo(a, p, g[3] * float(J.esc), f); no_golpe = false)
+	for x in J.sons: S.marca(x[0], func(): Som.toca(x[1], x[2], base * Vector3(0, 0, h.alc / float(J.esc)), 0.03))
+	S.vai(S.F0); S.anda = true
+	if teste.has("tempo"): print("suprema ", n, " montada em ", Time.get_ticks_msec() - t0, " ms, camadas ", S.L.size())
+func _escurece(d: float) -> void:
+	var k = 0.0
+	for S in supremos: if is_instance_valid(S) and S.position.distance_to(foco) < 24: k = maxf(k, minf(smoothstep(S.F0 - 6, S.F0 + 10, S.q), 1.0 - smoothstep(S.F1 - 34, S.F1 - 4, S.q)))
+	_breu = move_toward(_breu, k, d * 2.5)
+	if _breu < 0.004: return
+	var e = mundo.amb.environment; mundo.sol.light_energy *= 1.0 - 0.66 * _breu; e.ambient_light_energy *= 1.0 - 0.52 * _breu; e.background_color = e.background_color.lerp(Color.BLACK, 0.85 * _breu); e.fog_light_color = e.fog_light_color.lerp(Color.BLACK, 0.85 * _breu)
+func aquece_supremas(so: Array) -> void:    ## desenha um pouco de cada uma atrás da tela de carga, para não engasgar na primeira vez
+	for id in so:
+		var h: Dictionary = Dados.HAB[id]; var S = Supremo.new(); S.leve = true; S.position = foco; S.scale = Vector3.ONE * 0.02; S.terreno(mundo.chao, 6.0, 4); add_child(S); Supremas.monta(S, h.sup)
+		for l in S.find_children("*", "OmniLight3D", true, false): l.light_color = Color.BLACK
+		for k in 5:
+			S.vai(lerpf(S.F0 + 4, S.F1 - 30, k / 4.0)); await get_tree().process_frame
+			if not is_instance_valid(S): return
+		S.free()
+
 func cai_area(a: Ator, p: Vector3, h: Dictionary) -> void:
 	var atraso: float = h.get("atraso", 0.0); var fx: String = h.get("fx", "")
 	if fx == "meteoro": var m = efe.solido("rochedo", "fogo", p + Vector3(0, 0.3, 0), h.r * 0.5, 0.9, {"cai": Vector3(-7, 15, -4), "queda": atraso, "br": 1.2}); efe.faiscas(Vector3.ZERO, Dados.EL.fogo[0], 60, 1.5, 0.6, 1.2, {"pai": m, "laco": true, "junto": 0.0, "grav": 0.0, "abre": 180.0}).local_coords = false
@@ -546,9 +581,10 @@ func mostra_mira(tecla: String, p: Vector3) -> void:
 		var ang: float = h.get("ang", maxf(5.0, h.get("abre", 0.0) * 0.5)); mira_no.mesh = Pecas.efeito("cone"); mira_no.position = jogador.position + Vector3(0, 0.15, 0); mira_no.rotation.y = y; mira_no.scale = Vector3(alc * minf(ang, 80) / 35.0, 1, alc)
 	else:
 		mira_no.mesh = Pecas.efeito("disco"); var q = jogador.position + (v.limit_length(alc) if not h.get("re", false) else -v.normalized() * alc); if h.t in ["buff", "cura", "volta", "tufao"] or alc == 0: q = jogador.position
+		if h.t == "suprema" and v.length() > 0.1: q = jogador.position + v.normalized() * alc
 		var r: float = maxf(h.get("r", 1.0), 0.8); mira_no.position = Vector3(q.x, mundo.chao(q.x, q.z) + 0.15, q.z); mira_no.scale = Vector3(r, 1, r); mira_no.rotation.y = 0
 func solta_mira(tecla: String, p: Vector3) -> void: mira_no.visible = false; if jogador: jogador.usar(tecla, p)
-const TECLAS := {KEY_Q: "Q", KEY_W: "W", KEY_E: "E", KEY_R: "R", KEY_D: "D", KEY_F: "F"}
+const TECLAS := {KEY_Q: "Q", KEY_W: "W", KEY_E: "E", KEY_R: "R", KEY_D: "D", KEY_F: "F", KEY_X: "X"}
 func _unhandled_input(e: InputEvent) -> void:
 	if not Jogo.jogando or jogador == null: return
 	if toque and e is InputEventScreenTouch and e.pressed: clique(e.position, true); return
@@ -588,6 +624,9 @@ func voltar_cidade() -> void:
 
 # ----------------------------------------------------------------- quadro
 var _t = 0.0
+var no_golpe = false   ## golpe de suprema: o corpo do atingido brilha pouco, para não esconder o efeito
+var _baixa = 0.0     ## e desce, para se ver a altura do efeito
+var _vista_s = 0.0   ## a câmera abre enquanto a minha suprema acontece
 var _auto = 0.0
 func _process(d: float) -> void:
 	if not pronto: return
@@ -595,7 +634,7 @@ func _process(d: float) -> void:
 	if Jogo.jogando: Jogo.tempo += d / 960.0; Jogo.contagem.segundos += d; _auto += d
 	if _auto > 25.0 and jogador and not Jogo.viajando: _auto = 0.0; salva_tudo()
 	if Jogo.tempo >= 1: Jogo.tempo -= 1; Jogo.dia += 1; for k in Jogo.mercado: Jogo.mercado[k] = lerpf(Jogo.mercado[k], randf_range(0.85, 1.2), 0.35)
-	var noite = mundo.hora((Jogo.tempo if mundo.inst == null else (0.62 if mundo.inst.tipo == "arena" else 0.0)) if Jogo.jogando else 0.71)
+	var noite = mundo.hora((Jogo.tempo if mundo.inst == null else (0.62 if mundo.inst.tipo == "arena" else 0.0)) if Jogo.jogando else 0.71); _escurece(d)
 	if jogador:
 		if not hud.tapado(): mira_mundo = no_chao(get_viewport().get_mouse_position())
 		if not toque:
@@ -604,12 +643,14 @@ func _process(d: float) -> void:
 			if tecla_mira != "": mostra_mira(tecla_mira, mira_mundo)
 		_tg -= d; if _tg <= 0: _tg = 0.4; guia = _acha_guia(); if Jogo.missao < Dados.MISSOES.size() and Dados.MISSOES[Jogo.missao].t == "ir" and mundo.na_cidade(jogador.position): Jogo.conta("ir", "cidade", 1)
 		_combate(d); _perto(d, noite); var olha = jogador.position; if is_instance_valid(alvo) and alvo is Criatura and not alvo.morto and alvo.chefe != "" and jogador.dist(alvo) < 16: olha = olha.lerp(alvo.position, 0.36)   # contra chefe a câmera enquadra os dois
+		var vs = 0.0; for S in supremos: if is_instance_valid(S) and S.dono == jogador and S.q < S.F1 - 40: vs = S.get_meta("vista"); olha = jogador.position.lerp(S.position + S.basis.z.normalized() * S.get_meta("alc") * 0.6, 0.6)
+		_vista_s = vs; _baixa = lerpf(_baixa, 1.0 if vs > 0 else 0.0, 1.0 - exp(-2.2 * d))
 		foco = foco.lerp(olha, 1.0 - exp(-(9 if olha == jogador.position else 5) * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position)
 		var a = alvo if alvo and is_instance_valid(alvo) and not alvo.morto and jogador.dist(alvo) < 26 else null; alvo = a; anel_alvo.visible = a != null
 		if a: anel_alvo.position = a.position + Vector3(0, 0.12, 0); anel_alvo.scale = Vector3(a.raio * 2, 1, a.raio * 2)
 	else: foco = Vector3(3 * sin(_t * 0.05), 2, 5 + 2 * cos(_t * 0.04)); zoom = 13.5; mundo.grama(foco); RenderingServer.global_shader_parameter_set("jogador_pos", foco); _luzes(noite)
-	zoom_v = lerpf(zoom_v, zoom, 1.0 - exp(-8 * d)); tremor = maxf(0, tremor - d * 2.2); var tq = Vector3(sin(_t * 71), sin(_t * 83), 0) * tremor * tremor * 0.3
-	var ang = deg_to_rad(52 if zoom_v > 11 else 52 - (11 - zoom_v) * 3.0); var dir = Vector3(sin(PI / 4) * cos(ang), sin(ang), cos(PI / 4) * cos(ang)); cam.position = foco + Vector3(0, 0.9, 0) + dir * zoom_v * 1.25; cam.look_at(foco + Vector3(0, 0.9, 0)); cam.position += cam.basis * tq
+	zoom_v = lerpf(zoom_v, maxf(zoom, _vista_s), 1.0 - exp(-8 * d)); tremor = maxf(0, tremor - d * 2.2); var tq = Vector3(sin(_t * 71), sin(_t * 83), 0) * tremor * tremor * 0.3
+	var ang = deg_to_rad(lerpf(52 if zoom_v > 11 else 52 - (11 - zoom_v) * 3.0, 33.0, _baixa)); var dir = Vector3(sin(PI / 4) * cos(ang), sin(ang), cos(PI / 4) * cos(ang)); cam.position = foco + Vector3(0, 0.9 + 1.3 * _baixa, 0) + dir * zoom_v * 1.25; cam.look_at(foco + Vector3(0, 0.9 + 1.3 * _baixa, 0)); cam.position += cam.basis * tq
 var _g = 0.0
 func _perto(d: float, noite: float) -> void:
 	_g -= d

@@ -197,3 +197,11 @@ func p32() -> void:   # vitrine do herói: --l=arma:roupa:nivel,...
 	var k := 0; for x in arg("l").split(","): var q := x.split(":"); _boneco(q[0], q[1], int(q[2]), J + Vector3((k - 1.5) * 1.25, 0, -(k - 1.5) * 1.25), "capa", int(q[3]) if q.size() > 3 else 0); k += 1
 	await espera(0.8); await foto("w_herois"); fim()
 func p33() -> void: comeca("espada_a", 4, "placa"); await espera(1.0); vai(8, 14); await espera(1.0); await foto("33_" + arg("hora")); fim()   # como fica cada hora do dia
+func p34() -> void:   # suprema no mapa: --h=sup_1 --t= segundos --hora=
+	P.teste["tempo"] = 1; await arena("fogo_h", 7, "placa"); var vr := arg("vai", ""); if vr != "": vai(float(vr.get_slice(",", 0)), float(vr.get_slice(",", 1)))
+	await espera(0.3); P.hud.visible = arg("hud") != ""; var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; var id := arg("h", "sup_1"); var H: Dictionary = Dados.HAB[id]; var p: Vector3 = await feras(arg("bicho", "esqueleto"), maxf(H.alc, 2.5), 4)
+	for c in P.criaturas: c.vida_max = 1e7; c.vida = 1e7; c.atk = 0; c.espera_atk = 1e9; c.habs = []
+	await espera(0.3); J.recarga.clear(); J.energia = 9999; J.lancar(id, p); var t0 := 0.0
+	for q in arg("t", "0.6,1.5,2.5,3.5,4.5,5.5").split(","): await espera(float(q) - t0); t0 = float(q); await foto("%s_%s" % [id, q])
+	var L := []; for c in P.criaturas: L.append(int(1e7 - c.vida))
+	print("dano ", L, " atk ", int(J.atk)); fim()

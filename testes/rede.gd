@@ -111,6 +111,9 @@ func p2() -> void:   # terra mortal: criaturas compartilhadas, luta entre pessoa
 func p3() -> void:   # masmorra em grupo: mesmo lugar, mesmas salas
 	if quem == "c": return
 	await entra("espada_a", 5); marca("m_" + quem); await sinal("m_a"); await sinal("m_b"); await ate(func(): return outro("Heroi " + ("b" if quem == "a" else "a")) != null, 8, "juntos")
+	marca("sup_" + quem); await sinal("sup_a"); await sinal("sup_b")   # a solta a suprema, b vê
+	if quem == "a": P.jogador.energia = 999; P.jogador.lancar("sup_3", outro("Heroi b").position); await ate(func(): return P.supremos.size() == 1, 4, "a soltou a suprema"); await sinal("viu_sup")
+	else: await ate(func(): return P.supremos.size() == 1, 8, "b viu a suprema de a"); marca("viu_sup")
 	if quem == "a": Rede.manda(["grupo", "chama", outro("Heroi b").pid])
 	else: await ate(func(): return Rede.convite.size() > 0, 5, "convite"); Rede.responde(true)
 	await ate(func(): return Rede.membros.size() == 2, 5, "grupo"); var e: Dictionary = P.mundo.dados.entradas.filter(func(x): return x.tipo == "masmorra")[0]
