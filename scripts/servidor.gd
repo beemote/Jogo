@@ -58,11 +58,9 @@ func fechar(aviso := "") -> void:   ## com aviso, quem está dentro volta ao men
 	for g in gente.values(): g.ws.close(); g.ws.poll()
 	gente.clear(); canais.clear()
 func _le(a: String, padrao):
-	var c := pasta + "/" + a; if not FileAccess.file_exists(c): return padrao
-	var d = JSON.parse_string(FileAccess.get_file_as_string(c)); return d if d is Dictionary else padrao
+	var d := Arquivo.le(pasta + "/" + a); return padrao if d.is_empty() else d
 func _escreve(a: String, tx: String) -> void:
-	var c := ProjectSettings.globalize_path(pasta + "/" + a); var f := FileAccess.open(c + ".tmp", FileAccess.WRITE); if f == null: return
-	f.store_string(tx); f.close(); DirAccess.rename_absolute(c + ".tmp", c)
+	if not Arquivo.grava(pasta + "/" + a, tx): push_error("não consegui gravar " + a)
 func gravar() -> void: _escreve("contas.json", JSON.stringify(contas)); _escreve("mundo.json", JSON.stringify(M)); sujo = false
 func agora() -> float: return Time.get_unix_time_from_system()
 func _inteiros(i: Dictionary) -> void: for k in ["t", "e", "q", "n"]: i[k] = int(i.get(k, 0))
@@ -142,7 +140,7 @@ func op_salva(g: Pessoa, m: Array) -> void:
 	var r: Dictionary = M.rank.get(c, {"abates": 0, "mortes": 0}); r.nome = String(d.nome); r.talento = x; r.reis = int(d.get("reis", 0)); M.rank[c] = r; sujo = true
 func op_apaga(g: Pessoa, m: Array) -> void:
 	var k := clampi(int(m[1]), 0, 2); var c := "%s:%d" % [g.conta, k]; if g.chave == c: return
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(pasta + "/" + _arq(g.conta, k))); _solta_nome(c); _tira_membro(c); M.rank.erase(c); M.correio.erase(c); M.ordens = M.ordens.filter(func(o): return o.dono != c); sujo = true
+	Arquivo.apaga(pasta + "/" + _arq(g.conta, k)); _solta_nome(c); _tira_membro(c); M.rank.erase(c); M.correio.erase(c); M.ordens = M.ordens.filter(func(o): return o.dono != c); sujo = true
 func op_joga(g: Pessoa, m: Array) -> void:   # escolheu o personagem
 	var c := "%s:%d" % [g.conta, clampi(int(m[1]), 0, 2)]; var l := String(m[2]).to_lower(); if not M.nomes.has(l) or M.nomes[l].c != c: diz(g, "Personagem não reconhecido", true); return
 	var novo: bool = g.chave != c; g.chave = c; g.nome = M.nomes[l].n; manda(g, ["jogando"]); _manda_guilda(c); _manda_correio(g); manda(g, ["dominios", _dominios()])

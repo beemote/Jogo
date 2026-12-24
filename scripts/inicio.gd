@@ -35,7 +35,7 @@ func menu() -> void:
 	var v = Estilo.v(12); v.anchor_left = 0.5; v.anchor_right = 0.5; v.anchor_top = 0.42; v.offset_left = -230; v.offset_right = 230; raiz.add_child(v)
 	for k in 3:
 		var d = Jogo.ver(k); var h = Estilo.h(8); v.add_child(h); var t = "Novo personagem"
-		if not d.is_empty(): t = "%s   ·   %s réis   ·   %dh%02d" % [d.nome, Dados.dinheiro(d.reis), int(d.contagem.segundos / 3600), int(d.contagem.segundos / 60) % 60]
+		if not d.is_empty(): t = "Continuar: %s   ·   %s réis   ·   %dh%02d" % [d.nome, Dados.dinheiro(d.reis), int(d.contagem.segundos / 3600), int(d.contagem.segundos / 60) % 60]
 		var b = Estilo.bot(t, func(): _escolhe(k), not d.is_empty(), 20); b.custom_minimum_size = Vector2(0, 60); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(b)
 		if not d.is_empty():
 			var x = Estilo.bot("Apagar", func(): pass, false, 15); h.add_child(x)
@@ -53,6 +53,9 @@ var c_usu: LineEdit
 var c_sen: LineEdit
 var l_msg: Label
 var novo := false
+func voltar() -> void:
+	if fase in ["criar", "online"]: _para_ouvir(); menu()
+	elif fase == "menu": get_tree().quit()
 func online() -> void:
 	fase = "online"; limpa(); logo(24, 54); var c = CenterContainer.new(); c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); c.offset_top = 90; raiz.add_child(c); var p = Estilo.painel(); c.add_child(p); var h = Estilo.h(26); p.add_child(h); var cf = ConfigFile.new(); cf.load("user://mundos.cfg")
 	var v = Estilo.v(8); v.custom_minimum_size.x = 420; h.add_child(v); v.add_child(Estilo.rot("Entrar em um mundo", 25, Estilo.OURO, false, true)); v.add_child(Estilo.rot("Endereço", 15, Estilo.FRACO)); c_end = _campo("Ex.: 192.168.0.10", cf.get_value("m", "end", ""), 90); v.add_child(c_end)

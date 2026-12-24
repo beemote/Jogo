@@ -43,7 +43,7 @@ Habilidades no estilo dos vídeos de referência, em tamanho de combate: saem na
 - Coleta, refino, criação, encantamento até 4, mercado com preços por cidade, comércio de cargas, caravanas, contratos e renome
 - 390 masmorras sorteadas a cada visita, 80 fendas com saqueadores, 8 guardiões do continente, os 4 chefes da serra, o Trono de Ferro e o Olho do Vendaval
 - Arena com 20 rivais, sítio com lavoura e animais, pesca, tabuleiro de talentos e 32 feitos
-- Controles de computador e de toque; 3 personagens salvos (aceita os salvamentos antigos)
+- Controles de computador e de toque; 3 personagens salvos (aceita os salvamentos antigos). Salva sozinho a cada conquista, ao trocar de aplicativo, no botão Voltar e ao sair; duas cópias conferidas (`scripts/arquivo.gd`, prova em `testes/salva.sh`)
 
 ## Abrir
 Godot 4.3 → Importar → `project.godot`.

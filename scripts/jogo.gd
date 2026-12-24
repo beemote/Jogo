@@ -56,7 +56,9 @@ var visto_fim := false
 signal sitio_mudou
 var jogando := false
 
-func _ready() -> void: ler_opcoes()
+func _ready() -> void:
+	ler_opcoes(); for x in [mudou, missao_mudou, sitio_mudou]: x.connect(func(): sujo = true)
+	talento_subiu.connect(func(_a, _b): sujo = true); ganhou.connect(func(_a, _b): sujo = true)
 
 func novo(n: String, v: Dictionary) -> void:
 	nome = n; visual = v; reis = 80.0; mochila = []; bancos = {}; zona = "porto_ipe"; cidade = "porto_ipe"; visitadas = ["porto_ipe"]; vistas = {"porto_ipe": 1}; chega = ""; rumo = ""; renome = {}; avisou_mortal = false; leva = {}; talentos = {}; escolha = {}; missao = 0; missao_n = 0; mercado = {}; tempo = 0.32; dia = 1; lugar = [0.0, 9.0]; vida_salva = -1.0; tumulo = {}
@@ -399,19 +401,20 @@ func ajuda_pega(k: int) -> void:
 const CAMPOS := ["nome", "visual", "reis", "mochila", "bancos", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem", "primeira", "no_pouso", "sitio", "arena", "feitos", "chefes", "visto_fim", "zona", "cidade", "visitadas", "vistas", "chega", "rumo", "renome", "avisou_mortal"]
 func salvar() -> void:
 	if not jogando: return
-	var d := {"versao": 4}
+	var t0 := Time.get_ticks_usec(); var d := {"versao": 4}
 	for c in CAMPOS: d[c] = get(c)
 	if Rede.online: Rede.salva(vaga, d.duplicate(true)); return
-	var tmp := ARQ % vaga + ".tmp"
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null: return
-	f.store_string(JSON.stringify(d)); f.close()
-	DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(ARQ % vaga))
+	sujo = false
+	if Arquivo.grava(ARQ % vaga, JSON.stringify(Arquivo.limpo(d))): salvo_em = Time.get_ticks_msec(); custo = (Time.get_ticks_usec() - t0) / 1000.0; _avisou = false
+	elif not _avisou: _avisou = true; aviso.emit("O aparelho não deixou salvar. Veja se há espaço livre.", Color("ff8a6a"))
+var sujo := false          ## mudou algo desde o último salvamento
+var salvo_em := -1         ## quando salvou pela última vez, em milissegundos de jogo aberto
+var custo := 0.0           ## quanto o último salvamento demorou (ms): personagem pesado salva mais espaçado
+var _avisou := false
+func salvou() -> bool: return Rede.online or salvo_em >= 0 and not _avisou
 func ver(v: int) -> Dictionary:
 	if Rede.online: return (Rede.fichas.get(v, {}) as Dictionary).duplicate(true)
-	if not FileAccess.file_exists(ARQ % v): return {}
-	var d = JSON.parse_string(FileAccess.get_file_as_string(ARQ % v))
-	return d if d is Dictionary and d.has("nome") else {}
+	var d := Arquivo.le(ARQ % v); return d if d.has("nome") else {}
 func carregar(v: int) -> bool:
 	var d := ver(v)
 	if d.is_empty(): return false
@@ -433,7 +436,7 @@ func carregar(v: int) -> bool:
 	return true
 func apagar(v: int) -> void:
 	if Rede.online: Rede.fichas.erase(v); Rede.manda(["apaga", v]); return
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ % v))
+	Arquivo.apaga(ARQ % v)
 func ler_opcoes() -> void:
 	var c := ConfigFile.new()
 	if c.load("user://opcoes.cfg") == OK:

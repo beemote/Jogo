@@ -61,11 +61,15 @@ func comecar() -> void:
 	if not Jogo.leva.is_empty(): jogador.energia = minf(Jogo.leva.energia, jogador.energia_max); jogador.estados = Jogo.leva.estados; jogador.recarga = Jogo.leva.recarga; if Jogo.leva.montado: jogador._monta_ja()
 	Jogo.leva = {}
 	if Rede.online: on = Online.new(); on.P = self; add_child(on); Rede.joga(Jogo.vaga); on.entra_base(); call_deferred("salva_tudo")
+	else: salva_tudo()
 	hud.entrar(); Jogo.confere_missao(); if Jogo.no_pouso and Jogo.missao == 0: hud.janela("fala", {"q": "abertura", "fim": func(): pass})
 	lugar_atual = ""; if DisplayServer.get_name() != "headless": aquece_supremas([Jogo.habilidades().X])
 func _notification(o: int) -> void:
-	if o == NOTIFICATION_WM_CLOSE_REQUEST or o == NOTIFICATION_APPLICATION_PAUSED: salva_tudo(); if o == NOTIFICATION_WM_CLOSE_REQUEST: get_tree().quit()
-	if o == NOTIFICATION_WM_GO_BACK_REQUEST and hud: hud.voltar()
+	if o in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]: salva_tudo(); if o == NOTIFICATION_WM_CLOSE_REQUEST: get_tree().quit()
+	if o == NOTIFICATION_WM_GO_BACK_REQUEST:   # o botão Voltar do celular nunca fecha o jogo no meio da partida
+		salva_tudo()
+		if Jogo.jogando and hud: hud.voltar()
+		elif is_instance_valid(inicio): inicio.voltar()
 func salva_tudo() -> void:
 	if not (jogador and Jogo.jogando) or Jogo.viajando: return
 	var p: Vector3 = casa() if jogador.morto else (mundo.inst.volta if mundo.inst else jogador.position); Jogo.lugar = [p.x, p.z]; Jogo.zona = Jogo.cidade if jogador.morto else Mundo.zona.id; Jogo.vida_salva = jogador.vida if not jogador.morto else -1.0; Jogo.salvar()
@@ -615,7 +619,7 @@ func _process(d: float) -> void:
 	if not pronto: return
 	_t += d; RenderingServer.global_shader_parameter_set("vento_t", fmod(_t, 3600.0))
 	if Jogo.jogando: Jogo.tempo += d / 960.0; Jogo.contagem.segundos += d; _auto += d
-	if _auto > 25.0 and jogador and not Jogo.viajando: _auto = 0.0; salva_tudo()
+	if _auto > ((8.0 if Rede.online else maxf(1.5, Jogo.custo * 0.15)) if Jogo.sujo else (25.0 if Rede.online else 8.0)) and jogador and not Jogo.viajando: _auto = 0.0; Jogo.sujo = false; salva_tudo()   # mudou algo: salva logo; andando: a cada 8 segundos
 	if Jogo.tempo >= 1: Jogo.tempo -= 1; Jogo.dia += 1; for k in Jogo.mercado: Jogo.mercado[k] = lerpf(Jogo.mercado[k], randf_range(0.85, 1.2), 0.35)
 	var noite = mundo.hora((Jogo.tempo if mundo.inst == null else (0.62 if mundo.inst.tipo == "arena" else 0.0)) if Jogo.jogando else 0.71)
 	if jogador:

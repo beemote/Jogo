@@ -234,7 +234,7 @@ func p11() -> void:  # arena, sítio, comidas, pesca, save antigo
 		while Jogo.tem("peixe", t) < a + 3 and s < 45: await espera(0.1); s += 0.1; J.vida = 1e6; J.fisgar(); if J.ordem.is_empty(): J.mandar({"tipo": "coletar", "alvo": r})
 		ok(Jogo.tem("peixe", t) >= a + 3, "não pescou %d em %s, está em %s" % [t, r.p, J.position]); print("peixe ", t, " 3 em ", snappedf(s, 0.1), " s"); J.parar()
 	for q in [[2, 28, 32], [2, 34, 40], [2, 5, 5]]:
-		Jogo.missao = q[1]; P.salva_tudo(); var f = FileAccess.open(Jogo.ARQ % 9, FileAccess.READ); var d = JSON.parse_string(f.get_as_text()); f.close(); d.versao = q[0]; d.missao = q[1]; for k in ["sitio", "arena", "feitos", "chefes", "visto_fim"]: d.erase(k)
+		Jogo.missao = q[1]; P.salva_tudo(); var f; var d = Arquivo.le(Jogo.ARQ % 9); Arquivo.apaga(Jogo.ARQ % 9); d.versao = q[0]; d.missao = q[1]; for k in ["sitio", "arena", "feitos", "chefes", "visto_fim"]: d.erase(k)
 		f = FileAccess.open(Jogo.ARQ % 9, FileAccess.WRITE); f.store_string(JSON.stringify(d)); f.close(); ok(Jogo.carregar(9), "save 0.2"); print("save 0.2 na missão ", q[1], " -> ", Jogo.missao, " ", Dados.MISSOES[mini(Jogo.missao, Dados.MISSOES.size() - 1)].n)
 	print("RUINS ", ruins); fim()
 
