@@ -64,6 +64,7 @@ Materiais: `aco ferro ouro malha couro pano pele carne osso cabelo casca madeira
 - Metal nunca muito preto: a cor base fica entre `#43444a` e `#7b7a78`.
 - Mapa: chão calmo no meio, borda cheia e escura, coisa quebrada espalhada em montes, e sombra comprida de algo que está fora da tela.
 - Tudo respira: capim e folha com `mato.gdshader`, fogo com `fogueira.gdshader`, poeira no ar, faíscas, facho de sol.
+- Mata fechada precisa de bem mais luz ambiente que a ruína (1,9 contra 0,30), senão as copas apagam a cena. Meça com `mede.py`: metade da tela entre .14 e .22.
 - Um clarão fraco e neutro acompanha o herói para ele nunca sumir na sombra.
 
 ## Limites
