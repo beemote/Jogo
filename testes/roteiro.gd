@@ -249,3 +249,14 @@ func p38() -> void:   # folhas das habilidades X: --hs=7,8,9 : oito quadros de c
 		await espera(0.6); for c in P.criaturas: tot = maxf(tot, 1e9 - c.vida)
 		print(id, " ms ", us / 1000, " dano/atk ", snappedf(tot / J.atk, 0.01)); n += 1; F.save_png(out + "/x_" + ls[0] + ".png")
 	fim()
+func p40() -> void:   # versão 4: um mapa em terra firme com bichos em volta (--zona= --l=lobo,urso --arma= --roupa=)
+	var L: PackedStringArray = arg("l", "lobo,urso,javali").split(","); comeca(arg("arma", "espada_c"), 4, arg("roupa", "placa")); await espera(0.4); var m = P.mundo; var melhor := Vector3.ZERO; var nota := -1e9; var r := RandomNumberGenerator.new(); r.seed = int(arg("sem", "3"))
+	for i in 400:   # lugar seco, com cenário por perto e chão livre no meio
+		var p := Vector3(r.randf_range(-85, 85), 0, r.randf_range(-85, 85)); if not m.livre(p.x, p.z) or m.h(p.x, p.z) < m.agua + 0.5: continue
+		var n := 0.0; for a in 16: for d in [3.0, 6.0, 9.0]: var q: Vector3 = p + Vector3(cos(a * TAU / 16), 0, sin(a * TAU / 16)) * d; n += (1.0 if m.livre(q.x, q.z) else (-1.2 if d < 5 else 0.9)); if m.h(q.x, q.z) < m.agua: n -= 1.5
+		if n > nota: nota = n; melhor = p
+	vai(melhor.x, melhor.z); await espera(0.6); for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+	var J: Vector3 = P.jogador.position; Jogo.missao = 99; P.hud._missao(); P.zoom = float(arg("zoom", "13")); P.zoom_v = P.zoom
+	for i in L.size(): var a := TAU * (i + 0.35) / L.size(); bicho(L[i], 4, J.x + cos(a) * 4.6, J.z + sin(a) * 4.6)
+	for c in P.criaturas: c.vida_max *= 60; c.vida = c.vida_max; c.atk = 1
+	await espera(float(arg("t", "1.6"))); await foto("40" + arg("zona", "x")); fim()

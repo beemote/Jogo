@@ -41,7 +41,7 @@ func _monta(sim: bool) -> void:
 	if is_instance_valid(montaria): montaria.queue_free()
 	montaria = null; corpo.position = Vector3.ZERO; var id: String = ficha.equip.montaria.id if ficha.equip.has("montaria") else ""
 	if sim and id != "":
-		var M: Array = Dados.MONTARIAS[id]; montaria = Pecas.cena(M[5]).instantiate(); add_child(montaria); var ms: Array = Pecas.veste(montaria); if M[6] != null: for x in ms: x.set_shader_parameter("geral", M[6])
+		var M: Array = Dados.MONTARIAS[id]; montaria = Pecas.cena(M[5]).instantiate(); add_child(montaria); var ms: Array = Pecas.veste(montaria); if M[6] != null: for x in ms: x.set_shader_parameter("pele", Vector3(M[6].r, M[6].g, M[6].b))
 		montaria.set_meta("anim", Pecas.anima(montaria)); corpo.position = Vector3(0, Itens.ASSENTO.get(M[5], [0.36, -0.02])[0], Itens.ASSENTO.get(M[5], [0.36, -0.02])[1])
 	for k in mao: mao[k].visible = montaria == null
 func ferir(_v: float, _de: Ator, _o := {}) -> float: return 0.0     ## quem sabe da vida é o aparelho dela

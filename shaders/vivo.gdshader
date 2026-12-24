@@ -1,0 +1,41 @@
+shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+// Gente e criaturas do escultor. cor = RGB; det = relevo xy + aspereza.
+// Vértice: R metal, G sombra, B brilho próprio, A = 1 pele, 0..0.45 parte que muda com o nível.
+uniform sampler2D cor : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D det : filter_linear_mipmap, repeat_disable;
+uniform vec3 tinta : source_color = vec3(1.0);
+uniform vec3 pele = vec3(1.0);
+uniform vec3 geral = vec3(1.0);
+uniform vec3 brilho = vec3(1.0);
+uniform float clarao = 0.0;
+uniform float some = 0.0;
+uniform vec4 estado : source_color = vec4(0.0);
+uniform float vulto = 1.0; // luz de recorte só do personagem
+global uniform float vento_t;
+global uniform float noite;
+void fragment() {
+	vec3 c = texture(cor, UV).rgb;
+	vec3 d = texture(det, UV).rgb;
+	float ehpele = step(0.75, COLOR.a);
+	float muda = (1.0 - ehpele) * clamp(COLOR.a * 2.0, 0.0, 1.0);
+	c *= mix(geral, pele, ehpele);
+	float l = dot(c, vec3(0.3, 0.6, 0.1));
+	c = mix(c, tinta * (0.05 + 1.9 * l), muda);
+	c = mix(c, estado.rgb * (0.3 + 1.6 * l), estado.a);
+	float ruido = fract(sin(dot(floor(UV * 90.0), vec2(12.98, 78.2))) * 43758.5);
+	if (some > 0.0 && ruido < some) discard;
+	float metal = COLOR.r * smoothstep(0.92, 0.60, d.b);
+	NORMAL_MAP = vec3(d.rg, 1.0);
+	NORMAL_MAP_DEPTH = 1.15;
+	ALBEDO = c * (1.0 - COLOR.b) * 1.12;
+	ROUGHNESS = d.b;
+	METALLIC = metal * 0.72;
+	SPECULAR = 0.46;
+	AO = COLOR.g;
+	AO_LIGHT_AFFECT = 0.22;
+	vec3 n = normalize(NORMAL);
+	float borda = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 2.4);
+	float alto = clamp((INV_VIEW_MATRIX * vec4(n, 0.0)).y * 0.6 + 0.4, 0.0, 1.0);
+	EMISSION = c * c * brilho * COLOR.b * (2.6 + 0.5 * sin(vento_t * 2.4 + UV.x * 7.0)) + vulto * (c * 0.10 + (c * 0.75 + vec3(0.020, 0.024, 0.032)) * borda * alto * COLOR.g) + vec3(clarao) + vec3(1.0, 0.45, 0.1) * step(ruido, some + 0.08) * step(0.001, some);
+}

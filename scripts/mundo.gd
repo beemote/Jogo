@@ -137,10 +137,7 @@ func solida(p: Vector3, s: bool) -> void:
 	var c := cel(p); bloq[c.y * T + c.x] = 255 if s else 0; grade.set_point_solid(c, s)
 
 func _chao(tal: Texture2D, c0: Texture2D, c1: Texture2D, rt: Texture2D) -> void:
-	var t := (load("res://texturas/chao.png") as Texture2D).get_image(); var L: Array[Image] = []
-	for k in 8: var q := t.get_region(Rect2i(0, 512 * k, 512, 512)); q.convert(Image.FORMAT_RGB8); q.generate_mipmaps(); L.append(q)
-	var arr := Texture2DArray.new(); arr.create_from_images(L)
-	var m := ShaderMaterial.new(); m.shader = load("res://shaders/chao.gdshader"); m.set_shader_parameter("altura", tal); m.set_shader_parameter("chao", arr); m.set_shader_parameter("mapa0", c0); m.set_shader_parameter("mapa1", c1); m.set_shader_parameter("lado", float(T)); m.set_shader_parameter("ruido", load("res://texturas/ruido.png")); m.set_shader_parameter("agua", agua)
+	var m := ShaderMaterial.new(); m.shader = load("res://shaders/chao.gdshader"); m.set_shader_parameter("altura", tal); m.set_shader_parameter("cor", load("res://texturas/chao_cor.png")); m.set_shader_parameter("rel", load("res://texturas/chao_rel.png")); m.set_shader_parameter("mapa0", c0); m.set_shader_parameter("mapa1", c1); m.set_shader_parameter("lado", float(T)); m.set_shader_parameter("ruido", load("res://texturas/ruido.png")); m.set_shader_parameter("agua", agua)
 	var p := PlaneMesh.new(); p.size = Vector2(32, 32); p.subdivide_width = 31; p.subdivide_depth = 31; p.material = m
 	var am := ShaderMaterial.new(); am.shader = load("res://shaders/agua.gdshader"); am.set_shader_parameter("altura", tal); am.set_shader_parameter("ruido", load("res://texturas/ruido.png")); am.set_shader_parameter("regiao", rt); am.set_shader_parameter("lado", float(T)); am.set_shader_parameter("agua", agua)
 	var pa := PlaneMesh.new(); pa.size = Vector2(32, 32); pa.material = am
@@ -182,30 +179,30 @@ func grama(p: Vector3) -> void:
 			_grama[k] = _moita(k); return
 func _moita(k: Vector2i) -> Node3D:
 	var r := RandomNumberGenerator.new(); r.seed = hash(k); var L := []
-	for i in 110:
+	for i in 170:
 		var x := (k.x + r.randf()) * 14.0; var z := (k.y + r.randf()) * 14.0
 		if absf(x) > M - 2 or absf(z) > M - 2: continue
 		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var e := r.randf_range(0.6, 1.25)
 		if w < 0.6 or not livre(x, z) or h(x, z) < agua + 0.3: continue
 		L.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(e, e * r.randf_range(0.7, 1.1), e)), Vector3(x, h(x, z) - 0.03, z)))
 	var n := MultiMeshInstance3D.new(); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = _tufo; mm.instance_count = L.size()
-	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.060, 0.115, 0.014) * r.randf_range(0.75, 1.35))
+	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.66, 0.70, 0.34) * r.randf_range(0.80, 1.20))
 	n.multimesh = mm; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(n); return n
 
 func _luz() -> void:
 	sol = DirectionalLight3D.new(); sol.shadow_enabled = Jogo.opcoes.sombras; sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; sol.directional_shadow_max_distance = 46; sol.shadow_bias = 0.05; sol.shadow_normal_bias = 1.6; sol.shadow_opacity = 0.82; sol.directional_shadow_fade_start = 0.9; add_child(sol)
-	amb = WorldEnvironment.new(); var e := Environment.new(); e.background_mode = Environment.BG_COLOR; e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.tonemap_mode = Environment.TONE_MAPPER_FILMIC; e.tonemap_white = 1.6; e.fog_enabled = true; e.fog_density = 0.0; e.fog_mode = Environment.FOG_MODE_DEPTH if "FOG_MODE_DEPTH" in Environment else 0
+	amb = WorldEnvironment.new(); var e := Environment.new(); e.background_mode = Environment.BG_COLOR; e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.tonemap_mode = Environment.TONE_MAPPER_FILMIC; e.tonemap_white = 1.6; var ceu := Sky.new(); var pm := ProceduralSkyMaterial.new(); pm.sky_top_color = Color(.17, .18, .21); pm.sky_horizon_color = Color(.80, .68, .54); pm.ground_horizon_color = Color(.30, .23, .17); pm.ground_bottom_color = Color(.05, .04, .035); ceu.sky_material = pm; ceu.radiance_size = Sky.RADIANCE_SIZE_64; e.sky = ceu; e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY; e.fog_enabled = true; e.fog_density = 0.0; e.fog_mode = Environment.FOG_MODE_DEPTH if "FOG_MODE_DEPTH" in Environment else 0
 	e.adjustment_enabled = true; e.adjustment_saturation = 0.80; e.adjustment_contrast = 1.12; e.glow_enabled = true; e.glow_intensity = 0.6; e.glow_bloom = 0.0; e.glow_hdr_threshold = 0.92; e.glow_hdr_scale = 1.6; amb.environment = e; add_child(amb); hora(0.35)
 ## [hora, cor do sol, força do sol, cor do ambiente, força do ambiente]: luz dura e ambiente frio e baixo, para a magia ser a maior luz da cena
-const CEU := [[0.0, "20304f", 0.08, "34406a", 0.36], [0.21, "3a3a60", 0.12, "424a70", 0.34], [0.27, "ff9e66", 0.74, "6c6a88", 0.30], [0.36, "ffdcb0", 0.92, "6e7f9c", 0.29], [0.5, "fff0da", 1.0, "7888a2", 0.30], [0.66, "ffd8a4", 0.94, "737e9a", 0.29], [0.75, "ff9a62", 0.80, "6e6684", 0.30], [0.81, "5a4a80", 0.15, "424670", 0.34], [1.0, "20304f", 0.08, "34406a", 0.36]]
+const CEU := [[0.0, "20304f", 0.08, "34406a", 0.40], [0.21, "3a3a60", 0.12, "424a70", 0.38], [0.27, "ff9e66", 1.35, "6c6a80", 0.40], [0.36, "ffd9ac", 1.85, "77808f", 0.42], [0.5, "ffe6c6", 2.05, "808694", 0.44], [0.66, "ffd2a0", 1.90, "7a808e", 0.42], [0.75, "ff9a62", 1.45, "6e6880", 0.40], [0.81, "5a4a80", 0.20, "424670", 0.38], [1.0, "20304f", 0.08, "34406a", 0.40]]
 func hora(t: float) -> float:
 	var a = CEU[0]; var b = CEU[1]
 	for k in CEU.size() - 1: if t >= CEU[k][0]: a = CEU[k]; b = CEU[k + 1]
-	var f: float = clampf((t - a[0]) / (b[0] - a[0]), 0, 1); var n := clampf(1.0 - lerpf(a[2], b[2], f) / 0.7, 0, 1)
+	var f: float = clampf((t - a[0]) / (b[0] - a[0]), 0, 1); var n := clampf(1.0 - lerpf(a[2], b[2], f) / 1.25, 0, 1)
 	sol.light_color = Color(a[1]).lerp(Color(b[1]), f); sol.light_energy = lerpf(a[2], b[2], f) + n * 0.62
 	if n > 0.5: sol.light_color = sol.light_color.lerp(Color("8fb0ff"), 0.6)
 	var dia := clampf((t - 0.24) / 0.54, 0, 1); var g := lerpf(-60, 60, dia) if n < 0.6 else 25.0
-	sol.rotation_degrees = Vector3(-52 + absf(g) * 0.22, 20 + g, 0)
+	sol.rotation_degrees = Vector3(-46 + absf(g) * 0.20, 24 + g, 0)
 	var e := amb.environment; var c := Color(a[3]).lerp(Color(b[3]), f); e.ambient_light_color = c.lerp(Color("8ea4e0"), 0.75 * n); e.ambient_light_energy = lerpf(a[4], b[4], f) * (1.0 + 0.8 * n); e.background_color = c.darkened(0.35); e.fog_light_color = c
 	if inst and inst.tipo != "arena":  # debaixo da terra: fundo preto e luz ambiente na cor da região
 		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_color = k.lerp(Color("5a6884"), 0.55); e.ambient_light_energy = 0.36; sol.light_color = k.lerp(Color("aebcd8"), 0.5); sol.light_energy = 0.55; sol.rotation_degrees = Vector3(-58, 70, 0)
