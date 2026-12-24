@@ -209,9 +209,17 @@ def polvo(m,cor,olho_):
 def nuvem(m):
     h=1.5; prende(m,'corpo'); [m.bola(x,y,h+z,r,c,sub=2,jit=.12,rz=r*.72) for x,y,z,r,c in((0,0,0,.42,'#6a7080'),(-.42,.03,-.04,.32,'#5a6070'),(.42,.02,-.03,.33,'#646a7a'),(-.2,.05,.18,.32,'#8a90a0'),(.22,.04,.16,.33,'#7f8698'),(-.7,.02,-.1,.2,'#5a6070'),(.7,.02,-.09,.21,'#5a6070'))]; m.brilho=1
     prende(m,'t0'); m.placa([(-.05,0,h-.2),(.16,0,h-.2),(.04,0,h-.52),(.2,0,h-.52),(-.14,0,h-1.1),(-.02,0,h-.64),(-.16,0,h-.64)],'#ffe04a',.07); prende(m,'t3'); m.placa([(-.5,0,h-.24),(-.4,0,h-.24),(-.46,0,h-.44),(-.38,0,h-.44),(-.55,0,h-.75)],'#fff08a',.04); m.brilho=0; prende(m,None)
-def bolha(m): prende(m,'corpo'); m.brilho=.35; m.bola(0,0,.8,.45,'#8ad0f4',sub=3,cima='#d8f4ff'); m.brilho=.9; m.bola(-.17,-.36,1.0,.09,'#ffffff',ry=.05,rz=.07,sub=1); m.bola(-.27,-.33,.86,.04,'#ffffff',sub=1); m.brilho=0; prende(m,'t0'); m.bola(.5,0,1.15,.09,'#a8e0f8',sub=1); prende(m,'t3'); m.bola(-.52,.05,.5,.07,'#a8e0f8',sub=1); prende(m,None)
+def bolha(m):   # bolhão com cara: olhos grandes, sorriso, brilho de sabão e bolhinhas em volta
+    prende(m,'corpo'); m.brilho=.12; m.bola(0,0,.8,.45,'#5fb4e8',sub=3,cima='#c4ecff'); m.brilho=.25
+    for k,(c,z,w) in enumerate((('#f0a8e0',1.02,.030),('#a8f0d0',.94,.024),('#fff0a0',.60,.026),('#c8a8f8',.52,.022))):   # faixas furta-cor
+        r=math.sqrt(max(0,.452**2-(z-.8)**2)); Q=[(math.cos(a)*r,math.sin(a)*r,z+.03*math.sin(a*2+k)) for a in[.35+2.4*t/11+k*.9 for t in range(12)]]; m.tubo(Q,[w*math.sin(math.pi*(t+.4)/11.8) for t in range(12)],c,6)
+    m.brilho=0
+    for sx in(-1,1): m.bola(sx*.155,-.385,.86,.092,'#ffffff',ry=.055,rz=.115,sub=2); m.bola(sx*.150,-.430,.855,.054,'#1c3a6a',ry=.026,rz=.075,sub=2); m.brilho=.8; m.bola(sx*.150-.018,-.455,.885,.018,'#ffffff',ry=.008,sub=1); m.brilho=0; m.bola(sx*.27,-.345,.72,.050,'#ff9ab8',ry=.030,rz=.026,sub=1)
+    m.tubo([(-.09,-.435,.735),(-.05,-.452,.700),(0,-.458,.688),(.05,-.452,.700),(.09,-.435,.735)],[.008,.015,.017,.015,.008],'#1c3a6a',7)
+    m.brilho=.9; m.bola(-.24,-.20,1.12,.085,'#ffffff',ry=.05,rz=.05,sub=1); m.bola(-.33,-.18,1.00,.034,'#ffffff',sub=1); m.brilho=.2
+    prende(m,'t0'); m.bola(.52,0,1.15,.09,'#a8e0f8',sub=2); m.bola(.62,-.05,.98,.045,'#c8ecfc',sub=1); prende(m,'t3'); m.bola(-.54,.05,.5,.075,'#a8e0f8',sub=2); m.bola(-.62,-.04,.66,.04,'#c8ecfc',sub=1); m.brilho=0; prende(m,None)
 def sangue(m):
-    prende(m,'corpo'); m.torno(0,0,0,[(.5,0),(.44,.1),(.3,.35),(.27,.6),(.18,.78)],11,'#a8244a'); m.bola(0,0,.76,.22,'#c02c54',sub=2); [m.tubo([(math.cos(a)*.35,math.sin(a)*.3,.12),(math.cos(a)*.6,math.sin(a)*.5,.06),(math.cos(a)*.75,math.sin(a)*.64,.02)],[.12,.08,.01],'#8a1c3c',5) for a in[.9*i for i in range(7)]]; prende(m,'olhos'); m.placa([(-.17,-.24,.74),(.17,-.24,.74),(.12,-.31,.42),(-.12,-.31,.42)],'#2a0814',.05); [m.cil(-.12+.06*i,-.29,.64,.026,.11,'#fff0e0',4,r1=0) for i in range(5)]; [m.cil(-.09+.06*i,-.33,.42,.024,.1,'#fff0e0',4,r1=0) for i in range(4)]; m.brilho=1; [m.bola(s*.08,-.19,.86,.035,'#ffd0d8',sub=0) for s in(-1,1)]; m.brilho=0; prende(m,None)
+    prende(m,'corpo'); m.torno(0,0,0,[(.5,0),(.44,.1),(.3,.35),(.27,.6),(.18,.78)],11,'#a8244a'); m.bola(0,0,.76,.22,'#c02c54',sub=2); [m.tubo([(math.cos(a)*.35,math.sin(a)*.3,.12),(math.cos(a)*.6,math.sin(a)*.5,.06),(math.cos(a)*.75,math.sin(a)*.64,.02)],[.12,.08,.01],'#8a1c3c',5) for a in[.9*i for i in range(7)]]; prende(m,'olhos'); m.placa([(-.17,-.24,.74),(.17,-.24,.74),(.12,-.31,.42),(-.12,-.31,.42)],'#2a0814',.05); [m.cil(-.12+.06*i,-.29,.64,.026,.11,'#fff0e0',4,r1=0) for i in range(5)]; [m.cil(-.09+.06*i,-.33,.42,.024,.1,'#fff0e0',4,r1=0) for i in range(4)]; m.brilho=1; [m.bola(s*.085,-.195,.87,.046,'#ffe9a0',ry=.030,sub=2) for s in(-1,1)]; m.brilho=0; [(m.bola(s*.080,-.228,.866,.018,'#2a0814',ry=.010,rz=.032,sub=1),m.tubo([(s*.02,-.232,.895),(s*.08,-.235,.925),(s*.14,-.19,.955)],[.012,.020,.006],'#6a1430',6)) for s in(-1,1)]; prende(m,None)
 def planta_m(m,cor,cor2,folha_,boca,petalas=None):
     # planta carnívora: caule torcido com espinhos, folhas serradas, bocarra com dentes e pétalas em camadas
     h=1.4; esp='#e8d8a8'; m.mole=True; prende(m,'c1'); m.tubo([(0,0,0),(.06,.03,.16),(.03,.07,.34),(0,.05,h*.36)],[.15,.11,.09,.085],folha_,10); [m.tubo([(math.cos(a)*.06,math.sin(a)*.06,.10),(math.cos(a)*.24,math.sin(a)*.24,.05),(math.cos(a+.3)*.40,math.sin(a+.3)*.40,.0)],[.07,.05,.01],esc(folha_,.7),7) for a in[1.05*i for i in range(6)]]
@@ -280,7 +288,17 @@ def cogumelo_m(m,chap,pinta=None,olho_='#33405a',filhos=0):
         prende(m,'perna_'+n); m.tubo([(s*.11,0,.22),(s*.12,0,.08)],[.095,.085],c,9); prende(m,'pe_'+n); m.bola(s*.12,-.03,.045,.095,e,ry=.13,rz=.05,sub=2); m.mole=False; [m.tubo([(s*.12+x*.5,-.10,.04),(s*.12+x,-.20,.01)],[.034,.002],e,6) for x in(-.08,0,.08)]; m.mole=True
     m.mole=None; prende(m,None)
 # --- montarias sem patas
-def vassoura(m): prende(m,'corpo'); m.tubo([(0,-1.0,.62),(0,-.2,.55),(0,.5,.55)],[.035,.045,.05],MAD,7); m.torno(0,0,0,[(0,0)],3,MAD) if 0 else None; m.entra(0,.48,.55,rx=-90); m.torno(0,0,0,[(.07,0),(.17,.2),(.2,.42),(.12,.7)],10,'#d8a84a'); m.torno(0,0,.06,[(.11,0),(.12,.06)],10,'#8a3a94'); m.sai(); m.caixa(0,-.05,.57,.22,.34,.06,'#8a3a94'); prende(m,'gira'); m.brilho=1; [m.bola(.3*math.cos(a),.8+.1*math.sin(a),.55+.18*math.sin(a),.03,'#f8e06a',sub=0) for a in[1.05*i for i in range(6)]]; m.brilho=0; prende(m,None)
+def vassoura(m):   # vassoura voadora: cabo torto de galho, palha amarrada em feixe, selinha e faíscas
+    prende(m,'corpo'); m.mat='madeira'; m.tubo([(0,-1.10,.70),(.02,-.85,.63),(-.02,-.5,.57),(0,-.1,.55),(0,.5,.55)],[.022,.036,.040,.045,.052],MAD,9); m.tubo([(.01,-.72,.60),(.10,-.80,.68),(.13,-.90,.70)],[.018,.014,.004],esc(MAD,1.1),6)
+    m.mat='palha'
+    for i in range(54):
+        a=2.39996*i; k=math.sqrt((i+.5)/54); dx,dz=math.cos(a)*k,math.sin(a)*k; L=1.32-.16*k*k+.10*math.sin(i*5.1); c=mix('#a8742c','#f0cc70',.25+.75*max(0,dz*.5+.5)*(.7+.3*math.sin(i*3.7)))
+        m.tubo([(dx*.045,.42,.55+dz*.045),(dx*.13,.62,.55+dz*.13),(dx*.21,.86,.55+dz*.20),(dx*.15,L,.53+dz*.14)],[.020,.030,.034,.006],c,5)
+    m.mat='pano'
+    for y,r in((.50,.105),(.60,.142)):
+        for q in range(12): a,b=.5236*q,.5236*(q+1); m.tubo([(math.cos(a)*r,y,.55+math.sin(a)*r),(math.cos(b)*r,y,.55+math.sin(b)*r)],.022,'#8a3a94',5,False)
+    m.mat='couro'; m.bola(0,-.06,.595,.15,'#8a3a94',ry=.22,rz=.045,sub=2); m.bola(0,-.06,.60,.165,'#e0b448',ry=.235,rz=.030,sub=2); m.mat='liso'
+    prende(m,'gira'); m.brilho=1; [m.bola(.3*math.cos(a),.95+.1*math.sin(a),.55+.22*math.sin(a),.022+.012*(i%2),'#f8e06a',sub=1) for i,a in enumerate([.785*i for i in range(8)])]; m.brilho=0; prende(m,None)
 def nuvem_mont(m): prende(m,'corpo'); m.brilho=.12; [m.bola(x,y,.3+z,r,'#f4f8ff',rz=r*.55,sub=2,jit=.1,cima='#ffffff') for x,y,z,r in((0,0,0,.46),(-.36,.1,-.03,.32),(.36,.06,-.02,.33),(-.18,-.4,0,.32),(.2,-.38,.0,.3),(0,.45,.0,.34),(.05,.8,-.03,.22),(-.05,1.05,-.05,.13))]; m.brilho=0; prende(m,None)
 # --- veículos
 def cavalo_puxa(m,y,cor,boi):   # cavalo ou boi de tração, esculpido, com arreio, coleira e viseira

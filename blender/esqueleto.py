@@ -45,7 +45,7 @@ def armar(fam,p):
     bpy.ops.object.mode_set(mode='OBJECT'); return ob
 def vestir(m,ob,nome='M'):   # malha com cada pedaço preso no seu osso
     o=m.objeto(nome); o.parent=ob; g={}
-    for i,b in enumerate(m.vg):
+    for i,b in enumerate(m.vg+[None]*(len(o.data.vertices)-len(m.vg))):
         b=b or 'raiz'
         if b not in g: g[b]=o.vertex_groups.new(name=b)
         g[b].add([i],1.0,'REPLACE')

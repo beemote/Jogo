@@ -159,12 +159,19 @@ def farol(m,w,h):
     z=h*.62; m.torno(0,1.6,z,[(r*.95,0),(r*.95,.14)],12,'#2a3050'); [m.cil(math.cos(a)*r*.88,1.6+math.sin(a)*r*.88,z+.14,.03,.4,'#2a3050',4) for a in[.523*i for i in range(12)]]; m.brilho=1; m.cil(0,1.6,z+.14,.5,.9,'#ffe08a',10); m.brilho=0; [m.cil(math.cos(a)*.55,1.6+math.sin(a)*.55,z+.14,.04,.95,'#2a3050',4) for a in[1.047*i for i in range(6)]]; m.cil(0,1.6,z+1.05,.8,.8,'#c8342e',12,r1=.05); m.bola(0,1.6,z+1.9,.12,OURO); porta(m,0,-.2,.9,1.5,'#7a4a28')
 def poste(m,h): m.torno(0,0,0,[(.24,0),(.24,.2),(.1,.3),(.06,.4),(.05,h*.72)],8,'#333a58'); m.brilho=1; m.torno(0,0,h*.74,[(.11,0),(.17,h*.13)],6,'#ffd878'); m.brilho=0; [m.tubo([(math.cos(a)*.12,math.sin(a)*.12,h*.73),(math.cos(a)*.19,math.sin(a)*.19,h*.88)],.018,'#333a58',4) for a in[1.047*i for i in range(6)]]; m.torno(0,0,h*.72,[(.15,0),(.15,.04)],6,'#333a58'); m.torno(0,0,h*.88,[(.24,0),(.1,.12),(.02,.28)],6,'#333a58')
 def fonte(m,w,h,anjo=False):
-    r=w*.48; m.entra(0,r*.8,0,e=(1,.82,1)); m.torno(0,0,0,[(r,0,'#e8dcc4'),(r,.5,'#e8dcc4'),(r*.88,.5,'#f6eddc'),(r*.88,.3,'#e8dcc4')],20,'#e8dcc4'); m.brilho=.15; m.cil(0,0,.3,r*.88,.06,'#3f8fd0',20,topo='#5ab4e8'); m.brilho=0; m.torno(0,0,.3,[(.3,0),(.2,.5),(.24,.9),(1.0,1.15),(1.05,1.25),(.3,1.2),(.16,1.3),(.18,h*.42),(.55,h*.46),(.58,h*.5),(.1,h*.49)],12,'#c2cede'); m.sai()
-    m.brilho=.35; m.vento=.3
-    for i in range(10):
-        a=.628*i; c,s=math.cos(a),math.sin(a)*.82; m.tubo([(0,r*.8,h*.52),(c*.5,r*.8+s*.5,h*.66),(c*1.0,r*.8+s*1.0,h*.55),(c*1.25,r*.8+s*1.25,.35)],[.05,.05,.04,.03],'#a8e4ff',4,False)
+    r=w*.48; m.entra(0,r*.8,0,e=(1,.82,1)); m.torno(0,0,0,[(r,0,'#e8dcc4'),(r,.5,'#e8dcc4'),(r*.88,.5,'#f6eddc'),(r*.88,.3,'#e8dcc4')],20,'#e8dcc4'); m.brilho=.41; m.cil(0,0,.3,r*.88,.06,'#2f8fb4',28,topo='#3f9fc0'); m.brilho=0; m.torno(0,0,.3,[(.3,0),(.2,.5),(.24,.9),(1.0,1.15),(1.05,1.25),(.3,1.2),(.16,1.3),(.18,h*.42),(.55,h*.46),(.58,h*.5),(.1,h*.49)],12,'#c2cede'); m.sai()
+    m.brilho=.41; m.vento=.12   # .41 = água correndo (o shader faz as listras descerem)
+    m.cil(0,r*.8,h*.49,.50,.03,'#8fd0e8',14,topo='#b8e6f4')
+    for i in range(12):
+        a=.5236*i; c,s=math.cos(a),math.sin(a)*.82; R=r*(.70 if i%2 else .56); z0=h*.51; zt=.36; up=h*(.17 if i%2 else .25); Q=[]
+        for k in range(11): t=k/10; Q.append((c*R*t,r*.8+s*R*t,z0+up*4*t*(1-t)-(z0-zt)*t*t))
+        m.tubo(Q,[.020+.022*math.sin(math.pi*min(1,k/10*1.15))**.6*(1-.35*k/10) for k in range(11)],'#a9dcee',7,False)
+        x,y,_=Q[-1]
+        for k in range(5): b=1.257*k+i; m.bola(x+math.cos(b)*.09,y+math.sin(b)*.08,.40+.05*(k%3),.022,'#f0fbff',sub=0)
+        m.torno(x,y,.365,[(.06,0),(.15,.012),(.17,0)],10,'#bfe6f2')
+    m.tubo([(0,r*.8,h*.5),(0,r*.8,h*.64),(0,r*.8,h*.76)],[.05,.045,.012],'#e6f8fd',7)
     m.brilho=m.vento=0
-def bica(m,w,h): m.caixa(0,.4,0,w*.7,.4,h*.95,'#c2cede',tx=.8); cranio(m,0,.05,h*.6,w*.2,'#d8e2ee','#7f8ca8'); m.brilho=.4; m.vento=.3; m.tubo([(0,-.15,h*.6),(0,-.35,h*.45),(0,-.4,.3)],[.09,.1,.12],'#7fd4ff',6); m.brilho=m.vento=0; m.torno(0,-.4,0,[(w*.42,0),(w*.48,.35),(w*.4,.35),(w*.38,.2)],14,'#c2cede'); m.cil(0,-.4,.2,w*.38,.05,'#4fa8e0',14)
+def bica(m,w,h): m.caixa(0,.4,0,w*.7,.4,h*.95,'#c2cede',tx=.8); cranio(m,0,.05,h*.6,w*.2,'#d8e2ee','#7f8ca8'); m.brilho=.41; m.vento=.1; m.tubo([(0,-.15,h*.6),(0,-.35,h*.45),(0,-.4,.3)],[.09,.1,.12],'#7fd4ff',6); m.brilho=m.vento=0; m.torno(0,-.4,0,[(w*.42,0),(w*.48,.35),(w*.4,.35),(w*.38,.2)],14,'#c2cede'); m.cil(0,-.4,.2,w*.38,.05,'#4fa8e0',14)
 def bancomarmore(m,w,h,asas=False,x=0):
     cor='#cbd8ea'; m.entra(x,.2,0); [ (m.caixa(s*w*.44,0,0,.22,.7,h*.38,cor),m.cil(s*w*.46,.25,0,.1,h*.72,cor,7),m.bola(s*w*.46,.25,h*.75,.13,cor),m.bola(s*w*.44,-.25,h*.42,.17,cor)) for s in(-1,1)]; m.caixa(0,0,h*.3,w*.9,.7,.12,cor); m.caixa(0,0,h*.36,w*.82,.62,.06,'#a8323c' if not asas else cor); m.caixa(0,.28,h*.36,w*.88,.1,h*.28,'#a8323c' if not asas else cor); m.perfil([(-w*.45,h*.62),(w*.45,h*.62),(w*.3,h*.74),(0,h*.84),(-w*.3,h*.74)],.22,.36,cor)
     if asas:

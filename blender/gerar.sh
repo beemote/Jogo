@@ -12,3 +12,4 @@ json.dump(i,open('../dados/modelos3d.json','w'),separators=(',',':'),sort_keys=T
 P
 rm -rf indice_partes
 $B enxugar.py ../assets/modelos/props/*.glb   # arquivos menores (só mexe nos que ainda não passaram por aqui)
+$B suavizar.py ../assets/modelos/props/*.glb   # normais redondas (sem isto tudo fica facetado)

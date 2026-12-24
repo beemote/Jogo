@@ -72,7 +72,7 @@
   "fundo": -0.85
  },
  "capim": {
-  "porPedaco": 1300,
+  "porPedaco": 2000,"relva":0.72,"leve":0.5,
   "distancia": 34,
   "biomas": {
    "floresta": 1,

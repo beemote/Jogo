@@ -235,7 +235,7 @@ static func _morros(mapa:Vizinhos,d:Dictionary,alt:PackedFloat32Array,inst:Dicti
 				var A:PackedInt32Array=d[cam]
 				if A.size() and A[j*CH+i]>0 and _kit.has(A[j*CH+i]): g=A[j*CH+i]; esc=_tipo[g]==ESCADA
 			if g==0: continue
-			var cor:Color=(_kit[g][1] as Color).lightened(.16)
+			var cor:Color=(_kit[g][1] as Color).lightened(.16); cor=cor.lerp(Color("a89a88"),.42)   # rocha menos vermelha, casa com o resto
 			for L in [[0,1,2,3,0,1, PI*0,0],[0,-1,1,0,3,2, PI,0],[1,0,3,1,2,0, PI/2,0],[-1,0,0,2,1,3,-PI/2,0]]:   # [dx, dz, meus 2 cantos, os 2 dele, giro]
 				var b:Array=alt_de.call(i+L[0],j+L[1]); var ma:float=(a[L[2]]+a[L[3]])/2.0
 				var mb:float=(b[L[4]]+b[L[5]])/2.0 if L[0]==0 else (b[{0:1,1:0,2:3,3:2}[L[2]]]+b[{0:1,1:0,2:3,3:2}[L[3]]])/2.0
@@ -245,9 +245,19 @@ static func _morros(mapa:Vizinhos,d:Dictionary,alt:PackedFloat32Array,inst:Dicti
 				if esc:
 					_por(inst,"degrau_lado",Transform3D(Basis(Vector3.UP,L[6]+PI/2)*Basis(Vector3(1,0,0),0),Vector3(c.x,ma-.45,c.z)),cor); 
 				var n:=maxi(1,roundi(dh)); var s:=dh/n
+				if not esc:   # pedras caídas no pé e mato pendurado na beirada
+					var sd:=absi(hash(Vector3i(d.x0+i,d.y0+j,L[0]*2+L[1]))); var lado:=Vector3(L[1],0,L[0])*((sd%100)/100.0-.5)*.8; var fora:=Vector3(L[0],0,L[1])
+					if sd%5<2: _por(inst,"rochinha_%d"%(sd%4),Transform3D(Basis(Vector3.UP,float(sd%7)),c+fora*(.42+.2*float(sd%3))+lado),cor.lightened(.25))
+					if d.packs[j*CH+i] in ["campo","floresta","pantano"]: _por(inst,"capimalto_%d"%(sd%3) if sd%3 else "capimlarga_%d"%(sd%2),Transform3D(Basis(Vector3.UP,float(sd%6)),c+Vector3(0,dh,0)-fora*.10+lado))
 				for q in n:
 					var gi:float=L[6]; var nome:=("penhasco_topo_%d" if q==n-1 and not esc else "penhasco_%d")%((i*7+j*13+q*5)%3)
 					_por(inst,nome,Transform3D(Basis(Vector3.UP,gi).scaled(Vector3(1,s,1)),c+Vector3(0,q*s,0)-Vector3(L[0],0,L[1])*.04),cor.darkened(.10*(n-1-q)))
+			if not esc:   # quinas para fora: pilar de rocha
+				for Q in [[-1,-1,0],[1,-1,1],[-1,1,2],[1,1,3]]:
+					var h0:float=a[Q[2]]; var bx:Array=alt_de.call(i+Q[0],j); var bz:Array=alt_de.call(i,j+Q[1]); var vx:float=bx[Q[2]^1]; var vz:float=bz[Q[2]^2]; var mb:=maxf(vx,vz)
+					if h0-mb<.12: continue
+					var n:=maxi(1,roundi(h0-mb)); var s:=(h0-mb)/n
+					for q in n: _por(inst,"penhasco_quina_topo" if q==n-1 else "penhasco_quina",Transform3D(Basis(Vector3.UP,float((i*5+j*3+q)%6)).scaled(Vector3(1,s,1)),Vector3(i+.5+Q[0]*.44,mb+q*s,j+.5+Q[1]*.44)),cor.darkened(.10*(n-1-q)))
 			if esc:   # degraus deitados na rampa
 				var inc:=atan2(a[0]-a[2],1.0); _por(inst,"degrau",Transform3D(Basis(Vector3.RIGHT,inc),Vector3(i+.5,(a[0]+a[2])/2+.02,j+.5)),cor.lightened(.2))
 
@@ -285,7 +295,8 @@ static func _praca(d:Dictionary,idm:Image)->void:
 		for y in 4: for x in 4: if idm.get_pixel(i*4+x,j*4+y).r8>>4==2: idm.set_pixel(i*4+x,j*4+y,Color8(12*16+8,0,0))
 
 static func _capim(d:Dictionary,alt:PackedFloat32Array,img:Image,inst:Dictionary,idm:Image)->void:
-	var C:=cfg("capim"); var tot:=int(C.get("porPedaco",600)); var B:Dictionary=C.get("biomas",{}); var pfl:=float(C.get("flores",.05))
+	var C:=cfg("capim"); var tot:=int(C.get("porPedaco",600)); if OS.has_feature("mobile") or OS.has_feature("web"): tot=int(tot*float(C.get("leve",.5)))   # celular e navegador: metade do mato
+	var B:Dictionary=C.get("biomas",{}); var pfl:=float(C.get("flores",.05))
 	if tot<=0: return
 	var rua:={}; var r:=RandomNumberGenerator.new(); r.seed=hash(Vector2i(d.cx,d.cy)); var G2:PackedInt32Array=d.G2; var BR:PackedInt32Array=d.BR; var fl:=["branca","amarela","rosa","azul","vermelha"]; var tom:=r.randi()%5
 	for e in d.est.get("estrada",[]): rua[int(e[4])*CH+int(e[3])]=1
@@ -312,6 +323,7 @@ static func _capim(d:Dictionary,alt:PackedFloat32Array,img:Image,inst:Dictionary
 			elif e<.93: _por(inst,"capimoita_%d"%(n%2),TT,tj)
 			continue
 		if not verde and r.randf()<.85: continue
+		if verde and r.randf()<float(C.get("relva",.7)): var cr:=img.get_pixel(int(x*8),int(z*8)); cr.s=minf(.60,cr.s); cr.v=maxf(cr.v,.46); var er:=r.randf_range(.85,1.3); _por(inst,"capimrelva_%d"%(n%3),Transform3D(Basis(Vector3.UP,r.randf()*TAU).scaled(Vector3(er,er*r.randf_range(.8,1.25),er)),Vector3(x,y,z)),cr.lerp(Color("93a544"),.55).lerp(Color("c9c060"),r.randf()*.25)); continue
 		var s:=r.randf_range(.5,.95); var T:=Transform3D(Basis(Vector3.UP,r.randf()*TAU).scaled(Vector3(s,s*r.randf_range(.8,1.2),s)),Vector3(x,y,z)); var f:=r.randf()
 		if f<pfl: _por(inst,"florzinha_"+fl[(tom+r.randi()%2)%5],T)
 		elif f<pfl+.025: _por(inst,"pedrinha_%d"%(n%2),T,Color(.72,.72,.7))

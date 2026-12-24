@@ -56,15 +56,42 @@ def ponte(m,est,ponta=0):
 for e in('pedra','marmore','ardosia','madeira'):
     for n,p in(('m',0),('l',-1),('r',1)): ob(f'ponte_{e}_{n}',lambda m:ponte(m,e,p),0)
 # ---- paredão do morro: 1 m de largura × 1 m de altura; encosta no y=0 e sai para a frente (y-). Branco/cinza: a cor do bioma entra no jogo
-def penhasco(m,k,topo=False):
-    x=-.55
-    while x<.5:
-        w=random.uniform(.26,.44); 
-        casco(m,x+w/2,.04,.42 if topo else .5,w*.80,random.uniform(.36,.62),.72 if topo else .95,esc('#cfcfcf',random.uniform(.86,1.08)),'#ffffff',15)
-        x+=w
-    m.caixa(0,.22,0,1.02,.3,1.0,'#b8b8b8')
+def penhasco(m,k,topo=False):   # parede de rocha partida em blocos: as beiradas de todas as variações casam entre si
+    m.mat='rocha'; m.var=.03; NX,NZ=13,12; rr=random.Random(91); vv=random.Random(500+k*7+topo)
+    def cel(r,n): return [(r.uniform(0,1),r.uniform(0,1),r.uniform(0,1),r.uniform(-.35,.35),r.uniform(-.55,.10)) for _ in range(n)]
+    A=cel(rr,3); B=cel(vv,4)
+    def lasca(C,x,z,per):   # bloco mais perto (repete nos lados): saliência com a face inclinada + fresta entre blocos
+        D=[]
+        for cx,cz,a,ix,iz in C:
+            for ox in((-1,0,1) if per else (0,)):
+                for oz in((-1,0,1) if per else (0,)): dx,dz=x-cx-ox,(z-cz-oz)*1.25; D.append((dx*dx+dz*dz,.10+.30*a+ix*dx+iz*dz))
+        D.sort(); f=min(1,(math.sqrt(D[1][0])-math.sqrt(D[0][0]))/.085); return D[0][1],f
+    def prof(x,z):
+        w=min(1,max(0,min(x,1-x)/.16))*min(1,max(0,min(z,1-z)/.14)); a,fa=lasca(A,x,z,True); b,fb=lasca(B,x,z,True); d=a*(1-w)+b*w; f=fa*(1-w)+fb*w
+        return max(.03,d-.11*(1-f)),f
+    G=[]
+    for j in range(NZ+1):
+        lin=[]
+        for i in range(NX+1):
+            x,z=i/NX,j/NZ; d,f=prof(x,z); zz=z
+            if topo and z>.80: q=(z-.80)/.20; d=d*(1-.75*q*q)+.04*q; zz=z+.05*math.sin(q*3.1)*f
+            lin.append((m.P((x-.5,.06-d,zz)),d,f))
+        G.append(lin)
+    for j in range(NZ):
+        for i in range(NX):
+            q=[G[j][i],G[j][i+1],G[j+1][i+1],G[j+1][i]]; d=sum(t[1] for t in q)/4; f=sum(t[2] for t in q)/4; cima=q[0][1]-q[3][1]
+            m.F(tuple(t[0] for t in q),mix(mix('#625a62','#b4afae',f),'#f4ecdc',max(0,min(1,cima*9+(d-.22)*1.2))))
+    if topo: m.placa([(-.5,.02,1.0),(.5,.02,1.0),(.5,.3,1.0),(-.5,.3,1.0)],'#c8c0b4')
 for i in range(3): ob(f'penhasco_{i}',lambda m:penhasco(m,i),0)
 for i in range(3): ob(f'penhasco_topo_{i}',lambda m:penhasco(m,i,True),0)
+def quina(m,topo):   # pilar de rocha que fecha a quina do morro
+    m.mat='rocha'; n=11; ant=None
+    for j in range(8):
+        z=j/7; r=.30*(1-(.45*max(0,(z-.75)/.25)**2 if topo else 0)); an=[m.P((math.cos(6.2832*i/n)*r*(1+.16*math.sin(i*2.3+j//3*1.9)),math.sin(6.2832*i/n)*r*(1+.16*math.cos(i*1.7+j//3*2.7)),z)) for i in range(n)]
+        if ant: m.faixa(ant,an,mix('#8a8288','#ece2d2',.35+.5*(j%3)/2))
+        ant=an
+    if topo: m.F(ant,'#d8d0c0')
+ob('penhasco_quina',lambda m:quina(m,False),0); ob('penhasco_quina_topo',lambda m:quina(m,True),0)
 ob('degrau',lambda m:([m.caixa(-.5+.5*i,0,-.3,.47,.98,.42,esc('#dcdcdc',random.uniform(.9,1.1))) for i in(0,1,2)]),0)
 ob('degrau_lado',lambda m:(m.caixa(0,0,-.3,.26,1.02,.75,'#c4c4c4'),m.caixa(0,0,.45,.32,1.02,.1,'#f0f0f0')),0)
 # ---- capim, flores e pedrinhas espalhados (branco: a cor vem do chão)
@@ -72,10 +99,18 @@ def tufo(m,n,h):
     m.vento=1; m.mat='folha'; m.quina=0
     for i in range(n): a=random.uniform(0,6.28); r=random.uniform(0,.13); m.folha((math.cos(a)*r,math.sin(a)*r,0),a,random.uniform(.6,1)*h*.75,.085,esc('#ffffff',random.uniform(.8,1)),ergue=1.35,cai=.35,seg=2,vento=.8)
 for i,(n,h) in enumerate(((7,.42),(5,.3),(9,.55))): ob(f'capim_{i}',lambda m:tufo(m,n,h),0)
+def relva(m,n):   # tapete de lâminas baixas (branco: a cor vem do chão) — o gramado de verdade
+    m.vento=1; m.mat='folha'; m.quina=0
+    m.brilho=.06
+    for i in range(n):   # lâmina de 3 triângulos (leve: são milhares); o shader mostra os dois lados
+        a=2.39996*i; r=.46*math.sqrt((i+.5)/n); b=random.uniform(0,6.28); h=random.uniform(.20,.38); l=random.uniform(.07,.17); w=random.uniform(.020,.030); x,y=math.cos(a)*r,math.sin(a)*r; dx,dy=math.cos(b),math.sin(b); c=esc('#ffffff',random.uniform(.74,1.04))
+        m.vento=0; A=[m.P((x-dy*w*s,y+dx*w*s,0)) for s in(1,-1)]; m.vento=.45; B=[m.P((x+dx*l*.4-dy*w*.85*s,y+dy*l*.4+dx*w*.85*s,h*.6)) for s in(1,-1)]; T=m.P((x+dx*l,y+dy*l,h)); m.F((A[0],A[1],B[1],B[0]),esc(c,.86)); m.vento=.8; m.F((B[0],B[1],T),esc(c,1.06))
+    m.brilho=0
+for i in range(3): ob(f'capimrelva_{i}',lambda m:relva(m,24),0)
 # ---- beiradas: onde o mato encontra o caminho sempre há tufo alto, flor em moita, pedra facetada e planta de folha larga
 def tufao(m,n,h):
     m.mat='folha'; m.quina=0
-    for i in range(n): a=random.uniform(0,6.28); r=random.uniform(0,.24); c=mix('#6d7a30','#cbc266',random.random()**1.3); m.folha((math.cos(a)*r,math.sin(a)*r,0),a,random.uniform(.55,1.15)*h,.075,c,ergue=1.5,cai=random.uniform(.25,.6),seg=3,vento=.9)
+    for i in range(n): a=random.uniform(0,6.28); r=random.uniform(0,.24); c=mix('#55702c','#b4bc58',random.random()**1.4); m.folha((math.cos(a)*r,math.sin(a)*r,0),a,random.uniform(.55,1.15)*h,.075,c,ergue=1.5,cai=random.uniform(.25,.6),seg=3,vento=.9)
 for i,(n,h) in enumerate(((20,.62),(15,.48),(26,.78))): ob(f'capimalto_{i}',lambda m:tufao(m,n,h),0)
 def larga(m,n,c,c2):
     m.mat='folha'; m.quina=0

@@ -11,4 +11,4 @@ for a in glob.glob('indice_partes/*.json'):
 json.dump(d,open(o,'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True); print(len(d['personagens']),'personagens',len(d['familias']),'famílias')
 P
 rm -rf indice_partes
-find ../assets/modelos/chars ../assets/modelos/anim -name '*.glb' -newer $M -print0 | xargs -0 -r $B enxugar.py; rm -f $M   # arquivos menores (só mexe nos que ainda não passaram por aqui)
+find ../assets/modelos/chars ../assets/modelos/anim -name '*.glb' -newer $M -print0 | xargs -0 -r $B enxugar.py; $B suavizar.py ../assets/modelos/chars/*.glb; rm -f $M   # arquivos menores (só mexe nos que ainda não passaram por aqui)

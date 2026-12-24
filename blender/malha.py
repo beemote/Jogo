@@ -131,8 +131,9 @@ class Malha:
         s.F(a,cor); s.F(b[::-1],cor)
         for i in range(m): s.F((a[(i+1)%m],a[i],b[i],b[(i+1)%m]),lado or esc(cor,.85))
         return s
-    def folha(s,p0,ang,comp,larg,cor,ergue=.6,cai=.5,seg=3,vento=.6):   # folha comprida que sobe e cai (palmeira, samambaia, capim)
-        v0=s.vento; dx,dy=math.cos(ang),math.sin(ang); px,py=-dy,dx; ant=None
+    def folha(s,p0,ang,comp,larg,cor,ergue=.6,cai=.5,seg=3,vento=.6,corta=False):   # corta = o shader recorta em folhinhas; senão a lâmina fica inteira (brilho .06 = marca)
+        # folha comprida que sobe e cai (palmeira, samambaia, capim)
+        v0,b0=s.vento,s.brilho; s.brilho=b0 or (0 if corta else .06); dx,dy=math.cos(ang),math.sin(ang); px,py=-dy,dx; ant=None
         for i in range(seg+1):
             t=i/seg; r=comp*t; z=p0[2]+comp*(ergue*t-cai*t*t*1.6); w=larg*math.sin(math.pi*(.18+.82*t))*.5 if i<seg else 0
             c0=(p0[0]+dx*r,p0[1]+dy*r,z); s.vento=vento*t
@@ -141,7 +142,7 @@ class Malha:
                 for k in (0,1):
                     q=(ant[k],ant[k+1],an[k+1],an[k]); s.F(q,cor if k else esc(cor,.86)); s.F(q[::-1],esc(cor,.72))
             ant=an
-        s.vento=v0; return s
+        s.vento,s.brilho=v0,b0; return s
     def _telhado(s,x,y,z,w,d,h,cor,beiral=.35,eixo='x',parede=None,esp=.14,fiadas=0,cumeeira=None):   # duas águas; eixo = direção da cumeeira
         rz=0 if eixo=='x' else 90
         if eixo=='y': w,d=d,w
@@ -250,6 +251,9 @@ class Malha:
                     if fc.normal.z<-.5: continue
                     for l in fc.loops: x=l[cl]; k=1.20+.16*max(0,fc.normal.z); l[cl]=(min(1,x[0]*k+.02),min(1,x[1]*k+.02),min(1,x[2]*k+.01),x[3])
             bm.to_mesh(me); bm.free()
+            if ed and any(s.vg):   # o chanfro cria pontos novos: cada um fica com o osso do ponto de origem (senão ele não anda junto)
+                from mathutils.kdtree import KDTree
+                kd=KDTree(len(s.v)); [kd.insert(p,i) for i,p in enumerate(s.v)]; kd.balance(); s.vg=[s.vg[kd.find(v.co)[1]] for v in me.vertices]
         me.update(); return me
     def objeto(s,nome,colecao=None):
         o=bpy.data.objects.new(nome,s.malha(nome)); (colecao or bpy.context.scene.collection).objects.link(o); return o

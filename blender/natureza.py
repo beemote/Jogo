@@ -41,7 +41,7 @@ def copa(m,c,rx,rz,cor,claro,n=7,jit=.35,vento=.35,sub=1):   # várias moitas de
         a=2*math.pi*i/n+R(m,-.3,.3); z=R(m,-.45,.55); k=math.sqrt(max(0,1-z*z))*.62; rr=R(m,.38,.50)*rx; L.append((c[0]+math.cos(a)*rx*k,c[1]+math.sin(a)*rx*k,c[2]+z*rz*.75,rr,rr*.86))
     L.append((c[0],c[1],c[2]+rz*.62,rx*.46,rz*.44))
     for x,y,z,r1,r2 in L:
-        m.vento=vento*.7; m.bola(x,y,z,r1*.86,esq,rz=r2*.84,jit=jit*.4,sub=0,cima=cor); folhas(m,(x,y,z),r1,r1,r2,cor,claro,max(12,min(34,int(r1*r1*60))),f,vento)
+        m.vento=vento*.7; m.brilho=.02; m.bola(x,y,z,r1*.86,esq,rz=r2*.84,jit=jit*.4,sub=1,cima=cor); m.brilho=0; folhas(m,(x,y,z),r1,r1,r2,cor,claro,max(12,min(34,int(r1*r1*60))),f,vento)
     m.vento,m.mat=0,m0
 def frutas(m,c,rx,rz,cor,n=12,r=.09,brilho=0):
     m.brilho=brilho; m.vento=.35
@@ -70,10 +70,10 @@ def pinheiro(m,w,h,verde,claro,marrom,neve=False,and_=5):
     v0=m.mat; m.mat='casca'; m.cil(0,0,0,w*.075,h*.34,marrom,7,r1=w*.055); raizes(m,w*.065,marrom,5); m.mat='folha'; and_=max(5,and_+1); esq=mix(esc(verde,.55),'#22384e',.25)
     for i in range(and_):   # saias de ramos largos, escuros por dentro e claros na ponta
         t=i/and_; r=w*.52*(1-t*.80); z=h*(.20+.70*t); m.vento=.15+.25*t; hh=h*.26*(1-t*.3)
-        m.cil(0,0,z-.03*h,r*.72,hh,esq,9,r1=.01)
+        m.brilho=.02; m.cil(0,0,z-.03*h,r*.72,hh,esq,9,r1=.01); m.brilho=0
         for k,(n,q,dz,c) in enumerate(((11,1.0,0,mix(verde,claro,.15)),(9,.76,.055,mix(verde,claro,.5)),(7,.50,.115,claro))):
             c='#eef4fb' if neve and k>0 else c
-            for j in range(n): a=6.2832*j/n+i*.7+k*.35+R(m,-.1,.1); l=r*q*R(m,.92,1.1); m.folha((math.cos(a)*r*.10,math.sin(a)*r*.10,z+hh*(.40+dz*3)),a,l,l*.52,esc(c,R(m,.92,1.08)),ergue=.05,cai=.42,seg=3)
+            for j in range(n): a=6.2832*j/n+i*.7+k*.35+R(m,-.1,.1); l=r*q*R(m,.92,1.1); m.folha((math.cos(a)*r*.10,math.sin(a)*r*.10,z+hh*(.40+dz*3)),a,l,l*.52,esc(c,R(m,.92,1.08)),ergue=.05,cai=.42,seg=3,corta=True)
     m.vento=0; m.mat=v0
 def fronde(m,p,ang,comp,larg,verde,claro,ergue):   # folha de palmeira dobrada ao meio, com a beirada recortada em dentes
     v0,mt=m.vento,m.mat; m.mat='folha'; n=8; dx,dy=math.cos(ang),math.sin(ang); px,py=-dy,dx; E=[];A=[]
