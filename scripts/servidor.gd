@@ -49,9 +49,14 @@ func abrir(p := PORTA) -> bool:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(pasta + "/p")); contas = _le("contas.json", {}); M = _le("mundo.json", {}).merged(M); M.seq = int(M.seq); Mundo.carrega_continente()
 	for o in M.ordens: _inteiros(o.item); o.id = int(o.id); o.n = int(o.n); o.preco = int(o.preco)
 	udp = PacketPeerUDP.new(); udp.set_broadcast_enabled(true); udp.set_dest_address("255.255.255.255", PORTA_AVISO); return true
-func fechar() -> void:
-	gravar(); for g in gente.values(): g.ws.close()
-	tcp.stop(); gente.clear(); canais.clear()
+func fechar(aviso := "") -> void:   ## com aviso, quem está dentro volta ao menu; sem aviso, tenta voltar sozinho
+	gravar(); tcp.stop()
+	if aviso != "":
+		for g in gente.values(): if g.ws.get_ready_state() == WebSocketPeer.STATE_OPEN: g.ws.put_packet(var_to_bytes(["nao", aviso]))
+		for k in 8: for g in gente.values(): g.ws.poll()
+		OS.delay_msec(300)   # dá tempo de o recado chegar antes de a ligação fechar
+	for g in gente.values(): g.ws.close(); g.ws.poll()
+	gente.clear(); canais.clear()
 func _le(a: String, padrao):
 	var c := pasta + "/" + a; if not FileAccess.file_exists(c): return padrao
 	var d = JSON.parse_string(FileAccess.get_file_as_string(c)); return d if d is Dictionary else padrao

@@ -109,11 +109,12 @@ func p8() -> void:  # dedos (EXTRA=--toque)
 	var cx = {}; for x in H.bots: cx[x.rotulo if x.rotulo != "" else x.tipo] = x
 	await toca(meio(cx["Q"]), 2); await espera(0.5); ok(J.recarga.size() > 0, "Q com o outro dedo"); await dedo(j, false, 1); var parou = J.position; await espera(0.6); ok(J.position.distance_to(parou) < 1.0, "não parou ao soltar")
 	await dedo(meio(cx["E"]), true); await arrasta(meio(cx["E"]) + Vector2(-70, -40)); ok(P.mira_no.visible, "mira ao arrastar"); await dedo(meio(cx["E"]) + Vector2(-70, -40), false); await espera(0.4); ok(not P.mira_no.visible, "mira some"); ok(J.recarga.size() > 1, "E mirado")
-	var menus = H.find_children("*", "TextureButton", true, false); for m in menus: await espera(0.2); await toca(meio(m)); ok(H.jan != null, "menu " + m.tooltip_text); if H.jan: var x = acha(H.jan, "X"); ok(x != null, "sem X em " + m.tooltip_text); if x: await toca(meio(x)); ok(H.jan == null, "X não fecha " + m.tooltip_text); H.fechar()
+	var menus = H.find_children("*", "TextureButton", true, false); for m in menus.filter(func(b): return b.is_visible_in_tree()): await espera(0.2); await toca(meio(m)); ok(H.jan != null, "menu " + m.tooltip_text); if H.jan: var x = acha(H.jan, "X"); ok(x != null, "sem X em " + m.tooltip_text); if x: await toca(meio(x)); ok(H.jan == null, "X não fecha " + m.tooltip_text); H.fechar()
 	var alvo = bicho("javali", 1, J.position.x + 5, J.position.z)[0]; await espera(0.3); for k in 40: if is_instance_valid(alvo) and not alvo.morto: await toca(meio(cx["acao"]))
 	ok(not is_instance_valid(alvo) or alvo.morto, "botão atacar mata"); var v = J.vida; J.vida = 50; await toca(meio(cx["pocao"])) if Jogo.equip.has("pocao") else null
 	J.fora_combate = 99; Jogo.equip.montaria = Jogo.it("cavalo", 3); await toca(meio(cx["montar"])); await espera(1.8); ok(Jogo.montado, "montar pelo botão"); print("RUINS ", ruins); fim()
 func H_(): return P.hud
+func _exit_tree() -> void: if parte == "9" and Jogo.viajando: print("SAIU DO MAPA rumo a ", Jogo.zona, " de ", P.jogador.position, " ordem ", str(P.jogador.ordem).left(120), " caminho ", P.jogador.caminho); OS.kill(OS.get_process_id())
 func p9() -> void:  # joga o começo inteiro de verdade, seguindo só a guia da tela
 	Jogo.vaga = 9; Jogo.novo("Nina", {"cabelo": "cabelo_coque", "cor_cabelo": 1, "barba": false, "pele": 2}); Jogo.primeira = arg("arma", "gelo"); Jogo.equip = {}; Jogo.mochila = []; Jogo.reis = 0.0; Jogo.no_pouso = true; Jogo.lugar = [Mundo.pouso.x - 3.0, Mundo.pouso.y + 1.5]; await espera(0.3); P.inicio.entra(); await espera(0.6)
 	var J = P.jogador; var t = 0.0; var ult = -1; var quando = 0.0; var ate = int(arg("ate", "20")); var de = int(arg("de", "0"))
@@ -318,7 +319,7 @@ func p20() -> void:  # abre os mapas do continente, um por um (--de=, --passo=)
 		var z = Mundo.zona.id; ok(z == fila[et - 1], "mapa " + z); for s in P.mundo.saidas: _alcanca(Vector3(s.x, 0, s.z), "saída " + s.para)
 		ok(P.mundo.saidas.size() == Mundo.zona.viz.size(), z + " saídas")
 		for b in P.baus: if b.tipo == "entrada": _alcanca(b.p, b.titulo)
-		for r in P.mundo.recursos: if r.id == "peixe": continue
+		for r in P.mundo.recursos: for s in P.mundo.saidas: ok(Vector2(s.x - r.p.x, s.z - r.p.z).length() > 5, z + " " + r.id + " na passagem")
 		for g in P.grupos: if g.has("chefe"): _alcanca(Vector3(g.x, 0, g.z), g.chefe, 6.0)
 		if z != "porto_ipe": ok(P.mundo.recursos.size() > 20 or Mundo.zona.tipo == "cidade", z + " recursos"); ok(P.grupos.size() > 5 or Mundo.zona.tipo == "cidade", z + " grupos %d" % P.grupos.size())
 		await espera(0.1)

@@ -131,6 +131,7 @@ func _baus_mundo() -> void:
 	for b in mundo.dados.baus: var i = Pecas.inst("bau"); i.position = Vector3(b[0], mundo.h(b[0], b[1]), b[1]); i.rotation.y = randf() * TAU; add_child(i); baus.append({"no": i, "p": i.position, "t": int(b[2]), "cheio": true, "volta": 0.0, "tipo": "bau", "r": 1.7})
 var _ri = 0
 func _recursos() -> void:
+	mundo.recursos = mundo.recursos.filter(func(r): return mundo.saidas.all(func(s): return Vector2(s.x - r.p.x, s.z - r.p.z).length() > 5.0))   # nada para colher em cima da passagem: ninguém viaja sem querer
 	for r in mundo.recursos:
 		r["i"] = _ri; _ri += 1
 		r.tot = 4 + (2 if r.id == "madeira" else 0); r.cheio = r.tot; var n = MeshInstance3D.new(); n.mesh = malha_rec(r); n.position = r.p; n.rotation.y = r.g; n.scale = Vector3.ONE * r.e; n.visibility_range_end = 75; mundo.add_child(n); r.no = n; if r.id == "peixe": n.create_tween().set_loops().tween_property(n, "rotation:y", TAU, 9.0).as_relative()
@@ -421,6 +422,7 @@ func _perto_rec(id: String, t: int, mais := false) -> Dictionary:
 	var m = {}; var md = 1e9
 	for r in mundo.recursos:
 		if r.id != id or r.cheio <= 0 or (r.t < t if mais else r.t != t): continue
+		if r.t > t and not jogador.da_conta(r): continue
 		var d = r.p.distance_squared_to(jogador.position); if d < md: md = d; m = {"p": r.p, "alt": 3.0 if id == "madeira" else 1.7}
 	return m
 func _perto_bicho(t: int, mais := true, ident := "") -> Dictionary:
@@ -624,7 +626,7 @@ func _perto(d: float, noite: float) -> void:
 			var ds = Vector2(s.x - p.x, s.z - p.z).length()
 			if _negada == s.l:
 				if ds > 4.5: _negada = ""
-			elif ds < 1.7: passa(s); return
+			elif ds < 1.7 and not jogador.ordem.get("tipo", "") in ["coletar", "bater", "esfolar"]: passa(s); return
 	for r in mundo.recursos: if r.cheio <= 0: r.volta -= 0.25; if r.volta <= 0: r.cheio = r.tot; r.no.visible = true; r.no.mesh = malha_rec(r); r.no.scale = Vector3.ONE * 0.05; create_tween().tween_property(r.no, "scale", Vector3.ONE * r.e, 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for b in baus: if not b.cheio: b.volta -= 0.25; if b.volta <= 0: b.cheio = true; b.no.mesh = Pecas.malha("bau")
 	if tumulo_no == null and Jogo.tumulo_aqui(): _tumulo()

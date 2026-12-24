@@ -55,7 +55,7 @@ func abre_mundo(nome: String) -> bool:   ## este aparelho vira o mundo para os a
 	if servidor: return true
 	var s := Servidor.new(); s.nome_mundo = nome; if not s.abrir(): s.free(); return false
 	servidor = s; add_child(s); return true
-func fecha_mundo() -> void: if servidor and not dedicado: servidor.fechar(); servidor.queue_free(); servidor = null
+func fecha_mundo() -> void: if servidor and not dedicado: servidor.fechar("O dono fechou este mundo"); servidor.queue_free(); servidor = null
 static func meus_enderecos() -> Array: return Array(IP.get_local_addresses()).filter(func(x): return x.begins_with("192.168.") or x.begins_with("10.") or (x.begins_with("172.") and int(x.get_slice(".", 1)) in range(16, 32)))
 static func url(e: String) -> String:
 	e = e.strip_edges(); if "://" in e: return e.replace("https://", "wss://").replace("http://", "ws://")

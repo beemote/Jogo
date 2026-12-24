@@ -25,7 +25,7 @@ func outro(n: String) -> Outro:
 	for o in Rede.P.on.gente.values(): if o.nome == n: return o
 	return null
 func entra(arma := "espada_a", t := 4, zona := "porto_ipe") -> void:
-	Rede.liga("127.0.0.1:" + arg("porta", "7711"), "conta_" + quem, "segredo", true); await ate(func(): return Rede.fase == "conta", 8, "criou a conta"); Rede.manda(["nome", 0, "Heroi " + quem]); var m = await Rede.resposta; ok(m[1], "nome aceito")
+	Rede.liga("127.0.0.1:" + ("7575" if parte == "6" else arg("porta", "7711")), "conta_" + quem, "segredo", true); await ate(func(): return Rede.fase == "conta", 8, "criou a conta"); Rede.manda(["nome", 0, "Heroi " + quem]); var m = await Rede.resposta; ok(m[1], "nome aceito")
 	Jogo.vaga = 0; Jogo.visto_fim = true; Jogo.novo("Heroi " + quem, {"cabelo": "cabelo_longo", "cor_cabelo": {"a": 4, "b": 1, "c": 6}[quem], "barba": false, "pele": 1}); Jogo.contagem["fim2"] = 1; Jogo.primeira = Dados.linha(arma)
 	var tp: String = {"a": "placa", "b": "pano", "c": "couro"}[quem]; Jogo.equip = {"arma": Jogo.it(arma, t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "montaria": Jogo.it("cavalo", 3)}; Jogo.reis = 50000.0; Jogo.missao = Dados.MISSOES.size()
 	for k in Dados.TALENTOS.Combate: Jogo.talentos[k] = [20, 0.0]
@@ -128,7 +128,7 @@ func p4() -> void:   # queda da ligação e personagem guardado no servidor
 	await entra("espada_a", 4); Jogo.por("barra", 4, 7); P.salva_tudo(); await espera(0.5); Rede.ws.close(); await ate(func(): return Rede.fase == "volta" or Rede.fase == "ligando", 6, "percebeu a queda"); await ate(func(): return Rede.fase == "dentro" and P.on.canal != "", 15, "voltou sozinho"); ok(Jogo.tem("barra", 4) == 7, "mochila intacta")
 	P.troca_personagem(); await espera(4.0); P = Rede.P; ok(Rede.fase == "conta" and P.jogador == null, "escolha de personagem"); ok(Jogo.ver(0).get("nome", "") == "Heroi a", "personagem na lista"); Jogo.mochila = []; P.inicio._escolhe(0); await no_mapa(); ok(Jogo.tem("barra", 4) == 7, "carregou do servidor")
 	ok(not FileAccess.file_exists("user://ferrovento_0.json"), "não mexeu nos personagens deste aparelho"); P.sai_do_mundo(); await espera(4.0); ok(not Rede.online and Rede.P.jogador == null, "voltou ao início")
-	Rede.liga("127.0.0.1:" + arg("porta", "7711"), "conta_a", "errada", false); var m = await Rede.resposta; ok(m[0] == "nao", "senha errada recusada: " + str(m[1])); Rede.liga("127.0.0.1:" + arg("porta", "7711"), "conta_a", "segredo", false); m = await Rede.resposta; ok(m[0] == "dentro" and m[3][0].nome == "Heroi a", "senha certa")
+	Rede.liga("127.0.0.1:" + ("7575" if parte == "6" else arg("porta", "7711")), "conta_a", "errada", false); var m = await Rede.resposta; ok(m[0] == "nao", "senha errada recusada: " + str(m[1])); Rede.liga("127.0.0.1:" + arg("porta", "7711"), "conta_a", "segredo", false); m = await Rede.resposta; ok(m[0] == "dentro" and m[3][0].nome == "Heroi a", "senha certa")
 func p5() -> void:   # fotos: a desenha, b e c só jogam
 	if quem == "a": P.inicio.online(); await espera(3.0); await foto("5online")
 	Mundo.carrega_continente(); await entra({"a": "espada_c", "b": "fogo_a", "c": "arco_a"}[quem], 5); vai({"a": 0, "b": 3, "c": -3}[quem], {"a": 12, "b": 10, "c": 9}[quem]); marca("5" + quem); for x in ["a", "b", "c"]: await sinal("5" + x)
@@ -146,3 +146,13 @@ func p5() -> void:   # fotos: a desenha, b e c só jogam
 		await sinal("feira"); for q in [["barra", 4, 20, 95], ["machado_b", 5, 1, 4200], ["peito_placa", 5, 1, 3800], ["couro", 3, 60, 22]]: Rede.manda(["feira", "vende", {"id": q[0], "t": q[1], "e": 0, "q": 1 if q[2] == 1 else 0, "n": q[2]}, q[3] + (5 if quem == "b" else 0)]); await espera(0.1)
 		await sinal("vai"); await sinal("la"); Jogo.lugar = [0.0, 9.0]; P.viajar(mortal(), "C"); await espera(1.0); await no_mapa(); vai(P.on.torre[0].x + (0 if quem == "b" else 7), P.on.torre[0].y + (7 if quem == "b" else 3)); P.jogador.vida_max = 9000; P.jogador.vida = 9000; await sinal("luta")
 		while not FileAccess.file_exists(out + "/s_fim5"): var a = outro("Heroi a"); if a: P.jogador.energia = 100; P.jogador.usar(["Q", "W", "E"][randi() % 3], a.position); await espera(0.7)
+
+func p6() -> void:   # "a" abre o mundo de dentro do jogo e joga nele; b e c entram; "a" fecha
+	if quem == "a": await espera(0.5); ok(Rede.abre_mundo("Mundo do a"), "abriu o mundo"); marca("aberto")
+	else: await sinal("aberto")
+	await entra("espada_a"); marca("6" + quem); for x in ["a", "b", "c"]: await sinal("6" + x)
+	for x in ["a", "b", "c"]: if x != quem: await ate(func(): return outro("Heroi " + x) != null, 10, "vê " + x)
+	Rede.fala("mapa", "oi de " + quem); await ate(func(): return Rede.conversa.filter(func(l): return l[0] == "mapa").size() >= 3, 6, "conversa chega a todos")
+	marca("7" + quem); for x in ["a", "b", "c"]: await sinal("7" + x)
+	if quem == "a": P.sai_do_mundo(); await espera(0.5); Rede.fecha_mundo(); ok(Rede.servidor == null, "fechou"); ok(Rede.P != null and Rede.P.jogador == null, "voltou ao menu"); await espera(3)
+	else: await espera(5); await ate(func(): return Rede.fase == "" and Rede.P != null and Rede.P.jogador == null, 8, "percebeu que o mundo fechou"); ok(Rede.P.inicio.aviso_m != "" or Rede.motivo != "" or not Rede.P.inicio.find_children("*", "Label", true, false).filter(func(l): return "fechou" in l.text).is_empty(), "leu o aviso"); await espera(2)

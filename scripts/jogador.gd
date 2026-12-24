@@ -214,10 +214,11 @@ func _bate(a: Ator) -> void:
 	if morto or not is_instance_valid(a) or a.morto: return
 	if l.has("tiro"): P.atira(self, rotation.y, {"n": "", "el": "vento" if l.tiro == "flecha" else l.tiro, "t": "tiro", "dano": 1.0, "alc": 13, "vel": 24, "fx": "flecha" if l.tiro == "flecha" else "", "guia": true, "est": ["lento", 1.4, 0.3], "alvo": a}); Som.toca("flecha" if l.tiro == "flecha" else "golpe_2", 0.7)
 	else: Som.toca("golpe_%d" % (randi() % 3), 0.7); P.efe.en("corte", "aco", position + Vector3(0, 1.0, 0), Vector3((1 if golpe_n % 2 else -1) * l.alc, 1.4, l.alc), 0.24, {"rot": Vector3(0, rotation.y, randf_range(-0.3, 0.3)), "forca": 1.1}); bater(a, 1.0)
+func da_conta(r: Dictionary) -> bool: return r.t <= maxi(Jogo.equip.kit.t if Jogo.equip.has("kit") else 0, 1) + 1 and (r.t <= 2 or Jogo.niv("c_" + r.id) >= Dados.PEDE[r.t] - 2)   ## tem ferramenta e talento para colher isto
 func _colhe(r: Dictionary, d: float) -> void:
 	if Jogo.montado: desmontar()
 	var t: int = r.t; var kit: int = Jogo.equip.kit.t if Jogo.equip.has("kit") else 0; var tal = Jogo.niv("c_" + r.id)
-	if t > maxi(kit, 1) + 1 or (t > 2 and tal < Dados.PEDE[t] - 2): Jogo.aviso.emit("Precisa de ferramentas %s e talento %d" % [Dados.NIVEIS[t - 1], maxi(0, Dados.PEDE[t] - 2)], Color("ff8a6a")); Som.toca("erro"); ordem = {}; return
+	if not da_conta(r): Jogo.aviso.emit("Precisa de ferramentas %s e talento %d" % [Dados.NIVEIS[t - 1], maxi(0, Dados.PEDE[t] - 2)], Color("ff8a6a")); Som.toca("erro"); ordem = {}; return
 	if colhendo.is_empty():
 		colhendo = {"t": 0.0, "d": maxf(0.7, 1.9 * (1.0 + 0.12 * (t - kit)) / (1.0 + 0.012 * tal) / (1.0 + (estados.farto[1] if estados.has("farto") else 0.0))), "s": 0.0, "f": randf_range(0.4, 0.75)}; if r.id == "peixe": colhendo.d *= 2.2; _boia(r.p)
 		var fer: String = {"madeira": "machadinha", "pedra": "picareta", "minerio": "picareta", "fibra": "foice", "couro": "faca", "peixe": "vara"}[r.id]; segura(fer); tr_anim = 0
