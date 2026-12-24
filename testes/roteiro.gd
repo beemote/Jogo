@@ -199,9 +199,10 @@ func p32() -> void:   # vitrine do herói: --l=arma:roupa:nivel,...
 func p33() -> void: comeca("espada_a", 4, "placa"); await espera(1.0); vai(8, 14); await espera(1.0); await foto("33_" + arg("hora")); fim()   # como fica cada hora do dia
 func p34() -> void:   # suprema no mapa: --h=sup_1 --t= segundos --hora=
 	P.teste["tempo"] = 1; await arena("fogo_h", 7, "placa"); var vr := arg("vai", ""); if vr != "": vai(float(vr.get_slice(",", 0)), float(vr.get_slice(",", 1)))
-	await espera(0.3); P.hud.visible = arg("hud") != ""; var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; var id := arg("h", "sup_1"); var H: Dictionary = Dados.HAB[id]; var p: Vector3 = await feras(arg("bicho", "esqueleto"), maxf(H.alc, 2.5), 4)
+	await espera(0.3); P.hud.visible = arg("hud") != ""; var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; var id := arg("h", "sup_1"); var H: Dictionary = Dados.HAB[id]; var p: Vector3 = await feras(arg("bicho", "esqueleto"), 5, 4)
 	for c in P.criaturas: c.vida_max = 1e7; c.vida = 1e7; c.atk = 0; c.espera_atk = 1e9; c.habs = []
-	await espera(0.3); J.recarga.clear(); J.energia = 9999; J.lancar(id, p); var t0 := 0.0
+	await espera(0.3); J.recarga.clear(); J.energia = 9999; if arg("anda") != "": Input.action_press(arg("anda")); await espera(0.2)
+	J.lancar(id, P.criaturas[0].position); var t0 := 0.0
 	for q in arg("t", "0.6,1.5,2.5,3.5,4.5,5.5").split(","): await espera(float(q) - t0); t0 = float(q); await foto("%s_%s" % [id, q])
 	var L := []; for c in P.criaturas: L.append(int(1e7 - c.vida))
 	print("dano ", L, " atk ", int(J.atk)); fim()
@@ -209,3 +210,11 @@ func p35() -> void:   # botão X e cartas das supremas (EXTRA=--toque para o cel
 	comeca("fogo_a", 4, "placa"); await espera(0.3); vai(100, 60); await feras("onca", 4, 2); P.mira(P.criaturas[0]); await espera(0.5); await foto("35barra")
 	P.hud.janela("habilidades"); await espera(0.4); await foto("35topo"); for x in P.hud.jan.find_children("*", "ScrollContainer", true, false): x.scroll_vertical = 100000
 	await espera(0.2); await foto("35fim"); fim()
+func p36() -> void:   # demonstração: habilidades X soltas em sequência, lutando e andando (--hs=1,2,3)
+	await arena("fogo_h", 7, "placa"); await espera(0.3); P.hud.visible = false; var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7
+	await feras("esqueleto", 5, 5); for c in P.criaturas: c.vida_max = 1e7; c.vida = 1e7; c.vel_base *= 0.8
+	var lados := ["ui_right", "ui_down", "ui_left", "ui_up"]; var i := 0
+	for n in arg("hs", "1,2,3,4,5,6").split(","):
+		var perto = P.criaturas.filter(func(c): return J.dist(c) < 14); if perto.is_empty(): await feras("esqueleto", 5, 5); perto = P.criaturas; for c in perto: c.vida_max = 1e7; c.vida = 1e7
+		var l: String = lados[i % 4]; i += 1; J.recarga.clear(); J.energia = 9999; J.lancar("sup_" + n, perto[0].position); await espera(0.12); Input.action_press(l); await espera(1.3); Input.action_release(l); await espera(0.75)
+	print("andou ate ", J.position); fim()

@@ -56,7 +56,7 @@ func _habs(resto: int) -> void:
 		if id.begins_with("m_") or id.begins_with("c_"): continue
 		vai(100, 60); limpa(); J.vida_max = 9000; J.vida = 5000; J.energia = 0.0; J.energia_max = 999; J.recarga.clear(); J.prep = {}; J.tr_anim = 0; J.efeitos.clear() if "efeitos" in J else null
 		var sup: bool = Dados.HAB[id].t == "suprema"; var L = bicho("golem", 3, J.position.x + (maxf(Dados.HAB[id].alc, 2.5) if sup else 2.5), J.position.z + (0.0 if sup else 0.5), {"n": 2, "r": 0.5}); for c in L: c.vida_max = 1e6; c.vida = 1e6; c.atk = 0
-		await espera(0.1); J.energia = 900; var v0 = L[0].vida + L[1].vida; var jv = J.vida; J.lancar(id, L[0].position); await espera(11.0 if sup else 2.4); var h = Dados.HAB[id]; var dano = v0 - L[0].vida - L[1].vida
+		await espera(0.1); J.energia = 900; var v0 = L[0].vida + L[1].vida; var jv = J.vida; J.lancar(id, L[0].position); await espera(2.8 if sup else 2.4); var h = Dados.HAB[id]; var dano = v0 - L[0].vida - L[1].vida
 		if (sup or h.get("dano", 0) > 0) and dano <= 0: zero.append(id)
 		if h.get("cura", 0) > 0 and J.vida <= jv: zero.append(id + "(cura)")
 	print("SEM EFEITO ", zero); ruins += zero.size(); print("RUINS ", ruins); fim()

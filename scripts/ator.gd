@@ -122,16 +122,15 @@ func pode_lancar(id: String) -> String:
 func lancar(id: String, p: Vector3) -> bool:
 	if pode_lancar(id) != "": return false
 	var h: Dictionary = Dados.HAB[id]; if P.on: P.on.lancou(self, id, p)
-	energia -= h.get("en", 0); recarga[id] = h.cd * (1.0 - b_recarga); caminho.clear()
+	energia -= h.get("en", 0); recarga[id] = h.cd * (1.0 - b_recarga); if h.t != "suprema": caminho.clear()
 	var alc: float = h.get("alc", 0.0); var v = Vector3(p.x - position.x, 0, p.z - position.z)
 	if h.t != "buff" and h.t != "tufao" and v.length() > 0.1: rotation.y = atan2(v.x, v.z)
 	if h.get("re", false): v = -v.normalized() * alc
 	if alc > 0 and v.length() > alc: v = v.normalized() * alc
 	if h.t == "area" and alc < 3.5: v = Vector3(sin(rotation.y), 0, cos(rotation.y)) * alc
 	if h.t == "zona" and alc == 0: v = Vector3.ZERO
-	if h.t == "suprema": v = Vector3(sin(rotation.y), 0, cos(rotation.y)) * alc   # a direção vale, a distância é fixa
 	p = position + v; p.y = P.mundo.chao(p.x, p.z); var c: float = h.get("c", 0.0)
-	if h.has("anim"): var cp = 0.55 if anim and anim.has_animation(h.anim) else 0.0; toca(h.anim, 1.0 if c < 0.5 else clampf(0.55 / c, 0.55, 1.0), maxf(c + 0.22, cp), 0.06)
+	if h.has("anim"): var cp = 0.55 if anim and anim.has_animation(h.anim) else 0.0; toca(h.anim, 1.0 if c < 0.5 else clampf(0.55 / c, 0.55, 1.0), maxf(c + 0.22, cp) if h.t != "suprema" else 0.29, 0.06)
 	if lado == 1 and c > 0:
 		match h.t:
 			"golpe": P.efe.aviso(position, h.alc, c, h.ang, rotation.y)
@@ -180,7 +179,7 @@ func _soltar(id: String, p: Vector3) -> void:
 		"cura": curar(atk * h.cura); P.cura_aliado(self, 6.0, atk * h.cura * 0.7); P.efe.cura(position)
 		"zona": P.zona(self, p, h)
 		"corrente": P.corrente(self, p, h)
-		"suprema": P.suprema(self, h)
+		"suprema": P.suprema(self, h, p)
 		"tufao": tufao = {"t": h.dur, "p": 0.0, "h": h}
 func _pular(d: float) -> void:
 	var q = pulo; q.t += d / q.d; var k: float = minf(q.t, 1.0); var a: Vector3 = q.de; var b: Vector3 = q.a; var r = a.lerp(b, k)

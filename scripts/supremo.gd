@@ -26,6 +26,7 @@ var perto := Vector3(0, 0, -1)   # direção da câmera, no chão, nos eixos da 
 var _rel: ImageTexture = null
 var _rel_a := Vector4.ZERO
 var dono = null
+var segue := false    # acompanha quem lançou
 static var _tubos := {}   # malhas caras de fazer ficam guardadas para a próxima vez
 static var _lote := ""
 static var _vez := 0
@@ -193,6 +194,7 @@ func vai(f: float) -> void:
 				_: d.m.set_shader_parameter(k, v)
 func _process(dt: float) -> void:
 	if not anda: return
+	if segue and is_instance_valid(dono): position = dono.position
 	vai(q + dt * 30.0 * ritmo)
 	for m in marcas:
 		if not m[2] and q >= m[0]: m[2] = true; m[1].call()
