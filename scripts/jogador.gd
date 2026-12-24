@@ -16,6 +16,7 @@ var passo_t = 0.0
 var _regen_t = 0.0
 var num = {}
 var golpe_n = 0
+var anda_agora = false
 
 func montar() -> void:
 	corpo = Pecas.cena("gente").instantiate(); add_child(corpo); esq = corpo.find_children("*", "Skeleton3D", true, false)[0]; anim = Pecas.anima(corpo); lado = 0; nome = Jogo.nome; vestir(); vida = Jogo.vida_salva if Jogo.vida_salva > 0 else vida_max; vida = minf(vida, vida_max); energia = energia_max
@@ -128,6 +129,7 @@ func consumir(s: String) -> void:
 			"pocao_vento": estado("pressa", 10, 0.35 + 0.02 * t); P.efe.aura(self, "vento")
 			"pocao_sombra": estado("oculto", 7, 0); P.efe.aura(self, "sombra")
 			"pocao_antidoto": for k in ["lento", "preso", "sangra", "veneno", "queima", "silencio"]: estados.erase(k)
+		if P.on: P.on.bebeu({"pocao_vida": "vida", "pocao_energia": "gelo", "pocao_furia": "sangue", "pocao_ferro": "aco", "pocao_vento": "vento", "pocao_sombra": "sombra"}.get(i.id, "vida"))
 		if i.id == "pocao_antidoto": curar(vida_max * 0.12); P.efe.aura(self, "vida")
 	Som.toca("vida", 0.8); i.n = int(i.n) - 1
 	if i.n <= 0:
@@ -163,6 +165,7 @@ func _process(d: float) -> void:
 	else: andou = seguir(d)
 	_mexe(andou, d)
 func _mexe(andou: bool, d: float) -> void:
+	anda_agora = andou
 	if Jogo.montado and is_instance_valid(montaria):
 		toca("montado"); var a: AnimationPlayer = montaria.get_meta("anim"); var n = "correr" if andou else "parado"
 		if a.current_animation != n: a.play(n, 0.2)
@@ -206,7 +209,7 @@ func _ate(p: Vector3, d: float) -> bool:
 	return seguir(d)
 func _bate(a: Ator) -> void:
 	if Jogo.montado: desmontar(); return
-	var l = linha(); espera_atk = l.vel; fora_combate = 0; golpe_n += 1; var an: String = l.anim[golpe_n % l.anim.size()]; toca(an, 1.0 if l.vel > 0.9 else 1.35, 0.5, 0.05)
+	var l = linha(); espera_atk = l.vel; fora_combate = 0; golpe_n += 1; var an: String = l.anim[golpe_n % l.anim.size()]; toca(an, 1.0 if l.vel > 0.9 else 1.35, 0.5, 0.05); if P.on: P.on.golpeou(an, a)
 	await get_tree().create_timer(0.2 if not l.has("tiro") else 0.3).timeout
 	if morto or not is_instance_valid(a) or a.morto: return
 	if l.has("tiro"): P.atira(self, rotation.y, {"n": "", "el": "vento" if l.tiro == "flecha" else l.tiro, "t": "tiro", "dano": 1.0, "alc": 13, "vel": 24, "fx": "flecha" if l.tiro == "flecha" else "", "guia": true, "est": ["lento", 1.4, 0.3], "alvo": a}); Som.toca("flecha" if l.tiro == "flecha" else "golpe_2", 0.7)
@@ -217,13 +220,14 @@ func _colhe(r: Dictionary, d: float) -> void:
 	if t > maxi(kit, 1) + 1 or (t > 2 and tal < Dados.PEDE[t] - 2): Jogo.aviso.emit("Precisa de ferramentas %s e talento %d" % [Dados.NIVEIS[t - 1], maxi(0, Dados.PEDE[t] - 2)], Color("ff8a6a")); Som.toca("erro"); ordem = {}; return
 	if colhendo.is_empty():
 		colhendo = {"t": 0.0, "d": maxf(0.7, 1.9 * (1.0 + 0.12 * (t - kit)) / (1.0 + 0.012 * tal) / (1.0 + (estados.farto[1] if estados.has("farto") else 0.0))), "s": 0.0, "f": randf_range(0.4, 0.75)}; if r.id == "peixe": colhendo.d *= 2.2; _boia(r.p)
-		segura({"madeira": "machadinha", "pedra": "picareta", "minerio": "picareta", "fibra": "foice", "couro": "faca", "peixe": "vara"}[r.id]); tr_anim = 0
+		var fer: String = {"madeira": "machadinha", "pedra": "picareta", "minerio": "picareta", "fibra": "foice", "couro": "faca", "peixe": "vara"}[r.id]; segura(fer); tr_anim = 0
+		if P.on: P.on.gesto({"madeira": "cortar", "pedra": "minerar", "minerio": "minerar", "peixe": "parado"}.get(r.id, "colher"), fer)
 	if r.id == "peixe": _pesca(r, d, kit, tal); return
 	toca({"madeira": "cortar", "pedra": "minerar", "minerio": "minerar"}.get(r.id, "colher"), 1.0 / minf(colhendo.d, 1.4) + 0.2); colhendo.t += d; colhendo.s -= d; P.hud.barra_acao(Dados.MAT[r.id][1][t], colhendo.t / colhendo.d)
 	if colhendo.s <= 0:
 		colhendo.s = 0.75; Som.toca(("madeira_%d" if r.id == "madeira" else ("fibra_%d" if r.id in ["fibra", "couro"] else "pedra_%d")) % (randi() % 3), 0.7); P.efe.faiscas(r.p + Vector3(0, 0.9 if r.id == "madeira" else 0.5, 0), Color("c8a070") if r.id == "madeira" else (Color("9acb5a") if r.id == "fibra" else Color("ffd8a0")), 7, 3.2, 0.5, 0.15)
 	if colhendo.t >= colhendo.d:
-		colhendo.t = 0.0; var n = 1 + (1 if randf() < 0.10 + tal * 0.008 + (0.2 if estados.has("farto") else 0.0) + (0.15 if kit > t else 0.0) else 0); var k = Jogo.por(r.id, t, n)
+		colhendo.t = 0.0; var n = 1 + (1 if randf() < 0.10 + tal * 0.008 + (0.2 if estados.has("farto") else 0.0) + (0.15 if kit > t else 0.0) + (0.2 if P.on and P.on.domina() else 0.0) else 0); var k = Jogo.por(r.id, t, n)
 		if k == 0: Jogo.aviso.emit("Mochila cheia", Color("ff8a6a")); ordem = {}; colhendo_para(); P.hud.barra_acao("", 0); return
 		Som.toca("item", 0.7); Jogo.ganhou.emit({"id": r.id, "t": t}, k); Jogo.xp("c_" + r.id, 5.0 * pow(1.7, t - 1)); Jogo.conta("coletar", r.id, k, t)
 		if r.has("bicho"): r.bicho.couro -= 1
@@ -254,5 +258,7 @@ func levou(de: Ator, _v: float) -> void:
 	if colhendo.size() > 0: P.hud.barra_acao("", 0); colhendo_para(); ordem = {}
 	if de is Criatura and ordem.is_empty() and direcao.length() < 0.1 and caminho.is_empty(): ordem = {"tipo": "bater", "alvo": de}
 func morrer(de: Ator) -> void:
+	if P.on and Rede.duelo and de is Outro and de.pid == Rede.duelo: vida = maxf(1.0, vida_max * 0.15); estados.clear(); Rede.duelo = 0; Rede.manda(["perdi"]); return   # duelo não mata
+	anda_agora = false
 	if Jogo.montado: desmontar()
 	super.morrer(de); ordem = {}; colhendo = {}; Som.toca("morte"); P.jogador_caiu(de)

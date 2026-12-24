@@ -29,8 +29,10 @@ var pronto = false
 var toque = false
 var inicio  ## tela inicial
 var teste = {}
+var on: Online = null      ## só existe no mundo compartilhado
 
 func _ready() -> void:
+	Rede.P = self; if Rede.dedicado: return
 	toque = OS.has_feature("mobile") or "--toque" in OS.get_cmdline_user_args()
 	cam = Camera3D.new(); cam.fov = 38; cam.near = 1.0; cam.far = 140; add_child(cam); cam.current = true
 	efe = Efeitos.new(); add_child(efe); hud = load("res://scripts/hud.gd").new(); hud.P = self; add_child(hud)
@@ -58,6 +60,7 @@ func comecar() -> void:
 	if Jogo.rumo == Jogo.zona: Jogo.rumo = ""
 	if not Jogo.leva.is_empty(): jogador.energia = minf(Jogo.leva.energia, jogador.energia_max); jogador.estados = Jogo.leva.estados; jogador.recarga = Jogo.leva.recarga; if Jogo.leva.montado: jogador._monta_ja()
 	Jogo.leva = {}
+	if Rede.online: on = Online.new(); on.P = self; add_child(on); Rede.joga(Jogo.vaga); on.entra_base(); call_deferred("salva_tudo")
 	hud.entrar(); Jogo.confere_missao(); if Jogo.no_pouso and Jogo.missao == 0: hud.janela("fala", {"q": "abertura", "fim": func(): pass})
 	lugar_atual = ""
 func _notification(o: int) -> void:
@@ -66,6 +69,11 @@ func _notification(o: int) -> void:
 func salva_tudo() -> void:
 	if not (jogador and Jogo.jogando) or Jogo.viajando: return
 	var p: Vector3 = casa() if jogador.morto else (mundo.inst.volta if mundo.inst else jogador.position); Jogo.lugar = [p.x, p.z]; Jogo.zona = Jogo.cidade if jogador.morto else Mundo.zona.id; Jogo.vida_salva = jogador.vida if not jogador.morto else -1.0; Jogo.salvar()
+
+func sai_do_mundo() -> void: Jogo.jogando = false; Jogo.viajando = false; Rede.desliga(); Jogo.zona = "porto_ipe"; pronto = false; get_tree().call_deferred("reload_current_scene")   ## a ligação acabou: volta para a tela inicial
+func troca_personagem() -> void:
+	salva_tudo(); Jogo.jogando = false; Jogo.zona = "porto_ipe"; if Rede.online: Rede.manda(["larga"]); Rede._vaga = -1; Rede.fase = "conta"; Rede.grupo = 0; Rede.membros = []; Rede.guilda = {}
+	get_tree().reload_current_scene()
 
 # ----------------------------------------------------------------- viagem entre os mapas
 var _negada := ""          ## saída recusada ou por onde se chegou: só vale de novo depois de se afastar
@@ -84,7 +92,7 @@ func passa(s: Dictionary) -> void:
 func viajar(para: String, lado := "C") -> void:
 	if Jogo.viajando: return
 	_fecha_inst(); if not jogador.morto: Jogo.leva = {"energia": jogador.energia, "estados": jogador.estados.duplicate(true), "recarga": jogador.recarga.duplicate(), "montado": Jogo.montado}; for k in Jogo.leva.estados: Jogo.leva.estados[k] = [Jogo.leva.estados[k][0], Jogo.leva.estados[k][1], null]
-	Jogo.vida_salva = jogador.vida; Jogo.zona = para; Jogo.chega = lado; Jogo.salvar(); Jogo.viajando = true; pronto = false; Som.toca("galope" if Jogo.montado else "salto", 0.7); get_tree().call_deferred("reload_current_scene")
+	Jogo.vida_salva = jogador.vida; Jogo.zona = para; Jogo.chega = lado; Jogo.salvar(); Rede.manda(["fora"]); Jogo.viajando = true; pronto = false; Som.toca("galope" if Jogo.montado else "salto", 0.7); get_tree().call_deferred("reload_current_scene")
 func preco_viagem(para: String) -> int: return 40 + 30 * (Mundo.caminho_zonas(Mundo.zona.id, para).size() - 1)
 func viagem_paga(para: String) -> void:
 	var p = preco_viagem(para)
@@ -121,35 +129,44 @@ func _npcs() -> void:
 	_baus_mundo()
 func _baus_mundo() -> void:
 	for b in mundo.dados.baus: var i = Pecas.inst("bau"); i.position = Vector3(b[0], mundo.h(b[0], b[1]), b[1]); i.rotation.y = randf() * TAU; add_child(i); baus.append({"no": i, "p": i.position, "t": int(b[2]), "cheio": true, "volta": 0.0, "tipo": "bau", "r": 1.7})
+var _ri = 0
 func _recursos() -> void:
 	for r in mundo.recursos:
+		r["i"] = _ri; _ri += 1
 		r.tot = 4 + (2 if r.id == "madeira" else 0); r.cheio = r.tot; var n = MeshInstance3D.new(); n.mesh = malha_rec(r); n.position = r.p; n.rotation.y = r.g; n.scale = Vector3.ONE * r.e; n.visibility_range_end = 75; mundo.add_child(n); r.no = n; if r.id == "peixe": n.create_tween().set_loops().tween_property(n, "rotation:y", TAU, 9.0).as_relative()
 func malha_rec(r: Dictionary) -> Mesh: return Pecas.malha("cardume" if r.id == "peixe" else "%s_%d" % [r.id, r.t])
 func colheu(r: Dictionary) -> void:
 	r.cheio -= 1; if r.id == "peixe": if r.cheio <= 0: r.volta = 120.0; r.no.visible = false
+	if r.id == "peixe" and on: on.colheu(r)
 	if r.id == "peixe": return
 	var t = create_tween(); t.tween_property(r.no, "scale", Vector3.ONE * r.e * 0.94, 0.06); t.tween_property(r.no, "scale", Vector3.ONE * r.e, 0.14)
-	if r.cheio <= 0: r.volta = 90.0 + 25.0 * r.t; r.no.mesh = Pecas.malha({"madeira": "toco", "fibra": "fibra_vazia"}.get(r.id, "pedra_vazia")); efe.poeira(r.p, 8, 1.0); Som.toca("madeira_2" if r.id == "madeira" else "pedra_2", 0.9)
+	if r.cheio <= 0: r.volta = 90.0 + 25.0 * r.t; esgota(r); efe.poeira(r.p, 8, 1.0); Som.toca("madeira_2" if r.id == "madeira" else "pedra_2", 0.9)
+	if on: on.colheu(r)
+func esgota(r: Dictionary) -> void:
+	if r.id == "peixe": r.no.visible = false
+	else: r.no.mesh = Pecas.malha({"madeira": "toco", "fibra": "fibra_vazia"}.get(r.id, "pedra_vazia"))
 func _grupos() -> void:
 	for m in mundo.dados.criaturas:
 		var g: Dictionary = m.merged({"vivos": 0, "volta": 0.0, "ativo": false}); if g.has("chefe") and not g.get("mini", false) and not Mundo.eh_porto(): g.t = mini(8, Mundo.zona.t + 1)   # guardiões acompanham o mapa
-		grupos.append(g)
+		g["i"] = grupos.size(); grupos.append(g)
 func _nasce(g: Dictionary) -> void:
 	g.ativo = true
 	for k in int(g.n):
 		var c = Criatura.new(); c.P = self; var p = Vector3(g.x, 0, g.z)
 		if not g.has("chefe"): var a = k * TAU / g.n + g.x; p += Vector3(cos(a), 0, sin(a)) * randf_range(1.5, g.r * 0.6); p = mundo.perto_livre(p, 4)
-		p.y = mundo.chao(p.x, p.z); c.position = p; c.rotation.y = randf() * TAU; add_child(c); c.montar(g.tipo, int(g.t), g, k); criaturas.append(c)
+		p.y = mundo.chao(p.x, p.z); c.position = p; c.rotation.y = randf() * TAU; add_child(c); c.montar(g.tipo, int(g.t), g, k); criaturas.append(c); if on: on.novo_bicho(c, g, k); c.vida_max *= on.vida_extra(g); c.vida = c.vida_max
 	g.vivos = int(g.n)
 func criatura_caiu(c: Criatura) -> void:
 	var g = c.grupo; g.vivos -= 1; if g.vivos <= 0: g.volta = (75.0 if c.chefe == "" else 420.0) if not g.has("inst") else 1e9
+	if on and not c.fantoche: on.bicho_morreu(c); if g.vivos <= 0: on.grupo_caiu(g)
 	if alvo == c: alvo = null
 	if mundo.inst and g.has("inst"): mundo.inst.caiu(c)
 	if c.tipo == "rival": jogador.ordem = {}; return
-	var mini: bool = g.get("mini", false)
+	if on and not on.ganho(c): return
+	var parte: float = 1.0 / maxf(1.0, c.partic.size()) if on else 1.0; var mini: bool = g.get("mini", false)
 	var J = jogador; var t = c.t; Jogo.conta("matar", c.tipo, 1, t); var x = 9.0 * pow(1.62, t - 1) * (5.0 if c.lider else ((30.0 if not mini else 10.0) if c.chefe != "" else 1.0)); if Jogo.equip.has("arma"): Jogo.xp(Dados.linha(Jogo.equip.arma.id), x)
 	for s in ["cabeca", "peito", "pes"]: if Jogo.equip.has(s): Jogo.xp(Dados.talento_de(Jogo.equip[s].id), x * 0.4)
-	var r = 4.0 * pow(1.9, t - 1) * randf_range(0.7, 1.4) * (6.0 if c.lider else ((60.0 if not mini else 16.0) if c.chefe != "" else 1.0)); Jogo.reis += r; hud.numero(c.position + Vector3(0, 1.2, 0), "+%d réis" % r, Color("ffd76a"), 0.9)
+	var r = 4.0 * pow(1.9, t - 1) * randf_range(0.7, 1.4) * (6.0 if c.lider else ((60.0 if not mini else 16.0) if c.chefe != "" else 1.0)) * parte; Jogo.reis += r; hud.numero(c.position + Vector3(0, 1.2, 0), "+%d réis" % r, Color("ffd76a"), 0.9)
 	if c.lider and c.grupo.has("id"): Jogo.conta("lider", c.grupo.id, 1, t)
 	if c.lider: ganha("essencia", t, randi_range(2, 4))
 	elif randf() < 0.10: ganha("essencia", t, 1)
@@ -171,7 +188,23 @@ func _peca(t: int, e: int) -> void:
 	if L.is_empty(): L = ["espada_a"]
 	var id: String = L.pick_random(); var q = 2 if randf() < 0.12 else (1 if randf() < 0.4 else 0); if Jogo.por(id, t, 1, e, q) > 0: Jogo.ganhou.emit({"id": id, "t": t, "e": e, "q": q}, 1); Som.toca("item")
 
+func cura_aliado(a: Ator, r: float, v: float) -> void:   ## magia de cura de alguém do grupo ou da guilda
+	if on and a is Outro and jogador and not jogador.morto and on.amigo(a) and jogador.dist(a) <= r + 0.5: jogador.curar(v); efe.cura(jogador.position, 0.8)
+func perto_pessoa(c: Node3D) -> Ator:
+	var m: Ator = null if jogador.morto or mundo.na_cidade(jogador.position) or jogador.estados.has("oculto") else jogador
+	for o in on.gente.values(): if not o.morto and not o.estados.has("oculto") and not mundo.na_cidade(o.position) and (m == null or c.dist(o) < c.dist(m)): m = o
+	return m
+func _caiu_online(de: Ator) -> void:   ## no mundo compartilhado o que cai fica no chão para quem chegar primeiro
+	Jogo.contagem.mortes += 1; var t = 0 if mundo.na_cidade(jogador.position) else Mundo.faixa(jogador.position.x, jogador.position.z); var perdeu = ""; var reis = 0.0; var L = []; var onde = mundo.inst.volta if mundo.inst else jogador.position; var gente: bool = de is Outro
+	if mundo.inst and mundo.inst.tipo == "arena": perdeu = "Na arena ninguém perde nada. Tente de novo quando quiser."; t = 0
+	if t >= 3: reis = floorf(Jogo.reis * (0.1 if t < 5 else 0.2)); if t < 5 or gente: Jogo.reis -= reis
+	if t in [3, 4]: perdeu = "Você perdeu %s réis." % Dados.dinheiro(reis)
+	if t >= 5:
+		L = Jogo.mochila.duplicate(true); Jogo.mochila.clear(); perdeu = "Sua mochila ficou %s. Qualquer um pode pegar." % ("na porta da masmorra" if mundo.inst else "onde você caiu")
+		if gente: L.append_array(Jogo.equip.values().duplicate(true)); Jogo.equip = {}; perdeu = "%s levou %s réis e tudo o que você vestia ficou no chão." % [de.nome, Dados.dinheiro(reis)]
+	Rede.manda(["morri", reis if gente else 0, L, Mundo.zona.id, onde.x, onde.z]); hud.morreu(de.nome if is_instance_valid(de) else "", perdeu); Jogo.mudou.emit(); Jogo.salvar()
 func jogador_caiu(de: Ator) -> void:
+	if on: _caiu_online(de); return
 	Jogo.contagem.mortes += 1; var t = Mundo.faixa(jogador.position.x, jogador.position.z); var perdeu = ""
 	if mundo.inst and mundo.inst.tipo == "arena": perdeu = "Na arena ninguém perde nada. Tente de novo quando quiser."
 	if t in [3, 4]: var v = Jogo.reis * 0.1; Jogo.reis -= v; perdeu = "Você perdeu %s réis." % Dados.dinheiro(v)
@@ -183,11 +216,12 @@ func _tumulo() -> void:
 	if not Jogo.tumulo_aqui(): return
 	tumulo_no = Pecas.inst("bau"); tumulo_no.position = Vector3(Jogo.tumulo.x, mundo.h(Jogo.tumulo.x, Jogo.tumulo.z), Jogo.tumulo.z); add_child(tumulo_no); efe.en("coluna", "luz", Vector3.ZERO, Vector3(0.7, 5, 0.7), 0, {"pai": tumulo_no, "forca": 0.8})
 func renascer() -> void:
+	if on and not Jogo.equip.has("arma"): Jogo.equip["arma"] = Jogo.it(Jogo.primeira + "_a", 1); Jogo.equip["peito"] = Jogo.it("peito_couro", 1); Jogo.equip["pes"] = Jogo.it("pes_couro", 1); Jogo.mudou.emit()   # ninguém recomeça de mãos vazias
 	jogador.morto = false; jogador.vida = jogador.vida_max * 0.6; jogador.energia = jogador.energia_max; jogador.anim.play("parado"); ir_cidade()
 func casa() -> Vector3: return Vector3(Mundo.pouso.x - 2.5, 0, Mundo.pouso.y + 1.5) if Jogo.no_pouso else Vector3(0, 0, 6.5)
 func ir_cidade() -> void:
-	_fecha_inst(); if Mundo.zona.id != Jogo.cidade: viajar(Jogo.cidade); return
-	hud.escurece(); hud.barra_acao("", 0); jogador.position = mundo.perto_livre(casa()); jogador.position.y = mundo.chao(jogador.position.x, jogador.position.z); jogador.parar(); foco = jogador.position; efe.chegada(jogador.position, "luz"); Som.toca("vida")
+	var era = mundo.inst != null; _fecha_inst(); if Mundo.zona.id != Jogo.cidade: viajar(Jogo.cidade); return
+	hud.escurece(); hud.barra_acao("", 0); jogador.position = mundo.perto_livre(casa()); jogador.position.y = mundo.chao(jogador.position.x, jogador.position.z); jogador.parar(); foco = jogador.position; efe.chegada(jogador.position, "luz"); Som.toca("vida"); if on and era: on.entra_base()
 
 # ----------------------------------------------------------------- masmorras, arena e sítio
 var sitio: Sitio
@@ -202,12 +236,16 @@ func _entradas() -> void:
 		mundo.luzes.append([p + Vector3(0, 2.0, 1.2), Color("a07aff") if e.tipo != "trono" else Color("ff5a3a"), false])
 		baus.append({"no": n, "p": p + Vector3(0, 0, 2.4), "t": int(e.t), "cheio": true, "tipo": "entrada", "r": 2.0, "e": e, "titulo": e.nome, "alt": 3.4, "rr": 1.6})
 func entrar(e: Dictionary) -> void:
+	if on: jogador.parar(); on.pede_inst(e)
+	else: entra_ja(e)
+func entra_ja(e: Dictionary) -> void:
 	jogador.parar(); if Jogo.montado: jogador.desmontar()
-	_fecha_inst(); var i = Instancia.new(); i.P = self; add_child(i); mundo.inst = i; Mundo.nivel_inst = int(e.t) if e.tipo != "arena" else 1; i.volta = mundo.perto_livre(Vector3(e.x, 0, e.z + 4.5)); i.montar(e); hud.escurece(); jogador.position = Vector3(i.comeco.x, 2, i.comeco.z); foco = jogador.position; Som.toca("terra", 0.7); hud.lugar(i.nome, "Arena" if e.tipo == "arena" else ("Fenda" if e.tipo == "fenda" else "Masmorra") + " · Nível " + Dados.NIVEIS[int(e.t)], Color("ffd76a")); lugar_atual = nome_lugar(jogador.position) + Dados.PERIGO[Mundo.nivel_inst][0]; _g = 0
+	_fecha_inst(); var i = Instancia.new(); i.P = self; add_child(i); mundo.inst = i; Mundo.nivel_inst = int(e.t) if e.tipo != "arena" else 1; i.volta = mundo.perto_livre(Vector3(e.x, 0, e.z + 4.5)); if on: seed(on.semente)
+	i.montar(e); randomize(); hud.escurece(); jogador.position = Vector3(i.comeco.x, 2, i.comeco.z); foco = jogador.position; Som.toca("terra", 0.7); hud.lugar(i.nome, "Arena" if e.tipo == "arena" else ("Fenda" if e.tipo == "fenda" else "Masmorra") + " · Nível " + Dados.NIVEIS[int(e.t)], Color("ffd76a")); lugar_atual = nome_lugar(jogador.position) + Dados.PERIGO[Mundo.nivel_inst][0]; _g = 0
 	if e.tipo == "arena": jogador.estados.clear(); jogador.vida = jogador.vida_max; jogador.energia = jogador.energia_max; jogador.recarga.clear()
 func sair() -> void:
 	if mundo.inst == null: return
-	var v: Vector3 = mundo.inst.volta; _fecha_inst(); hud.escurece(); jogador.parar(); jogador.position = Vector3(v.x, mundo.chao(v.x, v.z), v.z); foco = jogador.position; Som.toca("terra", 0.6); lugar_atual = ""; salva_tudo()
+	var v: Vector3 = mundo.inst.volta; _fecha_inst(); hud.escurece(); jogador.parar(); jogador.position = Vector3(v.x, mundo.chao(v.x, v.z), v.z); foco = jogador.position; Som.toca("terra", 0.6); lugar_atual = ""; salva_tudo(); if on: on.entra_base()
 func _fecha_inst() -> void: if mundo.inst: mundo.inst.desfaz(); mundo.inst = null; Mundo.nivel_inst = 1
 func duelo(k: int, treino := false) -> void:
 	var R: Array = Dados.RIVAIS[k]; for e in mundo.dados.entradas: if e.tipo == "arena": entrar({"tipo": "arena", "nome": R[0], "t": clampi(int(Jogo.numeros().forca / 100.0), 1, 8) if treino else R[3], "x": e.x, "z": e.z, "rival": k, "treino": treino}); return
@@ -215,9 +253,11 @@ func duelo(k: int, treino := false) -> void:
 # ----------------------------------------------------------------- combate
 func contra(a: Ator) -> Array:
 	if a.lado == 1: return [jogador] if jogador and not jogador.morto and not mundo.na_cidade(jogador.position) else []
-	return criaturas.filter(func(c): return not c.morto and c.fase != "volta")
+	if a is Outro: return []
+	return criaturas.filter(func(c): return not c.morto and c.fase != "volta") + (on.hostis() if on else [])
 func _acerta(a: Ator, o: Ator, h: Dictionary, p: Vector3) -> void:
-	a.bater(o, h.get("dano", 1.0), h)
+	if on: on.ponto = p
+	a.bater(o, h.get("dano", 1.0), h); if on and Online.longe(o): return
 	if o.morto or not is_instance_valid(o): return
 	if h.has("puxa"): desloca(o, p, h.puxa)
 	if h.has("empurra"): desloca(o, o.position * 2 - p, h.empurra)
@@ -291,6 +331,7 @@ func _combate(d: float) -> void:
 		var passo: float = h.vel * d; t.d += passo; n.position += Vector3(sin(t.y), 0, cos(t.y)) * passo; n.rotation.y = t.y; n.position.y = lerpf(n.position.y, mundo.chao(n.position.x, n.position.z) + (0.1 if h.get("fx", "") == "pedras" else 1.1), minf(1, d * 8)); var fim: bool = t.d > h.alc
 		if t.get("fx") != null and is_instance_valid(t.fx): efe.estica(t.fx, n.position)
 		if h.get("fx", "") == "pedras": t.p -= passo; if t.p <= 0: t.p = 0.85; efe.solido("placa", "terra", n.position - Vector3(0, 0.15, 0), randf_range(0.7, 1.05), 0.7, {"brota": true, "br": 0.0}); efe.poeira(n.position, 3, 0.8)
+		if t.a is Outro and not h.get("fura", false): for o in [h.alvo] if h.get("alvo") != null and is_instance_valid(h.alvo) else criaturas + [jogador]: if not o.morto and Vector2(o.position.x - n.position.x, o.position.z - n.position.z).length() < o.raio + 0.4: fim = true; break
 		for o in contra(t.a):
 			if t.ja.has(o) or fim and not h.get("fura", false): continue
 			if Vector2(o.position.x - n.position.x, o.position.z - n.position.z).length() < o.raio + h.get("tam", 0.35):
@@ -323,6 +364,8 @@ func sob(s: Vector2) -> Dictionary:  ## o que está debaixo do dedo/ponteiro
 		elif c.couro > 0: testa.call(c.position, 0.5, 0.9, {"tipo": "esfolar", "alvo": c, "peso": 5})
 	for n in npcs: if n.of != "": testa.call(n.p, 1.9, 0.6, {"tipo": "usar", "alvo": n, "peso": 12})
 	for b in baus: if b.cheio: testa.call(b.p, b.get("alt", 0.8), b.get("rr", 0.8), {"tipo": "usar", "alvo": b, "peso": 10})
+	if on:
+		for o in on.pessoas(): if o.visible: testa.call(o.position, 1.8, 0.6, {"tipo": "bater", "alvo": o, "peso": 26} if on.hostil(o) else {"tipo": "pessoa", "alvo": o, "peso": 3})
 	if tumulo_no: testa.call(tumulo_no.position, 0.8, 1.0, {"tipo": "usar", "alvo": {"p": tumulo_no.position, "r": 2.0, "tipo": "tumulo"}, "peso": 30})
 	if md > 8:
 		for r in mundo.recursos: if r.cheio > 0 and absf(r.p.x - jogador.position.x) < 32 and absf(r.p.z - jogador.position.z) < 32: testa.call(r.p, 2.2 if r.id == "madeira" else 0.7, 0.8 if r.id != "peixe" else 1.1, {"tipo": "coletar", "alvo": r})
@@ -333,7 +376,8 @@ func clique(s: Vector2, novo: bool) -> void:
 	if novo:
 		var o = sob(s)
 		if not o.is_empty():
-			if o.tipo == "bater": alvo = o.alvo; jogador.mandar(o)
+			if o.tipo == "pessoa": hud.janela("pessoa", o.alvo.pid)
+			elif o.tipo == "bater": alvo = o.alvo; jogador.mandar(o)
 			else: jogador.mandar(o)
 			segura_mouse = false; return
 		var p = no_chao(s); if not mundo.cabe(p): p = mundo.perto_livre(p)
@@ -341,6 +385,7 @@ func clique(s: Vector2, novo: bool) -> void:
 	else: jogador.mandar({"tipo": "andar", "p": no_chao(s)})
 func usa(a: Dictionary) -> void:
 	if a.get("tipo", "") == "entrada": hud.janela("entrada", a.e); return
+	if a.get("tipo", "") == "espolio": Rede.manda(["pega", a.id, Jogo.vagas() - Jogo.mochila.size()]); return
 	if a.get("tipo", "") == "saida": sair(); return
 	if a.get("tipo", "") == "viagem": passa(a.s); return
 	if a.get("tipo", "") == "sitio":
@@ -467,6 +512,7 @@ func _guia_aqui(m: Dictionary, tt: String) -> Dictionary:
 func perto_de_mim(r := 14.0) -> Dictionary:  ## botão de ação do celular: o que fazer com o que está mais perto
 	var m = {}; var md = r
 	for c in criaturas: if not c.morto and (c.bravo or c.alvo == jogador): var d = jogador.dist(c) - (4 if c.alvo == jogador else 0); if d < md: md = d; m = {"tipo": "bater", "alvo": c}
+	if on: for o in on.hostis(): var d = jogador.dist(o) - 3; if d < md: md = d; m = {"tipo": "bater", "alvo": o}
 	if not m.is_empty() and md < 9: return m
 	md = 6.0
 	for c in criaturas: if c.morto and c.couro > 0 and jogador.dist(c) < md: md = jogador.dist(c); m = {"tipo": "esfolar", "alvo": c}
@@ -527,6 +573,8 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_J: hud.janela("missoes")
 			KEY_P: hud.janela("habilidades")
 			KEY_O: hud.janela("opcoes")
+			KEY_ENTER, KEY_KP_ENTER: if on: hud.janela("conversa")
+			KEY_L: if on: hud.janela("social")
 			KEY_ESCAPE: tecla_mira = ""; mira_no.visible = false; hud.voltar()
 func voltar_cidade() -> void:
 	if Jogo.leva_carga() and not mundo.na_cidade(jogador.position): Jogo.aviso.emit("Carga de comércio só viaja a pé ou montada", Color("ff8a6a")); return
@@ -535,10 +583,12 @@ func voltar_cidade() -> void:
 
 # ----------------------------------------------------------------- quadro
 var _t = 0.0
+var _auto = 0.0
 func _process(d: float) -> void:
 	if not pronto: return
 	_t += d; RenderingServer.global_shader_parameter_set("vento_t", fmod(_t, 3600.0))
-	if Jogo.jogando: Jogo.tempo += d / 960.0; Jogo.contagem.segundos += d
+	if Jogo.jogando: Jogo.tempo += d / 960.0; Jogo.contagem.segundos += d; _auto += d
+	if _auto > 25.0 and jogador and not Jogo.viajando: _auto = 0.0; salva_tudo()
 	if Jogo.tempo >= 1: Jogo.tempo -= 1; Jogo.dia += 1; for k in Jogo.mercado: Jogo.mercado[k] = lerpf(Jogo.mercado[k], randf_range(0.85, 1.2), 0.35)
 	var noite = mundo.hora((Jogo.tempo if mundo.inst == null else (0.62 if mundo.inst.tipo == "arena" else 0.0)) if Jogo.jogando else 0.71)
 	if jogador:
@@ -561,12 +611,13 @@ func _perto(d: float, noite: float) -> void:
 	if _g > 0: return
 	_g = 0.25; var p = jogador.position; mundo.grama(p); _luzes(noite);
 	for g in grupos:
-		var dd = Vector2(g.x - p.x, g.z - p.z).length()
+		var dd = Vector2(g.x - p.x, g.z - p.z).length(); if on: for o in on.gente.values(): dd = minf(dd, Vector2(g.x - o.position.x, g.z - o.position.z).length())
+		if on and not on.manda_aqui: g.volta = maxf(0, g.volta - 0.25); continue
 		if g.volta > 0: g.volta -= 0.25
 		elif not g.ativo and dd < 44: _nasce(g); return
 		elif g.ativo and g.vivos <= 0 and g.volta <= 0: g.ativo = false
 		if g.ativo and dd > 62:
-			for c in criaturas.duplicate(): if c.grupo == g: criaturas.erase(c); c.queue_free()
+			for c in criaturas.duplicate(): if c.grupo == g: criaturas.erase(c); c.queue_free(); if on: on.bichos.erase(c.cid)
 			g.ativo = false; if g.vivos > 0: g.volta = 0
 	if mundo.inst == null and not jogador.morto:
 		for s in mundo.saidas:

@@ -16,6 +16,11 @@ var grupo = {}
 var some = 0.0
 var ruido_t = 0.0
 var enfurecido = false
+var fantoche = false      ## quem move é o aparelho de outra pessoa
+var cid = -1              ## número dela no mapa compartilhado
+var partic = {}           ## quem ajudou a derrubar
+var rp = Vector3.ZERO
+var rg = 0.0
 const GENTE := ["rival", "cacador", "rei_ferro", "monge", "druida", "cavaleiro", "encantado", "ventania"]
 ## facções: armas, armadura, cor da roupa, cor da pele que brilha
 const FACCAO := {"monge": [["maca_a", "bastao_b", "luz_a", "luz_b"], "pano_f", Color(1.05, 0.95, 0.80)], "druida": [["vida_b", "fera_a", "fera_b", "vida_a"], "pano_c", Color(0.80, 1.25, 0.62)], "cavaleiro": [["espada_b", "lanca_b", "maca_b", "machado_b"], "placa_d", Color(0.95, 0.78, 0.80)], "encantado": [["arcano_b", "gelo_b", "arcano_a", "luvas_h"], "pano_e", Color(0.95, 1.0, 1.5)]}
@@ -68,26 +73,28 @@ func agro(a: Ator, chama := true) -> void:
 	alvo = a; fase = "caca"
 	if chama: for c in P.criaturas: if c != self and c.grupo == grupo and c.fase == "calmo": c.agro(a, false)
 func levou(de: Ator, _v: float) -> void:
+	if de is Outro: partic[de.pid] = 1
+	elif de is Jogador: partic[Rede.eu] = 1
 	if de and de.lado == 0: agro(de)
 	if chefe != "" and not enfurecido and vida < vida_max * 0.4 and vida > 0: enfurecido = true; estado("furia", 999, 0.25); estado("ligeiro", 999, 0.3); P.efe.aura(self, "sangue"); P.treme(0.5); Som.toca("voz_chefe", 1.0); Jogo.aviso.emit(chefe + " se enfureceu!", Color("ff6a4a"))
 func _process(d: float) -> void:
 	if P == null: return
 	if grupo.has("rival") and P.mundo.inst and P.mundo.inst.conta > 0: toca("parado"); return   # espera a contagem da arena
-	base(d)
+	base(d); if fantoche and not morto: _segue_rede(d); return
 	if morto:
 		some += d
 		if some > 1.6 and couro <= 0 or some > 40: var k = (some - (1.6 if couro <= 0 else 40.0)) if some > 40 or some < 6 else 1.0; for m in mats: m.set_shader_parameter("some", clampf(k / 0.9, 0, 1)); if k > 0.95 or some > 41: P.criaturas.erase(self); queue_free()
 		return
 	if pulo.is_empty(): position.y = lerpf(position.y, P.mundo.chao(position.x, position.z), 1.0 - exp(-14 * d))
 	if travado() or not prep.is_empty() or tr_anim > 0.05 and not tufao.is_empty(): return
-	var andou = false; var J: Jogador = P.jogador; pensa -= d
+	var andou = false; var J: Ator = P.perto_pessoa(self) if P.on else P.jogador; pensa -= d
 	match fase:
 		"calmo":
 			if not caminho.is_empty(): vel_base *= 0.42; andou = seguir(d); vel_base /= 0.42; toca("andar" if andou else "parado", 1.0); 
 			else: toca("parado")
 			if pensa <= 0:
 				pensa = randf_range(2.5, 7.0); if chefe == "": var q = lar + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * grupo.r; if P.mundo.cabe(q, 0.6) and P.mundo.reta(position, q): caminho = PackedVector3Array([q])
-			if bravo and not J.morto and dist(J) < (7.0 if chefe == "" else 13.0) * (0.55 if J.vida_max > vida_max * 6 and t < 4 else 1.0) and not J.estados.has("oculto") and not P.mundo.na_cidade(J.position): agro(J)
+			if bravo and J and not J.morto and dist(J) < (7.0 if chefe == "" else 13.0) * (0.55 if J.vida_max > vida_max * 6 and t < 4 else 1.0) and not J.estados.has("oculto") and not P.mundo.na_cidade(J.position): agro(J)
 			return
 		"volta":
 			vida = minf(vida_max, vida + vida_max * 0.35 * d); vel_base *= 1.5
@@ -118,6 +125,7 @@ func _separa(d: float) -> void:
 		if c != self and not c.morto: var v: Vector3 = position - c.position; v.y = 0; var l = v.length(); var m: float = raio + c.raio; if l < m * 1.15 and l > 0.01: var q = position + v / l * (m * 1.15 - l) * minf(1, d * 9); if P.mundo.cabe(q): position = q
 func _golpe() -> void:
 	var a = alvo; var n = "golpe1" if randf() < 0.6 else "golpe2"
+	if P.on and not fantoche: P.on.bicho_golpeou(self, a)
 	if tipo == "esqueleto_mago": toca("conjurar", 1.0, 0.6, 0.06); await get_tree().create_timer(0.35).timeout; if not morto and is_instance_valid(a): P.atira(self, rotation.y, {"n": "", "el": "sombra", "t": "tiro", "dano": 0.8, "alc": 12, "vel": 13, "fx": "orbe"}); return
 	if arma.has("tiro"):
 		toca(arma.anim[0], 1.0, 0.6, 0.06); await get_tree().create_timer(0.32).timeout
@@ -130,3 +138,16 @@ func _golpe() -> void:
 func voz(q: String) -> void:
 	var v: String = Dados.VOZ.get(tipo, tipo); if v != "": Som.toca("%s_%s" % [q, v], 0.8 if chefe == "" else 1.0, position, 0.09)
 func morrer(de: Ator) -> void: super.morrer(de); voz("fim"); P.criatura_caiu(self)
+# ------------------------------------------------------------------- movida por outro aparelho
+func rede(x: float, z: float, g: float, v: float, vm: float, s: int) -> void:
+	if rp == Vector3.ZERO: position.x = x; position.z = z; rotation.y = g
+	rp = Vector3(x, 0, z); rg = g; vida = maxf(v, 1); vida_max = vm; for q in [[1, "preso"], [2, "queima"], [4, "veneno"], [8, "lento"], [16, "atordoado"], [32, "furia"]]:
+		if s & q[0]: estados[q[1]] = [1.2, 0.0, null]
+		else: estados.erase(q[1])
+	fase = "caca" if s & 64 else "calmo"; if fase == "calmo": alvo = null
+func _segue_rede(d: float) -> void:
+	if not pulo.is_empty(): return
+	var v = Vector3(rp.x - position.x, 0, rp.z - position.z); var l = v.length(); if l > 12: position.x = rp.x; position.z = rp.z; l = 0.0
+	var k = 1.0 - exp(-10.0 * d); position.x += v.x * k if l > 0 else 0.0; position.z += v.z * k if l > 0 else 0.0; position.y = lerpf(position.y, P.mundo.chao(position.x, position.z), 1.0 - exp(-14 * d)); if tr_anim > 0 or not prep.is_empty() or estados.has("atordoado"): return
+	rotation.y = lerp_angle(rotation.y, rg, 1.0 - exp(-12 * d)); if l > 0.12: toca("correr" if fase == "caca" else "andar", clampf(velocidade() / 5.0, 0.7, 1.4) if fase == "caca" else 1.0)
+	else: toca("parado")

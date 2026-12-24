@@ -30,12 +30,13 @@ var grande: Label
 var grande2: Label
 var fps: Label
 var aba = {}
+var rede_v: Control     ## conversa, grupo e convites
 
 func _ready() -> void:
 	layer = 5; raiz = Control.new(); raiz.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE; raiz.theme = Estilo.tema(); add_child(raiz)
 	cima = Camada.new(); cima.H = self; cima.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); cima.mouse_filter = Control.MOUSE_FILTER_IGNORE; raiz.add_child(cima)
 	jogo = Control.new(); jogo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); jogo.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.visible = false; raiz.add_child(jogo)
-	_placa(); _mini(); _barra(); _alvo(); _textos()
+	_placa(); _mini(); _barra(); _alvo(); _textos(); rede_v = load("res://scripts/hud_rede.gd").new(); rede_v.H = self; rede_v.P = P; jogo.add_child(rede_v)
 	veu = ColorRect.new(); veu.color = Color(0, 0, 0, 0); veu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); veu.mouse_filter = Control.MOUSE_FILTER_IGNORE; raiz.add_child(veu)
 	Jogo.aviso.connect(avisa); Jogo.ganhou.connect(_ganhou); Jogo.talento_subiu.connect(_talento); Jogo.missao_mudou.connect(_missao); Jogo.mudou.connect(_mudou)
 	get_viewport().size_changed.connect(_arruma); _arruma()
@@ -123,9 +124,10 @@ func _est(J: Ator) -> void:
 		var ic: String = {"furia": "punho_sangue", "pressa": "bota_vento", "escudo": "escudo_aco", "sede": "cura_sangue", "regen": "cura_vida", "defesa": "escudo_reflete_luz", "energia": "purificar_luz", "ligeiro": "corte_duplo_aco", "forte": "punho_sangue", "farto": "folha_vida", "robusto": "escudo_terra", "agil": "corte_duplo_aco", "veloz": "bota_vento", "vigor": "purificar_luz", "sanguineo": "cura_sangue", "oculto": "sombra_sombra", "queima": "bola_fogo_fogo", "veneno": "veneno_veneno", "sangra": "sangue_sangue", "lento": "floco_gelo", "preso": "prisao_gelo", "atordoado": "raio_luz", "silencio": "corrente_raio", "reflete": "escudo_reflete_luz"}.get(k, "foco_raio"); var i = Estilo.im(Estilo.tex("res://hud/magias/%s.png" % ic), 30); i.position = Vector2(x, 0); estados_v.add_child(i); var l = Estilo.rot(str(int(ceil(J.estados[k][0]))), 13); l.position = Vector2(x + 8, 26); estados_v.add_child(l); x += 34
 
 # ------------------------------------------------------------------ janelas
+const ONLINE := ["social", "pessoa", "conversa", "feira", "troca"]
 func janela(n: String, extra = null) -> void:
 	if jan_nome == n and extra == null: fechar(); return
-	fechar(true); jan_nome = n; jan = load("res://scripts/janelas.gd").new(); jan.H = self; jan.P = P; jan.tipo = n; jan.extra = extra; raiz.add_child(jan); Som.toca("abrir", 0.8)
+	fechar(true); jan_nome = n; jan = load("res://scripts/janelas_online.gd" if n in ONLINE else "res://scripts/janelas.gd").new(); jan.H = self; jan.P = P; jan.tipo = n; jan.extra = extra; raiz.add_child(jan); Som.toca("abrir", 0.8)
 	if P.jogador: P.jogador.direcao = Vector3.ZERO
 	P.segura_mouse = false
 func abre_oficina(of: String) -> void: janela("oficina", of)
@@ -159,6 +161,7 @@ class Camada extends Control:
 			if ativo: draw_rect(Rect2(s.x - lar / 2 - 1.5, s.y - 1.5, lar + 3, 8), Color(0.05, 0.02, 0.03, 0.9)); draw_rect(Rect2(s.x - lar / 2, s.y, lar * c.vida / c.vida_max, 5), Color("e8463c") if c.bravo else Color("e8b03c")); if not c.prep.is_empty(): draw_rect(Rect2(s.x - lar / 2, s.y + 7, lar * (1 - c.prep.t / c.prep.c), 3), Color("c89aff"))
 			if (Jogo.opcoes.nomes and c.alvo == null) or P.alvo == c or c.lider or c.chefe != "": _t(fo, s - Vector2(0, 5), "%s %s" % [c.nome, Dados.NIVEIS[c.t]], 17 if c.chefe != "" else 13, Color("ff9a5a") if c.lider or c.chefe != "" else (Color("f0d8d0") if c.bravo else Color("e8e0b0")))
 			if c.estados.has("atordoado"): _t(fo, s - Vector2(0, 22), "Atordoado", 14, Color("ffe060"))
+		if P.on: _outros(fo, cam, J, P.on, tela)
 		if not P.guia.is_empty() and P.guia.has("p") and not H.tapado(): _guia(fo, cam, J)
 		if not P.toque and not H.tapado():
 			var o: Dictionary = P.sob(get_viewport().get_mouse_position())
@@ -166,6 +169,16 @@ class Camada extends Control:
 		var s2 = cam.unproject_position(J.position + Vector3(0, 2.15 + (0.8 if Jogo.montado else 0.0), 0)); _t(fo, s2, Jogo.nome, 14, Color("c8f0ff"))
 		for n in H.numeros:
 			var k: float = n.v / 0.95; var s = cam.unproject_position(n.p) + Vector2(n.x * (1 + k), -46 * (1 - pow(1 - k, 2.5))); var e: float = n.e * (1.0 + 0.55 * maxf(0, 1 - n.v * 8)); _t(fo, s, n.t, int(21 * e), Color(n.c, 1.0 - smoothstep(0.65, 1.0, k)))
+	func _outros(fo: Font, cam: Camera3D, J, on, tela: Rect2) -> void:
+		for o in on.gente.values():
+			if not o.visible or o.dist(J) > 32: continue
+			var s = cam.unproject_position(o.position + Vector3(0, 2.15 + (0.8 if o.sinais & 2 else 0.0), 0)); if not tela.has_point(s): continue
+			var h: bool = on.hostil(o); var am: bool = on.amigo(o); var cor = Color("ff6a5a") if h else (Color("7fe8a0") if am else Color("e8e4f0")); var tg: String = o.ficha.get("tag", "")
+			if h or am or o.vida < o.vida_max: draw_rect(Rect2(s.x - 33.5, s.y - 1.5, 67, 8), Color(0.05, 0.02, 0.03, 0.9)); draw_rect(Rect2(s.x - 32, s.y, 64 * clampf(o.vida / o.vida_max, 0, 1), 5), Color("e8463c") if h else Color("5ad06a"))
+			_t(fo, s - Vector2(0, 5), ("[%s] " % tg if tg != "" else "") + o.nome, 15, cor); if o.sinais & 8: _t(fo, s - Vector2(0, 22), "hostil", 12, Color("ff6a5a"))
+		if on.torre.size() > 0 and on.torre_no and J.position.distance_to(on.torre_no.position) < 40:
+			var s = cam.unproject_position(on.torre_no.position + Vector3(0, 6.4, 0)); _t(fo, s, "Torre de " + Mundo.zona.nome, 17, Color("ffe2a0")); _t(fo, s + Vector2(0, 18), "Domínio de " + on.torre[1] if on.torre[1] != "" else "Sem dono: fique aqui com sua guilda para tomar", 14, Color("d8d0c0"))
+			if on.torre[2] != "": draw_rect(Rect2(s.x - 71, s.y + 25, 142, 10), Color(0, 0, 0, 0.8)); draw_rect(Rect2(s.x - 70, s.y + 26, 140 * on.torre[3], 8), Color("ffd14a")); _t(fo, s + Vector2(0, 50), on.torre[2] + " está tomando", 14, Color("ffd14a"))
 	func _guia(fo: Font, cam: Camera3D, J) -> void:
 		var g = P_().guia; var p: Vector3 = g.p + Vector3(0, g.alt, 0); var tt = Time.get_ticks_msec() * 0.001; var s = cam.unproject_position(p); var m = Rect2(Vector2(90, 90), size - Vector2(180, 210)); var perto = J.position.distance_to(g.p) < 26 and m.has_point(s)
 		if perto:
@@ -196,6 +209,7 @@ class Mini extends Control:
 		for n in P.npcs: if n.of != "": var q = _pt(n.p); if q.distance_to(c) < lim: draw_circle(q, 3.6, Color("241a10")); draw_circle(q, 2.6, Color("7fe0ff"))
 		for b in P.baus: if b.cheio and b.tipo in ["entrada", "saida"]: var q = _pt(b.p); if q.distance_to(c) < lim: draw_circle(q, 5, Color("1a1024")); draw_circle(q, 3.8, Color("b08aff"))
 		for b in P.baus: if b.tipo == "viagem": var q = _pt(b.p); q = c + (q - c).limit_length(lim); draw_circle(q, 5, Color("101418")); draw_circle(q, 3.8, b.cor)
+		if P.on: for o in P.on.gente.values(): if o.visible and not o.morto: var q = _pt(o.position); if P.on.amigo(o) or q.distance_to(c) < lim: q = c + (q - c).limit_length(lim); draw_circle(q, 4.4, Color("101418")); draw_circle(q, 3.3, Color("ff4a3a") if P.on.hostil(o) else (Color("6af08a") if P.on.amigo(o) else Color("f0f0ff")))
 		if P.guia.has("p"): var q = _pt(P.guia.p); q = c + (q - c).limit_length(lim); draw_circle(q, 6.5, Color("2a1804")); draw_circle(q, 5, Color("ffd14a"))
 		if Jogo.tumulo_aqui(): var q = _pt(Vector3(Jogo.tumulo.x, 0, Jogo.tumulo.z)); q = c + (q - c).limit_length(lim); draw_circle(q, 5, Color("fff0a0"))
 		var y: float = P.jogador.rotation.y - PI / 4; var f = Vector2(sin(y), cos(y)); var l = Vector2(f.y, -f.x); draw_colored_polygon([c + f * 9, c - f * 6 + l * 6, c - f * 3, c - f * 6 - l * 6], Color.WHITE); draw_texture_rect(Estilo.tex("res://hud/mini.png"), Rect2(Vector2.ZERO, size), false)

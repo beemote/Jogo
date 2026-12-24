@@ -29,6 +29,9 @@ func passo(f: float, t: String) -> void:
 	await get_tree().process_frame
 func menu() -> void:
 	fase = "menu"; limpa(); Som.musica("mus_cidade"); logo(70, 100); var s = Estilo.rot("Forje o seu caminho em Porto Ipê", 21, Color("f0dcc0"), true); s.anchor_left = 0; s.anchor_right = 1; s.offset_top = 186; raiz.add_child(s)
+	if Rede.motivo != "": aviso_m = Rede.motivo; Rede.motivo = ""
+	if aviso_m != "": var a = Estilo.rot(aviso_m, 18, Color("ff9a7a"), true); a.anchor_right = 1; a.offset_top = 224; raiz.add_child(a); aviso_m = ""
+	if Rede.fase == "conta": s.text = "%s · escolha seu personagem" % Rede.mundo_nome
 	var v = Estilo.v(12); v.anchor_left = 0.5; v.anchor_right = 0.5; v.anchor_top = 0.42; v.offset_left = -230; v.offset_right = 230; raiz.add_child(v)
 	for k in 3:
 		var d = Jogo.ver(k); var h = Estilo.h(8); v.add_child(h); var t = "Novo personagem"
@@ -37,7 +40,51 @@ func menu() -> void:
 		if not d.is_empty():
 			var x = Estilo.bot("Apagar", func(): pass, false, 15); h.add_child(x)
 			x.pressed.connect(_apaga.bind(k, x))
+	if Rede.fase == "conta": v.add_child(Estilo.bot("Sair deste mundo", func(): Rede.desliga(); Rede.fecha_mundo(); menu())); return
+	var on = Estilo.bot("Jogar online", online, true, 21); on.custom_minimum_size.y = 60; v.add_child(on)
 	if not P.toque: v.add_child(Estilo.bot("Sair", func(): get_tree().quit()))
+# ----------------------------------------------------------------- mundos compartilhados
+var aviso_m := ""
+var ouve: PacketPeerUDP
+var achados := {}
+var lista: VBoxContainer
+var c_end: LineEdit
+var c_usu: LineEdit
+var c_sen: LineEdit
+var l_msg: Label
+var novo := false
+func online() -> void:
+	fase = "online"; limpa(); logo(24, 54); var c = CenterContainer.new(); c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); c.offset_top = 90; raiz.add_child(c); var p = Estilo.painel(); c.add_child(p); var h = Estilo.h(26); p.add_child(h); var cf = ConfigFile.new(); cf.load("user://mundos.cfg")
+	var v = Estilo.v(8); v.custom_minimum_size.x = 420; h.add_child(v); v.add_child(Estilo.rot("Entrar em um mundo", 25, Estilo.OURO, false, true)); v.add_child(Estilo.rot("Endereço", 15, Estilo.FRACO)); c_end = _campo("Ex.: 192.168.0.10", cf.get_value("m", "end", ""), 90); v.add_child(c_end)
+	v.add_child(Estilo.rot("Usuário", 15, Estilo.FRACO)); c_usu = _campo("Seu usuário neste mundo", cf.get_value("m", "usu", ""), 20); v.add_child(c_usu); v.add_child(Estilo.rot("Senha", 15, Estilo.FRACO)); c_sen = _campo("Senha", "", 40); c_sen.secret = true; v.add_child(c_sen); c_sen.text_submitted.connect(func(_t): _liga(false))
+	l_msg = Estilo.texto("Primeira vez neste mundo? Escolha usuário e senha e toque em Criar conta.", 420, 15, Estilo.FRACO); v.add_child(l_msg); var b = Estilo.h(8); v.add_child(b); b.add_child(Estilo.bot("Entrar", func(): _liga(false), true)); b.add_child(Estilo.bot("Criar conta", func(): _liga(true))); b.add_child(Estilo.bot("Voltar", func(): _para_ouvir(); menu()))
+	var w = Estilo.v(8); w.custom_minimum_size.x = 380; h.add_child(w); w.add_child(Estilo.rot("Mundos nesta rede", 25, Estilo.OURO, false, true)); lista = Estilo.v(6); lista.custom_minimum_size.y = 120; w.add_child(lista); w.add_child(Estilo.rot("Abrir o seu", 25, Estilo.OURO, false, true))
+	w.add_child(Estilo.texto("Este aparelho vira o mundo. Quem estiver na mesma rede Wi-Fi entra pelo endereço abaixo, e o mundo fica aberto enquanto o jogo estiver aberto.", 380, 15, Estilo.FRACO)); w.add_child(Estilo.rot("Endereço: " + (", ".join(Rede.meus_enderecos()) if Rede.meus_enderecos().size() > 0 else "sem rede"), 17, Color("a8f0b8"))); w.add_child(Estilo.bot("Mundo aberto" if Rede.servidor else "Abrir mundo neste aparelho", _abre_mundo, not Rede.servidor))
+	if not Rede.resposta.is_connected(_resposta): Rede.resposta.connect(_resposta)
+	ouve = PacketPeerUDP.new(); if ouve.bind(Servidor.PORTA_AVISO) != OK: ouve = null
+	_mostra_achados()
+func _campo(d: String, t: String, n: int) -> LineEdit: var l = LineEdit.new(); l.placeholder_text = d; l.text = t; l.max_length = n; l.custom_minimum_size.y = 46; return l
+func _para_ouvir() -> void: if ouve: ouve.close(); ouve = null
+func _abre_mundo() -> void:
+	if not Rede.abre_mundo("Mundo de " + (c_usu.text if c_usu.text != "" else "Ferrovento")): _msg("Não consegui abrir: outro mundo já usa esta porta", true); return
+	c_end.text = "127.0.0.1"; _msg("Mundo aberto. Agora escolha usuário e senha e toque em Criar conta. A primeira conta manda no mundo.", false)
+func _msg(t: String, ruim: bool) -> void: if is_instance_valid(l_msg): l_msg.text = t; l_msg.add_theme_color_override("font_color", Color("ff9a7a") if ruim else Color("c8f0c8"))
+func _liga(criar_: bool) -> void:
+	if c_end.text.strip_edges() == "": _msg("Diga o endereço do mundo", true); return
+	if c_usu.text.strip_edges().length() < 3 or c_sen.text.length() < 4: _msg("Usuário com 3 letras ou mais e senha com 4 ou mais", true); return
+	_msg("Ligando...", false); Rede.liga(c_end.text, c_usu.text, c_sen.text, criar_)
+func _resposta(m: Array) -> void:
+	if m[0] == "nao": _msg(m[1], true); if is_instance_valid(l_nome): l_nome.text = m[1]
+	if m[0] == "dentro" and fase == "online": var cf = ConfigFile.new(); cf.set_value("m", "end", c_end.text); cf.set_value("m", "usu", c_usu.text); cf.save("user://mundos.cfg"); _para_ouvir(); menu()
+func _mostra_achados() -> void:
+	for x in lista.get_children(): lista.remove_child(x); x.queue_free()
+	for e in achados: lista.add_child(Estilo.bot("%s  (%s)" % achados[e], func(): c_end.text = e, false, 16))
+	if achados.is_empty(): lista.add_child(Estilo.texto("Procurando... Se não aparecer, digite o endereço que aparece na tela de quem abriu o mundo.", 380, 15, Estilo.FRACO))
+func _process(_d: float) -> void:
+	if ouve == null: return
+	while ouve.get_available_packet_count() > 0:
+		var x = ouve.get_packet().get_string_from_utf8().split("|"); if x.size() < 4 or x[0] != "FERROVENTO": continue
+		var e = "%s:%s" % [ouve.get_packet_ip(), x[2]]; var n = [x[1], "%s jogando" % x[3]]; if achados.get(e) != n: achados[e] = n; _mostra_achados()
 func _apaga(k: int, x: Button) -> void:
 	if x.text == "Certeza?": Jogo.apagar(k); menu()
 	else: x.text = "Certeza?"
@@ -69,8 +116,13 @@ func _ops() -> void:
 	_linha("Primeira arma (dá para usar todas depois)", L, arma, func(x): arma = x); _linha("Começo", [[true, "Desde o acampamento"], [false, "Direto na cidade"]], completo, func(x): completo = x); var tp = "pano" if Dados.ARMAS[arma].anim[0] == "conjurar" else ("placa" if arma in ["martelo", "machado", "espada", "lanca", "maca"] else "couro"); var eq = {"arma": {"id": arma + "_a", "t": 1}, "peito": {"id": "peito_" + tp, "t": 1}, "pes": {"id": "pes_" + tp, "t": 1}}; Jogador.pinta(boneco, visual, eq); var esq: Skeleton3D = boneco.find_children("*", "Skeleton3D", true, false)[0]
 	for x in esq.get_children(): if x is BoneAttachment3D: esq.remove_child(x); x.queue_free()
 	Jogador.arma(esq, eq, {}); boneco.set_meta("tp", tp)
+var l_nome: Label
 func _pronto() -> void:
 	var n = nome.text.strip_edges(); if n == "": n = "Viajante"
+	if Rede.fase == "conta":   # no mundo compartilhado cada nome é único
+		Rede.manda(["nome", vaga, n]); var m: Array = await Rede.resposta; if not is_inside_tree(): return
+		if m[0] != "nome" or not m[1]: nome.text = ""; nome.placeholder_text = str(m[2]) if m.size() > 2 else str(m[1]); Som.toca("erro"); return
+		n = m[2]
 	Jogo.novo(n, visual); Jogo.primeira = arma; var tp: String = boneco.get_meta("tp")
 	if completo: Jogo.equip = {}; Jogo.mochila = []; Jogo.reis = 0.0; Jogo.no_pouso = true; Jogo.lugar = [Mundo.pouso.x - 3.0, Mundo.pouso.y + 1.5]
 	else:

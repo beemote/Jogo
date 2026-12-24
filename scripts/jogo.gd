@@ -401,12 +401,14 @@ func salvar() -> void:
 	if not jogando: return
 	var d := {"versao": 4}
 	for c in CAMPOS: d[c] = get(c)
+	if Rede.online: Rede.salva(vaga, d.duplicate(true)); return
 	var tmp := ARQ % vaga + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null: return
 	f.store_string(JSON.stringify(d)); f.close()
 	DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(ARQ % vaga))
 func ver(v: int) -> Dictionary:
+	if Rede.online: return (Rede.fichas.get(v, {}) as Dictionary).duplicate(true)
 	if not FileAccess.file_exists(ARQ % v): return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(ARQ % v))
 	return d if d is Dictionary and d.has("nome") else {}
@@ -429,7 +431,9 @@ func carregar(v: int) -> bool:
 	for l in [mochila, equip.values()] + bancos.values(): for i in l: for k in ["t", "e", "q", "n"]: i[k] = int(i.get(k, 0))
 	for k in talentos: talentos[k][0] = int(talentos[k][0])
 	return true
-func apagar(v: int) -> void: DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ % v))
+func apagar(v: int) -> void:
+	if Rede.online: Rede.fichas.erase(v); Rede.manda(["apaga", v]); return
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ % v))
 func ler_opcoes() -> void:
 	var c := ConfigFile.new()
 	if c.load("user://opcoes.cfg") == OK:

@@ -27,7 +27,7 @@ func p1() -> void:
 func p2() -> void:
 	comeca("fogo_a", 4, "pano"); await espera(0.3); vai(-10, -95); await espera(1.5); await foto("2mata"); vai(150, 5); await espera(1.5); await foto("2chapada"); vai(-8, 150); await espera(1.5); await foto("2brejo"); vai(-190, 5); await espera(1.5); await foto("2serra"); vai(-150, -38); await espera(1.0); await foto("2rio"); fim()
 func bicho(tp: String, t: int, x: float, z: float, o := {}) -> Array:
-	var g := {"tipo": tp, "t": t, "x": x, "z": z, "n": 1, "r": 3.0, "vivos": 0, "volta": 0.0, "ativo": false}; g.merge(o, true); P.grupos.append(g); P._nasce(g); return P.criaturas.slice(-int(g.n))
+	var g := {"tipo": tp, "t": t, "x": x, "z": z, "n": 1, "r": 3.0, "vivos": 0, "volta": 0.0, "ativo": false, "i": P.grupos.size()}; g.merge(o, true); P.grupos.append(g); P._nasce(g); return P.criaturas.slice(-int(g.n))
 func lanca(id: String, p: Vector3, atrasos: Array, nome: String) -> void:
 	P.jogador.recarga.clear(); P.jogador.prep = {}; P.jogador.tr_anim = 0; P.jogador.energia = 999; P.jogador.lancar(id, p); var a := 0.0
 	for k in atrasos.size(): await espera(atrasos[k] - a); a = atrasos[k]; await foto("%s_%d" % [nome, k])
@@ -196,3 +196,4 @@ func p32() -> void:   # vitrine do herói: --l=arma:roupa:nivel,...
 	await arena("espada_a", 6, "placa"); P.hud.visible = false; P.jogador.visible = false; P.zoom = float(arg("zoom", "7")); P.zoom_v = P.zoom; var J: Vector3 = P.jogador.position; for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
 	var k := 0; for x in arg("l").split(","): var q := x.split(":"); _boneco(q[0], q[1], int(q[2]), J + Vector3((k - 1.5) * 1.25, 0, -(k - 1.5) * 1.25), "capa", int(q[3]) if q.size() > 3 else 0); k += 1
 	await espera(0.8); await foto("w_herois"); fim()
+func p33() -> void: comeca("espada_a", 4, "placa"); await espera(1.0); vai(8, 14); await espera(1.0); await foto("33_" + arg("hora")); fim()   # como fica cada hora do dia

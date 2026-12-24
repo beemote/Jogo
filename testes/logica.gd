@@ -338,3 +338,12 @@ func p21() -> void:   # a guia existe em cada missão do capítulo II: em Porto 
 	if et == 0: for k in Saga.MISSOES.size(): if Saga.MISSOES[k].has("zona") and k % 2 == int(arg("de", "0")): fila.append(k)
 	et += 1; if et > fila.size(): print("missões ", fila.size(), " RUINS ", ruins + maus); fim(); return
 	P.viajar(Saga.MISSOES[fila[et - 1]].zona)
+func p22() -> void:   # luta entre pessoas: quantos segundos dura, por nível e armadura
+	for tp in ["placa", "couro", "pano"]:
+		var L := []
+		for t in [1, 3, 5, 8]:
+			for k in Dados.TALENTOS.Combate: Jogo.talentos[k] = [Dados.PEDE[t], 0.0]
+			Jogo.equip = {"arma": Jogo.it("espada_a", t), "cabeca": Jogo.it("cabeca_" + tp, t), "peito": Jogo.it("peito_" + tp, t), "pes": Jogo.it("pes_" + tp, t), "capa": Jogo.it("capa", t)}; var n = Jogo.numeros()
+			L.append("%s: vida %d ataque %d defesa %.2f" % [Dados.NIVEIS[t], n.vida, n.ataque, n.defesa]); L.append("%.0f golpes" % (n.vida / (n.ataque * Online.FATOR_PVP * (1 - n.defesa))))
+		print(tp, "  ", L)
+	print("RUINS ", ruins); fim()

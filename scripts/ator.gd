@@ -121,7 +121,7 @@ func pode_lancar(id: String) -> String:
 	return ""
 func lancar(id: String, p: Vector3) -> bool:
 	if pode_lancar(id) != "": return false
-	var h: Dictionary = Dados.HAB[id]
+	var h: Dictionary = Dados.HAB[id]; if P.on: P.on.lancou(self, id, p)
 	energia -= h.get("en", 0); recarga[id] = h.cd * (1.0 - b_recarga); caminho.clear()
 	var alc: float = h.get("alc", 0.0); var v = Vector3(p.x - position.x, 0, p.z - position.z)
 	if h.t != "buff" and h.t != "tufao" and v.length() > 0.1: rotation.y = atan2(v.x, v.z)
@@ -150,7 +150,7 @@ func _soltar(id: String, p: Vector3) -> void:
 	match h.t:
 		"golpe": P.efe.corte(self, h); P.atinge_cone(self, h)
 		"volta":
-			if h.has("cura"): curar(atk * h.cura); P.efe.cura(position, h.r * 0.6)
+			if h.has("cura"): curar(atk * h.cura); P.cura_aliado(self, h.r, atk * h.cura); P.efe.cura(position, h.r * 0.6)
 			P.efe.volta(position, h.r, h.el); if h.r > 3.4 or h.el == "fogo": P.efe.estouro(position, h.r, h.el, true)
 			if h.r >= 6.5 and h.el == "terra": P.efe.area(position, h.merged({"r": h.r * 0.8}, true)); P.treme(0.5)
 			P.atinge_circulo(self, position, h.r, h)
@@ -176,7 +176,7 @@ func _soltar(id: String, p: Vector3) -> void:
 		"buff":
 			if h.get("limpa", false): for k in ["lento", "preso", "sangra", "veneno", "queima", "silencio"]: estados.erase(k)
 			_self(h.est, h)
-		"cura": curar(atk * h.cura); P.efe.cura(position)
+		"cura": curar(atk * h.cura); P.cura_aliado(self, 6.0, atk * h.cura * 0.7); P.efe.cura(position)
 		"zona": P.zona(self, p, h)
 		"corrente": P.corrente(self, p, h)
 		"tufao": tufao = {"t": h.dur, "p": 0.0, "h": h}
@@ -206,12 +206,12 @@ func bater(o: Ator, mult: float, h := {}) -> void:  ## calcula e aplica dano em 
 	if h.has("final") and o.vida < o.vida_max * 0.35: v *= 1.0 + h.final
 	var crit = randf() < 0.08
 	if crit: v *= 1.6
-	var f = o.ferir(v, self, {"crit": crit, "el": h.get("el", "aco")})
+	var longe = P.on != null and Online.longe(o); var f = o.ferir(v, self, {"crit": crit, "el": h.get("el", "aco")}) if not longe else P.on.bateu(self, o, v, crit, h)
 	if h.has("suga"): curar(f * h.suga)
 	if estados.has("sede"): curar(f * estados.sede[1])
 	if estados.has("sanguineo"): curar(f * estados.sanguineo[1], false)
-	if h.has("est") and not o.morto and h.est[0] is String: o.estado(h.est[0], h.est[1], h.est[2], self)
-	if o.estados.has("reflete") and is_instance_valid(o): ferir(f * o.estados.reflete[1], null, {"mudo": true, "el": "luz"})
+	if h.has("est") and not longe and not o.morto and h.est[0] is String: o.estado(h.est[0], h.est[1], h.est[2], self)
+	if f > 0 and is_instance_valid(o) and o.estados.has("reflete"): ferir(f * o.estados.reflete[1], null, {"mudo": true, "el": "luz"})
 func ferir(v: float, de: Ator, o := {}) -> float:
 	if morto or v <= 0: return 0.0
 	var df = defesa + (estados.defesa[1] if estados.has("defesa") else 0.0) + (estados.robusto[1] if estados.has("robusto") else 0.0); v *= 1.0 - minf(df, 0.8)
@@ -219,14 +219,16 @@ func ferir(v: float, de: Ator, o := {}) -> float:
 		var a: float = minf(v, estados.escudo[1]); estados.escudo[1] -= a; v -= a
 		if a > 0 and v <= 0: P.hud.numero(position + Vector3(0, alt_corpo, 0), "bloqueou", Color("a8d8ff"), 0.8); return 0.0
 	vida -= v; _clarao = 1.0
-	P.hud.numero(position + Vector3(randf_range(-0.3, 0.3), alt_corpo, 0), str(int(maxf(v, 1))), (Color("ff6a5a") if lado == 0 else (Color("ffd23a") if o.get("crit", false) else Color.WHITE)) if not o.get("mudo", false) else Dados.EL[o.el][0], 1.45 if o.get("crit", false) else (0.8 if o.get("mudo", false) else 1.0))
+	if not o.get("quieto", false): P.hud.numero(position + Vector3(randf_range(-0.3, 0.3), alt_corpo, 0), str(int(maxf(v, 1))), (Color("ff6a5a") if lado == 0 else (Color("ffd23a") if o.get("crit", false) else Color.WHITE)) if not o.get("mudo", false) else Dados.EL[o.el][0], 1.45 if o.get("crit", false) else (0.8 if o.get("mudo", false) else 1.0))
 	if not o.get("mudo", false):
-		var eb: String = o.get("el", "aco"); Som.toca("acerto_%d" % (randi() % 3) if eb in ["aco", "sangue", "vento", "vida"] else "bate_" + ("luz" if eb == "arcano" else eb), 0.75, position); P.efe.faiscas(position + Vector3(0, alt_corpo * 0.6, 0), Dados.EL[o.get("el", "aco")][0], 9, 5, 0.35, 0.22, {"abre": 120.0})
-		if o.get("el", "aco") != "aco": P.efe.brasa(self, o.el, 1.7 if o.el == "fogo" else 0.9, 0.95)
+		impacto(o.get("el", "aco"))
 		if tr_anim <= 0 and prep.is_empty() and v > vida_max * 0.06: toca("dano", 1.4, 0.25)
 	levou(de, v)
 	if vida <= 0: vida = 0; morrer(de)
 	return v
+func impacto(eb: String) -> void:   ## som, faísca e brasa de quem levou um golpe
+	Som.toca("acerto_%d" % (randi() % 3) if eb in ["aco", "sangue", "vento", "vida"] else "bate_" + ("luz" if eb == "arcano" else eb), 0.75, position); P.efe.faiscas(position + Vector3(0, alt_corpo * 0.6, 0), Dados.EL[eb][0], 9, 5, 0.35, 0.22, {"abre": 120.0})
+	if eb != "aco": P.efe.brasa(self, eb, 1.7 if eb == "fogo" else 0.9, 0.95)
 func levou(_de: Ator, _v: float) -> void: pass
 func morrer(_de: Ator) -> void:
 	morto = true; estados.clear(); _cor_estado(); prep = {}; tufao = {}; pulo = {}; caminho.clear(); tr_anim = 0; toca("morrer", 1.0, 2.0)

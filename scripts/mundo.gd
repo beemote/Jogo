@@ -202,11 +202,11 @@ func hora(t: float) -> float:
 	var a = CEU[0]; var b = CEU[1]
 	for k in CEU.size() - 1: if t >= CEU[k][0]: a = CEU[k]; b = CEU[k + 1]
 	var f: float = clampf((t - a[0]) / (b[0] - a[0]), 0, 1); var n := clampf(1.0 - lerpf(a[2], b[2], f) / 0.7, 0, 1)
-	sol.light_color = Color(a[1]).lerp(Color(b[1]), f); sol.light_energy = lerpf(a[2], b[2], f) + n * 0.30
+	sol.light_color = Color(a[1]).lerp(Color(b[1]), f); sol.light_energy = lerpf(a[2], b[2], f) + n * 0.62
 	if n > 0.5: sol.light_color = sol.light_color.lerp(Color("8fb0ff"), 0.6)
 	var dia := clampf((t - 0.24) / 0.54, 0, 1); var g := lerpf(-60, 60, dia) if n < 0.6 else 25.0
 	sol.rotation_degrees = Vector3(-52 + absf(g) * 0.22, 20 + g, 0)
-	var e := amb.environment; var c := Color(a[3]).lerp(Color(b[3]), f); e.ambient_light_color = c; e.ambient_light_energy = lerpf(a[4], b[4], f); e.background_color = c.darkened(0.35); e.fog_light_color = c
+	var e := amb.environment; var c := Color(a[3]).lerp(Color(b[3]), f); e.ambient_light_color = c.lerp(Color("8ea4e0"), 0.75 * n); e.ambient_light_energy = lerpf(a[4], b[4], f) * (1.0 + 0.8 * n); e.background_color = c.darkened(0.35); e.fog_light_color = c
 	if inst and inst.tipo != "arena":  # debaixo da terra: fundo preto e luz ambiente na cor da região
 		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_color = k.lerp(Color("5a6884"), 0.55); e.ambient_light_energy = 0.36; sol.light_color = k.lerp(Color("aebcd8"), 0.5); sol.light_energy = 0.55; sol.rotation_degrees = Vector3(-58, 70, 0)
 	RenderingServer.global_shader_parameter_set("noite", n); return n

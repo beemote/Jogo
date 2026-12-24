@@ -114,7 +114,7 @@ func _povoa(S: Array) -> void:
 			if tipo == "trono":
 				chefe = {"tipo": "rei_ferro", "chefe": "Rei de Ferro", "esc": 1.75, "t": 6, "x": c.x, "z": c.z, "n": 1, "r": 4.0, "inst": true}; var i := Pecas.inst("trono"); i.position = c + Vector3(0, 0, -s.a * 2 + 3.5); add_child(i); trava(i.position, 2)
 			_grupo(chefe)
-func _grupo(g: Dictionary) -> void: var x := g.merged({"vivos": 0, "volta": 0.0, "ativo": false}); grupos.append(x); P.grupos.append(x); if g.has("chefe"): chefe = x
+func _grupo(g: Dictionary) -> void: var x := g.merged({"vivos": 0, "volta": 0.0, "ativo": false, "i": P.grupos.size()}); grupos.append(x); P.grupos.append(x); if g.has("chefe"): chefe = x
 
 func _arena(k: int, treino: bool) -> void:
 	tema = {"cor": Color("d8b27a"), "luz": Color("ffd08a")}; var c := Vector2i(12, 12); rival = -1 if treino else k
@@ -123,7 +123,7 @@ func _arena(k: int, treino: bool) -> void:
 	for i in range(-3, 4): for q in [[pt(c + Vector2i(i, -5)) + Vector3(0, 0, -0.6), 0.0], [pt(c + Vector2i(-5, i)) + Vector3(-0.6, 0, 0), PI / 2]]: var a := Pecas.inst("arquibancada"); a.position = q[0]; a.rotation.y = q[1]; add_child(a)
 	for q in [Vector2i(-3, -3), Vector2i(3, -3), Vector2i(-3, 3), Vector2i(3, 3)]: luzes.append([pt(c + q) + Vector3(0, 1.8, 0), Color("ffc080"), false]); var b := Pecas.inst("m_braseiro"); b.position = pt(c + q); add_child(b)
 	var R: Array = Dados.RIVAIS[k]; faltam = R[4]; var nv := t
-	var g := {"tipo": "rival", "rival": k, "t": nv, "x": pt(c).x - 8, "z": pt(c).z - 8, "n": R[4], "r": 3.0, "inst": true, "vivos": 0, "volta": 0.0, "ativo": false}; grupos.append(g); P.grupos.append(g)
+	var g := {"tipo": "rival", "rival": k, "t": nv, "x": pt(c).x - 8, "z": pt(c).z - 8, "n": R[4], "r": 3.0, "inst": true, "vivos": 0, "volta": 0.0, "ativo": false, "i": P.grupos.size()}; grupos.append(g); P.grupos.append(g)
 func _process(d: float) -> void:
 	if conta > 0 and P.jogador:
 		var a := int(ceil(conta)); conta -= d; P.jogador.estado("preso", 0.2, 0)
@@ -138,7 +138,8 @@ func caiu(c) -> void:  ## alguém daqui morreu
 		if rival >= 0 and rival == Jogo.arena: Jogo.arena += 1; pr *= 2; Jogo.reis += pr / 2
 		Jogo.conta("arena", "", 1, t); P.ganha("reliquia", maxi(2, t), 1); Som.toca("missao"); Jogo.aviso.emit("Vitória!  +%s réis" % Dados.dinheiro(pr), Color("ffd76a")); P.hud.lugar("Vitória", nome, Color("ffd76a")); Jogo.mudou.emit(); _saida(fim); return
 	if c.chefe == "" or venceu: return
-	venceu = true; _bau(P.mundo.perto_livre(fim + Vector3(3.5, 0, 2)), true); _saida(fim + Vector3(-3.5, 0, -1.5)); if tipo == "masmorra": Jogo.conta("masmorra", "", 1, t); Jogo.fama(2 + t)
+	venceu = true; if P.on: Rede.manda(["inst_fim"])
+	_bau(P.mundo.perto_livre(fim + Vector3(3.5, 0, 2)), true); _saida(fim + Vector3(-3.5, 0, -1.5)); if tipo == "masmorra": Jogo.conta("masmorra", "", 1, t); Jogo.fama(2 + t)
 	if tipo == "fenda": Jogo.conta("fenda", "", 1, t); Jogo.fama(6 + 2 * t); P.ganha("reliquia", t, 2)
 	P.hud.lugar({"fenda": "Fenda fechada", "trono": "O trono está vazio", "vendaval": "O vento parou"}.get(tipo, "Masmorra vencida"), nome, Color("ffd76a"))
 func guia() -> Dictionary:

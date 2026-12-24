@@ -39,7 +39,9 @@ func refaz() -> void:
 		"entrada": _entrada()
 		"sitio": _sitio()
 		"mortal": _mortal()
+		_: _outra()
 	if _rol: await get_tree().process_frame; if is_instance_valid(_rol): _rol.scroll_vertical = int(rolagem)
+func _outra() -> void: pass
 func topo(t: String, sub := "") -> HBoxContainer:
 	var h = Estilo.h(12); cx.add_child(h); var v = Estilo.v(0); v.size_flags_horizontal = SIZE_EXPAND_FILL; h.add_child(v); v.add_child(Estilo.rot(t, 27, Estilo.OURO, false, true)); if sub != "": v.add_child(Estilo.rot(sub, 15, Estilo.FRACO))
 	var r = Estilo.h(5); r.add_child(Estilo.im(Estilo.tex("res://icones/reis.png"), 26)); r.add_child(Estilo.rot(Dados.dinheiro(Jogo.reis), 19, Color("ffd76a"))); h.add_child(r); var x = Estilo.bot("X", H.fechar); x.custom_minimum_size = Vector2(48, 46); h.add_child(x); return h
@@ -133,6 +135,7 @@ func _criar(of: String) -> void:
 	if mont: var pr = int(Dados.valor(i)); var c = Estilo.bot("Comprar pronto por %s" % Dados.dinheiro(pr), func(): if Jogo.reis >= pr and Jogo.por(receita_sel, t, 1) > 0: Jogo.reis -= pr; Som.toca("moeda"); Jogo.confere_missao(); Jogo.mudou.emit()); c.disabled = Jogo.reis < pr; v.add_child(c)
 const CATS := [["vender", "Vender"], ["material", "Materiais"], ["arma", "Armas"], ["arm", "Armaduras"], ["resto", "Outros"], ["carga", "Comércio"]]
 func _mercado() -> void:
+	if P.on: cx.add_child(Estilo.bot("Abrir a feira: comprar e vender com outros jogadores", func(): H.janela("feira"), true, 17))
 	if filtro == "material" and aba == "criar": filtro = "vender"; aba = "m"
 	abas(CATS, filtro, func(a): filtro = a; sel = -1; qtd = 1); var L = []
 	if filtro == "carga": _comercio(); return
@@ -261,7 +264,7 @@ func _fala_segue() -> void:
 	if _pg < Dados.FALAS[extra.q][1].size() - 1: _pg += 1; refaz(); return
 	var c: Callable = extra.fim; H.fechar(); c.call()
 func _mortal() -> void:
-	cx.add_child(Estilo.rot("Terra mortal à frente", 30, Color("ff6a5a"), true, true)); cx.add_child(Estilo.texto("%s é nível %s. Nas terras mortais, quem cai deixa a mochila inteira no chão. O que está vestido e o que está no banco ficam com você." % [Mundo.zonas[extra.para].nome, Dados.NIVEIS[Mundo.zonas[extra.para].t]], 560, 18))
+	cx.add_child(Estilo.rot("Terra mortal à frente", 30, Color("ff6a5a"), true, true)); cx.add_child(Estilo.texto("%s é nível %s. Nas terras mortais, quem cai deixa a mochila inteira no chão. %s" % [Mundo.zonas[extra.para].nome, Dados.NIVEIS[Mundo.zonas[extra.para].t], "Aqui qualquer pessoa de fora do seu grupo e da sua guilda pode atacar você. Quem é derrotado por outra pessoa também perde o que está vestindo. Só o banco é seguro." if P.on else "O que está vestido e o que está no banco ficam com você."], 560, 18))
 	var h = Estilo.h(10); h.alignment = BoxContainer.ALIGNMENT_CENTER; cx.add_child(h); h.add_child(Estilo.bot("Ficar aqui", H.fechar, false, 19)); h.add_child(Estilo.bot("Entendi, vou entrar", func(): Jogo.avisou_mortal = true; H.fechar(); P.passa(extra), true, 19))
 var escolhida := ""
 func _mapa() -> void:
@@ -373,7 +376,9 @@ func _opcoes() -> void:
 	for q in [["escala", "Resolução 3D", [[0.6, "Baixa"], [0.8, "Média"], [1.0, "Alta"]]], ["fps", "Quadros por segundo", [[30, "30"], [60, "60"], [120, "120"]]], ["sombras", "Sombras", [[false, "Não"], [true, "Sim"]]], ["grama", "Capim", [[false, "Não"], [true, "Sim"]]], ["efeitos", "Efeitos das magias", [[0.5, "Leves"], [1.0, "Completos"]]], ["nomes", "Nomes das criaturas", [[false, "Não"], [true, "Sim"]]]]:
 		var h = Estilo.h(8); v.add_child(h); var l = Estilo.rot(q[1], 18); l.custom_minimum_size.x = 210; h.add_child(l); for x in q[2]: h.add_child(Estilo.bot(x[1], func(): o[q[0]] = x[0]; Jogo.guarda_opcoes(); P.mundo.sol.shadow_enabled = o.sombras; refaz(), o[q[0]] == x[0], 16))
 	if Jogo.jogando:
-		var h = Estilo.h(10); v.add_child(h); h.add_child(Estilo.bot("Salvar agora", func(): P.salva_tudo(); H.avisa("Jogo salvo", Color("a8f08a")), true)); h.add_child(Estilo.bot("Trocar de personagem", func(): P.salva_tudo(); Jogo.jogando = false; Jogo.zona = "porto_ipe"; get_tree().reload_current_scene())); if not P.toque: h.add_child(Estilo.bot("Sair", func(): P.salva_tudo(); get_tree().quit()))
+		var h = Estilo.h(10); v.add_child(h); h.add_child(Estilo.bot("Salvar agora", func(): P.salva_tudo(); H.avisa("Jogo salvo", Color("a8f08a")), true)); h.add_child(Estilo.bot("Trocar de personagem", func(): P.troca_personagem())); if not P.toque: h.add_child(Estilo.bot("Sair", func(): P.salva_tudo(); get_tree().quit()))
+		if Rede.online:
+			var w = Estilo.h(10); v.add_child(w); var l = Estilo.rot("%s · %d ms%s" % [Rede.mundo_nome, Rede.lat, " · aberto aqui: " + ", ".join(Rede.meus_enderecos()) if Rede.servidor else ""], 15, Estilo.FRACO); l.size_flags_horizontal = SIZE_EXPAND_FILL; w.add_child(l); w.add_child(Estilo.bot("Sair do mundo", func(): P.salva_tudo(); P.sai_do_mundo(), false, 16))
 		var c: Dictionary = Jogo.contagem; v.add_child(Estilo.rot("Tempo jogado %dh%02d · Abates %d · Coletas %d · Mortes %d" % [int(c.segundos / 3600), int(c.segundos / 60) % 60, c.abates, c.coletas, c.mortes], 14, Estilo.FRACO))
 		if not P.toque: v.add_child(Estilo.texto("Mouse anda e ataca · Q W E R D F magias (segure para mirar) · 1 poção · 2 comida · Espaço ação · G montaria · H cidade", 560, 14, Estilo.FRACO))
 func _morte() -> void:

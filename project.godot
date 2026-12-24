@@ -13,6 +13,7 @@ config/icon="res://icone.png"
 Dados="*res://scripts/dados.gd"
 Jogo="*res://scripts/jogo.gd"
 Som="*res://scripts/som.gd"
+Rede="*res://scripts/rede.gd"
 
 [display]
 window/size/viewport_width=1280
