@@ -1,0 +1,24 @@
+# Nossa skill: criar personagens, monstros e mapas
+
+Tudo o que dá ao Ferrovento o visual sombrio e realista: metal gravado, malha, couro, carne, osso e ruína, esculpidos por programa.
+
+![Ruína](exemplos/ruina.jpg)
+![Herói](exemplos/heroi.jpg)
+![Carrasco](exemplos/carrasco.jpg)
+![Ossudo, carniceiro e vidente](exemplos/moldes.jpg)
+
+## Como pedir
+1. Abra o Claude no repositório **Jogo**, branch **ferrovento** (a skill já está instalada lá).
+2. Mande uma imagem, um vídeo **ou** uma frase:
+   - `/novo-personagem uma arqueira de couro com capuz`
+   - `/novo-personagem um chefe aranha de ferro velho`
+   - `/novo-personagem um mapa de praia com navio naufragado`
+
+A ficha completa está em [COMO_PEDIR.md](.claude/skills/novo-personagem/COMO_PEDIR.md) e o estudo do estilo em [ESTUDO.md](.claude/skills/novo-personagem/ESTUDO.md).
+
+## O que tem aqui
+- `.claude/skills/novo-personagem/`: o passo a passo que o Claude segue
+- `motor/arte/escultor/`: o escultor, o herói, as criaturas, o cenário e os chãos
+- `motor/shaders/` e `motor/testes/`: materiais do Godot, vitrine e arena para fotografar e filmar
+
+Os modelos prontos não ficam guardados: os programas refazem tudo. Todos os desenhos são nossos; a referência serviu só para aprender o estilo.
