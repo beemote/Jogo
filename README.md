@@ -11,7 +11,16 @@ Mundo escuro, pedra fria e luz baixa: quem ilumina a cena é a magia. O chão ra
 - Opções > Efeitos das magias: Leves (padrão no celular) ou Completos.
 - Vídeo de demonstração: `--write-movie saida.avi --fixed-fps 30 -- --roteiro=res://testes/roteiro.gd --parte=30`
 
-## O que já existe (2.1, um jogador, sem internet)
+## Mundo compartilhado (3.0)
+O mesmo jogo, com outras pessoas: conversa, grupo, guilda com cofre, feira entre jogadores, troca, correio, duelo, luta entre pessoas nas terras mortais (quem cai deixa a mochila), torres disputadas por guildas e masmorras em grupo. Jogar sozinho continua sem precisar de internet.
+
+- **Mesma rede Wi-Fi, sem custo:** tela inicial > Jogar online > Abrir mundo neste aparelho. Os outros veem o mundo na lista ou digitam o endereço. O mundo fica aberto enquanto esse jogo estiver aberto.
+- **Pela internet:** um computador ligado o tempo todo roda o servidor. Exporte a opção "Servidor" (Linux) e use `servidor/Dockerfile`, ou rode `ferrovento-servidor --headless -- --servidor --porta=7575 --nome="Meu mundo" --dados=/pasta`. A porta é a 7575 (ou a variável `PORT`); com endereço de site o jogo liga por `wss://`, então a hospedagem precisa ter HTTPS.
+- A primeira conta criada é a administradora: `/expulsar`, `/banir`, `/perdoar` e `/aviso` na conversa.
+- `scripts/servidor.gd` manda em contas, salvamentos, mapas, túmulos, feira, guildas e torres. Cada jogo cuida da própria vida e mochila, e um dos jogos de cada mapa move as criaturas: **um programa alterado consegue trapacear**, então serve para jogar entre conhecidos; antes de abrir ao público é preciso levar essas contas para o servidor.
+- Provas: `testes/rede.sh <saida> 1 2 3 4 5 6` (um servidor e três jogos por parte) e `testes/carga_rede.gd` (muita gente ao mesmo tempo).
+
+## O que já existe
 - Continente de 194 mapas ligados por passagens, 8 biomas e 8 cidades, cada uma com oficinas, mercado, banco, arena, mercadoria e capa próprias
 - Começo completo (acampamento, guia na tela, primeira cidade) e história em dois capítulos, com 66 missões
 - 8 níveis de equipamento, 20 linhas de armas com 8 formas cada, 18 conjuntos de roupa, capas, peças de mão esquerda, 32 montarias, comidas e poções
@@ -34,7 +43,7 @@ Mouse anda e ataca · Q W E R D F habilidades (segure para mirar) · 1 poção �
 - `arte/novidades.py` modela masmorra, sítio, pesca e trono
 - `scripts/itens.gd` e `scripts/saga.gd` guardam os itens, as criaturas e a história da 2.0; `dados.gd` junta tudo ao abrir
 - `arte/icones2.py` pinta os ícones novos; `arte/enfeites.py` modela os enfeites dos conjuntos; os mapas ficam em `dados/z/`
-- `testes/logica.sh <saida> 1 2 ... 21` confere as regras sem abrir janela (12 mede o equilíbrio: `EXTRA=--nv=5`; 9 joga a história: `EXTRA="--arma=arco --de=33 --ate=41"`); 19 viaja, 20 abre todos os mapas (`EXTRA="--passo=3 --de=0"`), 21 confere o capítulo II; a parte 8 (toque) pede `EXTRA=--toque`
+- `testes/logica.sh <saida> 1 2 ... 21` confere as regras sem abrir janela (22 mede a luta entre pessoas; 12 mede o equilíbrio: `EXTRA=--nv=5`; 9 joga a história: `EXTRA="--arma=arco --de=33 --ate=41"`); 19 viaja, 20 abre todos os mapas (`EXTRA="--passo=3 --de=0"`), 21 confere o capítulo II; a parte 8 (toque) pede `EXTRA=--toque`
 - `testes/roda.sh <saida> 1 2 ...` joga sozinho e tira fotos
 
 ## Exportar

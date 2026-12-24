@@ -84,6 +84,9 @@ func _saidas() -> void:
 		for q in [-2.3, 2.3]: var c = Pecas.inst("coluna_inteira"); c.position = Vector3(-d.y * q, mundo.h(s.x - d.y * q, s.z + d.x * q) - p.y, d.x * q); c.scale = Vector3.ONE * 0.85; no.add_child(c)
 		efe.en("disco", _cor_zona(z), Vector3(0, 0.14, 0), Vector3(2.0, 1, 2.0), 0, {"pai": no, "forca": 0.9}); efe.en("coluna", _cor_zona(z), Vector3.ZERO, Vector3(1.7, 1.8, 1.7), 0, {"pai": no, "forca": 0.28}); mundo.luzes.append([p + Vector3(0, 1.6, 0), Dados.EL[_cor_zona(z)][0], false])
 		baus.append({"no": no, "p": p, "t": z.t, "cheio": true, "tipo": "viagem", "r": 1.2, "s": s, "titulo": z.nome, "sub": "Cidade" if z.tipo == "cidade" else "Nível %s · %s" % [Dados.NIVEIS[z.t], Dados.PERIGO[z.t][0]], "cor": Dados.PERIGO[1 if z.tipo == "cidade" else z.t][1], "alt": 3.0, "rr": 1.4})
+func _quer_passar(s: Dictionary) -> bool:   ## só cruzar a passagem a caminho de outro ponto não leva ninguém embora
+	if jogador.ordem.get("tipo", "") in ["coletar", "bater", "esfolar", "pegar"]: return false
+	return jogador.caminho.is_empty() or Vector2(jogador.caminho[-1].x - s.x, jogador.caminho[-1].z - s.z).length() < 3.0
 func passa(s: Dictionary) -> void:
 	var z: Dictionary = Mundo.zonas[s.para]; _negada = s.l
 	if Jogo.no_pouso: Jogo.aviso.emit("Primeiro siga a estrada até Porto Ipê", Color("ffd0a0")); return
@@ -178,7 +181,7 @@ func criatura_caiu(c: Criatura) -> void:
 		Jogo.conta("chefe", c.tipo if Mundo.eh_porto() else "g_" + c.tipo, 1, t); var tp = 6 if Mundo.eh_porto() else t; ganha("essencia", tp, 12); if not Mundo.eh_porto(): ganha("reliquia", tp, randi_range(2, 4))
 		for k in 2: _peca(tp - (randi() % 2), randi_range(1, 2))
 		Jogo.fama(25); Som.toca("missao"); treme(1.0); Jogo.aviso.emit("%s foi derrotado!" % c.chefe, Color("ffd76a"))
-	if J.ordem.get("alvo") is Criatura and J.ordem.alvo == c:
+	if J.ordem.has("alvo") and is_same(J.ordem.alvo, c):
 		J.ordem = {}; var pr: Criatura = null; for o in criaturas: if not o.morto and o.alvo == J and (pr == null or J.dist(o) < J.dist(pr)) and J.dist(o) < 12: pr = o
 		if pr: mira(pr); J.mandar({"tipo": "bater", "alvo": pr})
 func ganha(id: String, t: int, n: int) -> void: var k = Jogo.por(id, t, n); if k > 0: Jogo.ganhou.emit({"id": id, "t": t}, k)
@@ -600,7 +603,7 @@ func _process(d: float) -> void:
 			if segura_mouse: rel += d; if rel > 0.18: rel = 0.06; clique(get_viewport().get_mouse_position(), false)
 			if tecla_mira != "": mostra_mira(tecla_mira, mira_mundo)
 		_tg -= d; if _tg <= 0: _tg = 0.4; guia = _acha_guia(); if Jogo.missao < Dados.MISSOES.size() and Dados.MISSOES[Jogo.missao].t == "ir" and mundo.na_cidade(jogador.position): Jogo.conta("ir", "cidade", 1)
-		_combate(d); _perto(d, noite); var olha = jogador.position; if alvo is Criatura and is_instance_valid(alvo) and not alvo.morto and alvo.chefe != "" and jogador.dist(alvo) < 16: olha = olha.lerp(alvo.position, 0.36)   # contra chefe a câmera enquadra os dois
+		_combate(d); _perto(d, noite); var olha = jogador.position; if is_instance_valid(alvo) and alvo is Criatura and not alvo.morto and alvo.chefe != "" and jogador.dist(alvo) < 16: olha = olha.lerp(alvo.position, 0.36)   # contra chefe a câmera enquadra os dois
 		foco = foco.lerp(olha, 1.0 - exp(-(9 if olha == jogador.position else 5) * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position)
 		var a = alvo if alvo and is_instance_valid(alvo) and not alvo.morto and jogador.dist(alvo) < 26 else null; alvo = a; anel_alvo.visible = a != null
 		if a: anel_alvo.position = a.position + Vector3(0, 0.12, 0); anel_alvo.scale = Vector3(a.raio * 2, 1, a.raio * 2)
@@ -626,7 +629,7 @@ func _perto(d: float, noite: float) -> void:
 			var ds = Vector2(s.x - p.x, s.z - p.z).length()
 			if _negada == s.l:
 				if ds > 4.5: _negada = ""
-			elif ds < 1.7 and not jogador.ordem.get("tipo", "") in ["coletar", "bater", "esfolar"]: passa(s); return
+			elif ds < 1.7 and _quer_passar(s): passa(s); return
 	for r in mundo.recursos: if r.cheio <= 0: r.volta -= 0.25; if r.volta <= 0: r.cheio = r.tot; r.no.visible = true; r.no.mesh = malha_rec(r); r.no.scale = Vector3.ONE * 0.05; create_tween().tween_property(r.no, "scale", Vector3.ONE * r.e, 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for b in baus: if not b.cheio: b.volta -= 0.25; if b.volta <= 0: b.cheio = true; b.no.mesh = Pecas.malha("bau")
 	if tumulo_no == null and Jogo.tumulo_aqui(): _tumulo()

@@ -13,7 +13,7 @@ func _ready() -> void:
 	linhas = Estilo.v(0); linhas.mouse_filter = MOUSE_FILTER_IGNORE; linhas.alignment = BoxContainer.ALIGNMENT_END; add_child(linhas)
 	H.canto(linhas, Vector2(0.5, 0) if P.toque else Vector2(0, 1), Vector2(-300, 128) if P.toque else Vector2(16, -264)); linhas.custom_minimum_size = Vector2(420, 170 if not P.toque else 0)
 	time_v = Estilo.v(5); time_v.mouse_filter = MOUSE_FILTER_IGNORE; H.canto(time_v, Vector2.ZERO, Vector2(324, 14)); add_child(time_v)
-	bots = Estilo.h(6) if P.toque else Estilo.v(6); H.canto(bots, Vector2(0.5, 0) if P.toque else Vector2(1, 1), Vector2(-168, 66) if P.toque else Vector2(-122, -352)); add_child(bots)
+	bots = Estilo.h(6) if P.toque else Estilo.v(6); H.canto(bots, Vector2(0.5, 0) if P.toque else Vector2(1, 1), Vector2(168, 10) if P.toque else Vector2(-122, -352)); add_child(bots)
 	for q in [["social", "escudo_reflete_luz", "Gente: grupo, guilda, correio (L)"], ["conversa", "grito_sangue", "Conversar (Enter)"]]:
 		var ic = "res://hud/magias/%s.png" % q[1]; if not ResourceLoader.exists(ic): ic = "res://hud/magias/purificar_luz.png"
 		var b = TextureButton.new(); b.texture_normal = BotaoMagia.redondo(Estilo.tex(ic)); b.ignore_texture_size = true; b.stretch_mode = TextureButton.STRETCH_SCALE; b.custom_minimum_size = Vector2(50, 50); b.tooltip_text = q[2]; b.focus_mode = Control.FOCUS_NONE; b.pressed.connect(func(): H.janela(q[0])); bots.add_child(b)
