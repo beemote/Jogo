@@ -24,6 +24,7 @@ var mira_no: MeshInstance3D
 var anel_alvo: MeshInstance3D
 var rel = 0.0
 var luz_pool: Array = []
+var lampiao: OmniLight3D
 var pronto = false
 var toque = false
 var inicio  ## tela inicial
@@ -39,6 +40,9 @@ func _ready() -> void:
 	await inicio.passo(0.02, "Acordando"); await mundo.montar(inicio.passo)
 	_npcs(); _recursos(); _grupos(); _entradas(); _saidas(); await inicio.passo(0.85, "Chamando as criaturas")
 	for n in ["gente", "efeitos", "cavalo", "javali", "cervo", "lobo"]: Pecas.cena(n); await inicio.passo(0.9, "Chamando as criaturas")
+	var vi = CanvasLayer.new(); vi.layer = -1; add_child(vi); var vr = TextureRect.new(); var vg = GradientTexture2D.new(); vg.fill = GradientTexture2D.FILL_RADIAL; vg.fill_from = Vector2(0.5, 0.5); vg.fill_to = Vector2(1.06, 1.0); vg.width = 128; vg.height = 128; vg.gradient = Gradient.new(); vg.gradient.set_color(0, Color(0.01, 0.01, 0.025, 0)); vg.gradient.set_offset(0, 0.42); vg.gradient.set_color(1, Color(0.01, 0.01, 0.025, 0.72))
+	vr.texture = vg; vr.stretch_mode = TextureRect.STRETCH_SCALE; vr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; vr.set_anchors_preset(Control.PRESET_FULL_RECT); vr.mouse_filter = Control.MOUSE_FILTER_IGNORE; vi.add_child(vr)   # bordas escuras
+	lampiao = OmniLight3D.new(); lampiao.light_color = Color("ffd2a0"); lampiao.omni_range = 7.5; lampiao.omni_attenuation = 1.3; lampiao.shadow_enabled = false; add_child(lampiao)
 	mira_no = efe.aviso(Vector3.ZERO, 1, 0, 0, 0, Color("7fd8ff")); mira_no.visible = false
 	anel_alvo = efe.en("anel", "sangue", Vector3.ZERO, Vector3.ONE, 0, {"forca": 1.3}); anel_alvo.visible = false
 	for k in 5: var l = OmniLight3D.new(); l.omni_range = 9; l.light_energy = 0; l.shadow_enabled = false; add_child(l); luz_pool.append(l)
@@ -249,7 +253,8 @@ func _cai(a: Ator, p: Vector3, h: Dictionary) -> void:
 	if h.get("atraso", 0) > 0: Som.toca("explosao" if h.el == "fogo" else h.som, 1.0, p)
 func atira(a: Ator, y: float, h: Dictionary) -> void:
 	var n = efe.proj(h); n.position = a.position + Vector3(sin(y) * 0.6, 0.25 if h.get("fx", "") == "pedras" else 1.1, cos(y) * 0.6); n.rotation.y = y
-	tiros.append({"no": n, "a": a, "y": y, "h": h, "d": 0.0, "ja": {}, "p": 0.0, "lado": a.lado})
+	var fx = null; if h.get("fura", false) and (h.get("tam", 0.35) >= 1.2 or h.get("grande", false)) and h.vel > 16: fx = efe.feixe(n.position, n.position, h.el, clampf(h.tam * 0.75, 0.6, 1.8)); efe.estrela(n.position, h.el, 1.2 + h.tam, 0.4); efe.luz(n.position, h.el, 10, 4, 0.6); treme(0.5); Som.toca("feixe", 1.0, n.position)
+	tiros.append({"no": n, "fx": fx, "de": a.position, "a": a, "y": y, "h": h, "d": 0.0, "ja": {}, "p": 0.0, "lado": a.lado})
 func corrente(a: Ator, p: Vector3, h: Dictionary) -> void:
 	var de = a.position + Vector3(0, 1.2, 0); var ja = {}; var c = p; var r: float = 3.5
 	for k in int(h.saltos) + 1:
@@ -278,11 +283,13 @@ func _combate(d: float) -> void:
 		if z.q <= 0: z.q += h.passo; atinge_circulo(z.a, z.p, h.r, h)
 		if z.t <= 0: zonas.erase(z)
 	for t in tiros.duplicate():
-		var h: Dictionary = t.h; var n: Node3D = t.no; if not is_instance_valid(t.a): n.queue_free(); tiros.erase(t); continue
+		var h: Dictionary = t.h; var n: Node3D = t.no; if not is_instance_valid(t.a): if t.get("fx") != null and is_instance_valid(t.fx): t.fx.queue_free()
+		if not is_instance_valid(t.a): n.queue_free(); tiros.erase(t); continue
 		if h.get("guia", false):
 			var m = h.get("alvo"); if m == null or not is_instance_valid(m) or m.morto: m = null; if not h.has("alvo"): for o in contra(t.a): if not t.ja.has(o) and n.position.distance_to(o.position) < 9 and (m == null or n.position.distance_to(o.position) < n.position.distance_to(m.position)): m = o
 			if m: t.y = rotate_toward(t.y, atan2(m.position.x - n.position.x, m.position.z - n.position.z), d * (30.0 if h.has("alvo") else 5.0))
 		var passo: float = h.vel * d; t.d += passo; n.position += Vector3(sin(t.y), 0, cos(t.y)) * passo; n.rotation.y = t.y; n.position.y = lerpf(n.position.y, mundo.chao(n.position.x, n.position.z) + (0.1 if h.get("fx", "") == "pedras" else 1.1), minf(1, d * 8)); var fim: bool = t.d > h.alc
+		if t.get("fx") != null and is_instance_valid(t.fx): efe.estica(t.fx, n.position)
 		if h.get("fx", "") == "pedras": t.p -= passo; if t.p <= 0: t.p = 0.85; efe.solido("placa", "terra", n.position - Vector3(0, 0.15, 0), randf_range(0.7, 1.05), 0.7, {"brota": true, "br": 0.0}); efe.poeira(n.position, 3, 0.8)
 		for o in contra(t.a):
 			if t.ja.has(o) or fim and not h.get("fura", false): continue
@@ -294,6 +301,8 @@ func _combate(d: float) -> void:
 		if fim:
 			if h.has("exp"): efe.area(Vector3(n.position.x, mundo.chao(n.position.x, n.position.z), n.position.z), h.merged({"r": h.exp, "fx": ""}, true)); atinge_circulo(t.a, n.position, h.exp, h); Som.toca("fogo", 0.6, n.position)
 			elif h.n != "": efe.faiscas(n.position, Dados.EL[h.el][0], 12, 4, 0.4, 0.3, {"abre": 180.0})
+			if t.get("fx") != null and is_instance_valid(t.fx): efe.apaga(t.fx)
+			elif h.get("fura", false) and h.get("tam", 0.35) >= 0.9 and h.get("fx", "") != "flecha": efe.racha(t.de, h.tam * 1.1, h.el, 3.4, 1.0, t.y, maxf(t.d, 1.0))
 			n.queue_free(); tiros.erase(t)
 
 # ----------------------------------------------------------------- comandos
@@ -580,8 +589,9 @@ func _trilha_sonora(p: Vector3, noite: float) -> void:
 	Som.ambiente(("amb_arena" if i.tipo == "arena" else "amb_masmorra") if i else ("amb_cidade" if mundo.na_cidade(p) else ["amb_mata", "amb_chapada", "amb_brejo", "amb_serra"][clampi(mundo.reg(p.x, p.z), 0, 3)]))
 func nome_lugar(p: Vector3) -> String: return mundo.inst.nome if mundo.inst and p.x > 500 else Mundo.zona.nome if mundo.na_cidade(p) or not Mundo.eh_porto() else ("Pouso do Tropeiro" if Mundo.perto_pouso(p.x, p.z, 34) else Dados.REGIOES[mundo.reg(p.x, p.z)])
 func _luzes(n: float) -> void:
+	lampiao.position = foco + Vector3(0, 2.6, 0); lampiao.light_energy = 0.9 if mundo.inst and mundo.inst.tipo != "arena" else 0.35 + 0.5 * n   # o herói nunca some no escuro
 	var L = mundo.inst.luzes.duplicate() if mundo.inst else mundo.luzes.duplicate(); L.sort_custom(func(a, b): return a[0].distance_squared_to(foco) < b[0].distance_squared_to(foco))
 	for k in luz_pool.size():
 		var l: OmniLight3D = luz_pool[k]
 		if k >= L.size(): l.light_energy = 0; continue
-		l.position = L[k][0]; l.light_color = L[k][1]; l.light_energy = 2.2 * n if not L[k][2] else 0.8 + 1.6 * n
+		l.position = L[k][0]; l.light_color = L[k][1]; l.light_energy = 2.6 * maxf(n, 0.6) if not L[k][2] else 0.8 + 1.6 * n

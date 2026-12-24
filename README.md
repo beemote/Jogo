@@ -2,7 +2,16 @@
 
 RPG de mundo aberto visto de cima, feito em Godot 4.3. Toda a arte sai de scripts do Blender e todos os sons são gerados por programa.
 
-## O que já existe (2.0, um jogador, sem internet)
+## Estilo visual (2.1)
+
+Mundo escuro, pedra fria e luz baixa: quem ilumina a cena é a magia. O chão racha em lava e esfria até virar fenda preta, o corpo de quem conjura e de quem apanha fica em brasa, e os golpes em linha são raios contínuos.
+
+- `scripts/efeitos.gd` tem as peças (estrela, racha, feixe, brasa, faíscas, chamas, lascas) e as receitas de cada tipo de magia, iguais para todos os elementos.
+- `shaders/calor.gdshaderinc` é a rampa de cor que todos usam. `arte/texturas_efeito.py` gera as fendas e o ruído.
+- Opções > Efeitos das magias: Leves (padrão no celular) ou Completos.
+- Vídeo de demonstração: `--write-movie saida.avi --fixed-fps 30 -- --roteiro=res://testes/roteiro.gd --parte=30`
+
+## O que já existe (2.1, um jogador, sem internet)
 - Continente de 194 mapas ligados por passagens, 8 biomas e 8 cidades, cada uma com oficinas, mercado, banco, arena, mercadoria e capa próprias
 - Começo completo (acampamento, guia na tela, primeira cidade) e história em dois capítulos, com 66 missões
 - 8 níveis de equipamento, 20 linhas de armas com 8 formas cada, 18 conjuntos de roupa, capas, peças de mão esquerda, 32 montarias, comidas e poções

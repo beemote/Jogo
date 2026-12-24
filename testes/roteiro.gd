@@ -159,3 +159,29 @@ func p27() -> void:   # guardião do mapa
 	comeca("arcano_g", 8, "pano_e" if false else "pano"); await espera(0.4); Jogo.missao = 99; P.hud._missao(); var g = null; for x in P.grupos: if x.has("chefe") and not x.get("mini", false): g = x
 	P.jogador.vida_max = 1e6; P.zoom = 17.0; P.zoom_v = 17.0; vai(g.x + 5, g.z + 2); P.jogador.vida = 1e6; await espera(3.2); for c in P.criaturas: if c.chefe != "": P.mira(c)
 	await espera(1.4); await foto(Mundo.zona.id + "_chefe"); fim()
+func p28() -> void:   # tira de quadros de uma habilidade: --h=id --t=0.1,0.3 --arma= --bicho= --lim (sem HUD)
+	await arena(arg("arma", "fogo_a"), 6, arg("roupa", "placa")); var vr := arg("vai", ""); if vr != "": vai(float(vr.get_slice(",", 0)), float(vr.get_slice(",", 1))); await espera(0.3)
+	P.zoom = float(arg("zoom", "11")); P.zoom_v = P.zoom; P.hud.visible = false
+	for id in arg("h").split(","):
+		var p: Vector3 = await feras(arg("bicho", "esqueleto"), 3, int(arg("n", "3"))); await espera(0.3); P.jogador.recarga.clear(); P.jogador.energia = 9999; P.jogador.lancar(id, p); var t0 := 0.0
+		for q in arg("t", "0.1,0.35,0.6,0.9,1.3,2.2").split(","): await espera(float(q) - t0); t0 = float(q); await foto(id + "_" + q)
+		await espera(1.5)
+	fim()
+func p29() -> void:   # chefe usando as habilidades dele: --chefe=golem --h=c_esmaga --t=
+	await arena("espada_a", 6, "placa"); var p: Vector3 = await feras(arg("bicho", "golem_brasa"), 6, 1); P.hud.visible = false; var c = P.criaturas[0]; c.corpo.scale *= 1.7; c.alt_corpo *= 1.7; c.chefe = "Teste"; c.set_physics_process(false); c.set_process(false); P.zoom = 12.0; P.zoom_v = 12.0; P.jogador.vida_max = 1e6; P.jogador.vida = 1e6
+	for id in arg("h").split(","):
+		c.olha(P.jogador.position); c.recarga.clear(); c.lancar(id, P.jogador.position); var t0 := 0.0
+		for q in arg("t", "0.2,0.6,0.9,1.2,1.6,2.4").split(","):
+			while t0 < float(q) - 0.001: await get_tree().process_frame; var d := 1.0 / Engine.get_frames_per_second() if false else 0.05; c.base(d); t0 += d
+			await foto(id + "_" + q)
+		await espera(1.0)
+	fim()
+func p30() -> void:   # vídeo de demonstração (rodar com --write-movie)
+	comeca("fogo_h", 7, "placa"); await espera(0.2); P.hud.visible = false; var J = P.jogador; Jogo.missao = 99
+	var e: Dictionary = P.mundo.dados.entradas.filter(func(x): return x.tipo == "masmorra")[0] if P.mundo.dados.entradas.any(func(x): return x.tipo == "masmorra") else P.mundo.dados.entradas[0]; P.entrar(e); await espera(0.3); J.vida_max = 1e7; J.vida = 1e7; P.hud.visible = false
+	var i = P.mundo.inst; vai(i.fim.x - 2.5, i.fim.z + 2.5); for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+	P.grupos.clear(); bicho("golem", 6, i.fim.x + 2.0, i.fim.z - 1.5, {"n": 1}); var g = P.criaturas[0]; g.corpo.scale *= 1.9; g.alt_corpo *= 1.9; g.chefe = "Colosso"; g.vida_max = 1e7; g.vida = 1e7; g.atk = 1; g.position = Vector3(i.fim.x + 2.0, P.mundo.chao(i.fim.x + 2.0, i.fim.z - 1.5), i.fim.z - 1.5); g.set_process(false); g.set_physics_process(false); P.zoom = 13.0; P.zoom_v = 13.0
+	var solta := func(q, id: String, alvo, t: float):
+		q.olha(alvo.position); q.recarga.clear(); q.energia = 9999.0; q.lancar(id, alvo.position); var s := 0.0
+		while s < t: await get_tree().process_frame; var d := minf(get_process_delta_time(), 0.1); s += d; g.base(d); g.vida = g.vida_max; J.vida = J.vida_max; J.estados.clear(); J.position = Vector3(i.fim.x - 2.5, J.position.y, i.fim.z + 2.5)
+	await solta.call(g, "c_esmaga", J, 3.0); await solta.call(J, "fogo_h", g, 2.0); await solta.call(J, "fog_meteoro", g, 2.8); await solta.call(J, "fog_sopro", g, 1.4); await solta.call(J, "gel_lanca", g, 1.8); await solta.call(J, "rai_tempestade", g, 2.4); await solta.call(J, "luz_a", g, 2.6); fim()

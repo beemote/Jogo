@@ -73,6 +73,7 @@ class Grupo:
             m = D.min(0); d = m - s.k * np.log(np.exp(-(D - m) / s.k).sum(0)) if len(D) > 1 else m
         else: d = D.min(0)
         for f, _, _, _ in s.menos: d = np.maximum(d, -f(P))
+        if getattr(s, 'rugas', 0): d = d + s.rugas * (ruido(P * 8.5, 21) + .55 * ruido(P * 19, 22) + .75 * np.abs(ruido(P * 12.5, 23)) - .35)
         return d, D
 
 def _obj(nome, V, F):
@@ -303,11 +304,20 @@ def pintar(d, grupos, tam=1024, fl=(0, .9, -.45), escala=1.):
         elif mt == 'osso': luz = luz * (1 + .08 * gr + .06 * pin) - .16 * sst(.6, .75, fluxo(q, (.2, .3, 1), .006, .07, 9)); q_f = .4
         elif mt == 'umido': luz = luz * (1 + .10 * gr) + .26 * sst(.80, .97, N @ np.array([-.3, -.45, .84])); mch = sst(.25, .45, ruido(q * 7, 12)); C = C * (1 - .28 * mch[:, None])
         elif mt == 'luz': luz = np.ones(n) + .12 * gr
+        elif mt == 'rocha':   # pedra bruta: placas, pontilhado, lascas claras nas quinas e fendas em brasa
+            pl = ruido(q * 6, 31) * .5 + ruido(q * 14, 32) * .3 + ruido(q * 34, 33) * .2; luz = luz * (1 + .42 * pl + .16 * fn) + .22 * sst(.35, .7, ruido(q * 55, 34)) * sst(-.1, .4, L) - .20 * sst(.45, .7, ruido(q * 24, 35)); q_f = 1.15
+            t = q + .035 * np.stack([ruido(q * 13, 36 + k) for k in range(3)], 1); from scipy.spatial import cKDTree; rg = np.random.default_rng(5); lo, hi = q.min(0) - .1, q.max(0) + .1; vol = np.prod(hi - lo); dd, _ = cKDTree(rg.uniform(lo, hi, (int(vol / .19 ** 3), 3))).query(t, k=2); e1 = dd[:, 1] - dd[:, 0]; dd, _ = cKDTree(rg.uniform(lo, hi, (int(vol / .085 ** 3), 3))).query(t, k=2); e2 = dd[:, 1] - dd[:, 0]
+            onde = sst(-.12, .22, ruido(q * 3.4, 41) + .12); trinca = np.maximum(sst(.013, .002, e1), .8 * sst(.006, .001, e2)); quente_ = sst(.0085, .003, e1) * onde; borda_ = np.exp(-e1 / .022) * onde * .5
+            for c0, n0, R0 in g.runas:
+                n0 = np.array(n0, float); n0 /= np.linalg.norm(n0); a = np.cross(n0, (0, 0, 1.)); a /= np.linalg.norm(a); b = np.cross(n0, a); v = P - np.array(c0); x_, y_ = v @ a, v @ b; r_ = np.hypot(x_, y_); an = np.arctan2(y_, x_); fr = (N @ n0 > .15) & (v @ n0 > 0)
+                ri = np.maximum(sst(.009, .005, np.abs(r_ - R0)), sst(.007, .004, np.abs(r_ - R0 * .72))); s8 = (an * 10 / (2 * np.pi)) % 1; ri = np.maximum(ri, sst(.10, .05, np.abs(s8 - .5)) * (np.abs(r_ - R0 * .86) < R0 * .10)); s3 = np.abs(((an * 3 / (2 * np.pi)) % 1) - .5) * 2; ri = np.maximum(ri, sst(.010, .005, np.abs(r_ * (.5 + .5 * s3) - R0 * .28)) * (r_ < R0 * .6)); quente_ = np.maximum(quente_, ri * fr); borda_ = np.maximum(borda_, np.exp(-np.abs(r_ - R0 * .86) / .03) * fr * .5)
+            luz = luz * (1 - .75 * trinca)
         else:   # pano: trama, dobras a pincel
             tr = np.sin(q[:, 2] * 780) * np.sin((q[:, 0] + q[:, 1]) * 780) * .035; db = fluxo(q, (.05, .05, 1), .035, .30, 5); luz = luz * (1 + .15 * db + .07 * pin) + tr + .06 * fn; q_f = .42
         if mt != 'luz':
             ks = 1 - A; luz = luz * (1 - .78 * ks) + quina * q_f * .5; C2 = C * luz[:, None]; frio = np.clip(1.05 - luz, 0, .6)[:, None]; quente = np.clip(luz - 1.02, 0, .5)[:, None]
             C2 = C2 * (1 + frio * np.array([-.16, -.04, .34])) + quente * np.array([.10, .075, .02]); C2 *= (1 - .42 * fundo)[:, None]
+            if mt == 'rocha': C2 = C2 * (1 - np.clip(borda_, 0, 1) * .3)[:, None] + np.outer(borda_ * .55, g.brasa) * .8; C2 = C2 * (1 - quente_)[:, None] + np.outer(quente_, g.brasa)
             alt = (P[:, 2] - V[:, 2].min()) / max(np.ptp(V[:, 2]), .01); C2 *= (.90 + .16 * alt)[:, None]
         else: C2 = C * luz[:, None]
         IM[m] = np.clip(C2, 0, 1)

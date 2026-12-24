@@ -36,7 +36,7 @@ func _corredor(a: Vector2i, b: Vector2i) -> void:
 		p += (b - a).sign()
 
 func montar(e: Dictionary) -> void:
-	tipo = e.tipo; nome = e.nome; t = int(e.t); reg = int(e.get("reg", 0)); tema = Dados.TEMAS[reg].duplicate(); tema.cor = tema.cor.lerp(Color("8a857c"), 0.3); var salas := []
+	tipo = e.tipo; nome = e.nome; t = int(e.t); reg = int(e.get("reg", 0)); tema = Dados.TEMAS[reg].duplicate(); tema.cor = tema.cor.lerp(Color("7d7f88"), 0.62); var salas := []
 	if tipo == "trono": tema.cor = Color("66626e"); tema.luz = Color("ff8a6a"); tema.enf = ["ossada", "caixotes", "rocha", "barris"]
 	if tipo == "vendaval": tema.cor = Color("8f86c8"); tema.luz = Color("b8a8ff"); tema.enf = ["rocha", "ossada"]
 	if tipo == "fenda": tema.cor = tema.cor.lerp(Color("5a3a8a"), 0.45); tema.luz = Color("c07aff")
@@ -150,5 +150,7 @@ func desfaz() -> void:
 	for g in grupos: P.grupos.erase(g)
 	for c in P.criaturas.duplicate(): if c.grupo.get("inst", false): P.criaturas.erase(c); c.queue_free()
 	for c in coisas: P.baus.erase(c)
-	for x in P.tiros: if is_instance_valid(x.no): x.no.queue_free()
+	for x in P.tiros:
+		if is_instance_valid(x.no): x.no.queue_free()
+		if x.get("fx") != null and is_instance_valid(x.fx): x.fx.queue_free()
 	P.tiros.clear(); P.zonas.clear(); P.quedas.clear(); P.alvo = null; queue_free()

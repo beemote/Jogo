@@ -31,6 +31,7 @@ void fragment() {
 	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, fura > 0.5 ? 0.15 : 0.6));
 	vec3 c = pow(COLOR.rgb, vec3(0.62)) * 0.92;
 	if (fura < 0.5) c *= tom;
+	c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(0.94, 1.0, 1.04), c, 0.58) * (fura < 0.5 ? 0.27 : 0.55);
 	ALBEDO = c;
 	EMISSION = c * clamp(1.0 - UV.y, 0.0, 1.0);
 	ROUGHNESS = 1.0;

@@ -192,16 +192,19 @@ def esqueleto_vivo():
     for i in range(12): a = i * T2 / 12; x, y = S(a), -C(a); L = r.uniform(.22, .42); t.cap((x * .135, .01 + y * .10, 1.0), (x * .18, .01 + y * .15, 1.0 - L), .036, .014, osso='saia.F' if y < -.35 else 'saia.T' if y > .35 else ('coxa.L' if x > 0 else 'coxa.R'), cor=hexa('#463a52') * r.uniform(.75, 1.2))
     f = Grupo('#7b6a54', k=.006, res=.012, dec=.35, metal=.6); f.elip((.235, 0, 1.45), (.10, .10, .06), R=rot(0, 32), osso='braco.L'); f.toro((0, .01, 1.01), .14, .022, osso='quadril', achata=(1, .8))
     return [g, o, t, f]
-def golem(cor='#77787c', luz_='#ff9a3c', musgo='#5f7d3a'):
-    r = np.random.default_rng(6); d = Duro(6); osso = []
-    def p(c, s, o, cc=None, esp_=True, **k):
-        for x in ((1, -1) if esp_ else (1,)): n = d.n; d.pedra((c[0] * x, c[1], c[2]), s, cc if cc is not None else cor, irr=.09, det=3, achata=1, var=.07, **k); osso.append((o if x > 0 else o.replace('.L', '.R'), d.n - n))
-    p((0, .02, 1.36), (.36, .27, .27), 'peito', esp_=False); p((.17, -.09, 1.42), (.18, .17, .16), 'peito'); p((0, .0, 1.08), (.22, .19, .16), 'coluna', hexa(cor) * .8, esp_=False); p((0, 0, .93), (.24, .20, .13), 'quadril', esp_=False)
-    p((.36, 0, 1.47), (.19, .19, .17), 'braco.L', hexa(cor) * 1.1); p((.36, .02, 1.25), (.11, .11, .14), 'braco.L', hexa(cor) * .8); p((.44, -.01, 1.03), (.16, .16, .19), 'antebraco.L'); p((.50, -.05, .82), (.15, .16, .14), 'mao.L', hexa(cor) * 1.1)
-    p((.14, 0, .74), (.13, .14, .17), 'coxa.L', hexa(cor) * .8); p((.155, .0, .40), (.15, .15, .19), 'canela.L'); p((.165, -.05, .10), (.16, .21, .10), 'pe.L', hexa(cor) * 1.1)
-    p((0, -.05, 1.68), (.15, .15, .14), 'cabeca', esp_=False); p((0, -.15, 1.755), (.14, .07, .045), 'cabeca', hexa(cor) * .8, esp_=False); p((.05, -.185, 1.70), (.024, .02, .018), 'cabeca', luz_, brilho=1.)
-    p((0, -.25, 1.36), (.075, .05, .10), 'peito', luz_, esp_=False, brilho=.9); p((.42, -.15, 1.05), (.03, .03, .08), 'antebraco.L', luz_, brilho=.8); p((.15, .22, 1.56), (.12, .10, .05), 'peito', musgo); p((.37, .03, 1.62), (.12, .12, .04), 'braco.L', '#6b8a40')
-    q = d.pronto('golem'); q['W'] = [{o: 1.} for o, n in osso for _ in range(n)]; return q
+def golem(cor='#6b6a6c', luz_='#ff8a1e', escuro='#3f3e42'):
+    """Colosso de blocos: ombros largos, braços que chegam ao chão, pernas curtas, fendas em brasa e um selo no ombro."""
+    r = np.random.default_rng(6); g = Grupo(cor, k=.012, res=.0165, dec=.30, mat='rocha'); g.rugas = .020; g.brasa = hexa(luz_); claro, esc = hexa(cor) * 1.18, hexa(cor) * .72; g.runas = [((.40, -.06, 1.56), (.75, -.45, .55), .135)]
+    def b(c, h, o, cc=None, esp_=True, g_=12, **k):
+        a = r.uniform(-g_, g_, 3); (g.esp if esp_ else lambda n, *x, **y: getattr(g, n)(*x, **y))('caixa', c, h, min(h) * .42, R=rot(*a), osso=o, cor=cc, **k)
+    b((0, .03, 1.42), (.25, .20, .17), 'peito', esp_=False, g_=4); b((.15, -.11, 1.46), (.14, .10, .13), 'peito', claro); b((.12, .15, 1.52), (.15, .11, .15), 'peito', esc); b((0, .02, 1.18), (.19, .15, .12), 'coluna', esc, esp_=False); b((.09, -.10, 1.20), (.085, .07, .09), 'coluna'); b((0, .02, .99), (.18, .14, .09), 'quadril', esc, esp_=False); b((0, -.13, .95), (.09, .05, .12), 'quadril', claro, esp_=False)
+    b((.40, .0, 1.55), (.17, .16, .15), 'braco.L', claro, g_=16); b((.36, .12, 1.66), (.10, .09, .08), 'braco.L', esc); b((.47, -.06, 1.43), (.09, .10, .10), 'braco.L'); b((.40, .01, 1.27), (.085, .085, .12), 'braco.L', esc)
+    b((.46, .0, 1.05), (.125, .13, .15), 'antebraco.L', claro, g_=14); b((.50, .09, 1.12), (.08, .08, .11), 'antebraco.L', esc); b((.52, -.08, .99), (.07, .06, .11), 'antebraco.L')
+    b((.50, -.03, .78), (.115, .125, .10), 'mao.L'); [b((.45 + .062 * i, -.13, .72), (.030, .055, .06), 'mao.L', claro if i % 2 else None, g_=8) for i in range(3)]; b((.40, -.08, .76), (.035, .06, .05), 'mao.L', esc)
+    b((.15, .01, .76), (.095, .10, .13), 'coxa.L', esc); b((.165, .0, .44), (.12, .12, .15), 'canela.L'); b((.17, -.10, .50), (.07, .05, .09), 'canela.L', claro); b((.175, -.05, .12), (.125, .16, .10), 'pe.L', claro, g_=6); [b((.115 + .06 * i, -.21, .06), (.028, .05, .05), 'pe.L', g_=6) for i in range(3)]
+    b((0, -.07, 1.70), (.105, .115, .105), 'cabeca', esp_=False, g_=5); b((0, -.17, 1.765), (.105, .045, .035), 'cabeca', claro, esp_=False, g_=4); b((0, -.16, 1.62), (.075, .055, .04), 'cabeca', esc, esp_=False, g_=4); b((.09, .0, 1.76), (.045, .07, .06), 'cabeca', esc)
+    [b((r.uniform(-.2, .2), .20 + r.uniform(-.03, .05), 1.35 + .11 * i), (.05, .06, .07), 'peito', claro if i % 2 else esc, esp_=False, g_=35) for i in range(4)]
+    o = Grupo(luz_, k=0, brilho=1., res=.009, dec=.5); o.esp('elip', (.045, -.186, 1.708), (.024, .014, .013), osso='cabeca'); return _p([g, o])
 def ente(cor='#5b4330', folha='#5f8a35', coroa=False):
     r = np.random.default_rng(9); g = Grupo(cor, k=.03, res=.0175, dec=.33); c2 = hexa(cor) * 1.3; c3 = hexa(cor) * .7
     for i in range(9): a = i * T2 / 9; x, y = S(a), C(a); cc = c2 if i % 3 == 0 else c3 if i % 3 == 1 else None; g.cap((x * .10, y * .09, .92), (x * .17, y * .13, 1.25), .055, .065, osso='coluna', cor=cc); g.cap((x * .17, y * .13, 1.25), (x * .15, y * .11, 1.50), .07, .05, osso='peito', cor=cc)
@@ -223,7 +226,7 @@ def ente(cor='#5b4330', folha='#5f8a35', coroa=False):
         h = Grupo('#ff5a8a', k=0, brilho=.8, res=.01, dec=.5); [h.elip((S(i * T2 / 8) * .155, C(i * T2 / 8) * .155, 1.80), .018, osso='cabeca') for i in range(0, 8, 2)]; G += [k, h]
     return G
 def _p(G): return pintar(esculpir('corpo', G), G, 1024)
-BIPEDES = dict(esqueleto=lambda: _p(esqueleto_vivo()), golem=golem, golem_brasa=lambda: golem('#4a3f42', '#ff5a1e', '#2a2224'), golem_gelo=lambda: golem('#8fb0cc', '#7fe8ff', '#eef6ff'), ente=lambda: _p(ente()), rainha_raiz=lambda: _p(ente('#6b4a3a', '#8e3f5c', True)))
+BIPEDES = dict(esqueleto=lambda: _p(esqueleto_vivo()), golem=golem, golem_brasa=lambda: golem('#454046', '#ff5a10'), golem_gelo=lambda: golem('#8296ac', '#30c8ff'), ente=lambda: _p(ente()), rainha_raiz=lambda: _p(ente('#6b4a3a', '#8e3f5c', True)))
 def fazer(a):
     n, sai, ft = a; limpar()
     if n in QUADS:

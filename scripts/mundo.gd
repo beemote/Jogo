@@ -195,17 +195,18 @@ func _moita(k: Vector2i) -> Node3D:
 func _luz() -> void:
 	sol = DirectionalLight3D.new(); sol.shadow_enabled = Jogo.opcoes.sombras; sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; sol.directional_shadow_max_distance = 46; sol.shadow_bias = 0.05; sol.shadow_normal_bias = 1.6; sol.shadow_opacity = 0.82; sol.directional_shadow_fade_start = 0.9; add_child(sol)
 	amb = WorldEnvironment.new(); var e := Environment.new(); e.background_mode = Environment.BG_COLOR; e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.tonemap_mode = Environment.TONE_MAPPER_FILMIC; e.tonemap_white = 1.6; e.fog_enabled = true; e.fog_density = 0.0; e.fog_mode = Environment.FOG_MODE_DEPTH if "FOG_MODE_DEPTH" in Environment else 0
-	e.adjustment_enabled = true; e.adjustment_saturation = 1.0; e.adjustment_contrast = 1.04; e.glow_enabled = true; e.glow_intensity = 0.5; e.glow_bloom = 0.04; e.glow_hdr_threshold = 0.95; amb.environment = e; add_child(amb); hora(0.35)
-const CEU := [[0.0, "20304f", 0.08, "3a4a78", 0.5], [0.21, "3a3a60", 0.12, "4a5078", 0.5], [0.27, "ffb684", 0.72, "988aa6", 0.48], [0.36, "ffe2b8", 0.88, "93a3bd", 0.46], [0.5, "fff2dc", 0.95, "a0b0c4", 0.48], [0.66, "ffe0b0", 0.92, "9aa2b8", 0.46], [0.75, "ffb07c", 0.80, "9c8ca6", 0.48], [0.81, "5a4a80", 0.15, "4a4f7c", 0.5], [1.0, "20304f", 0.08, "3a4a78", 0.5]]
+	e.adjustment_enabled = true; e.adjustment_saturation = 0.80; e.adjustment_contrast = 1.12; e.glow_enabled = true; e.glow_intensity = 0.6; e.glow_bloom = 0.0; e.glow_hdr_threshold = 0.92; e.glow_hdr_scale = 1.6; amb.environment = e; add_child(amb); hora(0.35)
+## [hora, cor do sol, força do sol, cor do ambiente, força do ambiente]: luz dura e ambiente frio e baixo, para a magia ser a maior luz da cena
+const CEU := [[0.0, "20304f", 0.08, "34406a", 0.36], [0.21, "3a3a60", 0.12, "424a70", 0.34], [0.27, "ff9e66", 0.74, "6c6a88", 0.30], [0.36, "ffdcb0", 0.92, "6e7f9c", 0.29], [0.5, "fff0da", 1.0, "7888a2", 0.30], [0.66, "ffd8a4", 0.94, "737e9a", 0.29], [0.75, "ff9a62", 0.80, "6e6684", 0.30], [0.81, "5a4a80", 0.15, "424670", 0.34], [1.0, "20304f", 0.08, "34406a", 0.36]]
 func hora(t: float) -> float:
 	var a = CEU[0]; var b = CEU[1]
 	for k in CEU.size() - 1: if t >= CEU[k][0]: a = CEU[k]; b = CEU[k + 1]
 	var f: float = clampf((t - a[0]) / (b[0] - a[0]), 0, 1); var n := clampf(1.0 - lerpf(a[2], b[2], f) / 0.7, 0, 1)
-	sol.light_color = Color(a[1]).lerp(Color(b[1]), f); sol.light_energy = lerpf(a[2], b[2], f) + n * 0.42
+	sol.light_color = Color(a[1]).lerp(Color(b[1]), f); sol.light_energy = lerpf(a[2], b[2], f) + n * 0.30
 	if n > 0.5: sol.light_color = sol.light_color.lerp(Color("8fb0ff"), 0.6)
 	var dia := clampf((t - 0.24) / 0.54, 0, 1); var g := lerpf(-60, 60, dia) if n < 0.6 else 25.0
 	sol.rotation_degrees = Vector3(-52 + absf(g) * 0.22, 20 + g, 0)
 	var e := amb.environment; var c := Color(a[3]).lerp(Color(b[3]), f); e.ambient_light_color = c; e.ambient_light_energy = lerpf(a[4], b[4], f); e.background_color = c.darkened(0.35); e.fog_light_color = c
 	if inst and inst.tipo != "arena":  # debaixo da terra: fundo preto e luz ambiente na cor da região
-		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_energy = 0.36; sol.light_color = k; sol.light_energy = 0.3; sol.rotation_degrees = Vector3(-58, 70, 0)
+		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_color = k.lerp(Color("5a6884"), 0.55); e.ambient_light_energy = 0.36; sol.light_color = k.lerp(Color("aebcd8"), 0.5); sol.light_energy = 0.55; sol.rotation_degrees = Vector3(-58, 70, 0)
 	RenderingServer.global_shader_parameter_set("noite", n); return n

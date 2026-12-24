@@ -45,7 +45,7 @@ var dia := 1
 var lugar := [0.0, 9.0]
 var vida_salva := -1.0
 var tumulo := {}
-var opcoes := {"musica": 0.6, "sons": 0.8, "sombras": true, "grama": true, "escala": 1.0, "fps": 60, "nomes": true}
+var opcoes := {"musica": 0.6, "sons": 0.8, "sombras": true, "grama": true, "escala": 1.0, "fps": 60, "nomes": true, "efeitos": 1.0}
 var contagem := {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}
 var montado := false
 var sitio := {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
@@ -434,7 +434,7 @@ func ler_opcoes() -> void:
 	var c := ConfigFile.new()
 	if c.load("user://opcoes.cfg") == OK:
 		for k in opcoes: opcoes[k] = c.get_value("o", k, opcoes[k])
-	elif OS.has_feature("mobile"): opcoes.sombras = true; opcoes.escala = 0.8
+	elif OS.has_feature("mobile"): opcoes.sombras = true; opcoes.escala = 0.8; opcoes.efeitos = 0.5
 	aplica_opcoes()
 func guarda_opcoes() -> void:
 	var c := ConfigFile.new()

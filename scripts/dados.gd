@@ -9,7 +9,7 @@ const TINTA := [Color.WHITE, Color("8d8a86"), Color("c07c4a"), Color("8fa3b8"), 
 var EL := {
 	"aco": [Color("cfe0ff"), Color.WHITE], "fogo": [Color("ff6a1a"), Color("fff0b0")], "gelo": [Color("4fb8ff"), Color("f0fbff")],
 	"raio": [Color("8f6bff"), Color("f4efff")], "vida": [Color("58d860"), Color("f4ffd0")], "sangue": [Color("e8323c"), Color("ffd8c8")],
-	"terra": [Color("d99a4a"), Color("fff0d0")], "vento": [Color("4fe0c0"), Color("f0fff8")], "sombra": [Color("8a3fd0"), Color("e8c0ff")],
+	"terra": [Color("e07a2c"), Color("ffe0a0")], "vento": [Color("4fe0c0"), Color("f0fff8")], "sombra": [Color("8a3fd0"), Color("e8c0ff")],
 	"luz": [Color("ffc84a"), Color("fffbe8")], "veneno": [Color("8fd020"), Color("f0ffb0")], "arcano": [Color("ff5ac8"), Color("ffe6fa")]}
 
 ## matéria-prima: nome por nível

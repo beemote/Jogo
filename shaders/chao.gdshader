@@ -44,6 +44,9 @@ void fragment() {
 	c *= 0.80 + 0.40 * m.r;
 	c = mix(c, c * vec3(1.10, 1.0, 0.82), smoothstep(0.45, 0.8, m.g) * 0.5);
 	c *= tom;
+	float cz = dot(c, vec3(0.3, 0.59, 0.11));
+	c = mix(vec3(cz) * vec3(0.94, 0.98, 1.08), c, 0.52);
+	c = c * 0.36 * (0.80 + 0.55 * smoothstep(0.05, 0.42, cz));
 	float molhado = smoothstep(agua + 0.38, agua + 0.02, alt);
 	c *= mix(vec3(1.0), vec3(0.62, 0.60, 0.58), molhado);
 	float fundo = smoothstep(agua, agua - 2.0, alt);

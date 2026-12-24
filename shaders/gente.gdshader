@@ -10,6 +10,8 @@ uniform float clarao = 0.0;
 uniform float some = 0.0;
 uniform vec4 estado : source_color = vec4(0.0);
 uniform float forca_tinta = 1.0;
+uniform float fendas = 0.0; // colossos: as cores vivas da pintura acendem
+global uniform float vento_t;
 void fragment() {
 	vec3 c = texture(tex, UV).rgb * geral;
 	float l = dot(c, vec3(0.3, 0.6, 0.1));
@@ -24,5 +26,7 @@ void fragment() {
 	METALLIC = metal * 0.45;
 	SPECULAR = 0.35 + 0.4 * metal;
 	float borda = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.6);
-	EMISSION = c * clamp(COLOR.g, 0.0, 1.0) * 1.5 + (c * 0.35 + vec3(0.03)) * borda + vec3(clarao) + vec3(1.0, 0.45, 0.1) * step(ruido, some + 0.08) * step(0.001, some);
+	float viva = fendas * smoothstep(0.30, 0.62, max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b)));
+	ALBEDO *= 1.0 - viva;
+	EMISSION = c * c * viva * (2.3 + 0.7 * sin(vento_t * 2.2 + UV.x * 9.0)) + c * clamp(COLOR.g, 0.0, 1.0) * 1.5 + (c * 0.55 + vec3(0.035, 0.04, 0.05)) * borda + vec3(clarao) + vec3(1.0, 0.45, 0.1) * step(ruido, some + 0.08) * step(0.001, some);
 }

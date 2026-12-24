@@ -24,7 +24,7 @@ void fragment() {
 	float esp = smoothstep(0.20, 0.03, f + (n - 0.5) * 0.22) + smoothstep(0.62, 0.15, f) * smoothstep(0.80, 0.97, onda) * smoothstep(0.42, 0.6, n) * 0.8;
 	float risco = smoothstep(0.72, 0.78, texture(ruido, pos / 6.0 + vec2(vento_t * 0.014, 0.0)).g * 0.55 + n2 * 0.55) * 0.22;
 	c = mix(c, vec3(0.86, 0.95, 0.96), clamp(esp, 0.0, 1.0) * 0.85);
-	ALBEDO = c + risco * 0.5;
+	ALBEDO = (c + risco * 0.5) * vec3(0.40, 0.44, 0.50);
 	ALPHA = clamp(smoothstep(-0.05, 0.10, f) * (0.58 + 0.34 * smoothstep(0.0, 1.4, f)) + esp * 0.4, 0.0, 0.96);
 	NORMAL = normalize((VIEW_MATRIX * vec4((n1 - 0.5) * 0.5, 1.0, (n2 - 0.5) * 0.5, 0.0)).xyz);
 	ROUGHNESS = 0.16;
