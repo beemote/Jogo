@@ -255,7 +255,7 @@ func p40() -> void:   # versão 4: um mapa em terra firme com bichos em volta (-
 		var p := Vector3(r.randf_range(-85, 85), 0, r.randf_range(-85, 85)); if not m.livre(p.x, p.z) or m.h(p.x, p.z) < m.agua + 0.5: continue
 		var n := 0.0; for a in 16: for d in [3.0, 6.0, 9.0]: var q: Vector3 = p + Vector3(cos(a * TAU / 16), 0, sin(a * TAU / 16)) * d; n += (1.0 if m.livre(q.x, q.z) else (-1.2 if d < 5 else 0.9)); if m.h(q.x, q.z) < m.agua: n -= 1.5
 		if n > nota: nota = n; melhor = p
-	if arg("junto") != "": var o: Array = m.dados.objetos[arg("junto")][int(arg("sem", "3"))]; melhor = Vector3(o[0] + 1.5, 0, o[1] + 5.0)
+	if arg("junto") != "": var o: Array = m.dados.objetos[arg("junto")][int(arg("sem", "3")) % m.dados.objetos[arg("junto")].size()]; melhor = Vector3(o[0] + 1.5, 0, o[1] + 5.0)
 	vai(melhor.x, melhor.z); await espera(0.6); for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
 	var J: Vector3 = P.jogador.position; Jogo.missao = 99; P.hud._missao(); P.zoom = float(arg("zoom", "13")); P.zoom_v = P.zoom
 	for i in L.size(): var a := TAU * (i + 0.35) / L.size(); bicho(L[i], 4, J.x + cos(a) * 4.6, J.z + sin(a) * 4.6)
@@ -270,7 +270,7 @@ func p41() -> void:   # filme da versão 4: anda, luta e segue (--zona= --l=bich
 			var p := Vector3(r.randf_range(-85, 85), 0, r.randf_range(-85, 85)); var n := 0.0
 			for k in 12: for d in [0.0, 3.0, 6.0, 10.0]: var q: Vector3 = p + Vector3(cos(k * TAU / 12), 0, sin(k * TAU / 12)) * d; n += (1.0 if m.livre(q.x, q.z) else (-2.0 if d < 5 else 0.9)) - (4.0 if m.h(q.x, q.z) < m.agua + 0.3 else 0.0)
 			if n > nota: nota = n; melhor = p
-		if arg("junto") != "": var o: Array = m.dados.objetos[arg("junto")][int(arg("sem", "3"))]; melhor = Vector3(o[0] - 7.0, 0, o[1] + 1.0)
+		if arg("junto") != "": var o: Array = m.dados.objetos[arg("junto")][int(arg("sem", "3")) % m.dados.objetos[arg("junto")].size()]; melhor = Vector3(o[0] - 8.0, 0, o[1] + 3.5)
 		vai(melhor.x, melhor.z)
 	await espera(0.4); for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
 	Input.action_press("ui_right"); await espera(1.1); Input.action_press("ui_down"); await espera(0.8); Input.action_release("ui_right"); Input.action_release("ui_down"); var L: PackedStringArray = arg("l", "lobo,urso_neve,javali").split(","); var c0: Vector3 = J.position

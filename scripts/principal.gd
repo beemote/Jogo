@@ -514,7 +514,8 @@ func _guia_aqui(m: Dictionary, tt: String) -> Dictionary:
 		if m.t in ["contrato", "renome"] and not Jogo.contratos.any(func(c): return c.feito >= c.q and not c.pago):  # aponta para o alvo do contrato mais fácil
 			var L = Jogo.contratos.filter(func(c): return not c.pago); L.sort_custom(func(a, b): return a.niv * 100 + a.q - a.feito < b.niv * 100 + b.q - b.feito)
 			if L.is_empty(): return _npc(m.onde)
-			return _perto_bicho(int(L[0].niv)) if L[0].t == "matar" else _perto_rec(L[0].a, int(L[0].niv), true)
+			var gc: Dictionary = _perto_bicho(int(L[0].niv)) if L[0].t == "matar" else _perto_rec(L[0].a, int(L[0].niv), true)
+			return gc if not gc.is_empty() else _npc(m.onde)
 		return _npc(m.onde)
 	match tt:
 		"falar": return _npc(m.a)

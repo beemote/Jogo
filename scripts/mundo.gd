@@ -175,9 +175,11 @@ func grama(p: Vector3) -> void:
 	for k in _grama.keys():
 		if not quer.has(k):
 			_grama[k].queue_free(); _grama.erase(k)
-	for k in quer:
-		if not _grama.has(k):
-			_grama[k] = _moita(k); return
+	var falta := quer.keys().filter(func(k): return not _grama.has(k)); if falta.is_empty(): return
+	if _grama.is_empty():   # acabou de chegar: enche tudo de uma vez, para nada brotar na frente do jogador
+		for k in falta: _grama[k] = _moita(k)
+		return
+	falta.sort_custom(func(a, b): return (a - c).length_squared() < (b - c).length_squared()); _grama[falta[0]] = _moita(falta[0])
 func _moita(k: Vector2i) -> Node3D:
 	var r := RandomNumberGenerator.new(); r.seed = hash(k); var L := []
 	for i in 260:   # capim em manchas: denso num canto, ralo no outro
@@ -187,7 +189,7 @@ func _moita(k: Vector2i) -> Node3D:
 		if w < 0.6 or sorte > smoothstep(0.30, 0.68, man) + 0.22 or not livre(x, z) or h(x, z) < agua + 0.3: continue
 		L.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(e, e * r.randf_range(0.7, 1.1), e)), Vector3(x, h(x, z) - 0.03, z)))
 	var n := MultiMeshInstance3D.new(); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = _tufo; mm.instance_count = L.size()
-	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.55, 0.63, 0.32) * r.randf_range(0.80, 1.20))
+	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.47, 0.54, 0.28) * r.randf_range(0.80, 1.20))
 	n.multimesh = mm; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(n); _miudos(k, r, n); return n
 ## miudezas do chão, por região: [modelo, quantos por mancha, tamanho mínimo, tamanho máximo]
 const MIUDO := [
@@ -247,7 +249,7 @@ func _ruinas(obj: Dictionary) -> void:
 		feitos += 1; longe.append([x, z, 15.0])
 		for p in RESTOS[qual]:
 			var d := Vector2(p[1], p[2]).rotated(gi); var nome: String = p[0]; var giro: float = -gi + p[3]; var e := r.randf_range(0.9, 1.12)
-			if nome.begins_with("rocha"): nome = "rocha" + ROCHA_BIO[zona.bio] + nome.trim_prefix("rocha")
+			if nome.begins_with("rocha"): nome = "rocha" + (ROCHA_BIO[zona.bio] if not (zona.bio == 7 and nome.ends_with("grande")) else "_cinza") + nome.trim_prefix("rocha")
 			if not obj.has(nome): obj[nome] = []
 			obj[nome].append([x + d.x, z + d.y, giro, e])
 			if p[4] > 0:

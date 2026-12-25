@@ -36,7 +36,7 @@ void fragment() {
 	vec4 t = texture(atlas, UV);
 	if (t.a < 0.42) discard;
 	NORMAL = normalize(mix(nv, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, mix(0.50, 0.85, rasteira)));
-	vec3 c = t.rgb * cv * cv * tinta * mix(2.0, 1.30, rasteira);
+	vec3 c = t.rgb * cv * cv * tinta * mix(2.0, 1.75, rasteira);
 	c *= mix(vec3(1.0), tom, 0.7);
 	ALBEDO = c;
 	BACKLIGHT = c * 0.45;
