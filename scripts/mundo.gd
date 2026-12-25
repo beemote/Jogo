@@ -56,6 +56,7 @@ func montar(passo: Callable) -> void:
 	var img := Image.create_from_data(T + 1, T + 1, false, Image.FORMAT_RF, alturas.to_byte_array()); img.convert(Image.FORMAT_RH); var tal := ImageTexture.create_from_image(img)
 	await passo.call(0.1, "Erguendo o relevo"); _chao(tal, c0, c1, rt); await passo.call(0.2, "Espalhando a mata")
 	var n := 0; var obj: Dictionary = dados.objetos
+	if not eh_cidade(): _ruinas(obj)
 	for nome in obj:
 		_espalha(nome, obj[nome]); n += 1
 		if n % 6 == 0: await passo.call(0.2 + 0.45 * n / obj.size(), "Espalhando a mata" if n < 20 else "Levantando " + zona.nome)
@@ -179,15 +180,80 @@ func grama(p: Vector3) -> void:
 			_grama[k] = _moita(k); return
 func _moita(k: Vector2i) -> Node3D:
 	var r := RandomNumberGenerator.new(); r.seed = hash(k); var L := []
-	for i in 170:
-		var x := (k.x + r.randf()) * 14.0; var z := (k.y + r.randf()) * 14.0
+	for i in 260:   # capim em manchas: denso num canto, ralo no outro
+		var x := (k.x + r.randf()) * 14.0; var z := (k.y + r.randf()) * 14.0; var sorte := r.randf()
 		if absf(x) > M - 2 or absf(z) > M - 2: continue
-		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var e := r.randf_range(0.6, 1.25)
-		if w < 0.6 or not livre(x, z) or h(x, z) < agua + 0.3: continue
+		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var man := _mancha.get_noise_2d(x, z) * 0.5 + 0.5; var e := r.randf_range(0.6, 1.0) + 0.45 * man
+		if w < 0.6 or sorte > smoothstep(0.30, 0.68, man) + 0.22 or not livre(x, z) or h(x, z) < agua + 0.3: continue
 		L.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(e, e * r.randf_range(0.7, 1.1), e)), Vector3(x, h(x, z) - 0.03, z)))
 	var n := MultiMeshInstance3D.new(); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = _tufo; mm.instance_count = L.size()
 	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.55, 0.63, 0.32) * r.randf_range(0.80, 1.20))
-	n.multimesh = mm; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(n); return n
+	n.multimesh = mm; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(n); _miudos(k, r, n); return n
+## miudezas do chão, por região: [modelo, quantos por mancha, tamanho mínimo, tamanho máximo]
+const MIUDO := [
+	[["samambaia", 3, 0.6, 1.1], ["seixos", 4, 0.5, 1.5], ["flor_a", 2, 0.7, 1.1], ["cogumelos", 0.35, 0.6, 1.1], ["tufo_alto", 3, 0.5, 0.9]],
+	[["seixos", 6, 0.5, 1.9], ["arbusto_seco", 0.8, 0.5, 1.0], ["tufo_alto", 2, 0.4, 0.7]],
+	[["junco", 2.5, 0.6, 1.1], ["samambaia", 3, 0.7, 1.2], ["seixos", 3, 0.5, 1.3], ["cogumelos", 0.6, 0.7, 1.3]],
+	[["seixos", 6, 0.6, 2.0], ["arbusto_seco", 0.8, 0.5, 0.9]],
+	[["tufo_alto", 6, 0.6, 1.1], ["flor_c", 3, 0.7, 1.1], ["seixos", 3, 0.5, 1.3]],
+	[["flor_a", 3, 0.7, 1.1], ["flor_b", 2.5, 0.7, 1.1], ["samambaia", 1.5, 0.6, 1.0], ["seixos", 3, 0.5, 1.3], ["tufo_alto", 2, 0.5, 0.8]],
+	[["seixos", 7, 0.6, 2.0], ["arbusto_seco", 1.2, 0.5, 1.1]],
+	[["cogumelos_azul", 0.6, 0.7, 1.4], ["samambaia", 2.5, 0.7, 1.2], ["seixos", 4, 0.5, 1.5]]]
+var _mancha := _ruido_mancha()
+static func _ruido_mancha() -> FastNoiseLite: var q := FastNoiseLite.new(); q.seed = 7; q.frequency = 0.045; q.fractal_octaves = 2; return q
+func _miudos(k: Vector2i, r: RandomNumberGenerator, pai: Node3D) -> void:
+	var meio := Vector3((k.x + 0.5) * 14.0, 0, (k.y + 0.5) * 14.0); if na_cidade(meio) or absf(meio.x) > M or absf(meio.z) > M: return
+	var g := {}; var cheio: float = 1.0 if Jogo.opcoes.get("efeitos", 1.0) > 0.7 else 0.6
+	for c in 6:
+		var cx := (k.x + r.randf()) * 14.0; var cz := (k.y + r.randf()) * 14.0
+		for q in MIUDO[reg(cx, cz) if eh_porto() else int(zona.bio)]:
+			var quer: float = q[1] * cheio * r.randf_range(0.4, 1.4); var nq := int(quer) + (1 if r.randf() < quer - int(quer) else 0)
+			for i in nq:
+				var x := cx + r.randfn(0, 1.9); var z := cz + r.randfn(0, 1.9); var e := r.randf_range(q[2], q[3]); var gi := r.randf() * TAU
+				if absf(x) > M - 3 or absf(z) > M - 3 or not livre(x, z) or h(x, z) < agua + (0.12 if q[0] == "junco" else 0.35) or _peso0.get_pixel(int(x + M), int(z + M)).a > 0.25: continue
+				if not g.has(q[0]): g[q[0]] = []
+				g[q[0]].append(Transform3D(Basis(Vector3.UP, gi).scaled(Vector3.ONE * e), Vector3(x, h(x, z) - 0.03, z)))
+	for nome in g:
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = Pecas.malha(nome); mm.instance_count = g[nome].size()
+		for i in g[nome].size(): mm.set_instance_transform(i, g[nome][i])
+		var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; pai.add_child(o)
+## restos de construção e de viagem espalhados no mapa. Sempre iguais (a semente é o nome do mapa) e só onde sobra espaço em volta, para nunca fechar passagem
+const RESTOS := [
+	[["arco_ruina", 0, 0, 0, 2.1, 0.8], ["coluna", 3.4, 1.6, 0.6, 0.6, 0.6], ["seixos", 1.6, 2.2, 1, 0, 0], ["seixos", -2.4, 1.4, 2, 0, 0]],
+	[["muro_ruina", 0, 0, 0, 1.9, 0.6], ["muro_ruina", -2.6, 2.3, 1.57, 1.9, 0.6], ["toco", 2.2, 2.4, 1, 0.4, 0.4]],
+	[["coluna_inteira", -2, 0, 0, 0.5, 0.5], ["coluna", 1.6, 0.2, 2, 0.6, 0.6], ["muro_ruina", 0, -2.6, 0.1, 1.9, 0.6]],
+	[["tronco_caido", 0, 0, 0.4, 1.2, 0.5], ["toco", 2.3, 0.8, 0, 0.4, 0.4], ["seixos", 1.2, -1.6, 0, 0, 0]],
+	[["rocha_grande", 0, 0, 0, 1.0, 0.8], ["rocha", 2.0, 0.9, 1, 0.5, 0.5], ["seixos", 1.2, 2.0, 2, 0, 0], ["seixos", -1.8, 1.3, 2, 0, 0]],
+	[["totem", 0, 0, 0, 0.6, 0.4], ["rocha", 1.7, 1.0, 0, 0.5, 0.5], ["seixos", -1.3, 1.0, 1, 0, 0]],
+	[["carroca", 0, 0, 0.5, 0.9, 1.7], ["caixotes", 2.6, 1.4, 1, 0.7, 0.5]],
+	[["ossada", 0, 0, 0, 0, 0], ["seixos", 1.8, 0.6, 1, 0, 0]]]
+const ROCHA_BIO := ["", "_rubra", "", "_neve", "", "", "_cinza", "_luz"]
+func _ruinas(obj: Dictionary) -> void:
+	var r := RandomNumberGenerator.new(); r.seed = hash(zona.id) + 77; var longe := []; var feitos := 0
+	for q in dados.recursos: longe.append([q[2], q[3], 5.5])
+	for q in dados.criaturas: longe.append([q.x, q.z, 9.0 if q.has("chefe") else 6.0])
+	for q in dados.get("entradas", []): longe.append([q.x, q.z, 13.0])
+	for q in dados.get("saidas", []): longe.append([q.x, q.z, 16.0])
+	for q in dados.get("baus", []): if q is Array and q.size() > 1 and q[0] is float: longe.append([q[0], q[1], 6.0])
+	longe.append([dados.centro[0], dados.centro[1], 9.0])
+	for tenta in 900:
+		if feitos >= 46: break
+		var x := r.randf_range(-M + 22, M - 22); var z := r.randf_range(-M + 22, M - 22); var y := h(x, z); var ok := y > agua + 0.7; var gi := r.randf() * TAU; var qual := r.randi() % RESTOS.size()
+		if not ok or _peso0.get_pixel(int(x + M), int(z + M)).a > 0.2: continue
+		for k in 20:
+			for d in [2.0, 4.5, 6.5]: var a := k * TAU / 20; if ok and (not livre(x + cos(a) * d, z + sin(a) * d) or absf(h(x + cos(a) * d, z + sin(a) * d) - y) > 0.25 * d): ok = false
+		if ok: for q in longe: if absf(x - q[0]) < q[2] and absf(z - q[1]) < q[2]: ok = false; break
+		if not ok: continue
+		feitos += 1; longe.append([x, z, 15.0])
+		for p in RESTOS[qual]:
+			var d := Vector2(p[1], p[2]).rotated(gi); var nome: String = p[0]; var giro: float = -gi + p[3]; var e := r.randf_range(0.9, 1.12)
+			if nome.begins_with("rocha"): nome = "rocha" + ROCHA_BIO[zona.bio] + nome.trim_prefix("rocha")
+			if not obj.has(nome): obj[nome] = []
+			obj[nome].append([x + d.x, z + d.y, giro, e])
+			if p[4] > 0:
+				for j in range(-3, 4): for i in range(-3, 4):
+					var c := Vector2(floorf(x + d.x) + i + 0.5, floorf(z + d.y) + j + 0.5); var v := (c - Vector2(x + d.x, z + d.y)).rotated(giro)
+					if absf(v.x) < p[4] * e + 0.35 and absf(v.y) < p[5] * e + 0.35: bloq[int(c.y + M) * T + int(c.x + M)] = 255
 
 func _luz() -> void:
 	sol = DirectionalLight3D.new(); sol.shadow_enabled = Jogo.opcoes.sombras; sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; sol.directional_shadow_max_distance = 46; sol.shadow_bias = 0.05; sol.shadow_normal_bias = 1.6; sol.shadow_opacity = 0.82; sol.directional_shadow_fade_start = 0.9; add_child(sol)

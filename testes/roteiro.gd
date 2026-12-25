@@ -255,8 +255,32 @@ func p40() -> void:   # versão 4: um mapa em terra firme com bichos em volta (-
 		var p := Vector3(r.randf_range(-85, 85), 0, r.randf_range(-85, 85)); if not m.livre(p.x, p.z) or m.h(p.x, p.z) < m.agua + 0.5: continue
 		var n := 0.0; for a in 16: for d in [3.0, 6.0, 9.0]: var q: Vector3 = p + Vector3(cos(a * TAU / 16), 0, sin(a * TAU / 16)) * d; n += (1.0 if m.livre(q.x, q.z) else (-1.2 if d < 5 else 0.9)); if m.h(q.x, q.z) < m.agua: n -= 1.5
 		if n > nota: nota = n; melhor = p
+	if arg("junto") != "": var o: Array = m.dados.objetos[arg("junto")][int(arg("sem", "3"))]; melhor = Vector3(o[0] + 1.5, 0, o[1] + 5.0)
 	vai(melhor.x, melhor.z); await espera(0.6); for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
 	var J: Vector3 = P.jogador.position; Jogo.missao = 99; P.hud._missao(); P.zoom = float(arg("zoom", "13")); P.zoom_v = P.zoom
 	for i in L.size(): var a := TAU * (i + 0.35) / L.size(); bicho(L[i], 4, J.x + cos(a) * 4.6, J.z + sin(a) * 4.6)
 	for c in P.criaturas: c.vida_max *= 60; c.vida = c.vida_max; c.atk = 1
 	await espera(float(arg("t", "1.6"))); await foto("40" + arg("zona", "x")); fim()
+func p41() -> void:   # filme da versão 4: anda, luta e segue (--zona= --l=bichos --arma= --roupa= --hs=Q,W,E,X --nv=5 --monta=1)
+	comeca(arg("arma", "espada_c"), int(arg("nv", "5")), arg("roupa", "placa")); await espera(0.3); var J = P.jogador; Jogo.missao = 99; J.vida_max = 1e7; J.vida = 1e7; P.zoom = float(arg("zoom", "12")); P.zoom_v = P.zoom; P.hud.visible = false
+	if arg("dentro") != "": P.entrar(_porta(arg("dentro"))); await espera(0.3); J.vida_max = 1e7; J.vida = 1e7; var g = P.mundo.inst.grupos[0]; vai(g.x - 5, g.z + 4); P.hud.visible = false
+	else:
+		var m = P.mundo; var r := RandomNumberGenerator.new(); r.seed = int(arg("sem", "3")); var melhor := Vector3.ZERO; var nota := -1e9
+		for i in 400:
+			var p := Vector3(r.randf_range(-85, 85), 0, r.randf_range(-85, 85)); var n := 0.0
+			for k in 12: for d in [0.0, 3.0, 6.0, 10.0]: var q: Vector3 = p + Vector3(cos(k * TAU / 12), 0, sin(k * TAU / 12)) * d; n += (1.0 if m.livre(q.x, q.z) else (-2.0 if d < 5 else 0.9)) - (4.0 if m.h(q.x, q.z) < m.agua + 0.3 else 0.0)
+			if n > nota: nota = n; melhor = p
+		if arg("junto") != "": var o: Array = m.dados.objetos[arg("junto")][int(arg("sem", "3"))]; melhor = Vector3(o[0] - 7.0, 0, o[1] + 1.0)
+		vai(melhor.x, melhor.z)
+	await espera(0.4); for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+	Input.action_press("ui_right"); await espera(1.1); Input.action_press("ui_down"); await espera(0.8); Input.action_release("ui_right"); Input.action_release("ui_down"); var L: PackedStringArray = arg("l", "lobo,urso_neve,javali").split(","); var c0: Vector3 = J.position
+	for i in L.size(): var a := 0.4 + 2.2 * i / L.size(); bicho(L[i], 5, c0.x + cos(a) * 6.5, c0.z + sin(a) * 6.5)
+	for c in P.criaturas: c.vida_max *= 30; c.vida = c.vida_max; c.atk = 1
+	await espera(1.3)
+	for h in arg("hs", "Q,E,W").split(","):
+		var v = P.criaturas.filter(func(c): return is_instance_valid(c) and c.vida > 0); if v.is_empty(): break
+		J.recarga.clear(); J.energia = 9999; J.vida = J.vida_max
+		if h.length() == 1: J.usar(h, v[0].position)
+		else: J.lancar(h, v[0].position)
+		await espera(1.5); for c in v: if is_instance_valid(c): c.vida = minf(c.vida, c.vida_max * 0.02) if h == arg("hs", "Q,E,W").split(",")[-2 if arg("hs", "Q,E,W").split(",").size() > 1 else -1] else c.vida
+	await espera(1.2); fim()

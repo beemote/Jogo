@@ -102,6 +102,29 @@ Materiais: `aco ferro ouro malha couro pano pele carne osso cabelo casca madeira
 - Personagem descola do chão com `vulto` em `escultor.gdshader` (1 = luz só dele). Nunca com luz extra na cena: ela clareia o mapa.
 - Um clarão fraco e neutro acompanha o herói para ele nunca sumir na sombra.
 
+## Versão do jogo (4.0): leve, para celular
+Os moldes acima são os de vitrine (muito triângulo). Dentro do jogo tudo sai destes arquivos, já no tamanho certo e gravando direto no projeto:
+
+| Arquivo | Faz | Chamada |
+|---|---|---|
+| `pessoa.py` | rosto, cabelo, barba, roupas e armaduras (`peito_placa_c`, `cabeca_couro_a`…) | `python arte/escultor/pessoa.py . peito_placa_c` |
+| `armas.py` | todas as armas, por linha e forma | `python arte/escultor/armas.py . espada_c` |
+| `feras.py` + `fauna.py` | bichos de quatro patas e montarias com sela | `python arte/escultor/fauna.py . onca` |
+| `fauna2.py` | golem, ente, esqueleto, cobra, aranha, escorpião, vespa, ave | `python arte/escultor/fauna.py . golem` |
+| `obra.py` | construções, árvores, plantas, minérios, masmorra | `python arte/escultor/obra.py . poco` |
+| `passos.py` | todos os movimentos de gente | |
+
+Depois: `python3 testes/prepara_tex.py`, `bash testes/importa.sh`, e olhar com `testes/provador.sh` (gente, roupa, arma, montado) e `testes/biomas.sh` (dentro do mapa). Sela mudou: `python3 testes/assento.py <registros>`.
+
+Lições que custaram caro:
+- **Rosto não se esculpe com bola.** Use a malha da cabeça do MakeHuman (`g.malha`), olho do tamanho da pálpebra, sobrancelha macia, lábio pintado no lugar da boca. O dono recusou rosto de olho saltado.
+- Cabelo e barba são muitos fios finos, não uma touca.
+- Bicho de quatro patas: fusão (`kb`) pequena no focinho e nas patas e grande no tronco (`kf`), senão vira massinha. Olho e nariz passam por `gruda`.
+- `alvo` baixo demais faz a redução soldar a peça e abrir buraco: menos de 400 triângulos em parede, baú ou barril não serve. Buraco preto na foto é triângulo virado ou normal de canto errada; os dois já são tratados em `esculpe`.
+- Cor de vértice acima de 1 dá a volta e vira preto (`pinta_` corta).
+- Folha usa a normal dela mesma, sem virar no verso (`folha.gdshader`), senão metade da copa fica preta.
+- Branco puro estoura no sol e apaga as magias: neve perto de .45 e bicho branco no máximo .64.
+
 ## Limites
 - Celular: esculpa a versão do jogo com `DEC=.4` e textura 1024. A versão cheia é para foto e PC.
 - No máximo 4 esculturas ao mesmo tempo.
