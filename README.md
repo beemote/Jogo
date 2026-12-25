@@ -74,3 +74,6 @@ Mouse anda e ataca · Q W E R D F habilidades e X habilidade escolhida (segure p
 
 ## Exportar
 Projeto → Exportar → Android ou Windows. O APK precisa ser sempre assinado com a mesma chave, que não fica no repositório.
+
+## Antes de entregar um APK
+Rode `bash testes/celular.sh <jogo.apk> <pasta> 0 1 2 14 15 16`: abre o próprio APK no modo gráfico do celular, com a proteção de memória do Android. A 4.0 fechava ao abrir porque o Godot 4.3 lê além da memória ao enviar `Texture2DArray` comprimida; por isso `chao_cor.png` e `chao_rel.png` ficam em `compress/mode=0`.

@@ -3,21 +3,19 @@
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://bw7tu35ldy7vl"
-path.s3tc="res://.godot/imported/chao_rel.png-d50ed1629442a229abd46e39a1744136.s3tc.ctexarray"
-path.etc2="res://.godot/imported/chao_rel.png-d50ed1629442a229abd46e39a1744136.etc2.ctexarray"
+path="res://.godot/imported/chao_rel.png-d50ed1629442a229abd46e39a1744136.ctexarray"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://texturas/chao_rel.png"
-dest_files=["res://.godot/imported/chao_rel.png-d50ed1629442a229abd46e39a1744136.s3tc.ctexarray", "res://.godot/imported/chao_rel.png-d50ed1629442a229abd46e39a1744136.etc2.ctexarray"]
+dest_files=["res://.godot/imported/chao_rel.png-d50ed1629442a229abd46e39a1744136.ctexarray"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
