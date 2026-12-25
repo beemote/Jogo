@@ -93,7 +93,9 @@ def pacote(sai, dest, n):
     A, B = [], []
     for t in JOGO:
         L = lambda q: Image.open(f'{sai}/ch_{t}_{q}.png').convert('RGB'); c, r_, o = (np.asarray(L(q)) for q in ('cor', 'rel', 'orm')); A.append(np.dstack((c, o[..., 2]))); B.append(np.dstack((r_[..., :2], o[..., 1])))
-    Image.fromarray(np.concatenate(A, 0)).save(f'{dest}/chao_cor.png'); Image.fromarray(np.concatenate(B, 0)).save(f'{dest}/chao_rel.png')
+    # 512 e SEM compressão de vídeo (compress/mode=0): o Godot 4.3 lê além da memória ao enviar Texture2DArray comprimida e o Android fecha o jogo na abertura
+    def junta(L): return np.concatenate([np.stack([np.asarray(Image.fromarray(q[..., c]).resize((512, 512), Image.BOX)) for c in range(q.shape[2])], -1) for q in L], 0)
+    Image.fromarray(junta(A)).save(f'{dest}/chao_cor.png'); Image.fromarray(junta(B)).save(f'{dest}/chao_rel.png')
 T2 = math.tau; TIPOS = dict(lajes=lajes, terra=terra, grama=grama, areia=areia, pedra=pedra, rubra=rubra, neve=neve, lama=lama, folhas=folhas)
 if __name__ == '__main__':
     if sys.argv[1] == 'pacote': pacote(sys.argv[2], sys.argv[3], 1024); sys.exit()

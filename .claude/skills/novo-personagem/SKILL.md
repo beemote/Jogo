@@ -133,3 +133,4 @@ Lições que custaram caro:
 - A primeira escultura de um corpo novo demora alguns minutos; depois o campo fica guardado em `TMPDIR`.
 - Função criada dentro de laço deve receber as variáveis por valor padrão (`lambda P, a=a:`), senão todas usam a última.
 - Emenda nas chapas quando o braço sobe muito é normal; confira os golpes e a queda.
+- **Chão em camadas (Texture2DArray): nunca comprimir** (`compress/mode=0`, 512 px). Comprimida, o Godot 4.3 lê além da memória e o Android fecha o jogo na abertura; no PC não aparece. Confira todo APK com `testes/celular.sh`.
