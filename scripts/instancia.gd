@@ -82,6 +82,9 @@ func _ergue() -> void:
 			else: par.append(w)
 		for d in [[Vector2i(0, 1), PI], [Vector2i(1, 0), -PI / 2]]: if not chao.has(q + d[0]): mur.append(Transform3D(Basis(Vector3.UP, d[1]), p + Vector3(d[0].x, 0, d[0].y) * 2))
 		if tipo != "arena" and (chao.has(q + Vector2i(-1, 0)) == chao.has(q + Vector2i(0, -1))) and not chao.has(q + Vector2i(-1, -1)): pil.append(Transform3D(Basis(), p + Vector3(-2.45, 0, -2.45)))
+	var fu := MultiMesh.new(); fu.transform_format = MultiMesh.TRANSFORM_3D; var fp := PlaneMesh.new(); fp.size = Vector2(4.1, 4.1); var fm := StandardMaterial3D.new(); fm.albedo_color = Color(0.17, 0.14, 0.11) * tema.cor.lerp(Color.WHITE, 0.30); fm.roughness = 0.95; fp.material = fm; fu.mesh = fp; fu.instance_count = piso.size()   # fundo de pedra: tapa as frestas entre as lajes
+	for i in piso.size(): fu.set_instance_transform(i, Transform3D(Basis(), piso[i].origin - Vector3(0, 0.03, 0)))
+	var fr := MultiMeshInstance3D.new(); fr.multimesh = fu; fr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(fr)
 	_multi("m_piso", piso, tema.cor); _multi("m_parede", par, tema.cor); _multi("m_nicho", nic, tema.cor); _multi("m_mureta", mur, tema.cor); _multi("m_pilar", pil, tema.cor)
 func _braseiro(p: Vector3) -> void:
 	var i := Pecas.inst("m_braseiro"); i.position = p; add_child(i); luzes.append([p + Vector3(0, 1.7, 0), Color("ffb060"), true]); trava(p, 0)
