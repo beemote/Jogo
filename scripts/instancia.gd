@@ -64,7 +64,7 @@ func _planta(n: int) -> Array:
 
 func _multi(n: String, L: Array, cor: Color) -> void:
 	if L.is_empty(): return
-	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = Pecas.malha(n, cor); mm.instance_count = L.size(); for i in L.size(): mm.set_instance_transform(i, L[i])
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = Pecas.malha(n, cor.lerp(Color.WHITE, 0.30)); mm.instance_count = L.size(); for i in L.size(): mm.set_instance_transform(i, L[i])
 	var r := MultiMeshInstance3D.new(); r.multimesh = mm; add_child(r)
 func _ergue() -> void:
 	var fd := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(LADO * 2, LADO * 2); var ma := StandardMaterial3D.new(); ma.albedo_color = Color("0a0810") if tipo != "arena" else Color("8a9a4e"); ma.roughness = 1.0

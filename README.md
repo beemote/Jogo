@@ -2,6 +2,16 @@
 
 RPG de mundo aberto visto de cima, feito em Godot 4.3. Toda a arte sai de scripts do Blender e todos os sons são gerados por programa.
 
+## Personagens, criaturas e mapas (4.0)
+Tudo que aparece na tela foi refeito com o "escultor": formas matemáticas viram malha leve, e o detalhe fino vai para a textura.
+
+- `arte/escultor/motor.py` esculpe, recorta e pinta. `pessoa.py` (gente, roupas, rosto), `armas.py`, `feras.py` + `fauna.py` + `fauna2.py` (criaturas e montarias), `passos.py` (movimentos), `obra.py` (construções, árvores, minérios, masmorra), `chaos.py` (chão), `folhagem.py`.
+- Refazer uma peça: `python arte/escultor/obra.py . poco` e depois `python3 testes/prepara_tex.py && bash testes/importa.sh`. A base de corpo e movimento vem de `arte/escultor/baixa_base.sh`.
+- `shaders/vivo.gdshader` (gente e bichos), `esculpido.gdshader` (cenário e armas), `folha.gdshader`, `chao.gdshader`.
+- Conferir sem abrir o jogo: `testes/provador.sh`. Fotos por bioma: `testes/biomas.sh <saida> zona:bicho,bicho:arma:roupa`.
+- `testes/assento.py` mede a altura da sela de cada montaria.
+- Corpo: MakeHuman (CC0). Movimento: mocap.cs.cmu.edu, base criada com apoio da NSF EIA-0196217.
+
 ## Estilo visual (2.1)
 
 Mundo escuro, pedra fria e luz baixa: quem ilumina a cena é a magia. O chão racha em lava e esfria até virar fenda preta, o corpo de quem conjura e de quem apanha fica em brasa, e os golpes em linha são raios contínuos.

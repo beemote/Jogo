@@ -296,7 +296,7 @@ def enxuga(o, alvo, res):
     """Pano fino e furado trava a redução: solda os túneis miúdos e reduz de novo até chegar perto do alvo."""
     import bmesh
     for k in (.9, 1.5, 2.4, 3.4):
-        if len(o.data.polygons) <= alvo * 1.25: return
+        if len(o.data.polygons) <= alvo * (1.25 if alvo < 330 else 2.3): return   # soldar demais amassa parede e barril
         b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=res * k); b.to_mesh(o.data); b.free(); n = len(o.data.polygons)
         if n > alvo: aplicar(o, 'DECIMATE', ratio=alvo / n)
 def esculpe(nome, grupos, tam=2048, escala=1., dens=None, sombra=24, foco=None):
@@ -321,7 +321,14 @@ def esculpe(nome, grupos, tam=2048, escala=1., dens=None, sombra=24, foco=None):
                     for j in js: W[x[j]][os_] = W[x[j]].get(os_, 0) + w[i][j]
         g.desloca, g.tufo = dl_, tf_
         if getattr(g, 'malha', None): N = g.malha[2](v)
-        fv = (np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]) * N[f].sum(1)).sum(1) < 0; f = np.where(fv[:, None], f[:, ::-1], f)   # triângulo dobrado pela redução volta para fora (senão vira buraco)
+        fn_ = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); fv = (fn_ * N[f].sum(1)).sum(1) < 0
+        if not getattr(g, 'malha', None) and fv.any():   # na dúvida, mede a própria forma dos dois lados do triângulo (peça reta engana a normal do canto)
+            q_ = np.nonzero(fv)[0]; ce = v[f[q_]].mean(1); nn = uni(fn_[q_]) * g.res * .6; g.desloca, g.tufo = None, 0; di = np.zeros(len(q_))
+            for x, ia, ib in lotes(g, ce, .16): di[x] = aval(g, ce[x] + nn[x], ia, ib)[0] - aval(g, ce[x] - nn[x], ia, ib)[0]
+            g.desloca, g.tufo = dl_, tf_; fv[q_] = di < -.25 * g.res
+        f = np.where(fv[:, None], f[:, ::-1], f)   # triângulo dobrado pela redução volta para fora (senão vira buraco)
+        if not getattr(g, 'malha', None):   # canto de peça reta: a normal da forma pode apontar para trás; aí vale a média dos triângulos
+            fa = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); gn = np.zeros_like(v); [np.add.at(gn, f[:, k_], fa) for k_ in range(3)]; gn = uni(gn); un = uni(N); N = np.where(((gn * un).sum(1) < .62)[:, None], gn, un)
         Vs.append(v); Fs.append(f + n0); Ns.append(uni(N)); Ws += W; n0 += len(v); GF.append(np.full(len(f), ig))
     V, F, N, GF = np.concatenate(Vs), np.concatenate(Fs), np.concatenate(Ns), np.concatenate(GF); u_ = np.sort(np.unique(np.sort(F, 1), axis=0, return_index=True)[1]); u_ = u_[(F[u_, 0] != F[u_, 1]) & (F[u_, 1] != F[u_, 2]) & (F[u_, 0] != F[u_, 2])]; F, GF = F[u_], GF[u_]; print(nome, 'triângulos', len(F), round(time.time() - t0, 1), 's', flush=True)
     for w in Ws:
@@ -375,6 +382,7 @@ def objeto(d):
     return o
 METAIS = ('aco', 'ouro', 'ferro', 'malha')
 def pinta_(o, C):   # cor do vértice: R metal, G sombra, B brilho próprio, A parte que muda de cor (telhado, nível)
+    C = np.clip(np.array(C, float), 0, 1)   # acima de 1 dá a volta e vira preto
     a = o.data.color_attributes.new(name='Col', type='FLOAT_COLOR', domain='POINT'); a.data.foreach_set('color', np.asarray(C, np.float32).ravel()); o.data.color_attributes.active_color = a
 def leve(d, grupos, pasta, q=88):
     """Formato do jogo: duas texturas (cor / relevo xy + aspereza) e o resto na cor do vértice. Devolve o objeto pronto."""

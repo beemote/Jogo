@@ -498,7 +498,7 @@ def frondosa(o, h, larg, cores, casca='#4a3b2c', cel='copa', sem=3, q=78, tam=.5
         if p[2] > .8 and np.linalg.norm((p - c) / (R, R, R * ach)) > .8: o.copa.bola(p, larg * .13, 6, cel, cores, tam * .8, centro=c - (0, 0, .2), baixo=-.4)
     o.copa.bola(c - (0, 0, R * ach * .25), (R * .55, R * .55, R * ach * .4), int(q * .15), cel, [x * .55 for x in cores], tam, baixo=-.9)
 def pinheiro(o, h=5.4, larg=2.8, cores=None, casca='#3f3128', cores2=None, sem=5, nb=9):
-    tronco(o, h * .93, .15, casca, sem, niv=0, torto=.03, alvo=500, musgo=.2); r = np.random.default_rng(sem); cores = cores or pal('escuro')
+    tronco(o, h * .74, .15, casca, sem, niv=0, torto=.03, alvo=500, musgo=.2); r = np.random.default_rng(sem); cores = cores or pal('escuro')
     for i in range(nb):
         t = i / (nb - 1); z = .75 + (h - 1.35) * t; R = (larg / 2) * (1 - t) ** .85 + .26; q = max(5, int(9 - 4 * t))
         for j in range(q): a = j * T2 / q + i * 1.3 + r.normal(0, .12); u = np.array((C(a), S(a), 0)); lat = np.array((-S(a), C(a), 0)); L = R * r.uniform(.88, 1.1); d = u * C(.42) + np.array((0, 0, -S(.42) * (1 - .5 * t))); cr = cores[int(r.integers(len(cores)))] * r.uniform(.8, 1.2) * (.75 + .35 * t); o.copa.cartao('pinho', np.array((0, 0, z + .22)) + u * .03, lat * L * .52, d * L * .54, np.clip(cr, 0, 1), u * .6 + (0, 0, .8), .5 + .5 * t, True)
@@ -535,6 +535,7 @@ def arbusto(o, cores=None, cel='copa', q=22, seco=False):
 def arbusto_seco(o):
     g = o.g('casca', cor='#4a3a2a', res=.02); g.alvo = 200; [g.cap((0, 0, 0), (C(a) * .30, S(a) * .26, .40), .03, .010) for a in np.arange(6) * T2 / 6]
     for i in range(9): a = i * T2 / 9 * 2; o.copa.cartao('seca', (C(a) * .14, S(a) * .12, .0), np.array((-S(a), C(a), 0)) * .42, (C(a) * .22, S(a) * .2, .36), pal('seco')[i % 3] * o.r.uniform(.7, 1.1), (C(a), S(a), 1), .6, True)
+    for i in range(5): a = i * 2.51; o.copa.cartao('seca', (C(a) * .12, S(a) * .10, .30 + .03 * i), (.30 * C(a), .30 * S(a), .05), (-.28 * S(a), .28 * C(a), .08), pal('seco')[i % 3] * o.r.uniform(.8, 1.1), (C(a) * .3, S(a) * .3, 1), .8, dobra=-.3)
 def tufos(o, cel, cores, q, R, larg, alt, incl=.35, col2=None):
     r = o.copa.r
     for i in range(q): a = i * 2.4 + r.uniform(-.3, .3); b = R * math.sqrt((i + .3) / q); t = r.uniform(0, math.pi); u = np.array((C(t), S(t), 0)); h = alt * r.uniform(.75, 1.15); o.copa.cartao(cel, (C(a) * b, S(a) * b, -.02), u * larg * r.uniform(.85, 1.15), (C(a) * incl * h * b / max(R, .01), S(a) * incl * h * b / max(R, .01), h / 2), cores[i % len(cores)] * r.uniform(.8, 1.2), (C(a) * .3, S(a) * .3, 1), 1, True)
@@ -580,7 +581,7 @@ F_.update({n: _rocha(n) for b in CR for n in (b, b + '_grande') if n != 'rocha_l
 GRANDE = set('casa_a casa_b casa_c casa_torre prefeitura forja fornalha serraria curtume tear cantaria mercado banco estabulo muralha torre portao trono entrada arquibancada'.split())
 AG = dict(pedra=2300, telha=1900, madeirax=700, madeiray=500, madeiraz=900, madeira=600, reboco=350, ferro=700, ferrob=250, luz=220, pano=420, ouro=260, palha=400, casca=400, terra=200, cristal=300, couro=260, planta=300, osso=500)
 MEDIO = dict(pedra=900, telha=600, madeirax=380, madeiray=380, madeiraz=420, ferro=420, luz=160, pano=520, ouro=200, palha=260, casca=600, terra=200, cristal=520, couro=200, planta=420, osso=700, neve=100)
-PEQ = dict(rocha=260, seixos=110, pedra_vazia=200, cerca=0, m_piso=260, m_mureta=260, m_parede=700, m_nicho=900, m_pilar=700)
+PEQ = dict(rocha=260, seixos=110, pedra_vazia=200, cerca=0, m_piso=420, m_mureta=700, m_parede=1700, m_nicho=3200, m_pilar=900)
 TX = dict(prefeitura=1536, mercado=1536, portao=1536, casa_torre=1536, muralha=1024, m_parede=1024, m_nicho=1024, m_piso=1024)
 def fazer(raiz, n, px=None):
     g_ = n in GRANDE; base = n.replace('_neve', '').replace('_rubra', '').replace('_cinza', '').replace('_luz', ''); al = dict(AG if g_ else MEDIO)
@@ -589,6 +590,7 @@ def fazer(raiz, n, px=None):
     if n.startswith('m_') and n in PEQ: al['pedra'] = PEQ[n]
     if n in ('arco_ruina', 'muro_ruina', 'coluna', 'coluna_inteira', 'totem'): al['pedra'] = 2000
     if n in ('torre', 'portao', 'casa_torre'): al['pedra'] = 5200
+    if n in ('bau', 'bau_aberto', 'barris', 'caixotes'): al.update(madeira=900, madeirax=900, madeiray=700, madeiraz=1100)
     if n.startswith('tenda'): al['pano'] = 1100
     if n in ('coroa', 'boia'): al = {k: min(v, 700) for k, v in al.items()}
     limpar(); o = Obra(sum(map(ord, base)) % 997, res=.036 if g_ else .024, alvo=al); F_[n](o); gs = o.pronto(); objs = []; px = px or TX.get(n, 1024 if g_ else 512)

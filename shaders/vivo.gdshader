@@ -28,7 +28,8 @@ void fragment() {
 	float metal = COLOR.r * smoothstep(0.92, 0.60, d.b);
 	NORMAL_MAP = vec3(d.rg, 1.0);
 	NORMAL_MAP_DEPTH = 1.15;
-	ALBEDO = c * (1.0 - COLOR.b) * 1.12;
+	vec3 alb = c * (1.0 - COLOR.b) * 1.12; float mx = max(alb.r, max(alb.g, alb.b)); alb *= min(1.0, (0.42 + 0.22 * smoothstep(0.42, 1.4, mx)) / max(mx, 0.001)); // branco não estoura no sol
+	ALBEDO = alb;
 	ROUGHNESS = d.b;
 	METALLIC = metal * 0.72;
 	SPECULAR = 0.46;

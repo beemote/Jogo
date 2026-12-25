@@ -186,7 +186,7 @@ func _moita(k: Vector2i) -> Node3D:
 		if w < 0.6 or not livre(x, z) or h(x, z) < agua + 0.3: continue
 		L.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(e, e * r.randf_range(0.7, 1.1), e)), Vector3(x, h(x, z) - 0.03, z)))
 	var n := MultiMeshInstance3D.new(); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = _tufo; mm.instance_count = L.size()
-	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.66, 0.70, 0.34) * r.randf_range(0.80, 1.20))
+	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.55, 0.63, 0.32) * r.randf_range(0.80, 1.20))
 	n.multimesh = mm; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(n); return n
 
 func _luz() -> void:
@@ -205,5 +205,5 @@ func hora(t: float) -> float:
 	sol.rotation_degrees = Vector3(-46 + absf(g) * 0.20, 24 + g, 0)
 	var e := amb.environment; var c := Color(a[3]).lerp(Color(b[3]), f); e.ambient_light_color = c.lerp(Color("8ea4e0"), 0.75 * n); e.ambient_light_energy = lerpf(a[4], b[4], f) * (1.0 + 0.8 * n); e.background_color = c.darkened(0.35); e.fog_light_color = c
 	if inst and inst.tipo != "arena":  # debaixo da terra: fundo preto e luz ambiente na cor da região
-		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_color = k.lerp(Color("5a6884"), 0.55); e.ambient_light_energy = 0.36; sol.light_color = k.lerp(Color("aebcd8"), 0.5); sol.light_energy = 0.55; sol.rotation_degrees = Vector3(-58, 70, 0)
+		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_color = k.lerp(Color("5a6884"), 0.55); e.ambient_light_energy = 1.15; sol.light_color = k.lerp(Color("aebcd8"), 0.5); sol.light_energy = 0.55; sol.rotation_degrees = Vector3(-58, 70, 0)
 	RenderingServer.global_shader_parameter_set("noite", n); return n

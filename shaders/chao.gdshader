@@ -52,7 +52,7 @@ void fragment() {
 	c *= mix(vec3(1.0), vec3(1.42, 1.62, 1.15), clamp(a.r + b.a * 0.6, 0.0, 1.0)); // capim e folhiço mais vivos
 	c *= tom;
 	float neve = b.g;
-	c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.86) * mix(1.0, 0.62, neve);
+	c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.86) * mix(1.0, 0.46, neve);
 	float asp = r1.b;
 	float molhado = smoothstep(agua + 0.55, agua + 0.02, alt + (c1.a - 0.5) * 0.25);
 	c *= mix(1.0, 0.45, molhado); asp = mix(asp, 0.30, molhado);

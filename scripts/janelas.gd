@@ -386,6 +386,7 @@ func _opcoes() -> void:
 			var w = Estilo.h(10); v.add_child(w); var l = Estilo.rot("%s · %d ms%s" % [Rede.mundo_nome, Rede.lat, " · aberto aqui: " + ", ".join(Rede.meus_enderecos()) if Rede.servidor else ""], 15, Estilo.FRACO); l.size_flags_horizontal = SIZE_EXPAND_FILL; w.add_child(l); w.add_child(Estilo.bot("Sair do mundo", func(): P.salva_tudo(); P.sai_do_mundo(), false, 16))
 		var c: Dictionary = Jogo.contagem; v.add_child(Estilo.rot("Tempo jogado %dh%02d · Abates %d · Coletas %d · Mortes %d" % [int(c.segundos / 3600), int(c.segundos / 60) % 60, c.abates, c.coletas, c.mortes], 14, Estilo.FRACO))
 		if not P.toque: v.add_child(Estilo.texto("Mouse anda e ataca · Q W E R D F magias (segure para mirar) · 1 poção · 2 comida · Espaço ação · G montaria · H cidade", 560, 14, Estilo.FRACO))
+	v.add_child(Estilo.texto("Corpos a partir do MakeHuman (CC0). Movimentos: mocap.cs.cmu.edu, base criada com apoio da NSF EIA-0196217.", 560, 12, Estilo.FRACO))
 func _morte() -> void:
 	cx.add_child(Estilo.rot("Você caiu", 38, Color("ff6a5a"), true, true)); cx.add_child(Estilo.rot("Derrotado por %s" % extra[0] if extra[0] != "" else "", 18, Estilo.TEXTO, true)); if extra[1] != "": cx.add_child(Estilo.rot(extra[1], 17, Color("ffd76a"), true))
 	cx.add_child(Estilo.bot("Acordar no Pouso" if Jogo.no_pouso else "Acordar em " + Mundo.zonas[Jogo.cidade].nome, func(): H.fechar(); P.renascer(), true, 21))

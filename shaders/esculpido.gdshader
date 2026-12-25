@@ -26,6 +26,7 @@ void fragment() {
 	}
 	vec3 c = texture(cor, UV).rgb;
 	vec3 d = texture(det, UV).rgb;
+	vec3 fogo = c;
 	float l = dot(c, vec3(0.3, 0.6, 0.1));
 	c = mix(c, telha * l * 1.9, COLOR.a * telhado * step(dot(telha, vec3(1.0)), 2.95) * 0.72);
 	c = mix(c, tinta * (0.10 + 1.7 * l), COLOR.a * forca_tinta);
@@ -40,5 +41,6 @@ void fragment() {
 	SPECULAR = 0.42;
 	AO = COLOR.g;
 	AO_LIGHT_AFFECT = 0.25;
+	c = mix(fogo, c, step(0.01, forca_tinta)); // brasa e janela não pegam a cor da pedra
 	EMISSION = mix(c * c * 2.2, c * (0.9 + 3.2 * noite), brilho_noite) * COLOR.b + vec3(clarao);
 }

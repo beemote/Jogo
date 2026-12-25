@@ -9,6 +9,7 @@ uniform float fura = 0.0;
 uniform float rasteira = 0.0; // capim e flor: dobra quando se pisa
 uniform vec3 tinta : source_color = vec3(1.0);
 varying vec3 cv;
+varying vec3 nv; // normal própria: o motor vira a do verso do cartão e escurecia metade das folhas
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float raj = 0.6 + 0.4 * sin(vento_t * 0.7 - w.x * 0.22 - w.z * 0.16);
@@ -20,6 +21,7 @@ void vertex() {
 	}
 	VERTEX += inverse(mat3(MODEL_MATRIX)) * mv;
 	cv = COLOR.rgb;
+	nv = mat3(VIEW_MATRIX) * normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 void fragment() {
 	if (fura > 0.5) {
@@ -33,10 +35,11 @@ void fragment() {
 	}
 	vec4 t = texture(atlas, UV);
 	if (t.a < 0.42) discard;
-	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, mix(0.50, 0.85, rasteira)));
-	vec3 c = t.rgb * cv * cv * tinta * mix(1.75, 1.35, rasteira);
+	NORMAL = normalize(mix(nv, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, mix(0.50, 0.85, rasteira)));
+	vec3 c = t.rgb * cv * cv * tinta * mix(2.0, 1.30, rasteira);
 	c *= mix(vec3(1.0), tom, 0.7);
 	ALBEDO = c;
 	BACKLIGHT = c * 0.45;
+	EMISSION = c * tom * 0.14; // lado da sombra não vira mancha preta
 	ROUGHNESS = 1.0;
 }
