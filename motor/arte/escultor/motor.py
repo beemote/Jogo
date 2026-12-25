@@ -24,11 +24,11 @@ def d_cap(P, a, b, r1, r2=None, am=(1, 1, 1)):
     a, b, am = np.array(a, float), np.array(b, float), np.array(am, float); r2 = r1 if r2 is None else r2; ab = b - a; t = np.clip(((P - a) @ ab) / (ab @ ab), 0, 1); q = (P - a - t[:, None] * ab) / am; return (np.sqrt((q * q).sum(1)) - (r1 + (r2 - r1) * t)) * am.min()
 def d_elip(P, c, r, R=None):
     q = P - np.array(c, float); q = q if R is None else q @ R; r = np.array(r, float); k0 = np.linalg.norm(q / r, axis=1); return k0 * (k0 - 1) / (np.linalg.norm(q / r ** 2, axis=1) + 1e-9)
-def casca(g, f, r, bb, t=.0035, borda=.006, alto=.0035, osso='raiz', cor=None, espelho=False, deco=None):
+def casca(g, f, r, bb, t=.0035, borda=.006, alto=.0035, osso='raiz', cor=None, espelho=False, deco=None, cheia=False):
     """Chapa: tudo que está a menos de t da superfície f(P)=0 e dentro do recorte r(P)<0, com lábio saliente na beirada.
     deco(P) -> altura 0..1 da gravação (só vale em cima desta chapa)."""
     def d(P):
-        a = f(P); lon = np.abs(a) > t + alto + .03   # longe da chapa não precisa medir o recorte (é a conta cara)
+        a = f(P); a = np.where(a < 0, a * .02, a) if cheia else a; lon = np.abs(a) > t + alto + .03   # longe da chapa não precisa medir o recorte (é a conta cara)
         if lon.all(): return np.abs(a) - t - alto
         b = np.full(len(P), .02); pt = ~lon; b[pt] = r(P[pt]); x = np.maximum(np.abs(a) - t, b)
         return np.minimum(x, np.maximum(np.maximum(-a - t, a - t - alto), np.abs(b + borda) - borda)) if borda else x
@@ -126,10 +126,14 @@ def _perto(g, lo, hi, folga):
 def aval(g, P, a, b):
     if not a: return np.full(len(P), .5), None
     D = np.array([g.p[i][0](P) for i in a]); m = D.min(0)
-    d = m - g.k * np.log(np.exp(-(D - m) / g.k).sum(0)) if g.k > 0 and len(a) > 1 else m
+    k_ = g.kf(P) if getattr(g, 'kf', None) else g.k   # kf: emenda larga no tronco, justa no rosto
+    d = m - k_ * np.log(np.exp(-(D - m) / k_).sum(0)) if g.k > 0 and len(a) > 1 else m
     for i in b: d = np.maximum(d, -g.menos[i][0](P))
+    if getattr(g, 'tufo', 0): q, f = g.tufo; d = d - q * (f(P) if f else 1.) * (.55 * fluxo(P, g.dir, .030, .13, 4) + .30 * fluxo(P, g.dir, .016, .08, 5) + .25 * ruido(P * 9, 6))   # pelo em mechas
+    if getattr(g, 'desloca', None): d = d - g.desloca(P)
     return d, D
 def malha_de(g):
+    if getattr(g, 'malha', None): return g.malha[0], g.malha[1]   # superfície pronta (rosto anatômico)
     h = g.res; lo = np.min([p[1][0] for p in g.p], 0) - 3 * h - g.k; hi = np.max([p[1][1] for p in g.p], 0) + 3 * h + g.k; n = np.ceil((hi - lo) / h).astype(int) + 1; B = 20
     d = np.full(n, .5, np.float32); ax = [lo[i] + np.arange(n[i]) * h for i in range(3)]
     for i in range(0, n[0], B):
@@ -186,13 +190,20 @@ def relevo(g, q, ax):
         c, _, _ = celulas(q, .0045, 6); h += .00016 * sst(.0, .3, c) + .0004 * ruido(q * 45, 6) + .00012 * ruido(q * 420, 9)
         if mt == 'carne': h += .0062 * fluxo(q, g.dir, .016, .16, 3) + .0018 * fluxo(q, g.dir, .006, .07, 4) + .0030 * sst(.09, .0, np.abs(ruido(q * 11 + .4 * ruido(q * 25, 2)[:, None], 13))) + .002 * ruido(q * 32, 5)
     elif mt == 'osso': h += .0009 * fluxo(q, g.dir, .008, .11, 3) - .0026 * sst(.60, .75, fluxo(q, g.dir, .006, .09, 9)) + .0008 * ruido(q * 60, 6) - .0012 * sst(.5, .8, ruido(q * 120, 8))
-    elif mt == 'cabelo': h += .0030 * fluxo(q, g.dir, .0042, .13, 2) + .0022 * fluxo(q, g.dir, .011, .16, 4)
+    elif mt == 'cabelo': h += .0024 * fluxo(q, g.dir, .0026, .13, 2) + .0022 * fluxo(q, g.dir, .011, .16, 4)
     elif mt == 'casca':
         w = .5 + .5 * ruido(q * 2.1, 21); h += .016 * fluxo(q + .02 * ruido(q * 9, 4)[:, None], g.dir, .034, .30, 2) - .018 * sst(.12, .0, np.abs(fluxo(q + .03 * ruido(q * 5, 14)[:, None], g.dir, .055, .42, 9))) + .005 * ruido(q * 38, 5) + .0016 * ruido(q * 150, 6)
     elif mt == 'madeira': h += .0030 * fluxo(q, g.dir, .011, .5, 2) + .0011 * fluxo(q, g.dir, .004, .25, 3) - .006 * sst(.05, .0, np.abs(fluxo(q, g.dir, .05, 1.1, 9))) * sst(.0, .4, ruido(q * 3, 8)) + .0008 * ruido(q * 90, 5)
     elif mt == 'pedra':
         t = q + .05 * np.stack([ruido(q * 5, 36 + k) for k in range(3)], 1); e, _, _ = celulas(t, .30, 5); pl, idc, _ = celulas(t * (1, 1, 1.8), .11, 8)
         h += .012 * ruido(q * 7, 31) + .006 * ruido(q * 19, 32) + .0026 * ruido(q * 55, 33) + .0011 * ruido(q * 170, 34) - .016 * sst(.05, .0, e) * sst(-.2, .3, ruido(q * 2.4, 41)) + .007 * (idc - .5) * sst(.0, .12, pl) - .0035 * sst(.45, .7, ruido(q * 70, 35))
+    elif mt == 'reboco': b_ = sst(.30, .55, ruido(q * 1.9, 61) + .35 * ruido(q * 6, 62)); h += .0040 * ruido(q * 6, 31) + .0018 * ruido(q * 24, 32) + .0010 * ruido(q * 110, 33) - .012 * b_ + b_ * .006 * ruido(q * 30, 35) - .004 * sst(.05, .0, np.abs(ruido(q * 3.2 + .3 * ruido(q * 11, 2)[:, None], 13)))
+    elif mt == 'telha': h += .0026 * ruido(q * 34, 31) + .0012 * ruido(q * 120, 33) + .0022 * fluxo(q, g.dir, .012, .22, 3) - .004 * sst(.55, .8, ruido(q * 48, 35))
+    elif mt == 'palha': h += .0060 * fluxo(q, g.dir, .010, .30, 2) + .0030 * fluxo(q, g.dir, .004, .16, 3) + .006 * ruido(q * 9, 5)
+    elif mt == 'cristal': h += .0016 * ruido(q * 14, 3) + .0030 * fluxo(q, g.dir, .05, .9, 4)
+    elif mt == 'neve': h += .008 * ruido(q * 7, 3) + .0014 * ruido(q * 90, 4)
+    elif mt == 'planta': h += .0014 * fluxo(q, g.dir, .010, .12, 3) + .0006 * ruido(q * 120, 5)
+    elif mt == 'terra': h += .010 * ruido(q * 9, 3) + .006 * ruido(q * 26, 4) + .003 * ruido(q * 80, 5)
     return h * getattr(g, 'relevo', 1.)
 def pigmento(g, q, N, h, cav, quina, A, cor, ax):
     """Cor (sRGB), aspereza, metal. Nada de luz pintada: só o que a matéria é, mais sujeira e desgaste."""
@@ -212,7 +223,7 @@ def pigmento(g, q, N, h, cav, quina, A, cor, ax):
             f = fluxo(q, g.dir, .016, .16, 3); pal = sst(-.15, .45, ruido(q * 3.4, 19) + .35 * gr); c = c * (1 + .28 * f)[:, None]; c = c + pal[:, None] * (np.array([.36, .325, .285]) * (1 + .22 * f + .12 * mn)[:, None] - c) * .72
             fu = sst(-.1, -.7, f) * (1 - .5 * pal); c = c + fu[:, None] * (np.array([.20, .055, .04]) - c) * .7; vs = sst(.045, .0, np.abs(ruido(q * 8 + .4 * ruido(q * 25, 2)[:, None], 13))) * sst(.0, .4, pal); c = c + vs[:, None] * (np.array([.21, .17, .19]) - c) * .5; r = .56 + .16 * pal - .14 * fu
     elif mt == 'osso': c = c * (1 + .16 * gr + .10 * mn)[:, None] * (1 - .5 * sst(.6, .75, fluxo(q, g.dir, .006, .09, 9)))[:, None]; r = .60 + .12 * mn
-    elif mt == 'cabelo': c = c * (1 + .45 * fluxo(q, g.dir, .0042, .13, 2))[:, None]; r[:] = .58
+    elif mt == 'cabelo': c = c * (1 + .50 * fluxo(q, g.dir, .0026, .13, 2))[:, None]; r[:] = .58
     elif mt in ('casca', 'madeira'):
         f = fluxo(q, g.dir, .034 if mt == 'casca' else .011, .30 if mt == 'casca' else .5, 2); c = c * (1 + .26 * f + .15 * gr + .08 * fn)[:, None]; r = .86 + .06 * mn
         if getattr(g, 'musgo', 0): k = sst(.15, .6, N[:, 2] * .7 + .5 * gr + .3 * mn + g.musgo - .5); c = c + k[:, None] * (np.array([.17, .21, .07]) * (1 + .4 * fn)[:, None] - c) * .85
@@ -220,9 +231,18 @@ def pigmento(g, q, N, h, cav, quina, A, cor, ax):
     elif mt == 'pedra':
         _, idc, _ = celulas(q * (1, 1, 1.8), .11, 8); c = c * (1 + .20 * gr + .16 * mn + .10 * fn + .14 * (idc - .5))[:, None] * (1 + np.outer(sst(.1, .6, ruido(q * 3.1, 51)), (.10, .02, -.09))); r = .84 + .08 * mn; c = c + np.clip(quina * .8 * g.gasto, 0, 1)[:, None] * (cor * 1.4 + .05 - c)
         if getattr(g, 'musgo', 0): k = sst(.2, .65, N[:, 2] * .7 + .5 * gr + .35 * mn + g.musgo - .5); c = c + k[:, None] * (np.array([.16, .19, .075]) * (1 + .4 * fn)[:, None] - c) * .8; r = r + .06 * k
+    elif mt == 'reboco':
+        b_ = sst(.30, .55, ruido(q * 1.9, 61) + .35 * ruido(q * 6, 62)); es = sst(.1, .8, fluxo(q, (0, 0, 1), .10, 1.4, 9)); c = c * (1 + .14 * gr + .10 * mn + .06 * fn - .30 * es)[:, None]; c = c + (b_ * .75)[:, None] * (np.array([.27, .20, .145]) * (1 + .3 * mn)[:, None] - c); r = .90 + .05 * mn
+    elif mt == 'telha': c = c * (1 + .16 * gr + .14 * mn + .10 * fn)[:, None]; r = .74 + .10 * mn; c = c + np.clip(quina * .55 * g.gasto, 0, 1)[:, None] * (cor * 1.5 + .04 - c)
+    elif mt == 'palha': c = c * (1 + .40 * fluxo(q, g.dir, .010, .30, 2) + .15 * gr)[:, None]; r[:] = .95
+    elif mt == 'cristal': c = c * (.75 + .35 * gr + .30 * sst(.2, .8, N[:, 2]))[:, None]; c = c + np.clip(quina * .9, 0, 1)[:, None] * (np.minimum(cor * 1.5 + .22, 1) - c); r = .24 + .10 * mn
+    elif mt == 'neve': c = c * (1 + .05 * gr + .04 * fn)[:, None]; r[:] = .75
+    elif mt == 'planta': c = c * (1 + .22 * fluxo(q, g.dir, .010, .12, 3) + .16 * gr)[:, None]; c = c + np.clip(quina * .5, 0, 1)[:, None] * (cor * 1.5 + .03 - c); r = .66 + .1 * mn
+    elif mt == 'terra': c = c * (1 + .24 * gr + .20 * mn + .16 * fn)[:, None]; r[:] = .95
     elif mt == 'luz': r[:] = .9; c = np.clip(c * (.30 + 1.1 * sst(-.35, .45, ruido(q * 14, 3) + .5 * ruido(q * 40, 4)))[:, None] ** np.array([.6, 1., 1.3]), 0, 1)
     if mt not in ('luz', 'aco', 'ouro', 'ferro', 'malha'):
         c = c * (1 - .62 * suj)[:, None] + (.62 * suj)[:, None] * np.array([.075, .058, .043]); r = np.clip(r + .15 * suj, 0, 1)
+    if getattr(g, 'topo', None): ct, ft = g.topo; k = sst(.30, .62, N[:, 2] + .30 * gr + .22 * mn + ft - .5); c = c + k[:, None] * (np.array(hexa(ct)) * (1 + .12 * fn + .08 * mn)[:, None] - c); r = r + (.80 - r) * k; m = m * (1 - k)   # neve, areia ou musgo que assentou por cima
     pe = sst(getattr(g, 'lama', .0), 0, q[:, 2]) if getattr(g, 'lama', 0) else 0
     if getattr(g, 'lama', 0): pe = np.clip(pe * (.75 + .6 * mn), 0, 1) * .8; c = c * (1 - pe)[:, None] + pe[:, None] * np.array([.17, .125, .085]); m = m * (1 - pe); r = r + (.92 - r) * pe
     if getattr(g, 'sangue', 0): k = sst(1 - g.sangue, 1.12 - g.sangue, .5 + .5 * ruido(q * 7, 61) + .25 * mn); c = c * (1 - k)[:, None] + k[:, None] * np.array([.13, .012, .010]); r = r - .30 * k; m = m * (1 - k)
@@ -263,7 +283,7 @@ def recorta(V, F, GF, foco=None, tam=2048):
             y, x = s; oc[y:y + h, x:x + w] = np.maximum(oc[y:y + h, x:x + w], M); pos[i] = (x + mg, y + mg)
         return pos
     f0 = R / math.sqrt((at * es ** 2).sum() / 2); melhor = None
-    for k in (.80, .74, .68, .62, .56, .50, .44, .38, .30, .22, .15):
+    for k in (.80, .74, .68, .62, .56, .50, .44, .38, .30, .22, .15, .10, .06):
         p = tenta(f0 * k)
         if p is not None: melhor = (p, f0 * k); break
     if melhor is None: return None
@@ -272,26 +292,43 @@ def uniform_livre(oc, M, conv):
     h, w = M.shape; r = conv(oc, M[::-1, ::-1], 'valid') if M.size > 60 else None
     if r is None: C = np.pad(oc.cumsum(0).cumsum(1), ((1, 0), (1, 0))); r = C[h:, w:] - C[:-h, w:] - C[h:, :-w] + C[:-h, :-w]
     i = np.nonzero(r.ravel() < .5)[0]; return None if not len(i) else np.unravel_index(i[0], r.shape)
+def enxuga(o, alvo, res):
+    """Pano fino e furado trava a redução: solda os túneis miúdos e reduz de novo até chegar perto do alvo."""
+    import bmesh
+    for k in (.9, 1.5, 2.4, 3.4):
+        if len(o.data.polygons) <= alvo * (1.25 if alvo < 330 else 2.3): return   # soldar demais amassa parede e barril
+        b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=res * k); b.to_mesh(o.data); b.free(); n = len(o.data.polygons)
+        if n > alvo: aplicar(o, 'DECIMATE', ratio=alvo / n)
 def esculpe(nome, grupos, tam=2048, escala=1., dens=None, sombra=24, foco=None):
     """DEC=.4 no ambiente = versão leve para celular. grupos -> dict pronto para objeto(): malha, pesos, uv e as três texturas."""
     import time; t0 = time.time(); Vs, Fs, Ws, Ns, GF = [], [], [], [], []; n0 = 0
     for ig, g in enumerate(grupos):
         r = malha_de(g)
         if r is None: print('VAZIO', nome, ig); continue
-        o = _obj_('t', *r); aplicar(o, 'DECIMATE', ratio=g.dec * float(os.environ.get('DEC', 1))); me = o.data; me.calc_loop_triangles(); v = np.array([q.co[:] for q in me.vertices]); f = np.array([t.vertices[:] for t in me.loop_triangles]); bpy.data.objects.remove(o)
+        o = _obj_('t', *r); al_ = getattr(g, 'alvo', 0); aplicar(o, 'DECIMATE', ratio=(min(1, al_ / len(r[1])) if al_ else g.dec) * float(os.environ.get('DEC', 1))); al_ and enxuga(o, al_, g.res); me = o.data; me.calc_loop_triangles(); v = np.array([q.co[:] for q in me.vertices]); f = np.array([t.vertices[:] for t in me.loop_triangles]); bpy.data.objects.remove(o)
         a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; ok = np.linalg.norm(np.cross(b - a, c - a), axis=1) > 1e-10; f = f[ok]
         if (np.cross(v[f[:, 0]], v[f[:, 1]]) * v[f[:, 2]]).sum() < 0: f = f[:, ::-1]
-        N = np.zeros_like(v); W = [{} for _ in v]
+        N = np.zeros_like(v); W = [{} for _ in v]; dl_, tf_ = getattr(g, 'desloca', None), getattr(g, 'tufo', 0); g.desloca, g.tufo = None, 0   # normal lisa: escama e pelo só entram no relevo
         for x, ia, ib in lotes(g, v, .16):
             N[x] = grad(lambda P: aval(g, P, ia, ib)[0], v[x], .0012); D = aval(g, v[x], ia, ib)[1]; w = np.exp(-(D - D.min(0)) / max(.018, g.k * .9)); w /= w.sum(0)
             for i, p in enumerate(ia):
                 
-                js = np.nonzero(w[i] > .03)[0]; os_ = g.p[p][3]
+                js = np.nonzero(w[i] > .03 * w.max(0))[0]; os_ = g.p[p][3]
                 if callable(os_):
                     for nb, pw in os_(v[x][js]).items():
                         for j, y in zip(js, pw * np.ones(len(js))): W[x[j]][nb] = W[x[j]].get(nb, 0) + w[i][j] * y
                 else:
                     for j in js: W[x[j]][os_] = W[x[j]].get(os_, 0) + w[i][j]
+        g.desloca, g.tufo = dl_, tf_
+        if getattr(g, 'malha', None): N = g.malha[2](v)
+        fn_ = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); fv = (fn_ * N[f].sum(1)).sum(1) < 0
+        if not getattr(g, 'malha', None) and fv.any():   # na dúvida, mede a própria forma dos dois lados do triângulo (peça reta engana a normal do canto)
+            q_ = np.nonzero(fv)[0]; ce = v[f[q_]].mean(1); nn = uni(fn_[q_]) * g.res * .6; g.desloca, g.tufo = None, 0; di = np.zeros(len(q_))
+            for x, ia, ib in lotes(g, ce, .16): di[x] = aval(g, ce[x] + nn[x], ia, ib)[0] - aval(g, ce[x] - nn[x], ia, ib)[0]
+            g.desloca, g.tufo = dl_, tf_; fv[q_] = di < -.25 * g.res
+        f = np.where(fv[:, None], f[:, ::-1], f)   # triângulo dobrado pela redução volta para fora (senão vira buraco)
+        if not getattr(g, 'malha', None):   # canto de peça reta: a normal da forma pode apontar para trás; aí vale a média dos triângulos
+            fa = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); gn = np.zeros_like(v); [np.add.at(gn, f[:, k_], fa) for k_ in range(3)]; gn = uni(gn); un = uni(N); N = np.where(((gn * un).sum(1) < .62)[:, None], gn, un)
         Vs.append(v); Fs.append(f + n0); Ns.append(uni(N)); Ws += W; n0 += len(v); GF.append(np.full(len(f), ig))
     V, F, N, GF = np.concatenate(Vs), np.concatenate(Fs), np.concatenate(Ns), np.concatenate(GF); u_ = np.sort(np.unique(np.sort(F, 1), axis=0, return_index=True)[1]); u_ = u_[(F[u_, 0] != F[u_, 1]) & (F[u_, 1] != F[u_, 2]) & (F[u_, 0] != F[u_, 2])]; F, GF = F[u_], GF[u_]; print(nome, 'triângulos', len(F), round(time.time() - t0, 1), 's', flush=True)
     for w in Ws:
@@ -318,9 +355,9 @@ def esculpe(nome, grupos, tam=2048, escala=1., dens=None, sombra=24, foco=None):
         if not m.any(): continue
         P = pos[m].astype(float); N0 = uni(nor[m].astype(float)); A = np.clip(som[m].astype(float), 0, 1); TG = tan[m].astype(float); n = len(P); ax = eixos(N0); nn = np.zeros((n, 3)); al = np.zeros((n, 3)); ro = np.zeros(n); me_ = np.zeros(n); e = max(.0007, .0007 * escala); g.esc = escala
         for x, ia, ib in lotes(g, P, .10 * max(1, escala * .8)):
-            f = lambda Q: aval(g, Q, ia, ib)[0]; Q = P[x]; d0, D = aval(g, Q, ia, ib); Q = Q - N0[x] * np.clip(d0, -.006 * escala, .006 * escala)[:, None]; g0 = uni(grad4(f, Q, .0018 * escala)); vira = (g0 * N0[x]).sum(1); g0 = np.where((vira < .25)[:, None], N0[x], g0); a_ = ax[x]; q_ = Q / escala
+            f = lambda Q: aval(g, Q, ia, ib)[0]; Q = P[x]; d0, D = aval(g, Q, ia, ib); pr = bool(getattr(g, 'malha', None)); d0 = d0 * 0 if pr else d0; Q = Q - N0[x] * np.clip(d0, -.006 * escala, .006 * escala)[:, None]; g0 = N0[x] if pr else uni(grad4(f, Q, .0018 * escala)); vira = (g0 * N0[x]).sum(1); g0 = np.where((vira < .25)[:, None], N0[x], g0); a_ = ax[x]; q_ = Q / escala
             gh = grad4(lambda Z: relevo(g, Z / escala, a_) * escala, Q, e) if g.mat != 'luz' else 0 * Q; un = uni(g0); gt = gh - un * (gh * un).sum(1)[:, None]; s_ = np.linalg.norm(gt, axis=1); gt = gt * (np.tanh(s_ * .8) / .8 / (s_ + 1e-9))[:, None]; nn[x] = uni(un - gt)
-            c1 = (.0032 if g.mat == 'pano' else .006) * escala; cv = (sum(f(Q + c1 * k * .577) for k in _T4) * 1.5 - 6 * f(Q)) / (c1 * 1.5); h = relevo(g, q_, a_); w = np.exp(-(D - D.min(0)) / .0012); w /= w.sum(0); cor = w.T @ np.array([g.p[i][2] for i in ia])
+            c1 = (.0032 if g.mat == 'pano' else .006) * escala; cv = (sum(f(Q + c1 * k * .577) for k in _T4) * 1.5 - 6 * f(Q)) / (c1 * 1.5); h = relevo(g, q_, a_); w = np.exp(-(D - D.min(0)) / .0012); w /= w.sum(0); cor = w.T @ np.array([g.p[i][2] for i in ia]); tm_ = getattr(g, 'tom', None); pt_ = getattr(g, 'pinta', None); cor = pt_(Q) if pt_ else cor; cor = cor * tm_(Q)[:, None] if tm_ else cor
             al[x], ro[x], me_[x] = pigmento(g, q_, un, h, sst(.03, .5, -cv), sst(.10, .7, cv), A[x], cor, a_)
         t = TG[:, :3] - N0 * (TG[:, :3] * N0).sum(1)[:, None]; t = uni(t); b = np.cross(N0, t) * TG[:, 3:4]; tn = np.column_stack(((nn * t).sum(1), (nn * b).sum(1), np.maximum((nn * N0).sum(1), .08))); tn = uni(tn)
         REL[m] = tn * .5 + .5; COR[m] = np.column_stack((al * (.55 + .45 * A)[:, None] if g.mat != 'luz' else al, np.full(n, 1. if g.mat != 'luz' else .25) if not g.brilho else np.full(n, 1 - .75 * g.brilho))); ORM[m] = np.column_stack((A, ro, me_))
@@ -334,7 +371,7 @@ def esculpe(nome, grupos, tam=2048, escala=1., dens=None, sombra=24, foco=None):
         nv = ~ok & (ct > 0)
         for a_, I in zip(ac, (COR, REL, ORM)): I[nv] = a_[nv] / ct[nv][:, None]
         ok = ok | nv
-    return dict(nome=nome, V=V, F=F, N=N, W=Ws, uv=uv, cor=(COR * 255 + .5).astype(np.uint8), rel=(REL * 255 + .5).astype(np.uint8), orm=(ORM * 255 + .5).astype(np.uint8))
+    GV = np.zeros(len(V), int); GV[F.ravel()] = np.repeat(GF, 3); return dict(nome=nome, V=V, F=F, N=N, W=Ws, uv=uv, ao=ao, GV=GV, cor=(COR * 255 + .5).astype(np.uint8), rel=(REL * 255 + .5).astype(np.uint8), orm=(ORM * 255 + .5).astype(np.uint8))
 def _obj_(nome, V, F):
     me = bpy.data.meshes.new(nome); V = np.asarray(V, np.float32); F = np.asarray(F, np.int32); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.ravel()); me.loops.add(F.size); me.loops.foreach_set('vertex_index', F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start', np.arange(0, F.size, 3, dtype=np.int32)); me.update(calc_edges=True); me.validate()
     o = bpy.data.objects.new(nome, me); bpy.context.scene.collection.objects.link(o); return o
@@ -343,6 +380,14 @@ def objeto(d):
     m = bpy.data.materials.new(d['nome']); m.use_nodes = True; me.materials.append(m)
     if d['W'] and any(d['W'][0]): pesar(o, d)
     return o
+METAIS = ('aco', 'ouro', 'ferro', 'malha')
+def pinta_(o, C):   # cor do vértice: R metal, G sombra, B brilho próprio, A parte que muda de cor (telhado, nível)
+    C = np.clip(np.array(C, float), 0, 1)   # acima de 1 dá a volta e vira preto
+    a = o.data.color_attributes.new(name='Col', type='FLOAT_COLOR', domain='POINT'); a.data.foreach_set('color', np.asarray(C, np.float32).ravel()); o.data.color_attributes.active_color = a
+def leve(d, grupos, pasta, q=88):
+    """Formato do jogo: duas texturas (cor / relevo xy + aspereza) e o resto na cor do vértice. Devolve o objeto pronto."""
+    from PIL import Image; os.makedirs(pasta, exist_ok=True); det = np.dstack((d['rel'][..., :2], d['orm'][..., 1])); Image.fromarray(d['cor'][::-1, :, :3]).save(f"{pasta}/{d['nome']}_cor.webp", quality=q, method=4); Image.fromarray(det[::-1]).save(f"{pasta}/{d['nome']}_det.webp", quality=q + 4, method=4)
+    v = np.array([(g.mat in METAIS, 1, 1. if g.mat == 'luz' else g.brilho, getattr(g, 'tinge', 0.)) for g in grupos], float)[d['GV']]; v[:, 1] = d['ao']; o = objeto(d); pinta_(o, v); o.data.materials[0].name = 'esc'; return o
 def salva_tex(d, pasta):
     from PIL import Image
     for k in ('cor', 'rel', 'orm'): Image.fromarray(d[k][::-1]).save(f"{pasta}/{d['nome']}_{k}.png")

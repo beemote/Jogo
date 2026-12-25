@@ -20,6 +20,7 @@ A ficha completa está em [COMO_PEDIR.md](.claude/skills/novo-personagem/COMO_PE
 ## O que tem aqui
 - `.claude/skills/novo-personagem/`: o passo a passo que o Claude segue
 - `motor/arte/escultor/`: o escultor, o corpo (`corpo.py`), o movimento (`captura.py`), os cinco moldes (`monstros.py`), o cenário e os chãos
+- Versão do jogo (4.0): gente e armaduras (`pessoa.py`, `passos.py`), armas (`armas.py`), criaturas (`feras.py`, `fauna.py`, `fauna2.py`) e cidade, mata, ruína e masmorra (`obra.py`, `folhagem.py`)
 - `motor/shaders/` e `motor/testes/`: materiais do Godot, vitrine, folha de quadros, desfile e arena para fotografar e filmar
 
 Os modelos prontos não ficam guardados: os programas refazem tudo. Todos os desenhos são nossos; a referência serviu só para aprender o estilo.
