@@ -142,7 +142,16 @@ func _recursos() -> void:
 	mundo.recursos = mundo.recursos.filter(func(r): return mundo.saidas.all(func(s): return Vector2(s.x - r.p.x, s.z - r.p.z).length() > 5.0))   # nada para colher em cima da passagem: ninguém viaja sem querer
 	for r in mundo.recursos:
 		r["i"] = _ri; _ri += 1
-		r.tot = 4 + (2 if r.id == "madeira" else 0); r.cheio = r.tot; var n = MeshInstance3D.new(); n.mesh = malha_rec(r); n.position = r.p; n.rotation.y = r.g; n.scale = Vector3.ONE * r.e; n.visibility_range_end = 75; mundo.add_child(n); r.no = n; if r.id == "peixe": n.create_tween().set_loops().tween_property(n, "rotation:y", TAU, 9.0).as_relative()
+		r.tot = 4 + (2 if r.id == "madeira" else 0); r.cheio = r.tot; var n = MeshInstance3D.new(); n.mesh = malha_rec(r); n.position = r.p; n.rotation.y = r.g; n.scale = Vector3.ONE * r.e; n.visibility_range_end = 75; mundo.add_child(n); r.no = n; _veio(r); if r.id == "peixe": n.create_tween().set_loops().tween_property(n, "rotation:y", TAU, 9.0).as_relative()
+const COR_ENC := [Color.WHITE, Color("5affa0"), Color("5ab4ff"), Color("d070ff"), Color("ffc84a")]
+func _veio(r: Dictionary) -> void:   ## de vez em quando nasce encantado: rende essência e mais aprendizado. O sorteio muda a cada hora e é igual para todos no mapa
+	r["enc"] = 0; if r.id == "peixe" or r.t < 2: return
+	var s: float = absi(hash([Mundo.zona.id, r.i, int(Jogo.agora() / 3600.0)])) % 10000 / 10000.0; r.enc = 4 if s < 0.002 else (3 if s < 0.010 else (2 if s < 0.035 else (1 if s < 0.10 else 0))); _brilha(r)
+func _brilha(r: Dictionary) -> void:
+	var no: MeshInstance3D = r.no; if is_instance_valid(r.get("fx")): r.fx.queue_free()
+	r["fx"] = null; if r.enc == 0 or r.cheio <= 0: no.material_overlay = null; return
+	var c: Color = COR_ENC[r.enc]; var s = ShaderMaterial.new(); s.shader = load("res://shaders/encanto.gdshader"); s.set_shader_parameter("ruido", Efeitos.RU); s.set_shader_parameter("forca", 0.30 + 0.12 * r.enc); s.set_shader_parameter("cor", c); no.material_overlay = s
+	var f: CPUParticles3D = efe.faiscas(Vector3(0, 0.6, 0), c, 5 + 2 * r.enc, 0.9, 2.2, 0.12, {"laco": true, "junto": 0.0, "grav": 0.5, "raio": 0.9, "pai": no}); f.visibility_range_end = 40; r.fx = f
 func malha_rec(r: Dictionary) -> Mesh: return Pecas.malha("cardume" if r.id == "peixe" else "%s_%d" % [r.id, r.t])
 func colheu(r: Dictionary) -> void:
 	r.cheio -= 1; if r.id == "peixe": if r.cheio <= 0: r.volta = 120.0; r.no.visible = false
@@ -152,6 +161,7 @@ func colheu(r: Dictionary) -> void:
 	if r.cheio <= 0: r.volta = 90.0 + 25.0 * r.t; esgota(r); efe.poeira(r.p, 8, 1.0); Som.toca("madeira_2" if r.id == "madeira" else "pedra_2", 0.9)
 	if on: on.colheu(r)
 func esgota(r: Dictionary) -> void:
+	if r.get("enc", 0) > 0: _brilha(r)
 	if r.id == "peixe": r.no.visible = false
 	else: r.no.mesh = Pecas.malha({"madeira": "toco", "fibra": "fibra_vazia"}.get(r.id, "pedra_vazia"))
 func _grupos() -> void:
@@ -663,7 +673,7 @@ func _perto(d: float, noite: float) -> void:
 			if _negada == s.l:
 				if ds > 4.5: _negada = ""
 			elif ds < 1.7 and _quer_passar(s): passa(s); return
-	for r in mundo.recursos: if r.cheio <= 0: r.volta -= 0.25; if r.volta <= 0: r.cheio = r.tot; r.no.visible = true; r.no.mesh = malha_rec(r); r.no.scale = Vector3.ONE * 0.05; create_tween().tween_property(r.no, "scale", Vector3.ONE * r.e, 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for r in mundo.recursos: if r.cheio <= 0: r.volta -= 0.25; if r.volta <= 0: r.cheio = r.tot; r.no.visible = true; r.no.mesh = malha_rec(r); _veio(r); r.no.scale = Vector3.ONE * 0.05; create_tween().tween_property(r.no, "scale", Vector3.ONE * r.e, 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for b in baus: if not b.cheio: b.volta -= 0.25; if b.volta <= 0: b.cheio = true; b.no.mesh = Pecas.malha("bau")
 	if tumulo_no == null and Jogo.tumulo_aqui(): _tumulo()
 	_trilha_sonora(p, noite); if mundo.inst == null and not hud.tapado():

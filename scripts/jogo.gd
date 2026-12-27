@@ -52,6 +52,9 @@ var sitio := {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
 var arena := 0             ## rivais vencidos em ordem
 var feitos: Array = []
 var chefes := {}
+var foco := [1000.0, 0.0]  ## [quanto há, quando foi medido]: enche 1000 por dia, gasta no refino e na criação para sobrar mais material
+var usa_foco := false
+var temporada := {"id": "", "p": 0, "pegou": []}   ## desafio do mês
 var visto_fim := false
 signal sitio_mudou
 var jogando := false
@@ -62,12 +65,34 @@ func _ready() -> void:
 
 func novo(n: String, v: Dictionary) -> void:
 	nome = n; visual = v; reis = 80.0; mochila = []; bancos = {}; zona = "porto_ipe"; cidade = "porto_ipe"; visitadas = ["porto_ipe"]; vistas = {"porto_ipe": 1}; chega = ""; rumo = ""; renome = {}; avisou_mortal = false; leva = {}; talentos = {}; escolha = {}; missao = 0; missao_n = 0; mercado = {}; tempo = 0.32; dia = 1; lugar = [0.0, 9.0]; vida_salva = -1.0; tumulo = {}
-	contagem = {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}; arena = 0; feitos = []; chefes = {}; visto_fim = false; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
+	contagem = {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}; foco = [FOCO_MAX, 0.0]; usa_foco = false; temporada = {"id": mes(), "p": 0, "pegou": []}; arena = 0; feitos = []; chefes = {}; visto_fim = false; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
 	equip = {"arma": it("espada_a", 1), "peito": it("peito_couro", 1), "pes": it("pes_couro", 1)}
 	por("comida", 1, 3); por("pocao_vida", 1, 3); novos_contratos()
 
 func it(id: String, t: int, e := 0, q := 0) -> Dictionary: return {"id": id, "t": t, "e": e, "q": q, "n": 1}
 
+const FOCO_MAX := 1000.0
+func foco_agora() -> float: return clampf(float(foco[0]) + maxf(0.0, agora() - float(foco[1])) / 86.4, 0.0, FOCO_MAX) if float(foco[1]) > 0 else FOCO_MAX
+func custo_foco(t: int, ofi: String, criar_ := false) -> float: return (12.0 if criar_ else 2.0) * pow(1.28, t - 1) / (1.0 + 0.03 * niv(ofi))
+func gasta_foco(c: float) -> bool:   ## devolve se havia foco para este trabalho
+	if not usa_foco or foco_agora() < c: return false
+	foco = [foco_agora() - c, agora()]; return true
+const PASSOS := [100, 250, 500, 900, 1400, 2000, 2800, 3800, 5000, 6500, 8200, 10000]
+const VALE := {"matar": 1, "coletar": 1, "refinar": 1, "criar": 6, "masmorra": 40, "fenda": 30, "arena": 25, "chefe": 80, "contrato": 40, "lavoura": 8, "bau": 6, "frete": 5, "encantar": 10}
+func mes() -> String: var d := Time.get_date_dict_from_system(); return "%04d-%02d" % [d.year, d.month]
+func confere_mes() -> void: if temporada.get("id", "") != mes(): temporada = {"id": mes(), "p": 0, "pegou": []}
+func nivel_premio() -> int: return clampi(int(equip.arma.t) if equip.has("arma") else 1, 2, 8)
+func premio(k: int) -> Array:   ## [réis, [material, quantos], ...] do passo k
+	var t := nivel_premio(); return [int((60 + 45 * k) * pow(1.75, t - 1)), ["essencia", 2 + k], ["reliquia", 1 + k / 4] if k % 3 == 2 else ["barra", 4 + 2 * k]]
+func pega_premio(k: int) -> bool:
+	confere_mes(); if temporada.p < PASSOS[k] or temporada.pegou.has(k): return false
+	var p := premio(k); if mochila.size() + p.size() - 1 > vagas(): aviso.emit("Mochila cheia", Color("ff8a6a")); Som.toca("erro"); return false
+	temporada.pegou.append(k); reis += p[0]; for q in p.slice(1): var n := por(q[0], nivel_premio(), q[1]); ganhou.emit({"id": q[0], "t": nivel_premio()}, n)
+	Som.toca("missao"); aviso.emit("Prêmio da temporada: +%s réis" % Dados.dinheiro(p[0]), Color("ffd76a")); mudou.emit(); return true
+func pontua(t: String, n: int) -> void:
+	if not VALE.has(t) or n <= 0: return
+	confere_mes(); var a: int = temporada.p; temporada.p = a + VALE[t] * n
+	for k in PASSOS.size(): if a < PASSOS[k] and temporada.p >= PASSOS[k]: aviso.emit("Temporada: prêmio %d liberado em Missões" % (k + 1), Color("ffd76a")); Som.toca("nivel")
 func leva_carga() -> bool: return mochila.any(func(i): return i.id == "carga")
 func vagas() -> int:
 	var v := 32
@@ -229,7 +254,7 @@ func refinar(mat: String, t: int, vezes: int) -> int:
 	for k in vezes:
 		if tem(mat, t) < 2 or (t > 2 and tem(out, t - 1) < 1) or reis < t: break
 		if por(out, t, 1) == 0: aviso.emit("Mochila cheia", Color("ff8a6a")); break
-		var volta := randf() < devolve(mat)
+		var volta := randf() < devolve(mat) + (0.40 if gasta_foco(custo_foco(t, "o_refino")) else 0.0)
 		tira(mat, t, 1 if volta else 2)
 		if t > 2: tira(out, t - 1, 1)
 		reis -= t; f += 1; xp("o_refino", 3.0 * pow(1.75, t - 1)); conta("refinar", out, 1, t)
@@ -250,10 +275,10 @@ func criar(id: String, t: int) -> Dictionary:
 	var m := pode_criar(id, t)
 	if m != "": aviso.emit(m, Color("ff8a6a")); Som.toca("erro"); return {}
 	if mochila.size() >= vagas(): aviso.emit("Mochila cheia", Color("ff8a6a")); return {}
-	var r := Dados.receita(id, t)
+	var r := Dados.receita(id, t); var fo := 0.40 if pede_oficio(id) != "" and gasta_foco(custo_foco(t, pede_oficio(id), true)) else 0.0
 	for k in r:
 		var q: int = r[k]
-		if not k in ["essencia", "reliquia"] and randf() < devolve(): q = int(q * 0.7)
+		if not k in ["essencia", "reliquia"] and randf() < devolve() + fo: q = int(q * 0.7)
 		tira(k, t, q)
 	reis -= Dados.taxa(t)
 	var o := pede_oficio(id)
@@ -279,7 +304,7 @@ func fama(n: int) -> void:   ## renome na última cidade visitada
 	var c := cidade; var a := nivel_renome(c); renome[c] = int(renome.get(c, 0)) + n; if nivel_renome(c) > a: aviso.emit("Renome %d em %s" % [nivel_renome(c), Mundo.zonas[c].nome], Color("b8e8ff")); Som.toca("nivel")
 	contagem["renome"] = maxi(int(contagem.get("renome", 0)), nivel_renome(c)); confere_feitos(); confere_missao()
 func conta(t: String, a: String, n: int, nivel := 1) -> void:
-	if t == "matar": contagem.abates += 1
+	pontua(t, n); if t == "matar": contagem.abates += 1
 	if t == "coletar": contagem.coletas += n
 	if t == "chefe": contagem.chefes += 1; chefes[a] = 1
 	var q: String = {"criar": "criados", "encantar": "encantos", "masmorra": "masmorras", "arena": "duelos", "lavoura": "lavouras", "bau": "baus", "fenda": "fendas", "frete": "fretes"}.get(t, "")
@@ -398,7 +423,7 @@ func ajuda_pega(k: int) -> void:
 	a.em = agora(); ganhou.emit({"id": a.m, "t": t}, c); Som.toca("item"); mudou.emit()
 
 # ---------------------------------------------------------------- salvar
-const CAMPOS := ["nome", "visual", "reis", "mochila", "bancos", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem", "primeira", "no_pouso", "sitio", "arena", "feitos", "chefes", "visto_fim", "zona", "cidade", "visitadas", "vistas", "chega", "rumo", "renome", "avisou_mortal"]
+const CAMPOS := ["nome", "visual", "reis", "mochila", "bancos", "equip", "talentos", "escolha", "missao", "missao_n", "contratos", "mercado", "tempo", "dia", "lugar", "vida_salva", "tumulo", "contagem", "primeira", "no_pouso", "sitio", "arena", "feitos", "chefes", "visto_fim", "zona", "cidade", "visitadas", "vistas", "chega", "rumo", "renome", "avisou_mortal", "foco", "usa_foco", "temporada"]
 func salvar() -> void:
 	if not jogando: return
 	var t0 := Time.get_ticks_usec(); var d := {"versao": 4}
@@ -420,7 +445,7 @@ func carregar(v: int) -> bool:
 	if d.is_empty(): return false
 	vaga = v
 	var zero := {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}
-	arena = 0; feitos = []; chefes = {}; visto_fim = false; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
+	arena = 0; feitos = []; chefes = {}; visto_fim = false; foco = [FOCO_MAX, 0.0]; usa_foco = false; temporada = {"id": "", "p": 0, "pegou": []}; sitio = {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
 	bancos = {}; zona = "porto_ipe"; cidade = "porto_ipe"; visitadas = ["porto_ipe"]; vistas = {"porto_ipe": 1}; chega = ""; rumo = ""; renome = {}; avisou_mortal = false; leva = {}
 	for c in CAMPOS: if d.has(c): set(c, d[c])
 	if int(d.get("versao", 1)) < 4: var m := {}; for k in mercado: m["porto_ipe|" + k] = mercado[k]; mercado = m; missao_n = 0
@@ -430,6 +455,7 @@ func carregar(v: int) -> bool:
 	if int(d.get("versao", 1)) < 3:
 		missao = Dados.M_V2[clampi(int(missao), 0, Dados.M_V2.size() - 1)]
 		for k in Dados.MISSOES.size(): if k < missao and Dados.MISSOES[k].t == "chefe": chefes[Dados.MISSOES[k].a] = 1
+	temporada.p = int(temporada.get("p", 0)); temporada.pegou = temporada.get("pegou", []).map(func(x): return int(x)); confere_mes()
 	missao = int(missao); missao_n = int(missao_n); dia = int(dia)
 	for l in [mochila, equip.values()] + bancos.values(): for i in l: for k in ["t", "e", "q", "n"]: i[k] = int(i.get(k, 0))
 	for k in talentos: talentos[k][0] = int(talentos[k][0])

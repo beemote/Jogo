@@ -491,24 +491,33 @@ def tronco(o, h, r0, cor, sem=3, ab=.75, niv=2, ini=.42, raiz=True, L0=.55, musg
     if raiz:
         for i in range(6): a = i * T2 / 6 + r.normal(0, .2); u = np.array((C(a), S(a), 0)); L = r0 * r.uniform(2.6, 3.6); g.cap((0, 0, r0 * 1.8), u * r0 * .9 + (0, 0, r0 * .7), r0 * .6, r0 * .42); g.cap(u * r0 * .9 + (0, 0, r0 * .7), u * L + (0, 0, -.06), r0 * .42, r0 * .10)
     return pts
-def frondosa(o, h, larg, cores, casca='#4a3b2c', cel='copa', sem=3, q=78, tam=.52, tr=.6, r0=.17, ach=.72, **k):
-    pts = np.array(tronco(o, h * tr, r0, casca, sem, **k)); c = np.array((0, 0, h - larg * ach * .52)); r = np.random.default_rng(sem + 1); o.copa.r = r; R = larg / 2 - tam * .45; o.copa.bola(c, (R, R, R * ach), int(q * .55), cel, cores, tam, baixo=-.25)
-    for i in range(5): a = i * T2 / 5 + r.uniform(0, 1); b = R * r.uniform(.45, .62); p = c + (C(a) * b, S(a) * b, r.uniform(-.25, .30) * R * ach); o.copa.bola(p, R * r.uniform(.42, .55), int(q * .09) + 1, cel, cores, tam * .92, centro=c - (0, 0, .2), baixo=-.1)
-    for p in pts:   # galho que sai da copa leva o seu tufo na ponta
-        if p[2] > .8 and np.linalg.norm((p - c) / (R, R, R * ach)) > .8: o.copa.bola(p, larg * .13, 6, cel, cores, tam * .8, centro=c - (0, 0, .2), baixo=-.4)
-    o.copa.bola(c - (0, 0, R * ach * .25), (R * .55, R * .55, R * ach * .4), int(q * .15), cel, [x * .55 for x in cores], tam, baixo=-.9)
+def frondosa(o, h, larg, cores, casca='#4a3b2c', cel='copa', sem=3, q=96, tam=.52, tr=.44, r0=.17, ach=.62, nuv=6, raio=.40, **k):
+    """Árvore de copa: o tronco abre em braços e cada braço carrega uma nuvem de folhas; as nuvens se encostam e deixam vãos com sombra entre elas."""
+    r = np.random.default_rng(sem + 1); o.copa.r = r; g = o.g('casca', cor=casca, k=.05, res=.03); g.musgo = .25; g.alvo = 1000; R = larg / 2; cz = h - R * ach * .95; T = np.array((r.normal(0, .12), r.normal(0, .12), h * tr))
+    pt = lambda A, B, B2, n: [(1 - t) ** 2 * A + 2 * t * (1 - t) * B + t * t * B2 for t in np.linspace(0, 1, n)]
+    def galho(P, a, b): [g.cap(P[i], P[i + 1], a + (b - a) * i / (len(P) - 1), a + (b - a) * (i + 1) / (len(P) - 1), cor=o.cc(casca, .10)) for i in range(len(P) - 1)]
+    galho(pt(np.array((0, 0, -.12)), np.array((r.normal(0, .16), r.normal(0, .16), h * tr * .5)), T, 6), r0 * 1.12, r0 * .74)
+    for i in range(6): a = i * T2 / 6 + r.normal(0, .22); u = np.array((C(a), S(a), 0)); L = r0 * r.uniform(2.4, 3.8); g.cap((0, 0, r0 * 1.9), u * r0 * .9 + (0, 0, r0 * .7), r0 * .62, r0 * .44); g.cap(u * r0 * .9 + (0, 0, r0 * .7), u * L + (0, 0, -.07), r0 * .44, r0 * .10)
+    N = [(np.array((r.normal(0, .08), r.normal(0, .08), cz + R * ach * .52)), 1.10)]
+    for i in range(nuv): a = i * T2 / nuv + r.normal(0, .20); b = R * r.uniform(.52, .66); N.append((np.array((C(a) * b, S(a) * b, cz + R * ach * r.uniform(-.16, .20))), r.uniform(.86, 1.08)))
+    for i in range(nuv // 2): a = (i + .5) * T2 / (nuv // 2) + r.normal(0, .25); b = R * r.uniform(.30, .74); N.append((np.array((C(a) * b, S(a) * b, cz - R * ach * r.uniform(.42, .60))), r.uniform(.60, .74)))
+    qn = q / sum(e * e for _, e in N); meio = np.array((0, 0, cz - R * ach * .5))
+    for i, (c, e) in enumerate(N):
+        galho(pt(T - (0, 0, r.uniform(0, .25) * h * tr if i else 0), T * (.55, .55, .8) + c * (.45, .45, .2), c, 5), r0 * (.62 if e > .8 else .42), .03)
+        x = R * raio * e; o.copa.bola(c, (x, x, x * .66), max(5, round(qn * e * e)), cel, [k * (1.0 if e > .8 else .86) for k in cores], tam * r.uniform(.9, 1.05) * (1 if e > .8 else .85), centro=c * .62 + meio * .38, baixo=-.12)
+    o.copa.bola((0, 0, cz - R * ach * .10), (R * .52, R * .52, R * ach * .42), int(q * .14), cel, [x * .42 for x in cores], tam, baixo=-.9)
 def pinheiro(o, h=5.4, larg=2.8, cores=None, casca='#3f3128', cores2=None, sem=5, nb=9):
     tronco(o, h * .74, .15, casca, sem, niv=0, torto=.03, alvo=500, musgo=.2); r = np.random.default_rng(sem); cores = cores or pal('escuro')
     for i in range(nb):
         t = i / (nb - 1); z = .75 + (h - 1.35) * t; R = (larg / 2) * (1 - t) ** .85 + .26; q = max(5, int(9 - 4 * t))
         for j in range(q): a = j * T2 / q + i * 1.3 + r.normal(0, .12); u = np.array((C(a), S(a), 0)); lat = np.array((-S(a), C(a), 0)); L = R * r.uniform(.88, 1.1); d = u * C(.42) + np.array((0, 0, -S(.42) * (1 - .5 * t))); cr = cores[int(r.integers(len(cores)))] * r.uniform(.8, 1.2) * (.75 + .35 * t); o.copa.cartao('pinho', np.array((0, 0, z + .22)) + u * .03, lat * L * .52, d * L * .54, np.clip(cr, 0, 1), u * .6 + (0, 0, .8), .5 + .5 * t, True)
     for k in range(3): a = k * T2 / 6; o.copa.cartao('pinho', (0, 0, h - .78), np.array((C(a), S(a), 0)) * .26, (0, 0, .42), np.clip(cores[0] * 1.1, 0, 1), (0, 0, 1), 1, True)
-def acacia(o): frondosa(o, 4.6, 4.0, pal('oliva'), '#5a4632', 'fina', 4, 95, .62, .80, .15, .42, ab=.80, ini=.5, L0=.6)
+def acacia(o): frondosa(o, 4.6, 4.0, pal('oliva'), '#5a4632', 'fina', 4, 110, .58, .56, .15, .30, nuv=7, raio=.36)
 def carvalho(o): frondosa(o, 4.6, 3.8, pal('verde'), '#4a3b2c', 'copa', 3)
-def carvalho_b(o): frondosa(o, 3.8, 3.2, pal('oliva'), '#4a3b2c', 'copa', 8, 66, .50)
-def ipe(cor, sem, h, l): return lambda o: frondosa(o, h, l, pal(cor), '#54463a', 'florada', sem, 82, .52, .62, .15)
+def carvalho_b(o): frondosa(o, 3.8, 3.2, pal('oliva'), '#4a3b2c', 'copa', 8, 84, .48)
+def ipe(cor, sem, h, l): return lambda o: frondosa(o, h, l, pal(cor), '#54463a', 'florada', sem, 96, .50, .42, .15)
 def salgueiro(o):
-    frondosa(o, 3.95, 2.7, pal('junco'), '#4a4030', 'copa', 9, 46, .46, .66, .20, ach=.6); r = np.random.default_rng(3)
+    frondosa(o, 3.95, 2.7, pal('junco'), '#4a4030', 'copa', 9, 70, .46, .48, .20, ach=.6); r = np.random.default_rng(3)
     for i in range(20): a = i * T2 / 20 + r.normal(0, .1); R = r.uniform(1.0, 1.35); u = np.array((C(a), S(a), 0)); L = r.uniform(.70, 1.0); z = 2.95 + r.uniform(-.1, .3); o.copa.cartao('salgueiro', u * R + (0, 0, z - L), np.array((-S(a), C(a), 0)) * .36, (u[0] * -.10, u[1] * -.10, L), pal('junco')[i % 3] * r.uniform(.75, 1.15), u + (0, 0, .6), 1.4)
 def buriti(o):
     g = o.g('casca', cor='#5d4d38', res=.022); g.alvo = 900; P = [(0, 0, -.1), (.06, 0, 1.2), (.02, .05, 2.5), (.08, 0, 3.7)]; [g.cap(a, b, .17 - .02 * k, .15 - .02 * k) for k, (a, b) in enumerate(zip(P, P[1:]))]; [g.toro((.05 * S(z), 0, z), .15 - .015 * z / 1.2, .022) for z in np.arange(.2, 3.6, .24)]; r = np.random.default_rng(2)
@@ -572,7 +581,7 @@ def madeira_1(o): p = tronco(o, 1.5, .10, '#5a4634', 5, .7, 1, .3, alvo=500, res
 MD = {2: ('oliva', '#5d4c38', 4.0, 3.1, 21), 3: ('verde', '#54402c', 4.8, 3.7, 22), 5: ('roxo', '#40343a', 5.3, 4.1, 24), 6: ('amarelo', '#6a5a44', 5.6, 4.4, 25), 7: ('vermelho', '#3c2a24', 5.45, 4.3, 26), 8: ('lilas', '#8a8478', 6.0, 4.5, 27)}
 def _madeira(t):
     if t == 4: return lambda o: pinheiro(o, 6.0, 4.0, pal('escuro'), '#4a3528', sem=9, nb=10)
-    return lambda o: frondosa(o, MD[t][2], MD[t][3], pal(MD[t][0]), MD[t][1], 'florada' if t == 8 else 'copa', MD[t][4], 84, .56, .62, .19)
+    return lambda o: frondosa(o, MD[t][2], MD[t][3], pal(MD[t][0]), MD[t][1], 'florada' if t == 8 else 'copa', MD[t][4], 104, .56, .44, .19)
 F_ = dict(casa_a=casa_a, casa_b=casa_b, casa_c=casa_c, casa_torre=casa_torre, prefeitura=prefeitura, forja=forja, fornalha=fornalha, serraria=serraria, curtume=curtume, tear=tear, cantaria=cantaria, mercado=mercado, banco=banco, estabulo=estabulo, muralha=muralha, torre=torre_, portao=portao, fonte=fonte, poco=poco, tenda=tenda, tenda_b=tenda_b, fogueira=fogueira, totem=totem, palicada=palicada, cerca=cerca, poste=poste, barraca=barraca, barraca_b=barraca_b, carroca=carroca, bau=bau, bau_aberto=bau_aberto, portal=portal, ponte=ponte, caixotes=caixotes, barris=barris,
  m_piso=m_piso, m_parede=m_parede, m_nicho=m_nicho, m_mureta=m_mureta, m_pilar=m_pilar, m_braseiro=m_braseiro, arquibancada=arquibancada, trono=trono, entrada=entrada, coroa=coroa, arco_ruina=arco_ruina, muro_ruina=muro_ruina, coluna=coluna, coluna_inteira=coluna_inteira, ossada=ossada, tronco_caido=tronco_caido, toco=toco, placa_venda=placa_venda, cocho=cocho, ninho=ninho, colmeia=colmeia, canteiro=canteiro, boia=boia,
  seixos=seixos, pedra_vazia=pedra_vazia, cristal=cristal, cristal_luz=cristal_luz, cogumelos=cogumelos, cogumelos_azul=cogumelos_azul, acacia=acacia, carvalho=carvalho, carvalho_b=carvalho_b, ipe_amarelo=ipe('amarelo', 12, 4.8, 3.9), ipe_rosa=ipe('rosa', 13, 5.0, 4.0), ipe_branco=ipe('branco', 14, 4.4, 3.5), salgueiro=salgueiro, buriti=buriti, morta=morta, morta_b=morta_b, morta_c=morta_c, mandacaru=mandacaru, pinheiro=pinheiro, pinheiro_neve=lambda o: pinheiro(o, 5.5, 2.9, pal('neve')), pinheiro_luz=lambda o: pinheiro(o, 5.5, 2.9, pal('azul'), '#2f2a30'),
@@ -581,7 +590,7 @@ F_.update({n: _rocha(n) for b in CR for n in (b, b + '_grande') if n != 'rocha_l
 GRANDE = set('casa_a casa_b casa_c casa_torre prefeitura forja fornalha serraria curtume tear cantaria mercado banco estabulo muralha torre portao trono entrada arquibancada'.split())
 AG = dict(pedra=2300, telha=1900, madeirax=700, madeiray=500, madeiraz=900, madeira=600, reboco=350, ferro=700, ferrob=250, luz=220, pano=420, ouro=260, palha=400, casca=400, terra=200, cristal=300, couro=260, planta=300, osso=500)
 MEDIO = dict(pedra=900, telha=600, madeirax=380, madeiray=380, madeiraz=420, ferro=420, luz=160, pano=520, ouro=200, palha=260, casca=600, terra=200, cristal=520, couro=200, planta=420, osso=700, neve=100)
-PEQ = dict(rocha=260, seixos=110, pedra_vazia=200, cerca=0, m_piso=420, m_mureta=700, m_parede=1700, m_nicho=3200, m_pilar=900)
+PEQ = dict(rocha=260, seixos=110, pedra_vazia=200, cerca=0, m_piso=420, m_mureta=700, m_parede=3000, m_nicho=3200, m_pilar=900)
 TX = dict(prefeitura=1536, mercado=1536, portao=1536, casa_torre=1536, muralha=1024, m_parede=1024, m_nicho=1024, m_piso=1024)
 def fazer(raiz, n, px=None):
     g_ = n in GRANDE; base = n.replace('_neve', '').replace('_rubra', '').replace('_cinza', '').replace('_luz', ''); al = dict(AG if g_ else MEDIO)

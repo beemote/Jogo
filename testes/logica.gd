@@ -373,3 +373,22 @@ func p23() -> void:   # botão de ação: sempre o mais perto; coleta com a ferr
 func conta(id: String) -> int: return Jogo.mochila.reduce(func(a, i): return a + (int(i.n) if i.id == id else 0), 0)
 func ferramenta(J) -> String: return "" if not J.mao.has("R") or not is_instance_valid(J.mao.R) else String(J.mao.R.get_meta("nome", "?"))
 func _lobo(p: Vector3): var c = bicho("lobo", 1, p.x, p.z)[0]; await espera(0.05); return c
+func p24() -> void:   # foco, temporada, recurso encantado e salvamento deles
+	comeca("espada_b", 5, "placa"); await espera(0.3); limpa(); for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [100, 0.0]
+	var economia := func(liga: bool) -> int: Jogo.foco = [1000.0, Jogo.agora()]; Jogo.usa_foco = liga; Jogo.mochila.clear(); Jogo.reis = 1e6; Jogo.por("minerio", 2, 800); seed(3); Jogo.refinar("minerio", 2, 200); return Jogo.tem("minerio", 2)
+	var sem: int = economia.call(false); var com: int = economia.call(true); ok(com > sem + 40, "foco não economiza: %d x %d" % [com, sem]); ok(Jogo.foco_agora() < 900, "foco não gastou"); Jogo.foco = [0.0, Jogo.agora() - 43200.0]; ok(absf(Jogo.foco_agora() - 500.0) < 2, "foco não recarrega: %f" % Jogo.foco_agora()); print("sobra sem foco ", sem, " com foco ", com)
+	Jogo.temporada = {"id": Jogo.mes(), "p": 0, "pegou": []}; Jogo.conta("chefe", "g_touro", 1); ok(Jogo.temporada.p == 80, "chefe não pontuou"); Jogo.conta("masmorra", "", 1); ok(Jogo.pega_premio(0), "não pegou o prêmio"); ok(not Jogo.pega_premio(0), "pegou duas vezes"); ok(not Jogo.pega_premio(1), "pegou antes da hora"); Jogo.temporada.id = "2000-01"; Jogo.confere_mes(); ok(Jogo.temporada.p == 0, "o mês não virou")
+	for a in ["criar", "temporada", "feitos"]: P.hud.janela("missoes"); P.hud.jan.aba = a; P.hud.jan.refaz(); await espera(0.1); P.hud.fechar(true)
+	var q := [0, 0, 0, 0, 0]; for r in P.mundo.recursos: q[r.enc] += 1
+	print("veios por encanto ", q, " de ", P.mundo.recursos.size()); ok(q[1] > 0 and q[0] > q[1] * 3, "sorteio dos veios")
+	var J = P.jogador; Jogo.equip.kit = Jogo.it("kit", 6); J.vestir(); var r = null; for x in P.mundo.recursos: if x.enc > 0 and x.t <= 6: r = x; break
+	if r: Jogo.mochila.clear(); var pz: Vector3 = P.mundo.perto_livre(r.p + Vector3(1.6, 0, 1.6)); vai(pz.x, pz.z); for g in P.grupos: g.volta = 1e6
+	if r: limpa(); J.vida_max = 1e7; J.vida = 1e7; J.mandar({"tipo": "coletar", "alvo": r}); await espera(9.0); ok(conta("essencia") >= r.tot * r.enc, "veio não deu essência: %d" % conta("essencia")); ok(r.no.material_overlay == null, "brilho ficou no veio vazio")
+	Jogo.foco = [321.0, Jogo.agora()]; Jogo.usa_foco = true; Jogo.temporada.p = 777; Jogo.temporada.pegou = [0, 1]; Jogo.salvar(); Jogo.foco = [1.0, 0.0]; Jogo.temporada = {}; Jogo.usa_foco = false; ok(Jogo.carregar(Jogo.vaga), "não carregou"); ok(absf(Jogo.foco_agora() - 321) < 3 and Jogo.usa_foco and Jogo.temporada.p == 777 and Jogo.temporada.pegou == [0, 1], "não salvou foco ou temporada: %s %s" % [Jogo.foco, Jogo.temporada])
+	print("RUINS ", ruins); fim()
+func p25() -> void:   # trancos: tempo de processador de cada quadro correndo 120 m pelo mapa (sem vídeo)
+	comeca("espada_b", 6, "placa"); await espera(0.6); var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; var L := []; var k := Vector2i(999, 999); var t0 := Time.get_ticks_usec(); P.mundo._contato(); print("sombra de contato %.1f ms" % ((Time.get_ticks_usec() - t0) / 1000.0))
+	for i in 8: t0 = Time.get_ticks_usec(); var n = P.mundo._moita(Vector2i(i * 2 - 8, 3)); L.append((Time.get_ticks_usec() - t0) / 1000.0); n.queue_free()
+	L.sort(); print("moita média %.1f pior %.1f ms" % [L.reduce(func(a, b): return a + b, 0.0) / L.size(), L[-1]]); L = []
+	for i in 600: Input.action_press("ui_right" if i % 300 < 150 else "ui_down"); t0 = Time.get_ticks_usec(); await get_tree().process_frame; L.append((Time.get_ticks_usec() - t0) / 1000.0)
+	Input.action_release("ui_right"); Input.action_release("ui_down"); L.sort(); print("quadro mediano %.2f  99%% %.2f  pior %.2f ms" % [L[300], L[594], L[-1]]); fim()

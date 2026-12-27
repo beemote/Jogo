@@ -33,6 +33,7 @@ void fragment() {
 	if (telhado < 0.5) c *= mix(vec3(1.0), tinta, 1.0 - forca_tinta);
 	c = mix(c, estado.rgb * (0.3 + 1.6 * l), estado.a);
 	float metal = COLOR.r * smoothstep(0.90, 0.62, d.b);
+	c *= 1.0 - 0.34 * smoothstep(0.50, 1.0, l) * (1.0 - COLOR.b); // pedra clara não estoura no sol
 	ALBEDO = c * geral * (1.0 - COLOR.b);
 	NORMAL_MAP = vec3(d.rg, 1.0);
 	NORMAL_MAP_DEPTH = 1.1;

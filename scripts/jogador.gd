@@ -223,12 +223,12 @@ func _colhe(r: Dictionary, d: float) -> void:
 		else: colhendo["b"] = maxi(1, roundi(colhendo.d / of[2])); colhendo["v"] = (of[3] + (colhendo.b - 1) * of[2]) / colhendo.d; tr_anim = 0
 		segura(of[1]); if P.on: P.on.gesto(of[0], of[1])
 	if r.id == "peixe": _pesca(r, d, kit, tal); return
-	toca(of[0], colhendo.v, 0.0, 0.14); colhendo.t += d; var ant: float = colhendo.q; colhendo.q += d * colhendo.v; P.hud.barra_acao(Dados.MAT[r.id][1][t], colhendo.t / colhendo.d)
+	toca(of[0], colhendo.v, 0.0, 0.14); colhendo.t += d; var ant: float = colhendo.q; colhendo.q += d * colhendo.v; P.hud.barra_acao(Dados.MAT[r.id][1][t] + (" encantad%s +%d" % ["o" if r.id in ["minerio", "couro"] else "a", r.enc] if r.get("enc", 0) > 0 else ""), colhendo.t / colhendo.d)
 	if floorf((ant - of[3]) / of[2]) != floorf((colhendo.q - of[3]) / of[2]): _pancada(r)   # som, lasca e tremida no instante em que a ferramenta encosta
 	if colhendo.t >= colhendo.d:
 		colhendo.t = 0.0; colhendo.v = colhendo.b * of[2] / colhendo.d; var n = 1 + (1 if randf() < 0.10 + tal * 0.008 + (0.2 if estados.has("farto") else 0.0) + (0.15 if kit > t else 0.0) + (0.2 if P.on and P.on.domina() else 0.0) else 0); var k = Jogo.por(r.id, t, n)
 		if k == 0: Jogo.aviso.emit("Mochila cheia", Color("ff8a6a")); ordem = {}; colhendo_para(); P.hud.barra_acao("", 0); return
-		Som.toca("item", 0.7); Jogo.ganhou.emit({"id": r.id, "t": t}, k); Jogo.xp("c_" + r.id, 5.0 * pow(1.7, t - 1)); Jogo.conta("coletar", r.id, k, t)
+		Som.toca("item", 0.7); Jogo.ganhou.emit({"id": r.id, "t": t}, k); var en: int = r.get("enc", 0); Jogo.xp("c_" + r.id, 5.0 * pow(1.7, t - 1) * (1.0 + 0.5 * en)); Jogo.conta("coletar", r.id, k, t); if en > 0: P.ganha("essencia", t, en)
 		if r.has("bicho"): r.bicho.couro -= 1
 		else: P.colheu(r)
 		if (r.bicho.couro if r.has("bicho") else r.cheio) <= 0: ordem = {}; colhendo_para(); P.hud.barra_acao("", 0)

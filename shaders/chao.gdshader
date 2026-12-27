@@ -7,6 +7,7 @@ uniform sampler2D mapa1 : filter_linear, repeat_disable;
 uniform sampler2DArray cor : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2DArray rel : filter_linear_mipmap, repeat_enable;
 uniform sampler2D ruido : filter_linear_mipmap, repeat_enable;
+uniform sampler2D contato : filter_linear, repeat_disable, hint_default_white;
 uniform float agua = 0.35;
 uniform float lado = 640.0;
 global uniform vec3 tom;
@@ -47,12 +48,14 @@ void fragment() {
 	vec3 c = c1.rgb;
 	vec3 m = texture(ruido, pos / 95.0).rgb;
 	float k = texture(ruido, pos / 23.0).b;
-	c *= (0.62 + 0.55 * m.r) * (0.80 + 0.38 * k);
-	c = mix(c, c * vec3(1.14, 1.0, 0.80), smoothstep(0.45, 0.8, m.g) * 0.6);
-	c *= mix(vec3(1.0), vec3(1.42, 1.62, 1.15), clamp(a.r + b.a * 0.6, 0.0, 1.0)); // capim e folhiço mais vivos
-	c *= tom;
+	c *= (0.70 + 0.46 * m.r) * (0.82 + 0.34 * k); // mesma conta do capim em folha.gdshader: tufo e chão mudam juntos
+	c = mix(c, c * vec3(1.20, 1.02, 0.72), smoothstep(0.40, 0.75, m.g) * 0.75);
+	c *= mix(vec3(1.0), vec3(0.50, 0.50, 0.40), a.r); c *= mix(vec3(1.0), vec3(1.40, 1.45, 1.15), b.a * (1.0 - a.r));
+	c *= 0.78 + 0.44 * smoothstep(0.15, 0.75, c1.a); // o fundo de cada folha, grão e pedra fica na sombra
+	c *= mix(1.0, 0.66 + 0.16 * m.b, a.a); // calçada
+	c *= tom; c *= 0.15 + 0.85 * texture(contato, uv + torto * 0.35).r;
 	float neve = b.g;
-	c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.86) * mix(1.0, 0.46, neve);
+	c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.90) * mix(1.0, 0.46, neve);
 	float asp = r1.b;
 	float molhado = smoothstep(agua + 0.55, agua + 0.02, alt + (c1.a - 0.5) * 0.25);
 	c *= mix(1.0, 0.45, molhado); asp = mix(asp, 0.30, molhado);

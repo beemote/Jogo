@@ -1,7 +1,7 @@
 """Atlas de folhas (4x4 ramos com transparência) e cartões: copa de árvore, capim, flor. A cor vem do vértice; a textura traz a forma e a sombra.
 uso: folhagem.py <texturas/folhas.png>"""
 import numpy as np, sys, math; from PIL import Image, ImageDraw
-S, C, T2 = math.sin, math.cos, math.tau; Z = 1024   # desenha a 1024 por célula e reduz para 256
+S, C, T2 = math.sin, math.cos, math.tau; CE = 512; Z = 1024   # desenha a 1024 por célula e reduz para CE
 NOMES = 'copa florada pinho salgueiro palma fina samambaia capim junco seca espiga flores larga flor hera galhos'.split(); CEL = {n: i for i, n in enumerate(NOMES)}
 class Tela:
     def __init__(s, sem): s.im = Image.new('RGBA', (Z, Z), (0, 0, 0, 0)); s.d = ImageDraw.Draw(s.im); s.r = np.random.default_rng(sem)
@@ -13,15 +13,27 @@ class Tela:
     def haste(s, P, w, v=.5, cor=(1, .82, .62)): c = np.array(cor) * 235 * v; s.d.line([tuple(p) for p in P], fill=tuple(np.clip(c, 0, 255).astype(int)) + (255,), width=int(w), joint='curve')
 def desenha(n):
     t = Tela(CEL[n] + 3); r = t.r; M = Z / 2
-    if n in ('copa', 'florada', 'hera'):
-        q = dict(copa=250, florada=190, hera=170)[n]
+    if n in ('copa', 'florada'):   # ramos que abrem do centro: contorno recortado, com vãos, e não um disco
+        F = []; nr = 13
+        for i in range(nr):
+            a = i * T2 / nr + r.normal(0, .16); L = r.uniform(.30, .475) * Z * (1 if i % 3 else .80); cv = r.normal(0, .45); P = [np.array((M, M))]
+            for k in range(9): b = a + cv * k / 9; P.append(P[-1] + np.array((C(b), -S(b))) * L / 9)
+            t.haste([tuple(q) for q in P], 10, .34); t.haste([tuple(q) for q in P[5:]], 6, .42)
+            for k in range(2, 10):
+                q = P[k]; b = a + cv * k / 9; f = k / 9
+                if n == 'copa':
+                    for sd in (-1, 1): F.append((f + r.uniform(-.1, .1), 'f', q + r.normal(0, 9, 2), b + sd * r.uniform(.45, 1.15), r.uniform(74, 104) * (1.1 - .25 * f), r.uniform(21, 29)))
+                    if k > 4: s2 = 1 if k % 2 else -1; e = q + np.array((C(b + s2 * .8), -S(b + s2 * .8))) * r.uniform(50, 92); t.haste([tuple(q), tuple(e)], 5, .40); F += [(f, 'f', e, b + s2 * .8 + w, r.uniform(64, 88), 21) for w in (-.7, 0, .7)]
+                elif k > 2: F.append((f + r.uniform(-.1, .1), 'c', q + r.normal(0, 26, 2), b, r.uniform(50, 66), 0))
+            if n == 'copa': F.append((1.02, 'f', P[-1], a + cv, 100, 27))
+        F += [(r.uniform(.75, 1.1), 'f' if n == 'copa' else 'c', np.array((M, M)) + r.normal(0, .085, 2) * Z, r.uniform(0, T2), r.uniform(70, 98) if n == 'copa' else 58, 25) for _ in range(34 if n == 'copa' else 22)]
+        for z, q, p, a, L, w in sorted(F, key=lambda x: x[0]):
+            v = (.40 + .60 * z) * r.uniform(.76, 1.16)
+            if q == 'f': t.folha(p, a, L, w, v, (r.uniform(.92, 1.08), 1, r.uniform(.72, .98)))
+            else: b = r.uniform(0, T2); [t.folha(p, b + k * T2 / 5, L, L * .42, v * r.uniform(.9, 1.1), (1, .97, .92), .8) for k in range(5)]; t.d.ellipse([p[0] - 11, p[1] - 11, p[0] + 11, p[1] + 11], fill=(int(150 * min(v, 1)), int(105 * min(v, 1)), int(60 * min(v, 1)), 255))
+    elif n == 'hera':
         for i in range(26): a = r.uniform(0, T2); R = r.uniform(.2, .40) * Z; t.haste([(M, M), (M + C(a) * R, M - S(a) * R)], 9, .38)
-        for i in range(q):
-            z = i / q; R = Z * .41 * math.sqrt(r.uniform(0, 1)) * (1.04 - .42 * z); a = r.uniform(0, T2); p = (M + C(a) * R, M - S(a) * R * .92); v = (.42 + .62 * z) * r.uniform(.82, 1.12)
-            if n == 'copa': t.folha(p, a + r.normal(0, .8), r.uniform(80, 125), r.uniform(24, 36), v, (1, 1, r.uniform(.8, 1)))
-            elif n == 'hera': [t.folha(p, a + k * .95, 78 - 16 * abs(k), 22, v) for k in (-1, 1, 0)]
-            else:
-                b = r.uniform(0, T2); [t.folha(p, b + k * T2 / 5, 62, 26, v * r.uniform(.9, 1.1), (1, .97, .92), .8) for k in range(5)]; t.d.ellipse([p[0] - 13, p[1] - 13, p[0] + 13, p[1] + 13], fill=(int(150 * v), int(105 * v), int(60 * v), 255))
+        for i in range(170): z = i / 170; R = Z * .41 * math.sqrt(r.uniform(0, 1)) * (1.04 - .42 * z); a = r.uniform(0, T2); p = (M + C(a) * R, M - S(a) * R * .92); v = (.42 + .62 * z) * r.uniform(.82, 1.12); [t.folha(p, a + k * .95, 78 - 16 * abs(k), 22, v) for k in (-1, 1, 0)]
     elif n == 'pinho':
         for lado in range(-4, 5):
             a = math.pi / 2 + lado * .30; P0 = np.array((M, Z * .97)); L = Z * (.90 - .08 * abs(lado)); e = P0 + np.array((C(a), -S(a))) * L; t.haste([P0, e], 13, .42)
@@ -64,12 +76,12 @@ def desenha(n):
             e = (p[0] + C(a) * L, p[1] - S(a) * L); t.haste([p, e], max(w, 4), r.uniform(.5, .8), (1, .85, .70)); [ramo(e, a + r.normal(0, .2) + sd, L * r.uniform(.62, .8), w * .66) for sd in (r.uniform(.25, .6), -r.uniform(.25, .6))]
             if n == 'seca' and L < 160: [t.folha(e, a + r.normal(0, 1), r.uniform(50, 80), 17, r.uniform(.5, 1.05), (1, .9, .75)) for _ in range(2)]
         for a0 in np.linspace(.35, math.pi - .35, 6 if n == 'galhos' else 9): ramo((M, Z * .99), a0, Z * .27, 16 if n == 'galhos' else 10)
-    im = t.im.resize((256, 256), Image.LANCZOS); A = np.asarray(im).astype(float); a = A[..., 3:] / 255; cor = A[..., :3]
+    im = t.im.resize((CE, CE), Image.LANCZOS); A = np.asarray(im).astype(float); a = A[..., 3:] / 255; cor = A[..., :3]
     from scipy.ndimage import gaussian_filter   # a cor vaza por baixo do recorte para não dar borda escura
-    fund = np.dstack([gaussian_filter(cor[..., k] * a[..., 0], 6) for k in range(3)]) / (gaussian_filter(a[..., 0], 6)[..., None] + 1e-3); cor = np.where(a > .4, cor, np.where(a + gaussian_filter(a[..., 0], 6)[..., None] > .02, fund, (cor * a).sum((0, 1)) / a.sum())); return np.dstack((np.clip(cor, 0, 255), A[..., 3])).astype(np.uint8)
+    fund = np.dstack([gaussian_filter(cor[..., k] * a[..., 0], 12) for k in range(3)]) / (gaussian_filter(a[..., 0], 12)[..., None] + 1e-3); cor = np.where(a > .4, cor, np.where(a + gaussian_filter(a[..., 0], 12)[..., None] > .02, fund, (cor * a).sum((0, 1)) / a.sum())); return np.dstack((np.clip(cor, 0, 255), A[..., 3])).astype(np.uint8)
 def atlas(sai):
-    o = np.zeros((1024, 1024, 4), np.uint8)
-    for n, i in CEL.items(): o[i // 4 * 256:i // 4 * 256 + 256, i % 4 * 256:i % 4 * 256 + 256] = desenha(n)
+    o = np.zeros((CE * 4, CE * 4, 4), np.uint8)
+    for n, i in CEL.items(): o[i // 4 * CE:i // 4 * CE + CE, i % 4 * CE:i % 4 * CE + CE] = desenha(n)
     Image.fromarray(o).save(sai)
 class Copa:
     """Junta cartões. cor em 0..1 linear de pintura (sRGB); balanço no alfa."""

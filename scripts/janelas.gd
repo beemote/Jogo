@@ -109,7 +109,7 @@ func _refinar(m: String) -> void:
 	var h = Estilo.h(16); h.alignment = BoxContainer.ALIGNMENT_CENTER; cx.add_child(h); h.add_child(linha_mat({m: 2}, nivel)); if nivel > 2: h.add_child(linha_mat({out: 1}, nivel - 1))
 	h.add_child(Estilo.rot("→", 40, Estilo.OURO)); var v = Estilo.v(2); v.add_child(Estilo.Casa.new({"id": out, "t": nivel, "n": 1}, 78)); h.add_child(v); v.add_child(Estilo.rot(Dados.MAT[out][1][nivel], 15, Dados.COR_NIVEL[nivel].lightened(0.3), true)); var b = Estilo.h(8); b.alignment = BoxContainer.ALIGNMENT_CENTER; cx.add_child(b); var mx = Jogo.tem(m, nivel) / 2; if nivel > 2: mx = mini(mx, Jogo.tem(out, nivel - 1))
 	for q in [1, 10]: var x = Estilo.bot("Fazer %d" % q, func(): Jogo.refinar(m, nivel, q)); x.disabled = mx < 1; b.add_child(x)
-	var x = Estilo.bot("Fazer tudo (%d)" % mx, func(): Jogo.refinar(m, nivel, 999), true); x.disabled = mx < 1; b.add_child(x); cx.add_child(Estilo.rot("Custo: %d réis cada · Refino nível %d" % [nivel, Jogo.niv("o_refino")], 15, Estilo.FRACO, true))
+	var x = Estilo.bot("Fazer tudo (%d)" % mx, func(): Jogo.refinar(m, nivel, 999), true); x.disabled = mx < 1; b.add_child(x); _foco(Jogo.custo_foco(nivel, "o_refino")); cx.add_child(Estilo.rot("Custo: %d réis cada · Refino nível %d" % [nivel, Jogo.niv("o_refino")], 15, Estilo.FRACO, true))
 var grupo := ""
 func grupos(L: Array) -> void:   ## fileira de ícones que filtra a lista
 	if L.size() < 2: return
@@ -132,6 +132,7 @@ func _criar(of: String) -> void:
 	var h = Estilo.h(16); cx.add_child(h); var its = []; for id in L: its.append({"id": id, "t": Dados.MONTARIAS[id][1] if mont else maxi(nivel, Dados.nivel_min(id)), "n": 1})
 	grade(its, 4, 76, 380, func(k): receita_sel = L[k]; refaz(), func(_k): pass, 0, L.find(receita_sel)); h.add_child(_rol); var v = Estilo.v(8); h.add_child(v); var t: int = Dados.MONTARIAS[receita_sel][1] if mont else maxi(nivel, Dados.nivel_min(receita_sel)); var i = {"id": receita_sel, "t": t, "e": 0, "q": 0, "n": 1}; v.add_child(ficha(i, 360)); v.add_child(linha_mat(Dados.receita(receita_sel, t), t)); var falta = Jogo.pode_criar(receita_sel, t)
 	var b = Estilo.bot(("Criar  (%d réis)" % Dados.taxa(t) if t > 1 else "Criar") if falta == "" else falta, func(): var r = Jogo.criar(receita_sel, t); if not r.is_empty(): H.avisa("Criado: %s · %s" % [Dados.nome(r), Dados.QUALIDADE[r.q]], Color("ffe08a")); Jogo.ganhou.emit(r, r.n), true); b.disabled = falta != ""; v.add_child(b)
+	if not mont and not banc: _foco(Jogo.custo_foco(t, Jogo.pede_oficio(receita_sel), true))
 	if mont: var pr = int(Dados.valor(i)); var c = Estilo.bot("Comprar pronto por %s" % Dados.dinheiro(pr), func(): if Jogo.reis >= pr and Jogo.por(receita_sel, t, 1) > 0: Jogo.reis -= pr; Som.toca("moeda"); Jogo.confere_missao(); Jogo.mudou.emit()); c.disabled = Jogo.reis < pr; v.add_child(c)
 const CATS := [["vender", "Vender"], ["material", "Materiais"], ["arma", "Armas"], ["arm", "Armaduras"], ["resto", "Outros"], ["carga", "Comércio"]]
 func _mercado() -> void:
@@ -348,12 +349,24 @@ class MapaG extends Control:
 		if Jogo.tumulo_aqui(): draw_circle(_pt(Jogo.tumulo.x, Jogo.tumulo.z), 6, Color("fff0a0"))
 		if P.guia.has("p") and P.guia.p.x < 500: var p = _pt(P.guia.p.x, P.guia.p.z); draw_circle(p, 8, Color("2a1804")); draw_circle(p, 6, Color("ffd14a"))
 		if P.jogador: var o = P.mundo.inst.volta if P.mundo.inst else P.jogador.position; var p = _pt(o.x, o.z); draw_circle(p, 8 + 2 * sin(Time.get_ticks_msec() * 0.006), Color(1, 1, 1, 0.4)); draw_circle(p, 5, Color.WHITE)
+func _foco(custo: float) -> void:   ## liga e desliga o foco; mostra quanto há e quanto gasta
+	var h = Estilo.h(10); h.alignment = BoxContainer.ALIGNMENT_CENTER; cx.add_child(h); var f: float = Jogo.foco_agora(); h.add_child(Estilo.bot("Foco: %s" % ("ligado" if Jogo.usa_foco else "desligado"), func(): Jogo.usa_foco = not Jogo.usa_foco; refaz(), Jogo.usa_foco, 15))
+	var b = Estilo.barra("b_energia", 190, 14); b.poe(f / Jogo.FOCO_MAX, "%d / %d" % [f, Jogo.FOCO_MAX]); b.size_flags_vertical = SIZE_SHRINK_CENTER; h.add_child(b); h.add_child(Estilo.rot("+40%% de chance de economizar · gasta %d por peça" % maxi(1, ceili(custo)), 14, Estilo.FRACO))
+func _temporada() -> void:
+	Jogo.confere_mes(); var d = Time.get_date_dict_from_system(); var fim = Time.get_unix_time_from_datetime_dict({"year": d.year + (1 if d.month == 12 else 0), "month": d.month % 12 + 1, "day": 1, "hour": 0, "minute": 0, "second": 0}); var dias = int(ceil((fim - Time.get_unix_time_from_datetime_dict({"year": d.year, "month": d.month, "day": d.day, "hour": 0, "minute": 0, "second": 0})) / 86400.0))
+	cx.add_child(Estilo.texto("Tudo o que você faz vale pontos: caçar, coletar, criar, masmorras, arena, guardiões. Os prêmios seguem o nível da sua arma. Recomeça em %d dia%s." % [dias, "" if dias == 1 else "s"], 640, 15, Estilo.FRACO)); cx.add_child(Estilo.rot("%d pontos neste mês" % Jogo.temporada.p, 20, Color("ffd76a")))
+	var v = Estilo.v(6); _rol = Estilo.rola(v, Vector2(640, 360)); cx.add_child(_rol)
+	for k in Jogo.PASSOS.size():
+		var pg: bool = Jogo.temporada.pegou.has(k); var p = Estilo.painel("painel_claro", 18, 8); p.size_flags_horizontal = SIZE_EXPAND_FILL; v.add_child(p); var h = Estilo.h(10); p.add_child(h); var pr: Array = Jogo.premio(k); var q = Estilo.v(2); q.size_flags_horizontal = SIZE_EXPAND_FILL; h.add_child(q); q.add_child(Estilo.rot("%s%d pontos" % ["✓ " if pg else "", Jogo.PASSOS[k]], 17, Color("a8f08a") if pg else Estilo.OURO)); q.add_child(Estilo.rot("%s réis" % Dados.dinheiro(pr[0]), 15, Color("ffd76a")))
+		for x in pr.slice(1): h.add_child(Estilo.Casa.new({"id": x[0], "t": Jogo.nivel_premio(), "n": x[1]}, 48))
+		var b = Estilo.bot("Recebido" if pg else "Receber", func(): if Jogo.pega_premio(k): refaz(), true, 15); b.disabled = pg or Jogo.temporada.p < Jogo.PASSOS[k]; b.size_flags_vertical = SIZE_SHRINK_CENTER; h.add_child(b)
 func _missoes() -> void:
-	topo("Missões" if aba != "feitos" else "Feitos", "%d de %d feitos" % [Jogo.feitos.size(), Dados.FEITOS.size()]); abas([["criar", "Trilha"], ["feitos", "Feitos"]], aba, func(a): aba = a)
+	topo({"feitos": "Feitos", "temporada": "Temporada"}.get(aba, "Missões"), "%d de %d feitos" % [Jogo.feitos.size(), Dados.FEITOS.size()]); abas([["criar", "Trilha"], ["temporada", "Temporada"], ["feitos", "Feitos"]], aba, func(a): aba = a)
 	if aba == "feitos":
 		var w = Estilo.v(6); _rol = Estilo.rola(w, Vector2(640, 420)); cx.add_child(_rol)
 		for f in Dados.FEITOS: var ok: bool = Jogo.feitos.has(f[0]); var p = Estilo.painel("painel_claro", 18, 8); w.add_child(p); var h = Estilo.h(10); p.add_child(h); var q = Estilo.v(2); q.size_flags_horizontal = SIZE_EXPAND_FILL; h.add_child(q); q.add_child(Estilo.rot(("✓ " if ok else "") + f[0], 18, Color("a8f08a") if ok else Estilo.OURO)); q.add_child(Estilo.rot(f[1], 15)); var b = Estilo.barra("b_xp", 200, 14); var n: int = mini(int(Jogo.contagem.get(f[2], 0)), f[3]); b.poe(float(n) / f[3], "%d / %d" % [n, f[3]]); b.size_flags_vertical = SIZE_SHRINK_CENTER; h.add_child(b); var pr = Estilo.rot(Dados.dinheiro(f[4]), 15, Color("ffd76a")); pr.custom_minimum_size.x = 62; pr.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; h.add_child(pr)
 		return
+	if aba == "temporada": _temporada(); return
 	var v = Estilo.v(6); _rol = Estilo.rola(v, Vector2(640, 440)); cx.add_child(_rol)
 	for k in Dados.MISSOES.size():
 		var m: Dictionary = Dados.MISSOES[k]; if k > Jogo.missao + 1: break

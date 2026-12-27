@@ -62,7 +62,7 @@ func montar(passo: Callable) -> void:
 		if n % 6 == 0: await passo.call(0.2 + 0.45 * n / obj.size(), "Espalhando a mata" if n < 20 else "Levantando " + zona.nome)
 	for p in obj.get("ponte", []): pontes.append(p)
 	for r in dados.recursos: recursos.append({"id": r[0], "t": int(r[1]), "p": Vector3(r[2], agua if r[0] == "peixe" else h(r[2], r[3]), r[3]), "g": r[4], "e": r[5], "cheio": 0, "tot": 0, "volta": 0.0, "no": null})
-	await passo.call(0.7, "Abrindo caminhos"); _caminhos(); _luz(); _tufo = Pecas.malha("tufo")
+	await passo.call(0.7, "Abrindo caminhos"); _caminhos(); _luz(); _tufo = Pecas.capim(); _contato()
 const LADOS := {"N": Vector2(0, -1), "S": Vector2(0, 1), "L": Vector2(1, 0), "O": Vector2(-1, 0)}
 const OPOSTO := {"N": "S", "S": "N", "L": "O", "O": "L"}
 ## onde se aparece ao chegar por um lado do mapa
@@ -139,7 +139,7 @@ func solida(p: Vector3, s: bool) -> void:
 
 func _chao(tal: Texture2D, c0: Texture2D, c1: Texture2D, rt: Texture2D) -> void:
 	var m := ShaderMaterial.new(); m.shader = load("res://shaders/chao.gdshader"); m.set_shader_parameter("altura", tal); m.set_shader_parameter("cor", load("res://texturas/chao_cor.png")); m.set_shader_parameter("rel", load("res://texturas/chao_rel.png")); m.set_shader_parameter("mapa0", c0); m.set_shader_parameter("mapa1", c1); m.set_shader_parameter("lado", float(T)); m.set_shader_parameter("ruido", load("res://texturas/ruido.png")); m.set_shader_parameter("agua", agua)
-	var p := PlaneMesh.new(); p.size = Vector2(32, 32); p.subdivide_width = 31; p.subdivide_depth = 31; p.material = m
+	_chao_mat = m; var p := PlaneMesh.new(); p.size = Vector2(32, 32); p.subdivide_width = 31; p.subdivide_depth = 31; p.material = m
 	var am := ShaderMaterial.new(); am.shader = load("res://shaders/agua.gdshader"); am.set_shader_parameter("altura", tal); am.set_shader_parameter("ruido", load("res://texturas/ruido.png")); am.set_shader_parameter("regiao", rt); am.set_shader_parameter("lado", float(T)); am.set_shader_parameter("agua", agua)
 	var pa := PlaneMesh.new(); pa.size = Vector2(32, 32); pa.material = am
 	for j in T / 32: for i in T / 32:
@@ -147,6 +147,24 @@ func _chao(tal: Texture2D, c0: Texture2D, c1: Texture2D, rt: Texture2D) -> void:
 		for v in range(0, 33, 2): for u in range(0, 33, 2): var y := alturas[(j * 32 + v) * (T + 1) + i * 32 + u]; mn = minf(mn, y); mx = maxf(mx, y)
 		var o := MeshInstance3D.new(); o.mesh = p; o.position = c; o.custom_aabb = AABB(Vector3(-16, mn - 1, -16), Vector3(32, mx - mn + 2, 32)); o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(o)
 		if mn < agua: var w := MeshInstance3D.new(); w.mesh = pa; w.position = c + Vector3(0, agua, 0); w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(w)
+
+var _chao_mat: ShaderMaterial
+const PE := {"casa": [5.6, 0.50], "carvalho": [2.7, 0.62], "salgueiro": [2.8, 0.6], "pinheiro": [2.0, 0.62], "acacia": [2.3, 0.6], "ipe": [2.6, 0.6], "morta": [1.4, 0.5], "buriti": [1.4, 0.5], "mandacaru": [1.0, 0.5], "rocha": [1.7, 0.6], "arbusto": [1.1, 0.5], "muralha": [3.2, 0.45], "torre": [4.2, 0.5], "coluna": [1.1, 0.5], "muro": [1.6, 0.45], "tenda": [2.6, 0.45], "tronco": [1.5, 0.5], "caixotes": [1.2, 0.5], "barris": [1.1, 0.5], "carroca": [1.7, 0.4], "barraca": [2.4, 0.4], "totem": [1.0, 0.5], "poste": [0.7, 0.4], "fonte": [3.0, 0.4], "poco": [1.7, 0.45], "madeira": [2.2, 0.55], "minerio": [1.7, 0.55], "pedra": [1.7, 0.55], "fibra": [1.0, 0.35]}   ## raio e força da sombra no pé
+func _contato() -> void:   ## escurece o chão onde as coisas encostam nele: é o que tira o ar de "colado por cima"
+	var n := T * 2; var b := PackedByteArray(); b.resize(n * n); b.fill(255); var tudo: Dictionary = dados.objetos.duplicate()
+	for r in recursos: if r.id != "peixe": tudo.get_or_add("_" + r.id, []).append([r.p.x, r.p.z, 0, r.e])
+	for nome: String in tudo:
+		var q: Array = []; var limpo := nome.trim_prefix("_")
+		for k in PE: if limpo.begins_with(k): q = PE[k]; break
+		if q.is_empty() and limpo in Dados.OFICINAS or limpo in ["mercado", "prefeitura", "banco", "estabulo"]: q = PE.casa
+		if q.is_empty(): continue
+		for o in tudo[nome]:
+			var ra: float = q[0] * float(o[3]) * 2.0; var cx: float = (o[0] + M) * 2.0; var cz: float = (o[1] + M) * 2.0; var ir := int(ra) + 1
+			for j in range(maxi(int(cz) - ir, 0), mini(int(cz) + ir + 1, n)):
+				for i in range(maxi(int(cx) - ir, 0), mini(int(cx) + ir + 1, n)):
+					var d := sqrt((i - cx) * (i - cx) + (j - cz) * (j - cz)) / ra; if d >= 1.0: continue
+					var k := j * n + i; d = 1.0 - d; b[k] = int(b[k] * (1.0 - q[1] * d * d * (3.0 - 2.0 * d)))
+	_chao_mat.set_shader_parameter("contato", ImageTexture.create_from_image(Image.create_from_data(n, n, false, Image.FORMAT_L8, b)))
 
 func _espalha(nome: String, L: Array) -> void:
 	var malha := Pecas.malha(nome); var g := {}
@@ -182,14 +200,14 @@ func grama(p: Vector3) -> void:
 	falta.sort_custom(func(a, b): return (a - c).length_squared() < (b - c).length_squared()); _grama[falta[0]] = _moita(falta[0])
 func _moita(k: Vector2i) -> Node3D:
 	var r := RandomNumberGenerator.new(); r.seed = hash(k); var L := []
-	for i in 260:   # capim em manchas: denso num canto, ralo no outro
+	for i in (900 if Jogo.opcoes.get("efeitos", 1.0) > 0.7 else 520):   # capim em manchas: denso num canto, ralo no outro
 		var x := (k.x + r.randf()) * 14.0; var z := (k.y + r.randf()) * 14.0; var sorte := r.randf()
 		if absf(x) > M - 2 or absf(z) > M - 2: continue
-		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var man := _mancha.get_noise_2d(x, z) * 0.5 + 0.5; var e := r.randf_range(0.6, 1.0) + 0.45 * man
-		if w < 0.6 or sorte > smoothstep(0.30, 0.68, man) + 0.22 or not livre(x, z) or h(x, z) < agua + 0.3: continue
+		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var man := _mancha.get_noise_2d(x, z) * 0.5 + 0.5; var e := r.randf_range(0.34, 0.58) + 0.30 * man
+		if w < 0.6 or sorte > smoothstep(0.30, 0.68, man) * 0.85 + 0.15 or not livre(x, z) or h(x, z) < agua + 0.3: continue
 		L.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(e, e * r.randf_range(0.7, 1.1), e)), Vector3(x, h(x, z) - 0.03, z)))
 	var n := MultiMeshInstance3D.new(); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = _tufo; mm.instance_count = L.size()
-	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.47, 0.54, 0.28) * r.randf_range(0.80, 1.20))
+	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.50, 0.57, 0.33) * r.randf_range(0.86, 1.16))
 	n.multimesh = mm; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(n); _miudos(k, r, n); return n
 ## miudezas do chão, por região: [modelo, quantos por mancha, tamanho mínimo, tamanho máximo]
 const MIUDO := [
@@ -273,5 +291,5 @@ func hora(t: float) -> float:
 	sol.rotation_degrees = Vector3(-46 + absf(g) * 0.20, 24 + g, 0)
 	var e := amb.environment; var c := Color(a[3]).lerp(Color(b[3]), f); e.ambient_light_color = c.lerp(Color("8ea4e0"), 0.75 * n); e.ambient_light_energy = lerpf(a[4], b[4], f) * (1.0 + 0.8 * n); e.background_color = c.darkened(0.35); e.fog_light_color = c
 	if inst and inst.tipo != "arena":  # debaixo da terra: fundo preto e luz ambiente na cor da região
-		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_color = k.lerp(Color("5a6884"), 0.55); e.ambient_light_energy = 1.15; sol.light_color = k.lerp(Color("aebcd8"), 0.5); sol.light_energy = 0.55; sol.rotation_degrees = Vector3(-58, 70, 0)
+		var k: Color = inst.tema.luz.lerp(Color.WHITE, 0.45); e.background_color = Color(0.022, 0.018, 0.03); e.fog_light_color = e.background_color; e.ambient_light_color = k; e.ambient_light_color = k.lerp(Color("5a6884"), 0.55); e.ambient_light_energy = 1.05; sol.light_color = k.lerp(Color("aebcd8"), 0.5); sol.light_energy = 0.85; sol.rotation_degrees = Vector3(-58, 70, 0)
 	RenderingServer.global_shader_parameter_set("noite", n); return n

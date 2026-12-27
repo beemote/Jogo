@@ -38,23 +38,33 @@ def lajes(n, sai):
     ter = sst(.42, .15, top) + .8 * sst(.35, .75, fbm(n, 3, 41) + .3 * b); ter = np.clip(ter, 0, 1); H = np.maximum(H, -.004 + .016 * sst(.3, .8, fbm(n, 3, 41)) + .004 * b + .002 * c)
     C = np.ones((n, n, 1)) * cor('#6d645a'); C = C * (1 + .16 * v(5) + .13 * a + .12 * b + .10 * c)[..., None]; C = tinge(C, .35 * sst(-.1, .9, v(6)), '#5c5a58'); C = tinge(C, .30 * sst(.1, .9, v(7)), '#7a634c'); C = tinge(C, .75 * las * sst(-.5, .5, b), '#8d7d6b'); C = tinge(C, .85 * tr, '#1c1611'); C = tinge(C, .30 * sst(.72, .98, top) * sst(20, 6, D), '#a39480'); C = tinge(C, ter * .9, '#3b2e22'); C = tinge(C, .5 * sst(.45, .85, fbm(n, 6, 61) + .3 * b), '#2f2820')
     fecha('lajes', H, C, .82 + .08 * b - .10 * sst(.8, 1, top) + .1 * ter, 4., sai, 1.15)
-def terra(n, sai):
-    a, b, c = fbm(n, 6, 101), fbm(n, 30, 102), fbm(n, 140, 103, 3); r = np.random.default_rng(9); H = .020 * a + .010 * np.abs(fbm(n, 14, 104)) + .005 * b + .0022 * c; C = np.ones((n, n, 1)) * cor('#54412f'); C = C * (1 + .20 * a + .15 * b + .14 * c)[..., None]; C = tinge(C, .5 * sst(.1, .7, fbm(n, 5, 105)), '#3a2c1f'); y, x = np.mgrid[0:n, 0:n]
-    for i in range(1500):   # pedrinhas
-        R = r.pareto(2.2) * 6 + 4; R = min(R, 46) * n / 2048; cx, cy = r.uniform(0, n, 2); k = int(R * 1.5) + 2; Y, X = np.mgrid[-k:k + 1, -k:k + 1]; t = r.uniform(0, math.pi); u = (X * math.cos(t) + Y * math.sin(t)) / R; v = (-X * math.sin(t) + Y * math.cos(t)) / (R * r.uniform(.55, 1)); an = np.arctan2(v, u); d = np.hypot(u, v) * (1 + .12 * np.sin(an * 3 + t * 5) + .08 * np.sin(an * 5 + t)); m = sst(1.02, .78, d); IY, IX = (Y + int(cy)) % n, (X + int(cx)) % n
-        H[IY, IX] += m * R * 2 / n * 4 * .30 * (1 - .25 * d + .25 * (u * math.sin(t) + v * .4)); c0 = cor(['#7d6d5c', '#6a5f54', '#8b7458', '#514a43'][r.integers(4)]) * r.uniform(.75, 1.15); C[IY, IX] += (m * .9)[..., None] * (c0 - C[IY, IX])
-    fecha('terra', H, C, .92 + .05 * b, 4., sai, 1.2)
-def grama(n, sai):
-    r = np.random.default_rng(12); C = np.ones((n, n, 3)) * cor('#241d12'); H = .01 * fbm(n, 8, 201); a = fbm(n, 5, 202)
+def terra(n, sai):   # terra batida: torrões, grão fino, pedrinha e palha
     from PIL import ImageDraw
-    S_ = 3; L = Image.new('RGB', (n * 1, n * 1), tuple((cor('#241d12') * 255).astype(int))); hh = Image.new('F', (n, n), 0.); d1, d2 = ImageDraw.Draw(L), ImageDraw.Draw(hh)
-    for i in range(26000):
-        x, y = r.uniform(0, n, 2); t = r.uniform(0, T2) ; l = r.uniform(16, 52) * n / 2048; w = r.uniform(1.4, 3.6) * n / 2048; z = i / 26000; q = a[int(y), int(x)]; base = (cor('#5b5a2c') if r.uniform() < .55 + .5 * q else cor('#7a6536')) * r.uniform(.45, 1.1) * (.55 + .55 * z); cv = r.uniform(-.5, .5)
+    a, b, c, e = fbm(n, 5, 101), fbm(n, 24, 102), fbm(n, 90, 103, 4), fbm(n, 300, 107, 2); r = np.random.default_rng(9); tor = np.abs(fbm(n, 34, 104, 4)); H = .020 * a + .012 * tor + .006 * b + .004 * c + .0022 * e; C = np.ones((n, n, 1)) * cor('#6a5139'); C = C * (1 + .13 * a + .12 * b + .16 * c + .12 * e)[..., None]; C = tinge(C, .45 * sst(.0, .6, fbm(n, 6, 105)), '#4d3a28'); C = tinge(C, .35 * sst(.15, .7, fbm(n, 9, 106)), '#8c7050'); C = tinge(C, .22 * sst(.07, .0, tor), '#35271a')
+    _pedrinhas(n, H, C, 2600, ['#85725c', '#6f6152', '#957f60', '#5a4c3e', '#a08d70'], 9, 30, .30); L = Image.fromarray((np.clip(C, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(L); q = n / 2048
+    for i in range(700): x, y = r.uniform(0, n, 2); t = r.uniform(0, T2); l = r.uniform(12, 40) * q; d.line([(x, y), (x + math.cos(t) * l, y + math.sin(t) * l)], fill=tuple(int(v * 255) for v in cor(['#8f7748', '#5e4a2c', '#a8905c'][i % 3]) * r.uniform(.7, 1.05)), width=max(1, int(2 * q)))
+    fecha('terra', H, np.asarray(L) / 255., .92 + .05 * b, 4., sai, 1.2)
+def _laminas(n, sai, nome, fundo, cores, q, comp, larg, sem, seco=.12, trevo=0, deita=.8, asp=.9):
+    """Gramado visto de cima: tufos que abrem para todo lado, cada folha com lado claro e escuro, as de baixo na sombra."""
+    from PIL import ImageDraw
+    r = np.random.default_rng(sem); k = n / 2048; a, b, c = fbm(n, 4, sem + 1), fbm(n, 11, sem + 2), fbm(n, 40, sem + 3); C0 = np.ones((n, n, 1)) * cor(fundo) * (1 + .25 * b + .2 * c)[..., None]
+    L = Image.fromarray((np.clip(C0, 0, 1) * 255).astype(np.uint8)); hh = Image.new('F', (n, n), 0.); d1, d2 = ImageDraw.Draw(L), ImageDraw.Draw(hh); K = np.array([cor(x) for x in cores]); nt = q // 14; tu = r.uniform(0, n, (nt, 2)); to = r.uniform(0, 1, nt) ** 1.0
+    for i in range(q):
+        z = i / q; j = r.integers(nt); ang = r.uniform(0, T2); cx, cy = tu[j]; R = abs(r.normal(0, 16)) * k; x, y = (cx + math.cos(ang) * R) % n, (cy + math.sin(ang) * R) % n; m = a[int(y) % n, int(x) % n]; l = r.uniform(*comp) * k * (.8 + .5 * to[j]); w = r.uniform(*larg) * k
+        g = K[min(int(np.clip(to[j] * .55 + .30 * (m + 1) / 1.3 + r.normal(0, .12), 0, .999) * len(K)), len(K) - 1)]
+        if r.uniform() < seco: g = cor('#8d7a48')
+        f = (.38 + .72 * z ** .8) * r.uniform(.85, 1.15); t = ang + r.normal(0, .35); cv = r.uniform(-.7, .7); pts = []
+        for s in (0, .33, .66, 1.): an = t + cv * s; pts.append((x + math.cos(an) * l * s * deita, y + math.sin(an) * l * s * deita, w * (1 - s) ** .7 * (.6 + .8 * min(s * 3, 1)) + .3 * k, an))
+        e = [(px + math.sin(an) * w_, py - math.cos(an) * w_) for px, py, w_, an in pts]; d = [(px - math.sin(an) * w_, py + math.cos(an) * w_) for px, py, w_, an in pts]; me = [(p[0], p[1]) for p in pts]; luz = .5 + .5 * math.sin(t + .8); c1 = tuple(int(v) for v in np.clip(g * 255 * f * (1.12 + .16 * luz), 0, 255)); c2 = tuple(int(v) for v in np.clip(g * 255 * f * (.92 - .20 * luz), 0, 255))
         for ox in (-n, 0, n):
             for oy in (-n, 0, n):
-                if not (-60 < x + ox < n + 60 and -60 < y + oy < n + 60): continue
-                p = [(x + ox + math.cos(t + cv * s) * l * s, y + oy + math.sin(t + cv * s) * l * s) for s in (0, .5, 1)]; d1.line(p[:2], fill=tuple((base * 200).astype(int)), width=max(1, int(w + .5))); d1.line(p[1:], fill=tuple((base * 255).astype(int)), width=max(1, int(w * .6 + .5))); d2.line(p, fill=.004 + .020 * z, width=max(1, int(w + .5)))
-    C = np.asarray(L) / 255.; H = H + gaussian_filter(np.asarray(hh), .7, mode='wrap'); fecha('grama', H, C * (1 + .15 * a)[..., None], .93 + 0 * a, 4., sai, .8)
+                if not (-160 * k < x + ox < n + 160 * k and -160 * k < y + oy < n + 160 * k): continue
+                o = lambda P: [(px + ox, py + oy) for px, py in P]; d1.polygon(o(e + me[::-1]), fill=c1); d1.polygon(o(me + d[::-1]), fill=c2); d2.polygon(o(e + d[::-1]), fill=.004 + .040 * z)
+        if trevo and r.uniform() < trevo:
+            tx, ty = r.uniform(0, n, 2); rt = r.uniform(9, 15) * k; g2 = cor('#5f7f3a') * f
+            for h_ in range(3): an = ang + h_ * T2 / 3; px, py = tx + math.cos(an) * rt, ty + math.sin(an) * rt; d1.ellipse([px - rt * .85, py - rt * .85, px + rt * .85, py + rt * .85], fill=tuple(int(v) for v in np.clip(g2 * 255 * (1 + .1 * h_), 0, 255))); d2.ellipse([px - rt, py - rt, px + rt, py + rt], fill=.02 + .03 * z)
+    C = np.asarray(L) / 255.; H = .02 * a + gaussian_filter(np.asarray(hh), .8 * k * 2, mode='wrap'); fecha(nome, H, C * (1 + .10 * a + .08 * b)[..., None], asp + 0 * a, 4., sai, .85)
+def grama(n, sai): _laminas(n, sai, 'grama', '#2a2412', ['#46592a', '#536b2e', '#647a35', '#75853f', '#8a8f4c'], 60000, (55, 125), (4.5, 8.5), 201, .10, .012)
 def areia(n, sai):
     a, b, c = fbm(n, 4, 301), fbm(n, 20, 302), fbm(n, 200, 303, 2); y, x = np.mgrid[0:n, 0:n] / n; o = np.sin(T2 * (14 * y + 1.2 * a + .25 * b)); H = .010 * (1 - np.abs(o) ** .7) + .012 * a + .003 * b + .0010 * c; C = np.ones((n, n, 1)) * cor('#9a7f60') * (1 + .10 * a + .08 * b + .08 * c + .08 * o)[..., None]; fecha('areia', H, C, .95 + 0 * a, 4., sai, 1.)
 def _pedrinhas(n, H, C, qtd, cores, sem, mx=46, alto=.30):
@@ -71,7 +81,7 @@ def pedra(n, sai):   # rocha viva partida em lascas, para encostas
 def rubra(n, sai):   # terra vermelha do sertão, rachada de seca
     from scipy.spatial import cKDTree
     r = np.random.default_rng(5); a, b, c = fbm(n, 5, 501), fbm(n, 26, 502), fbm(n, 150, 503, 3); m = 13; P = np.array([((i + r.uniform(.12, .88)) / m, (j + r.uniform(.12, .88)) / m) for i in range(m) for j in range(m)]); T = np.concatenate([P + (u, v) for u in (-1, 0, 1) for v in (-1, 0, 1)]); y, x = np.mgrid[0:n, 0:n] / n; d, i = cKDTree(T).query(np.column_stack(((x + .010 * a + .005 * b).ravel(), (y + .010 * fbm(n, 6, 504)).ravel())), k=2, workers=1); g = ((d[:, 1] - d[:, 0]) * m).reshape(n, n); v = r.uniform(-1, 1, len(P))[i[:, 0] % len(P)].reshape(n, n); so = sst(-.35, .25, fbm(n, 3, 505)); f = sst(.10, .02, g + .03 * b) * so
-    H = .014 * a - .016 * f + .006 * sst(0, .5, g) * so + .004 * b + .0018 * c + .004 * v * so; C = np.ones((n, n, 1)) * cor('#8a4f33') * (1 + .14 * a + .10 * b + .10 * c + .10 * v * so)[..., None]; C = tinge(C, .45 * (1 - so), '#9c6842'); C = tinge(C, .8 * f, '#3a1d12'); _pedrinhas(n, H, C, 500, ['#8a5a40', '#a5744f', '#6e4632'], 506, 34); fecha('rubra', H, C, .93 + .04 * b, 4., sai, 1.15)
+    H = .014 * a - .016 * f + .006 * sst(0, .5, g) * so + .004 * b + .0018 * c + .004 * v * so; C = np.ones((n, n, 1)) * cor('#8a4f33') * (1 + .14 * a + .10 * b + .10 * c + .10 * v * so)[..., None]; C = tinge(C, .45 * (1 - so), '#9c6842'); C = tinge(C, .8 * f, '#3a1d12'); e = fbm(n, 260, 508, 2); C *= (1 + .13 * e)[..., None]; H += .0022 * e; _pedrinhas(n, H, C, 2400, ['#8a5a40', '#a5744f', '#6e4632', '#b98c66'], 506, 30); fecha('rubra', H, C, .93 + .04 * b, 4., sai, 1.15)
 def neve(n, sai):   # neve batida pelo vento, com pedra e gelo aparecendo
     a, b, c = fbm(n, 3, 601), fbm(n, 12, 602, est=(1, 2.4)), fbm(n, 160, 603, 2); H = .045 * a + .016 * b + .0012 * c; C = np.ones((n, n, 1)) * cor('#b9c3d0') * (1 + .06 * a + .05 * b + .04 * c)[..., None]; C = tinge(C, .45 * sst(.0, -.7, a), '#8595ab'); _pedrinhas(n, H, C, 130, ['#6b6d72', '#54565c', '#7d8590'], 606, 40, .22); fecha('neve', H, C, .72 + .12 * b, 4., sai, 1.)
 def lama(n, sai):   # brejo: lama com poças e raízes
