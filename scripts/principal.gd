@@ -33,9 +33,10 @@ var on: Online = null      ## só existe no mundo compartilhado
 
 func _ready() -> void:
 	Rede.P = self; if Rede.dedicado: return
+	process_priority = 1   # a câmera anda depois do herói (senão ele treme na tela)
 	toque = OS.has_feature("mobile") or "--toque" in OS.get_cmdline_user_args()
 	cam = Camera3D.new(); cam.fov = 38; cam.near = 1.0; cam.far = 140; add_child(cam); cam.current = true
-	efe = Efeitos.new(); add_child(efe); Desenho.efe = efe; Desenho.guarda = {}; Desenho.acesos = []; Desenho.modelos = {}; hud = load("res://scripts/hud.gd").new(); hud.P = self; add_child(hud)
+	efe = Efeitos.new(); add_child(efe); Desenho.efe = efe; Desenho.guarda = {}; Desenho.acesos = []; Desenho.modelos = {}; hud = load("res://scripts/hud.gd").new(); hud.P = self; hud.process_priority = 2; add_child(hud)
 	inicio = load("res://scripts/inicio.gd").new(); inicio.P = self; add_child(inicio)
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--zona=") and not Jogo.viajando: Jogo.zona = a.get_slice("=", 1)
 	mundo = Mundo.new(); mundo.name = "Mundo"; add_child(mundo)
@@ -390,14 +391,13 @@ func sob(s: Vector2) -> Dictionary:  ## o que está debaixo do dedo/ponteiro
 		return
 	for c in criaturas:
 		if not c.morto: testa.call(c.position, c.alt_corpo, c.raio + 0.2, {"tipo": "bater", "alvo": c, "peso": 30})
-		elif c.couro > 0: testa.call(c.position, 0.5, 0.9, {"tipo": "esfolar", "alvo": c, "peso": 5})
+		elif c.couro > 0: testa.call(c.position, 0.5, 0.9, {"tipo": "esfolar", "alvo": c})
 	for n in npcs: if n.of != "": testa.call(n.p, 1.9, 0.6, {"tipo": "usar", "alvo": n, "peso": 12})
 	for b in baus: if b.cheio: testa.call(b.p, b.get("alt", 0.8), b.get("rr", 0.8), {"tipo": "usar", "alvo": b, "peso": 10})
 	if on:
 		for o in on.pessoas(): if o.visible: testa.call(o.position, 1.8, 0.6, {"tipo": "bater", "alvo": o, "peso": 26} if on.hostil(o) else {"tipo": "pessoa", "alvo": o, "peso": 3})
 	if tumulo_no: testa.call(tumulo_no.position, 0.8, 1.0, {"tipo": "usar", "alvo": {"p": tumulo_no.position, "r": 2.0, "tipo": "tumulo"}, "peso": 30})
-	if md > 8:
-		for r in mundo.recursos: if r.cheio > 0 and absf(r.p.x - jogador.position.x) < 32 and absf(r.p.z - jogador.position.z) < 32: testa.call(r.p, 2.2 if r.id == "madeira" else 0.7, 0.8 if r.id != "peixe" else 1.1, {"tipo": "coletar", "alvo": r})
+	for r in mundo.recursos: if r.cheio > 0 and absf(r.p.x - jogador.position.x) < 32 and absf(r.p.z - jogador.position.z) < 32: testa.call(r.p, 2.2 if r.id == "madeira" else 0.7, 0.8 if r.id != "peixe" else 1.1, {"tipo": "coletar", "alvo": r})
 	return m
 func clique(s: Vector2, novo: bool) -> void:
 	if jogador == null or jogador.morto: return
@@ -540,17 +540,23 @@ func _guia_aqui(m: Dictionary, tt: String) -> Dictionary:
 		"chefe" when m.a == "g_ventania": return _porta(8, "vendaval")
 		"chefe": for g in grupos: if g.has("chefe") and not g.get("mini", false) and g.tipo == m.a.trim_prefix("g_"): return {"p": Vector3(g.x, mundo.h(g.x, g.z), g.z), "alt": 5.0}
 	return {}
-func perto_de_mim(r := 14.0) -> Dictionary:  ## botão de ação do celular: o que fazer com o que está mais perto
+func inimigo_perto(r := 14.0) -> Dictionary:
 	var m = {}; var md = r
 	for c in criaturas: if not c.morto and (c.bravo or c.alvo == jogador): var d = jogador.dist(c) - (4 if c.alvo == jogador else 0); if d < md: md = d; m = {"tipo": "bater", "alvo": c}
 	if on: for o in on.hostis(): var d = jogador.dist(o) - 3; if d < md: md = d; m = {"tipo": "bater", "alvo": o}
-	if not m.is_empty() and md < 9: return m
-	md = 6.0
-	for c in criaturas: if c.morto and c.couro > 0 and jogador.dist(c) < md: md = jogador.dist(c); m = {"tipo": "esfolar", "alvo": c}
-	for n in npcs + baus: if n.get("of", "x") != "" and n.get("cheio", true) and jogador.position.distance_to(n.p) < md: md = jogador.position.distance_to(n.p); m = {"tipo": "usar", "alvo": n}
-	if not m.is_empty(): return m
-	for q in mundo.recursos: if q.cheio > 0 and absf(q.p.x - jogador.position.x) < 6: var d = jogador.position.distance_to(q.p); if d < md: md = d; m = {"tipo": "coletar", "alvo": q}
 	return m
+func perto_de_mim() -> Dictionary:  ## botão de ação: quem me ataca vem primeiro; fora isso, SEMPRE o que está mais perto (minério, couro, árvore, bicho, baú ou gente)
+	var i := inimigo_perto(9.0); if not i.is_empty() and (i.alvo is Outro or i.alvo.alvo == jogador): return i
+	var m := i; var md := 1e9 if i.is_empty() else jogador.dist(i.alvo); var j := jogador.position; var plano := func(p: Vector3) -> float: return Vector2(p.x - j.x, p.z - j.z).length()
+	md = minf(md, 9.0 if not i.is_empty() else 7.0); var longe := {}; var ml := 7.0
+	for c in criaturas: if c.morto and c.couro > 0: var d: float = plano.call(c.position); if d < md: md = d; m = {"tipo": "esfolar", "alvo": c}
+	for n in npcs + baus: if n.get("of", "x") != "" and n.get("cheio", true): var d: float = plano.call(n.p); if d < md: md = d; m = {"tipo": "usar", "alvo": n}
+	for q in mundo.recursos:
+		if q.cheio <= 0 or absf(q.p.x - j.x) > 7: continue
+		var d: float = plano.call(q.p)
+		if jogador.da_conta(q): if d < md: md = d; m = {"tipo": "coletar", "alvo": q}
+		if not jogador.da_conta(q) and d < ml: ml = d; longe = {"tipo": "coletar", "alvo": q}
+	return m if not m.is_empty() else longe   # o que ainda não sei colher só quando não há mais nada
 func acao() -> void:
 	if jogador == null or jogador.morto: return
 	if jogador.fisgar(): return
@@ -560,7 +566,7 @@ func acao() -> void:
 	jogador.mandar(m)
 func ponto_auto(id: String) -> Vector3:  ## mira automática
 	var h: Dictionary = Dados.HAB[id]; var a = alvo if alvo and is_instance_valid(alvo) and not alvo.morto and jogador.dist(alvo) < 18 else null
-	if a == null: var m = perto_de_mim(16); if m.get("tipo", "") == "bater": a = m.alvo; alvo = a
+	if a == null: var m = inimigo_perto(16); if not m.is_empty(): a = m.alvo; alvo = a
 	if a:
 		if h.get("re", false) or h.t == "piscar" and jogador.vida < jogador.vida_max * 0.3: return a.position if h.get("re", false) else jogador.position * 2 - a.position
 		return a.position
@@ -631,7 +637,7 @@ func _process(d: float) -> void:
 			if tecla_mira != "": mostra_mira(tecla_mira, mira_mundo)
 		_tg -= d; if _tg <= 0: _tg = 0.4; guia = _acha_guia(); if Jogo.missao < Dados.MISSOES.size() and Dados.MISSOES[Jogo.missao].t == "ir" and mundo.na_cidade(jogador.position): Jogo.conta("ir", "cidade", 1)
 		_combate(d); _perto(d, noite); var olha = jogador.position; if is_instance_valid(alvo) and alvo is Criatura and not alvo.morto and alvo.chefe != "" and jogador.dist(alvo) < 16: olha = olha.lerp(alvo.position, 0.36)   # contra chefe a câmera enquadra os dois
-		foco = foco.lerp(olha, 1.0 - exp(-(9 if olha == jogador.position else 5) * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position)
+		var segue: float = 9.0 if olha == jogador.position else 5.0; foco = foco.lerp(olha + jogador.vel_v * 0.10, 1.0 - exp(-segue * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position)
 		var a = alvo if alvo and is_instance_valid(alvo) and not alvo.morto and jogador.dist(alvo) < 26 else null; alvo = a; anel_alvo.visible = a != null
 		if a: anel_alvo.position = a.position + Vector3(0, 0.12, 0); anel_alvo.scale = Vector3(a.raio * 2, 1, a.raio * 2)
 	else: foco = Vector3(3 * sin(_t * 0.05), 2, 5 + 2 * cos(_t * 0.04)); zoom = 13.5; mundo.grama(foco); RenderingServer.global_shader_parameter_set("jogador_pos", foco); _luzes(noite)

@@ -348,3 +348,28 @@ func p22() -> void:   # luta entre pessoas: quantos segundos dura, por nível e 
 			L.append("%s: vida %d ataque %d defesa %.2f" % [Dados.NIVEIS[t], n.vida, n.ataque, n.defesa]); L.append("%.0f golpes" % (n.vida / (n.ataque * Online.FATOR_PVP * (1 - n.defesa))))
 		print(tp, "  ", L)
 	print("RUINS ", ruins); fim()
+func p23() -> void:   # botão de ação: sempre o mais perto; coleta com a ferramenta certa na mão até o fim; movimento sem travar
+	comeca("espada_b", 6, "placa"); await espera(0.3); limpa(); var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [100, 0.0]
+	Jogo.equip.kit = Jogo.it("kit", 6); J.vestir(); for g in P.grupos: g.volta = 1e6
+	for id in ["minerio", "pedra", "madeira", "fibra"]:
+		var r = null; for q in P.mundo.recursos: if q.id == id and q.cheio > 0 and not P.mundo.na_cidade(q.p): r = q; break
+		if r == null: print("sem ", id); continue
+		var p: Vector3 = P.mundo.perto_livre(r.p + Vector3(1.6, 0, 1.6)); vai(p.x, p.z); await espera(0.2); limpa()
+		var c = await _lobo(J.position + (J.position - r.p).normalized() * 3.5); c.vida = 1; J.bater(c, 9.0); await espera(0.3); ok(c.morto and c.couro > 0, "lobo não morreu")
+		var m = P.perto_de_mim(); ok(m.get("tipo") == "coletar" and m.alvo == r, "%s mais perto que o couro, mas foi %s" % [id, m.get("tipo")])
+		c.position = J.position + (J.position - r.p).normalized() * 0.4; m = P.perto_de_mim(); ok(m.get("tipo") == "esfolar", "couro mais perto que %s, mas foi %s" % [id, m.get("tipo")])
+		c.position = J.position + (J.position - r.p).normalized() * 3.5
+		var antes := conta(id); r.cheio = r.tot; P.acao(); var t := 0.0; var fer := {}; var gestos := {}
+		while t < 25 and r.cheio > 0: await espera(0.1); t += 0.1; if not J.colhendo.is_empty(): fer[ferramenta(J)] = 1; gestos[String(J.anim.current_animation)] = 1
+		ok(r.cheio == 0, "%s não terminou: %d" % [id, r.cheio]); ok(conta(id) >= antes + r.tot, id + " não entrou na mochila"); ok(fer.keys() == [J.OFICIO[id][1]], "%s com %s" % [id, fer.keys()]); ok(gestos.has(J.OFICIO[id][0]), "%s gesto %s" % [id, gestos.keys()]); print(id, " ", r.tot, " em %.1f s " % t, fer.keys(), " ", gestos.keys())
+		await espera(0.1); ok(ferramenta(J).begins_with("espada"), "arma não voltou: " + ferramenta(J)); P.acao(); t = 0.0; while t < 12 and is_instance_valid(c) and c.couro > 0: await espera(0.1); t += 0.1
+		ok(conta("couro") > 0, "couro fora da mochila")
+		var b = await _lobo(J.position + Vector3(4, 0, 0)); b.alvo = J; m = P.perto_de_mim(); ok(m.get("tipo") == "bater", "quem ataca vem primeiro"); limpa()
+	# corrida contra paredes: nunca parado mais de meio segundo enquanto há por onde escorregar
+	vai(0, 0); var pres := 0.0; var pior := 0.0; seed(5)
+	for k in 40:
+		var a := randf() * TAU; for i in 10: var p0: Vector3 = J.position; J.direcao = Vector3(cos(a), 0, sin(a)); J._process(0.05); pres = pres + 0.05 if J.position.distance_to(p0) < 0.01 else 0.0; pior = maxf(pior, pres)
+	ok(P.mundo.cabe(J.position), "entrou na parede"); print("maior tempo preso ", pior, " s"); print("RUINS ", ruins); fim()
+func conta(id: String) -> int: return Jogo.mochila.reduce(func(a, i): return a + (int(i.n) if i.id == id else 0), 0)
+func ferramenta(J) -> String: return "" if not J.mao.has("R") or not is_instance_valid(J.mao.R) else String(J.mao.R.get_meta("nome", "?"))
+func _lobo(p: Vector3): var c = bicho("lobo", 1, p.x, p.z)[0]; await espera(0.05); return c

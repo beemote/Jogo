@@ -62,6 +62,10 @@ func faiscas(p: Vector3, cor: Color, n: int, vel: float, dur: float, tam := 0.3,
 	if c.one_shot: get_tree().create_timer(dur * 1.5 + 0.1).timeout.connect(_solta.bind(c))
 	return c
 func _solta(n) -> void: if is_instance_valid(n): n.queue_free()
+static var _cavaco: PrismMesh
+func cavacos(p: Vector3, cor: Color, n: int, dir: Vector3) -> void:   ## pedacinhos que voam da pancada
+	if _cavaco == null: _cavaco = PrismMesh.new(); _cavaco.size = Vector3(0.07, 0.05, 0.035); var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.roughness = 0.9; _cavaco.material = m
+	var c := CPUParticles3D.new(); c.mesh = _cavaco; c.amount = quanto(n); c.one_shot = true; c.explosiveness = 1.0; c.lifetime = 0.75; c.lifetime_randomness = 0.3; c.direction = dir + Vector3(0, 1.1, 0); c.spread = 38.0; c.initial_velocity_min = 1.6; c.initial_velocity_max = 4.0; c.gravity = Vector3(0, -11, 0); c.angle_max = 360; c.angular_velocity_max = 700; c.particle_flag_rotate_y = true; c.scale_amount_min = 0.5; c.scale_amount_max = 1.5; c.color = cor; c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(c); c.position = p; c.emitting = true; get_tree().create_timer(1.3).timeout.connect(_solta.bind(c))
 func poeira(p: Vector3, n := 8, e := 1.0, cor := Color("4a4038")) -> void: faiscas(p + Vector3(0, 0.15, 0), cor, n, 2.4 * e, 1.1, 1.5 * e, {"fumaca": true, "abre": 85.0, "grav": 0.35, "freio": 3.0, "t0": 0.45, "t1": 1.5, "alfa": 0.5, "raio": 0.35 * e})
 func luz(p: Vector3, el: String, alc: float, forca: float, dur: float) -> void:
 	var l := OmniLight3D.new(); l.light_color = Dados.EL[el][0]; l.omni_range = alc * 1.25; l.omni_attenuation = 1.2; l.light_energy = forca * 2.4; l.position = p; add_child(l); var t := l.create_tween(); t.tween_property(l, "light_energy", 0.0, dur * 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD); t.tween_callback(l.queue_free)

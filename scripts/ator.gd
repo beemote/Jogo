@@ -29,6 +29,13 @@ var _est_cor = Color(0, 0, 0, 0)
 var b_recarga = 0.0    ## recarga mais curta (capas, grimório)
 var b_cura = 0.0
 
+var vel_v := Vector3.ZERO   ## velocidade de verdade agora (arranca e freia, não liga e desliga)
+var _vq := 0               ## quadro do último passo
+var _giro := 0.0           ## quanto o corpo ainda falta virar para onde a lógica já olha
+var _rot := 1e9
+var _incl := Vector2.ZERO
+var arranque := 13.0
+
 func velocidade() -> float:
 	var v = vel_base
 	if estados.has("pressa"): v *= 1.0 + estados.pressa[1]
@@ -64,7 +71,15 @@ func _cor_estado() -> void:
 	elif estados.has("furia"): c = Color(1.0, 0.5, 0.3, 0.14)
 	if c != _est_cor: _est_cor = c; for m in mats: m.set_shader_parameter("estado", c)
 
+func _vira_corpo(d: float) -> void:   ## a lógica vira na hora; o corpo acompanha com peso e se inclina na curva e na arrancada
+	if corpo == null: return
+	if _rot > 1e8: _rot = rotation.y
+	var dg := angle_difference(_rot, rotation.y); _rot = rotation.y; if absf(dg) > 0.30: _giro = wrapf(_giro - dg, -PI, PI)
+	_giro *= exp(-15.0 * d); if Engine.get_process_frames() - _vq > 1: vel_v *= exp(-16.0 * d)
+	var corre := clampf(vel_v.length() / 5.0, 0.0, 1.4); _incl = _incl.lerp(Vector2(0.05 * corre, clampf(-dg / maxf(d, 0.004) * 0.035, -0.20, 0.20) * corre), 1.0 - exp(-9.0 * d))
+	corpo.rotation = Vector3(_incl.x, _giro, _incl.y); var mo = get("montaria"); if is_instance_valid(mo): mo.rotation = Vector3(0, _giro, _incl.y * 0.6)
 func base(d: float) -> void:
+	if not morto: _vira_corpo(d)
 	tr_anim = maxf(0, tr_anim - d); espera_atk = maxf(0, espera_atk - d * (1.0 + (estados.ligeiro[1] if estados.has("ligeiro") else 0.0) + (estados.agil[1] if estados.has("agil") else 0.0)))
 	for k in recarga.keys():
 		recarga[k] -= d
@@ -92,14 +107,16 @@ func base(d: float) -> void:
 		prep.t -= d
 		if prep.t <= 0: var h = prep; prep = {}; _soltar(h.id, h.p)
 
-func andar(dir: Vector3, d: float) -> bool:
+func andar(dir: Vector3, d: float, forca := 1.0) -> bool:
 	if dir.length() < 0.01 or estados.has("preso"): return false
-	dir.y = 0; dir = dir.normalized(); var v = dir * velocidade() * d; var ok = true; var q = position + v
-	if P.mundo.cabe(q) or not P.mundo.cabe(position): position = q
-	elif P.mundo.cabe(position + Vector3(v.x, 0, 0)): position.x += v.x
-	elif P.mundo.cabe(position + Vector3(0, 0, v.z)): position.z += v.z
-	else: ok = false
-	rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-14 * d)); return ok
+	dir.y = 0; dir = dir.normalized(); _vq = Engine.get_process_frames(); vel_v = vel_v.lerp(dir * velocidade() * forca, 1.0 - exp(-arranque * d)); rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-14 * d)); return _desliza(vel_v * d)
+func _desliza(v: Vector3) -> bool:   ## anda; se bate, escorrega pela parede no ângulo mais próximo em vez de travar
+	if P.mundo.cabe(position + v) or not P.mundo.cabe(position): position += v; return true
+	for g in [0.35, 0.7, 1.05, 1.4]:
+		for s in [_lado_p, -_lado_p]:
+			var u: Vector3 = v.rotated(Vector3.UP, g * s) * maxf(0.30, cos(g)); if P.mundo.cabe(position + u): position += u; _lado_p = s; return true
+	vel_v = Vector3.ZERO; return false
+var _lado_p := 1.0
 func seguir(d: float) -> bool:
 	if caminho.is_empty(): return false
 	var a = caminho[0]; var v = Vector3(a.x - position.x, 0, a.z - position.z); var passo = velocidade() * d

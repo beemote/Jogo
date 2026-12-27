@@ -72,5 +72,5 @@ func _process(d: float) -> void:
 		a.speed_scale = ritmo / 8.0 if andou else 1.0; return
 	if andou and gesto != "": gesto = ""
 	if gesto != "": toca(gesto, 0.9); return
-	toca("correr" if andou else "parado", ritmo / 5.0 if andou else 1.0)
+	var vr := Vector2(alvo_p.x - position.x, alvo_p.z - position.z).length() * 11.0; vel_v = vel_v.lerp(Vector3(sin(rotation.y), 0, cos(rotation.y)) * minf(vr, ritmo), 1.0 - exp(-8.0 * d)); toca("correr" if andou else "parado", clampf(ritmo / Jogador.PASSADA, 0.75, 1.9) if andou else 1.0, 0.0, 0.16)
 	if andou: passo_t -= d * ritmo / 5.0; if passo_t <= 0: passo_t = 0.31; Som.toca("passo_%d" % (randi() % 3), 0.3, position)

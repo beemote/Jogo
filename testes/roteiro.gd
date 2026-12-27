@@ -284,3 +284,24 @@ func p41() -> void:   # filme da versão 4: anda, luta e segue (--zona= --l=bich
 		else: J.lancar(h, v[0].position)
 		await espera(1.5); for c in v: if is_instance_valid(c): c.vida = minf(c.vida, c.vida_max * 0.02) if h == arg("hs", "Q,E,W").split(",")[-2 if arg("hs", "Q,E,W").split(",").size() > 1 else -1] else c.vida
 	await espera(1.2); fim()
+func p42() -> void:   # ações de perto, quadro a quadro: --f=minerio,madeira,fibra,pedra,couro,peixe,anda,para,ataca  --n=quadros --passo=segundos --zoom=
+	comeca(arg("arma", "espada_c"), int(arg("nv", "3")), arg("roupa", "placa")); await espera(0.4); P.hud.visible = false; Jogo.missao = 99; var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; var L := arg("f", "minerio,madeira,fibra,couro").split(","); var n := int(arg("n", "10")); var W := 200; var H := 230
+	for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [100, 0.0]
+	Jogo.equip["kit"] = Jogo.it("kit", 4); var F := Image.create(n * W, L.size() * H, false, Image.FORMAT_RGB8); P.zoom = float(arg("zoom", "4.6")); P.zoom_v = P.zoom; var o0: Vector3 = J.position
+	for li in L.size():
+		var q := L[li]; for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+		for g in P.grupos: g.volta = 999.0
+		J.parar()
+		if q in ["anda", "para", "ataca", "vira"]: vai(o0.x + 9, o0.z + 9); await espera(0.3)
+		if q == "ataca": var c = bicho("javali", 3, J.position.x + 1.4, J.position.z + 1.4)[0]; c.vida_max = 1e8; c.vida = 1e8; c.atk = 0; J.mandar({"tipo": "bater", "alvo": c}); await espera(0.5)
+		elif q in ["anda", "vira"]: Input.action_press("ui_right"); await espera(0.6)
+		elif q == "para": Input.action_press("ui_right"); await espera(0.7); Input.action_release("ui_right")
+		elif q == "couro": vai(o0.x + 4, o0.z); var c = bicho("lobo", 3, J.position.x + 1.6, J.position.z + 1.6)[0]; await espera(0.2); c.vida = 0; c.morrer(J); c.couro = 20; J.mandar({"tipo": "esfolar", "alvo": c}); await espera(1.6)
+		else:
+			var r = null; for x in P.mundo.recursos: if x.id == q and x.t <= 4 and x.cheio > 0 and P.mundo.cabe(x.p + Vector3(1.6, 0, 1.6)) and (r == null or x.p.distance_to(o0) < r.p.distance_to(o0)): r = x
+			r.cheio = 50; r.tot = 50; vai(r.p.x + 1.7, r.p.z + 0.6); J.mandar({"tipo": "coletar", "alvo": r}); await espera(1.2)
+		for k in n:
+			if q == "vira" and k == 3: Input.action_release("ui_right"); Input.action_press("ui_left")
+			await RenderingServer.frame_post_draw; var im: Image = get_viewport().get_texture().get_image(); im.convert(Image.FORMAT_RGB8); var w := im.get_width(); var a := im.get_height(); im = im.get_region(Rect2i(int(w * 0.5 - a * 0.35), int(a * 0.12), int(a * 0.70), int(a * 0.80))); im.resize(W, H, Image.INTERPOLATE_LANCZOS); F.blit_rect(im, Rect2i(0, 0, W, H), Vector2i(k * W, li * H)); await espera(float(arg("passo", "0.1")))
+		Input.action_release("ui_right"); Input.action_release("ui_left"); print(q, " ", J.ordem.get("tipo", "-"), " ", J.anim.current_animation); F.save_png(out + "/acoes_" + arg("nome", "a") + ".png")
+	fim()
