@@ -2,6 +2,14 @@
 
 RPG de mundo aberto visto de cima, feito em Godot 4.3. Toda a arte sai de scripts do Blender e todos os sons são gerados por programa.
 
+## Coleta, movimento e cenário (4.1)
+- O botão de ação pega sempre o que está mais perto (`perto_de_mim` em `scripts/principal.gd`); só quem está atacando passa na frente.
+- Um gesto e uma ferramenta por ofício: minerar, cortar, ceifar, esfolar e pescar (`lida` em `arte/escultor/passos.py`, tabela `OFICIO` em `scripts/jogador.gd`).
+- Recursos encantados (+1 a +4) rendem essência; o sorteio muda a cada hora. Foco: 1000 por dia, economiza material nas oficinas. Temporada: pontos e 12 prêmios por mês, em Missões.
+- Ajuste automático do gráfico (`ritmo` em `scripts/principal.gd`): se o jogo engasgar, alivia em até 4 degraus. Opções > Ajuste automático.
+- Chão: `python arte/escultor/chaos.py <pasta> <nomes> 1024` e depois `chaos.py pacote <pasta> texturas`. Árvores: `frondosa` em `obra.py`; folhas: `folhagem.py texturas/folhas.png`. Piso de masmorra: `shaders/laje.gdshader`.
+- Provas: partes 23 (coleta), 24 (foco, temporada, encantados), 25 (tempo de cada quadro) e 26 (ajuste automático) de `testes/logica.sh`; fotos 42 e 43.
+
 ## Personagens, criaturas e mapas (4.0)
 Tudo que aparece na tela foi refeito com o "escultor": formas matemáticas viram malha leve, e o detalhe fino vai para a textura.
 

@@ -392,3 +392,11 @@ func p25() -> void:   # trancos: tempo de processador de cada quadro correndo 12
 	L.sort(); print("moita média %.1f pior %.1f ms" % [L.reduce(func(a, b): return a + b, 0.0) / L.size(), L[-1]]); L = []
 	for i in 600: Input.action_press("ui_right" if i % 300 < 150 else "ui_down"); t0 = Time.get_ticks_usec(); await get_tree().process_frame; L.append((Time.get_ticks_usec() - t0) / 1000.0)
 	Input.action_release("ui_right"); Input.action_release("ui_down"); L.sort(); print("quadro mediano %.2f  99%% %.2f  pior %.2f ms" % [L[300], L[594], L[-1]]); fim()
+func p26() -> void:   # ajuste automático: 20 quadros por segundo desce degrau a degrau; 60 não mexe; desligado não mexe
+	comeca("espada_b", 4, "placa"); await espera(0.4); P._t = 20.0; Jogo.opcoes.ajuste = 0; Jogo.opcoes.auto = true; Jogo.opcoes.fps = 60; P.set_process(false)
+	for i in 60 * 30: P.ritmo(1.0 / 60)
+	ok(Jogo.opcoes.ajuste == 0, "mexeu a 60 quadros")
+	for i in 20 * 10: P.ritmo(0.05)
+	ok(Jogo.opcoes.ajuste == 1, "não aliviou: %s" % Jogo.opcoes.ajuste); for i in 20 * 40: P.ritmo(0.05)
+	ok(Jogo.opcoes.ajuste == 4 and Engine.max_fps == 30 and not P.mundo.sol.shadow_enabled, "não chegou ao fim: %s" % Jogo.opcoes.ajuste); for i in 30 * 30: P.ritmo(1.0 / 29)
+	Jogo.opcoes.auto = false; Jogo.aplica_opcoes(); P.alivia(); ok(Engine.max_fps == 60 and P.mundo.sol.shadow_enabled, "desligar não devolveu"); print("RUINS ", ruins); fim()

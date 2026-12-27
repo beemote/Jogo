@@ -306,3 +306,19 @@ func p42() -> void:   # ações de perto, quadro a quadro: --f=minerio,madeira,f
 			await RenderingServer.frame_post_draw; var im: Image = get_viewport().get_texture().get_image(); im.convert(Image.FORMAT_RGB8); var w := im.get_width(); var a := im.get_height(); im = im.get_region(Rect2i(int(w * 0.5 - a * 0.35), int(a * 0.12), int(a * 0.70), int(a * 0.80))); im.resize(W, H, Image.INTERPOLATE_LANCZOS); F.blit_rect(im, Rect2i(0, 0, W, H), Vector2i(k * W, li * H)); await espera(float(arg("passo", "0.1")))
 		Input.action_release("ui_right"); Input.action_release("ui_left"); print(q, " ", J.ordem.get("tipo", "-"), " ", J.anim.current_animation); F.save_png(out + "/acoes_" + arg("nome", "a") + ".png")
 	fim()
+func p43() -> void:   # veio encantado, foco e temporada
+	comeca("espada_c", 5, "placa"); await espera(0.3); Jogo.missao = 99; P.hud._missao(); P.grupos.clear(); P.zoom = 9.0; P.zoom_v = 9.0; var J = P.jogador; for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [100, 0.0]
+	Jogo.equip["kit"] = Jogo.it("kit", 6); var L = P.mundo.recursos.filter(func(x): return x.id in ["minerio", "pedra"] and x.t in [2, 3, 4, 5]); var r = L[0]; for k in 3: var x = L[0] if k == 0 else null; if k > 0: for y in L: if y != r and y.enc == 0 and (x == null or y.p.distance_to(r.p) < x.p.distance_to(r.p)): x = y
+	r.enc = 3; P._brilha(r); var p = P.mundo.perto_livre(r.p + Vector3(1.8, 0, 1.8)); vai(p.x, p.z); await espera(0.8); J.mandar({"tipo": "coletar", "alvo": r}); await espera(1.4); await foto("43veio"); J.parar()
+	Jogo.temporada = {"id": Jogo.mes(), "p": 1234, "pegou": [0, 1]}; P.hud.janela("missoes"); P.hud.jan.aba = "temporada"; P.hud.jan.refaz(); await espera(0.3); await foto("43temporada"); P.hud.fechar(true)
+	Jogo.usa_foco = true; Jogo.por("minerio", 4, 80); Jogo.por("barra", 3, 40); P.hud.janela("oficina", "forja"); await espera(0.3); P.hud.jan.nivel = 4; P.hud.jan.aba = "refinar"; P.hud.jan.refaz(); await espera(0.3); await foto("43foco"); fim()
+func p44() -> void:   # vídeo da coleta: corre, faz os quatro ofícios e colhe o mais perto depois da luta (rodar com --write-movie)
+	comeca("espada_c", 5, "placa"); await espera(0.3); P.hud.visible = false; Jogo.missao = 99; P.zoom = 7.5; P.zoom_v = 7.5; var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; P.grupos.clear()
+	for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [100, 0.0]
+	Jogo.equip["kit"] = Jogo.it("kit", 6); await espera(0.8)
+	for q in ["madeira", "minerio", "fibra"]:
+		limpa_(); var L = P.mundo.recursos.filter(func(x): return x.id == q and x.t <= 5 and x.cheio > 0 and P.mundo.cabe(x.p + Vector3(5, 0, 2))); if L.is_empty(): continue
+		var r = L[0]; vai(r.p.x + 5, r.p.z + 2); await espera(0.1)
+		if q == "minerio": var c = bicho("lobo", 2, r.p.x + 4.0, r.p.z + 1.0)[0]; c.vida = 30; J.mandar({"tipo": "bater", "alvo": c}); await espera(2.6)
+		J.mandar({"tipo": "coletar", "alvo": r}); await espera(4.2)
+	limpa_(); Input.action_press("ui_right"); await espera(1.3); Input.action_press("ui_down"); await espera(1.0); Input.action_release("ui_right"); await espera(1.0); Input.action_release("ui_down"); await espera(1.0); fim()

@@ -200,7 +200,7 @@ func grama(p: Vector3) -> void:
 	falta.sort_custom(func(a, b): return (a - c).length_squared() < (b - c).length_squared()); _grama[falta[0]] = _moita(falta[0])
 func _moita(k: Vector2i) -> Node3D:
 	var r := RandomNumberGenerator.new(); r.seed = hash(k); var L := []
-	for i in (900 if Jogo.opcoes.get("efeitos", 1.0) > 0.7 else 520):   # capim em manchas: denso num canto, ralo no outro
+	for i in ((900 if Jogo.opcoes.get("efeitos", 1.0) > 0.7 else 520) / (2 if Jogo.alivio() >= 2 else 1)):   # capim em manchas: denso num canto, ralo no outro
 		var x := (k.x + r.randf()) * 14.0; var z := (k.y + r.randf()) * 14.0; var sorte := r.randf()
 		if absf(x) > M - 2 or absf(z) > M - 2: continue
 		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var man := _mancha.get_noise_2d(x, z) * 0.5 + 0.5; var e := r.randf_range(0.34, 0.58) + 0.30 * man
@@ -276,7 +276,7 @@ func _ruinas(obj: Dictionary) -> void:
 					if absf(v.x) < p[4] * e + 0.35 and absf(v.y) < p[5] * e + 0.35: bloq[int(c.y + M) * T + int(c.x + M)] = 255
 
 func _luz() -> void:
-	sol = DirectionalLight3D.new(); sol.shadow_enabled = Jogo.opcoes.sombras; sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; sol.directional_shadow_max_distance = 46; sol.shadow_bias = 0.05; sol.shadow_normal_bias = 1.6; sol.shadow_opacity = 0.82; sol.directional_shadow_fade_start = 0.9; add_child(sol)
+	sol = DirectionalLight3D.new(); sol.shadow_enabled = Jogo.opcoes.sombras and Jogo.alivio() < 3; sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; sol.directional_shadow_max_distance = 46; sol.shadow_bias = 0.05; sol.shadow_normal_bias = 1.6; sol.shadow_opacity = 0.82; sol.directional_shadow_fade_start = 0.9; add_child(sol)
 	amb = WorldEnvironment.new(); var e := Environment.new(); e.background_mode = Environment.BG_COLOR; e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.tonemap_mode = Environment.TONE_MAPPER_FILMIC; e.tonemap_white = 1.6; var ceu := Sky.new(); var pm := ProceduralSkyMaterial.new(); pm.sky_top_color = Color(.17, .18, .21); pm.sky_horizon_color = Color(.80, .68, .54); pm.ground_horizon_color = Color(.30, .23, .17); pm.ground_bottom_color = Color(.05, .04, .035); ceu.sky_material = pm; ceu.radiance_size = Sky.RADIANCE_SIZE_64; e.sky = ceu; e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY; e.fog_enabled = true; e.fog_density = 0.0; e.fog_mode = Environment.FOG_MODE_DEPTH if "FOG_MODE_DEPTH" in Environment else 0
 	e.adjustment_enabled = true; e.adjustment_saturation = 0.80; e.adjustment_contrast = 1.12; e.glow_enabled = true; e.glow_intensity = 0.6; e.glow_bloom = 0.0; e.glow_hdr_threshold = 0.92; e.glow_hdr_scale = 1.6; amb.environment = e; add_child(amb); hora(0.35)
 ## [hora, cor do sol, força do sol, cor do ambiente, força do ambiente]: luz dura e ambiente frio e baixo, para a magia ser a maior luz da cena

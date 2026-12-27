@@ -45,7 +45,7 @@ var dia := 1
 var lugar := [0.0, 9.0]
 var vida_salva := -1.0
 var tumulo := {}
-var opcoes := {"musica": 0.6, "sons": 0.8, "sombras": true, "grama": true, "escala": 1.0, "fps": 60, "nomes": true, "efeitos": 1.0}
+var opcoes := {"musica": 0.6, "sons": 0.8, "sombras": true, "grama": true, "escala": 1.0, "fps": 60, "nomes": true, "efeitos": 1.0, "auto": true, "ajuste": 0}
 var contagem := {"mortes": 0, "abates": 0, "coletas": 0, "chefes": 0, "segundos": 0.0}
 var montado := false
 var sitio := {"nv": 0, "lotes": [], "currais": [], "ajuda": []}
@@ -474,5 +474,6 @@ func guarda_opcoes() -> void:
 	for k in opcoes: c.set_value("o", k, opcoes[k])
 	c.save("user://opcoes.cfg"); aplica_opcoes()
 func aplica_opcoes() -> void:
-	Engine.max_fps = int(opcoes.fps)
-	if is_inside_tree(): get_viewport().scaling_3d_scale = opcoes.escala
+	Engine.max_fps = mini(30, int(opcoes.fps)) if alivio() == 4 else int(opcoes.fps)
+	if is_inside_tree(): get_viewport().scaling_3d_scale = maxf(0.5, opcoes.escala * [1.0, 0.86, 0.74, 0.74, 0.66][alivio()])
+func alivio() -> int: return clampi(int(opcoes.ajuste), 0, 4) if opcoes.auto else 0   ## 1 e 2 baixam a resolução; 2 rareia o capim; 3 tira as sombras; 4 trava em 30 quadros

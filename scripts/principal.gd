@@ -632,8 +632,19 @@ func voltar_cidade() -> void:
 var _t = 0.0
 var no_golpe = false   ## golpe de suprema: o corpo do atingido brilha pouco, para não esconder o efeito
 var _auto = 0.0
+func alivia() -> void: mundo.sol.shadow_enabled = Jogo.opcoes.sombras and Jogo.alivio() < 3; for k in mundo._grama.keys(): mundo._grama[k].queue_free(); mundo._grama.erase(k)
+var _ritmo := [0.0, 0, 0]   ## [segundos medidos, quadros, medições ruins seguidas]
+var mede_ritmo := DisplayServer.get_name() != "headless" and not "--roteiro" in " ".join(OS.get_cmdline_user_args())
+func ritmo(d: float) -> void:   ## engasgou por 9 segundos seguidos: alivia um degrau do gráfico e guarda
+	if d > 0.5 or _t < 8.0 or not DisplayServer.window_is_focused(): _ritmo = [0.0, 0, 0]; return   # carregando ou em segundo plano não conta
+	_ritmo[0] += d; _ritmo[1] += 1
+	if _ritmo[0] < 3.0: return
+	var q: float = _ritmo[1] / _ritmo[0]; _ritmo[0] = 0.0; _ritmo[1] = 0; _ritmo[2] = _ritmo[2] + 1 if q < minf(60.0, Engine.max_fps if Engine.max_fps > 0 else 60) * 0.62 else 0
+	if _ritmo[2] < 3 or not Jogo.opcoes.auto or Jogo.alivio() >= 4: return
+	_ritmo[2] = 0; Jogo.opcoes.ajuste = Jogo.alivio() + 1; Jogo.guarda_opcoes(); alivia(); hud.avisa("Gráfico ajustado para o jogo correr liso", Color("b8e8ff"))
 func _process(d: float) -> void:
 	if not pronto: return
+	if mede_ritmo and jogador and Jogo.jogando: ritmo(d)
 	_t += d; RenderingServer.global_shader_parameter_set("vento_t", fmod(_t, 3600.0))
 	if Jogo.jogando: Jogo.tempo += d / 960.0; Jogo.contagem.segundos += d; _auto += d
 	if _auto > ((8.0 if Rede.online else maxf(1.5, Jogo.custo * 0.15)) if Jogo.sujo else (25.0 if Rede.online else 8.0)) and jogador and not Jogo.viajando: _auto = 0.0; Jogo.sujo = false; salva_tudo()   # mudou algo: salva logo; andando: a cada 8 segundos
