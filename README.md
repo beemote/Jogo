@@ -2,6 +2,14 @@
 
 RPG de mundo aberto visto de cima, feito em Godot 4.3. Toda a arte sai de scripts do Blender e todos os sons são gerados por programa.
 
+## Personagens, monstros e troca de equipamento (4.2)
+- Mãos: os dedos fecham para a palma (`corpo.py` para a geração se fecharem para as costas da mão). `python3 testes/anatomia.py` confere punho, cotovelo, joelho e pegada em todos os movimentos.
+- Roupas, armaduras, rosto e cabelo: `trajes.py` (peças) em cima de `alfaiate.py` (costura, debrum, sombra). Uso: `python arte/escultor/trajes.py . todos|peito_placa,cabeca_pano_b`.
+- Monstros, bichos e montarias: `bestiario.py` (`python arte/escultor/bestiario.py . todos|lobo,golem`). Anatomia e movimentos continuam em `fauna.py`/`fauna2.py`; pelo em mechas, pedra lapidada e peças próprias ficam no bestiário.
+- Mochila mostra o personagem vestido (`scripts/boneco.gd`). Ícones de arma e roupa saem dos modelos: `testes/icones.gd`.
+- Nível alto acende o metal na cor do nível (`poder` em `shaders/vivo.gdshader`).
+- Prova da troca: foto 45. Depois de gerar peças: `python3 testes/prepara_tex.py; bash testes/importa.sh`.
+
 ## Coleta, movimento e cenário (4.1)
 - O botão de ação pega sempre o que está mais perto (`perto_de_mim` em `scripts/principal.gd`); só quem está atacando passa na frente.
 - Um gesto e uma ferramenta por ofício: minerar, cortar, ceifar, esfolar e pescar (`lida` em `arte/escultor/passos.py`, tabela `OFICIO` em `scripts/jogador.gd`).

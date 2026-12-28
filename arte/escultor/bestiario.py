@@ -66,19 +66,22 @@ def olho2(s, x, y, z, r, cor='#ffb03a', orb=True, pál='#17120e'):   # olho asse
         lz.elip((c + n * R_ * .06) * m, np.array((R_ * 1.15, R_ * .80, R_ * .55)), osso='cabeca', R=M * np.array((sd, 1, 1)))
 Fera.olho = olho2
 def nuca(s, L, larg=.24, n=60, y1=.06, alem=0.):   # pelo curto atrás dos olhos, bochecha e nuca
-    iB = np.linalg.inv(s.B); kc = CABECA.get(s.nome, 1.16 if feroz(s.nome) else 1.10); loc = lambda P: (P - s.H) @ iB.T / kc; d = s.B @ V3(0, -1, -.25); mechas(s, s.corpo, s.base, L, larg, lambda P: (lambda q: (q[:, 1] < y1) & (q[:, 1] > -.16) & (np.abs(q[:, 2]) < .22) & (np.abs(q[:, 0]) < .3))(loc(P)), n, d / s.e, .28)
+    iB = np.linalg.inv(s.B); kc = CABECA.get(s.nome, 1.16 if feroz(s.nome) else 1.10); loc = lambda P: (P - s.H) @ iB.T / kc; d = s.B @ V3(0, -1, -.25); o = orelhas(s); mechas(s, s.corpo, s.base, L, larg, lambda P: ~o(P) & (lambda q: (q[:, 1] < y1) & (q[:, 1] > -.16) & (np.abs(q[:, 2]) < .22) & (np.abs(q[:, 0]) < .3))(loc(P)), n, d / s.e, .28)
 Fera.quad = quad2; CABECA = {'urso_neve': 1.02, 'esqueleto': 1.22, 'golem': 1.0, 'golem_gelo': 1.0, 'golem_brasa': 1.0, 'ente': 1.05, 'rainha_raiz': 1.0}; CLARO = {'urso_neve': .66, 'lobo_neve': .72, 'capivara': .95}
 # ================================================================ pintura por matéria
 def tinta(mat, d=(0, 1, -.35), g=None, base=None):
-    musgo = getattr(g, 'musgo', 0) if g is not None else 0; topo = getattr(g, 'topo', None) if g is not None else None
+    musgo = getattr(g, 'musgo', 0) if g is not None else 0; topo = getattr(g, 'topo', None) if g is not None else None; n_ = ATUAL[0].nome if g is not None and ATUAL[0] else ''
     def f(P, N, c, h):
         if base is not None: c = np.clip(base(P), 0, 1)
+        pl = getattr(g, 'placas', None) if g is not None else None
+        if pl is not None: v = pl(P); h = h + v; c = c * np.clip(1 + (v - np.median(v)) * 55, .42, 1.18)[:, None]   # emenda de placa e escama: sulco escuro
         br = ruido(P * 7, 4); fi = ruido(P * 60, 6)
         if mat == 'cabelo': a = fluxo(P, d, .0075, .10, 3); b = fluxo(P, d, .028, .16, 5); c = c * (1.02 + .20 * a + .22 * b + .08 * br)[:, None]; h = h + .0012 * a + .0030 * b
         elif mat == 'pedra':
             ru = ruido(P * 21, 9); e, _, _ = celulas(P, .115, 8); ra = sst(.055, .0, e) * sst(-.1, .35, ruido(P * 4.5, 12)); c = c * (1.02 + .14 * br + .10 * ru + .06 * fi)[:, None]; c = c * (1 - .55 * ra)[:, None]; h = h + .0012 * ru + .0005 * fi - .004 * ra
             if musgo: k = sst(.30, .72, N[:, 2] * .8 + .45 * br + .25 * ru + (musgo - .55)); c = c + (k * .92)[:, None] * (np.array((.25, .31, .11)) * (1 + .30 * fi + .2 * ru)[:, None] - c); h = h + .003 * k * (1 + fi)
-            if topo: k = sst(.35, .60, N[:, 2] + .18 * br + topo[1] - .5); c = c + k[:, None] * (np.array(hexa(topo[0])) - c); h = h + .004 * k
+            if n_ == 'golem_brasa': bz = sst(.034, .004, e) * sst(-.25, .15, ruido(P * 4.5, 12)); ha = sst(.075, .02, e) * sst(-.25, .15, ruido(P * 4.5, 12)); c = c + (.45 * ha)[:, None] * (np.array((.55, .13, .04)) - c); c = c + bz[:, None] * (np.array((1., .52, .10)) - c)
+            if topo: k = sst(.55, .85, N[:, 2] + .18 * br); c = c + .75 * k[:, None] * (np.array((.74, .84, .92)) - c); h = h + .004 * k
         elif mat in ('casca', 'madeira'):
             a = fluxo(P, d, .017, .22, 2); b = fluxo(P, d, .006, .12, 7); c = c * (1.05 + .34 * a + .14 * b + .10 * br)[:, None]; h = h + .0042 * a + .0010 * b
             if musgo: k = sst(.25, .65, N[:, 2] * .8 + .5 * br + .3 * fi + musgo - .5); c = c + (k * .85)[:, None] * (np.array((.25, .31, .12)) * (1 + .3 * fi)[:, None] - c)
@@ -112,7 +115,7 @@ def pesos_de(g):
         return r
     return f
 def de_grupo(s, ch, g, alvo):
-    g.tufo = 0; g.desloca = None; r = motor.malha_de(g)
+    g.placas = getattr(g, 'desloca', None); g.tufo = 0; g.desloca = None; r = motor.malha_de(g)
     if r is None: return None
     V, F = r; V = lisa(V, F, (1 if g.mat == 'casca' else 4) if ch == 'corpo' else 2); H = s.H if ch == 'corpo' and hasattr(s, 'H') and 'pescoco2' in s.O else None; V, F = reduz(V, F, alvo, H, .30 * max(1., getattr(s, 'e', 1.))); f = V[F]; a = np.linalg.norm(np.cross(f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]), axis=1); F = F[a > 1e-10]
     if (np.cross(V[F[:, 0]], V[F[:, 1]]) * V[F[:, 2]]).sum() < 0: F = F[:, ::-1]
@@ -154,7 +157,9 @@ def mechas(s, corpo, base, L, larg, onde=None, n=200, d=(0, 1, -.35), lift=.30, 
     s.pec.append(P_(V_, F__, 'pelo_', '#808080', w, N=N_, pinta=pt, tinge=corpo.tinge, ro=.60, fio=Fi_))
 # ================================================================ sai
 def pronto_(s, raiz, clipes=None, px=1024, tri=9000, vento={}, solto=False, escala=1.5):
-    px = PX_ or px; pre = list(s.pec); s.pec = []; extra = EXTRA.get(s.nome); gs = {c: g for c, g in s.gs.items() if g.p and c not in s.nus}; sf = {c: max(g.alvo, 40) for c, g in gs.items()}; T = sum(v for c, v in sf.items() if c != 'corpo') or 1; at = 4200 if any(gs[c].mat != 'cabelo' for c in ('corpo',) if c in gs) else 3400; at = 6200 if 'corpo' in gs and gs['corpo'].mat == 'casca' else at; k = min(1.5, 3600 / T); corpo = None; pt = PINTA.get(s.nome); pt and gs['corpo'].__setattr__('pinta', pt(s, gs['corpo']))
+    px = PX_ or px; pre = list(s.pec); s.pec = []; extra = EXTRA.get(s.nome); gs = {c: g for c, g in s.gs.items() if g.p and c not in s.nus}; sf = {c: max(g.alvo, 40) for c, g in gs.items()}; T = sum(v for c, v in sf.items() if c != 'corpo') or 1; at = 4200 if any(gs[c].mat != 'cabelo' for c in ('corpo',) if c in gs) else 3400; at = 6200 if 'corpo' in gs and gs['corpo'].mat == 'casca' else at; k = min(2.2, (6000 if '_sel' in s.nome or s.nome.startswith(('cavalo', 'capivara', 'touro_b')) else 3600) / T); corpo = None;
+    if solto: at, k, extra = 1500, min(1., 900 / T), None   # bicho de curral: vários na tela
+    pt = PINTA.get(s.nome); pt and gs['corpo'].__setattr__('pinta', pt(s, gs['corpo']))
     for c, g in gs.items():
         p = de_grupo(s, c, g, at if c == 'corpo' else int(max(60, sf[c] * k)))
         if p is None: print('VAZIO', c); continue
@@ -186,7 +191,9 @@ PINTA = dict(escorpiao=_escorp)
 def extra(*ns):
     def f(fn): [EXTRA.__setitem__(n, fn) for n in ns]; return fn
     return f
-def fora_da_cabeca(s, e=.17): q = s.q(0, .10, 0); return lambda P: np.linalg.norm((P - q) / (1, 1.5, 1), axis=1) > e * s.e
+def orelhas(s):   # a orelha fica sem mecha em cima
+    iB = np.linalg.inv(s.B); kc = CABECA.get(s.nome, 1.16 if feroz(s.nome) else 1.10); return lambda P: (lambda q: (q[:, 2] > .078) & (np.abs(q[:, 0]) > .035) & (np.abs(q[:, 1]) < .13))((P - s.H) @ iB.T / kc)
+def fora_da_cabeca(s, e=.17): q = s.q(0, .10, 0); o = orelhas(s); return lambda P: (np.linalg.norm((P - q) / (1, 1.5, 1), axis=1) > e * s.e) & ~o(P)
 @extra('lobo', 'lobo_neve', 'lobo_sela')
 def _(s):
     lo = fora_da_cabeca(s, .125); hs = s.hs; se = s.nome.endswith('sela'); z = lambda P: P[:, 2]; mechas(s, s.corpo, s.base, lambda P: .105 + .055 * sst(.3, -.6, P[:, 1]) * sst(.5, .9, z(P)), .21, lambda P: lo(P) & (z(P) > .44 * hs) & ((not se) | (np.abs(P[:, 1]) > .34)), 300, (0, 1, -.40), .26)
@@ -197,6 +204,16 @@ def _(s):
     lo = fora_da_cabeca(s, .165); hs = s.hs; se = s.nome.endswith('sela'); e = hs / 1.10; z = lambda P: P[:, 2]; mechas(s, s.corpo, s.base, lambda P: .15 * e * (.8 + .4 * sst(.4, .9, z(P) / hs)), .21, lambda P: lo(P) & (z(P) > .34 * hs) & ((not se) | (np.abs(P[:, 1]) > .36)), 380, (0, 1, -.55), .24); mechas(s, s.corpo, s.base, .15 * e, .21, lambda P: (z(P) < .62 * hs) & (z(P) > .24 * hs), 120, (0, .35, -1), .30); nuca(s, .10 * e, .24, 80, .075)
 @extra('onca', 'onca_selada')
 def _(s): lo = fora_da_cabeca(s, .12); mechas(s, s.corpo, s.base, .060, .30, lambda P: (P[:, 1] < -.30) & (P[:, 1] > -.75) & lo(P) & (P[:, 2] < .95) & (P[:, 2] > .50), 60, (0, .5, -1), .35)
+@extra('ema', 'ema_brava', 'ema_sela')
+def _(s):
+    se = s.nome.endswith('sela'); W = s.corpo.osso; z0 = s.O['quadril'][1][2]
+    def tronco(P): w = W(P); q = sum((np.asarray(w[b]) for b in w if b in ('quadril', 'coluna', 'peito')), np.zeros(len(P))); return (q > .62) & (P[:, 2] > z0 - .30) & ((not se) | (np.abs(P[:, 1]) > .24))
+    mechas(s, s.corpo, s.base, .17, .26, tronco, 190, (0, 1, -.35), .22); mechas(s, s.corpo, s.base, .24, .22, lambda P: tronco(P) & (P[:, 1] > .12), 46, (0, 1, -.75), .30)
+@extra('ente', 'rainha_raiz')
+def _(s):   # dedos de raiz, um por um
+    O = s.O
+    for sd, l in LADOS:
+        m0, m1 = (np.array(O['mao' + l][i]) for i in (1, 2)); dm = N0_(m1 - m0); sx = V3(0, -1, .1); L = [tubo([m0 - dm * .06 + sx * (.03 - .015 * i), m0 + dm * .06 + sx * (.055 - .028 * i), m0 + v * .17, m0 + v * .26 + (-sd * .05, 0, -.03), m0 + v * .33 + (-sd * .10, 0, -.08)], np.array((.040, .036, .028, .020, .002)), 6, False, (0, 0, 1), 1., False) for i in range(5) for v in [dm + sx * (.55 - .28 * i) + (-sd * .10, 0, 0)]]; s_add(s, junta(*L), 'casca_', s.gs['corpo'].cor0, 'mao' + l, pinta=tinta('casca', (0, 0, 1), s.gs['corpo']), ro=.82)
 # ---------------------------------------------------------------- ferro velho e trapo para quem anda em pé
 def concha(s, c, n, cima, lg, al, curva, osso, mat='aco', cor='#6b625c', nu=9, nv=6, bico=.0, esp=.006, **a):
     """Placa curva de armadura: centro c, olhando para n; lg/al em metros; curva = quanto abraça (radianos)."""
@@ -245,7 +262,9 @@ def _(s):
     trapo(s, pe + (0, .130, .23), (0, 1, .1), .17, .78, 'peito', '#6a2f2a', 12, 8, .028, 1.35, .25, .22)
     H = s.H + (V3(0, -.012, .150) * 1.22); an = np.arange(20) * T2 / 20; pf = [(.112, -.016), (.130, -.024), (.132, -.010), (.106, .014), (.104, .045), (.080, .090), (.036, .120), (.0, .128)]; X = np.stack([H + np.column_stack((np.cos(an) * r, np.sin(an) * r * 1.16, np.full(20, z) + .018 * np.sin(an) * (r > .11))) for r, z in pf], 1); V, F, N, _ = grade(X, True, 0, True, H); s_add(s, (V, F, N, []), 'aco', fe2, 'cabeca', gasto=1.); s_add(s, tubo([H + (0, -.128, .018), H + (0, -.075, .096), H + (0, .0, .132), H + (0, .080, .092), H + (0, .120, .020)], .011, 6), 'ouro', ou, 'cabeca')
     Q = [tubo([H + (0, -.02 + .024 * i, .125 - .3 * (.02 * i) ** 1), H + (0, .05 + .03 * i, .215 - .012 * i), H + (.0, .14 + .034 * i, .20 - .030 * i)], np.array((.012, .018, .001)), 4, False, (1, 0, 0), .4, False) for i in range(5)]; s_add(s, junta(*Q), 'pano', '#8a2f2a', 'cabeca')
-_e0 = F_['esqueleto']
+_c0 = F_['capivara']
+def _cap(n): r = _c0(n); r[0].nus.add('dente'); return r
+F_['capivara'] = _cap; _e0 = F_['esqueleto']
 def _esq(n): r = _e0(n); r[0].nus |= {'ferro', 'pano'}; return r
 F_['esqueleto'] = _esq
 # ================================================================ linha de comando

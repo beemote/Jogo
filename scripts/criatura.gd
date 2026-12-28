@@ -23,7 +23,7 @@ var rp = Vector3.ZERO
 var rg = 0.0
 const GENTE := ["rival", "cacador", "rei_ferro", "monge", "druida", "cavaleiro", "encantado", "ventania"]
 ## facções: armas, armadura, cor da roupa, cor da pele que brilha
-const FACCAO := {"monge": [["maca_a", "bastao_b", "luz_a", "luz_b"], "pano_f", Color(1.05, 0.95, 0.80)], "druida": [["vida_b", "fera_a", "fera_b", "vida_a"], "pano_c", Color(0.80, 1.25, 0.62)], "cavaleiro": [["espada_b", "lanca_b", "maca_b", "machado_b"], "placa_d", Color(0.95, 0.78, 0.80)], "encantado": [["arcano_b", "gelo_b", "arcano_a", "luvas_h"], "pano_e", Color(0.95, 1.0, 1.5)]}
+const FACCAO := {"monge": [["maca_a", "bastao_b", "luz_a", "luz_b"], "pano_f", Color(1.05, 0.95, 0.80)], "druida": [["vida_b", "fera_a", "fera_b", "vida_a"], "pano_c", Color(0.80, 1.25, 0.62)], "cavaleiro": [["espada_b", "lanca_b", "maca_b", "machado_b"], "placa_c", Color(0.95, 0.78, 0.80)], "encantado": [["arcano_b", "gelo_b", "arcano_a", "luvas_h"], "pano_e", Color(0.95, 1.0, 1.5)]}
 const VISUAL := [{"cabelo": "cabelo_curto", "cor_cabelo": 1, "barba": true, "pele": 2, "extra": ["mascara"]}, {"cabelo": "cabelo_longo", "cor_cabelo": 2, "barba": false, "pele": 1, "extra": ["mascara"]}, {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": true, "pele": 3}]
 func montar(tp: String, nivel: int, g: Dictionary, k: int) -> void:
 	tipo = tp; t = nivel; grupo = g; lado = 1; var b: Array = Dados.BICHOS[tp]; nome = b[0]; chefe = g.get("chefe", ""); lider = g.get("lider", false) and k == 0
@@ -32,8 +32,8 @@ func montar(tp: String, nivel: int, g: Dictionary, k: int) -> void:
 	if tp in GENTE: _gente(tp, k)
 	elif tp == "bandido":
 		corpo = Pecas.cena("gente").instantiate(); add_child(corpo); var v: Dictionary = VISUAL[k % 3].duplicate(); v["roupa"] = Color(0.85, 0.62, 0.5); v["t"] = t
-		var eq = {"peito": {"id": "peito_couro", "t": t}, "pes": {"id": "pes_couro", "t": t}, "arma": {"id": ["espada_a", "machado_a", "adagas_a"][k % 3], "t": t}}
-		if lider: eq.peito.id = "peito_placa"; eq["cabeca"] = {"id": "cabeca_couro", "t": t}; eq["capa"] = {"id": "capa", "t": t}; eq.arma.id = "machado_b"
+		var tr: String = ["", "_b", "_c"][(k + t) % 3]; var eq = {"peito": {"id": "peito_couro" + tr, "t": t}, "pes": {"id": "pes_couro" + tr, "t": t}, "arma": {"id": ["espada_a", "machado_a", "adagas_a"][k % 3], "t": t}}
+		if lider: eq.peito.id = "peito_placa_c"; eq.pes.id = "pes_placa_c"; eq["cabeca"] = {"id": "cabeca_placa_c", "t": t}; eq["capa"] = {"id": "capa", "t": t}; eq.arma.id = "machado_b"
 		mats = Jogador.pinta(corpo, v, eq); pega = Jogador.pegada(eq); Jogador.arma(corpo.find_children("*", "Skeleton3D", true, false)[0], eq, {})
 	else:
 		corpo = Pecas.cena("esqueleto" if tp.begins_with("esqueleto") else tp).instantiate(); add_child(corpo); mats = Pecas.veste(corpo, tinta)
@@ -56,15 +56,18 @@ func _gente(tp: String, k: int) -> void:
 	if tp == "rival": var R: Array = Dados.RIVAIS[int(grupo.rival)]; ar = R[1]; tipo_a = R[2]
 	if tp == "cacador": ar = Dados.ARMAS.keys()[s % Dados.ARMAS.size()] + "_" + Itens.FORMAS[[0, 0, 1, 3][(s / 29) % 4] if t < 5 else [0, 1, 3, 4, 5, 2][(s / 29) % 6]]; tipo_a = ["placa", "couro", "pano"][(s / 18) % 3]; v["extra"] = ["mascara"]; v["t"] = t
 	if FACCAO.has(tp): var f: Array = FACCAO[tp]; ar = f[0][k % 4]; tipo_a = f[1]; v["roupa"] = f[2]; if tp == "encantado": v.cor_cabelo = 6; v["fada"] = 1
-	var eq := {"arma": {"id": ar, "t": t, "e": 1 if t > 3 else 0}, "peito": {"id": "peito_" + tipo_a, "t": t}, "pes": {"id": "pes_" + tipo_a, "t": t}, "capa": {"id": "capa", "t": t}}
-	if tp == "rei_ferro": v["roupa"] = Color(0.80, 0.72, 0.78); v.barba = true; v.cabelo = "cabelo_longo"; v.cor_cabelo = 5; eq.capa.t = 5; eq.peito.t = 1; eq.pes.t = 1
+	var cj := tipo_a   # cada um com o seu conjunto: quanto maior o nível, mais variedade
+	if tp in ["rival", "cacador"]: cj += ["", "_b", "_c", "_d", "_e", "_f"][(s / 11) % clampi(t, 1, 6)]
+	var eq := {"arma": {"id": ar, "t": t, "e": 1 if t > 3 else 0}, "peito": {"id": "peito_" + cj, "t": t}, "pes": {"id": "pes_" + cj, "t": t}, "capa": {"id": "capa", "t": t}}
+	if tp == "rei_ferro": v["roupa"] = Color(0.80, 0.72, 0.78); v.barba = true; v.cabelo = "cabelo_longo"; v.cor_cabelo = 5; eq.capa.t = 5; eq.peito = {"id": "peito_placa_d", "t": 6}; eq.pes = {"id": "pes_placa_d", "t": 6}; eq["cabeca"] = {"id": "cabeca_placa_d", "t": 6}
 	elif tp == "ventania": v.cabelo = "cabelo_longo"; v.cor_cabelo = 6; v.barba = false; v.pele = 0; v["fada"] = 1; eq.peito.id = "peito_pano_e"; eq.pes.id = "pes_pano_e"; eq.arma.id = "luz_h"; eq.arma.e = 4; eq.capa.id = "capa_lumiar"
 	elif FACCAO.has(tp):
-		eq["cabeca"] = {"id": "cabeca_" + tipo_a, "t": t}
+		eq["cabeca"] = {"id": "cabeca_" + cj, "t": t}
 		if tp != "cavaleiro" and k > 0: eq.erase("capa")
-	elif s % 2 == 0: eq["cabeca"] = {"id": "cabeca_" + tipo_a, "t": t}
+	elif s % 2 == 0: eq["cabeca"] = {"id": "cabeca_" + cj, "t": t}
 	mats = Jogador.pinta(corpo, v, eq); pega = Jogador.pegada(eq); var esq: Skeleton3D = corpo.find_children("*", "Skeleton3D", true, false)[0]; Jogador.arma(esq, eq, {})
-	if tp in ["rei_ferro", "ventania"]: var b := Jogador.anexa(esq, "cabeca"); var c := Pecas.inst("coroa"); b.add_child(c); c.position.y = 0.21; c.scale = Vector3.ONE * 1.12; return
+	if tp == "rei_ferro": return
+	if tp == "ventania": var b := Jogador.anexa(esq, "cabeca"); var c := Pecas.inst("coroa"); b.add_child(c); c.position.y = 0.21; c.scale = Vector3.ONE * 1.12; return
 	var l := Dados.linha(ar); arma = Dados.ARMAS[l]; habs = [arma.q[s % 2], arma.w[(s / 2) % 2], arma.e[Dados.var_de(ar)], Dados.HAB_ARM["peito_" + tipo_a]]; if FACCAO.has(tp): habs = [habs[0], habs[1]]
 	if k == 0 and tp == "rival": grupo["nome"] = Dados.RIVAIS[int(grupo.rival)][0]
 func agro(a: Ator, chama := true) -> void:
