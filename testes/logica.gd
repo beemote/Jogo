@@ -405,4 +405,4 @@ func p27() -> void:   # pinça de zoom (EXTRA=--toque): dois dedos aproximam e a
 	comeca("espada_b", 4, "placa"); await espera(0.5); ok(P.toque, "modo toque"); P.zoom = 16.0; var a := Vector2(560, 250); var b := Vector2(660, 250)
 	await dedo(a, true, 1); await dedo(b, true, 2); await arrasta(b + Vector2(100, 0), 2); ok(P.zoom < 13.0, "não aproximou: %.1f" % P.zoom)
 	await arrasta(b, 2); ok(absf(P.zoom - 16.0) < 0.1, "não voltou: %.1f" % P.zoom); await dedo(a, false, 1); await dedo(b, false, 2); ok(P.dedos.is_empty(), "dedo preso")
-	P.jogador.parar(); var p0 = P.jogador.position; await toca(Vector2(760, 330)); await espera(1.0); ok(P.jogador.position.distance_to(p0) > 0.5, "um dedo não anda depois da pinça"); fim()
+	P.jogador.parar(); var p0 = P.jogador.position; await toca(Vector2(760, 330)); await espera(1.0); ok(P.jogador.position.distance_to(p0) > 0.5, "um dedo não anda depois da pinça"); print("RUINS ", ruins); fim()
