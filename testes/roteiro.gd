@@ -322,3 +322,12 @@ func p44() -> void:   # vídeo da coleta: corre, faz os quatro ofícios e colhe 
 		if q == "minerio": var c = bicho("lobo", 2, r.p.x + 4.0, r.p.z + 1.0)[0]; c.vida = 30; J.mandar({"tipo": "bater", "alvo": c}); await espera(2.6)
 		J.mandar({"tipo": "coletar", "alvo": r}); await espera(4.2)
 	limpa_(); Input.action_press("ui_right"); await espera(1.3); Input.action_press("ui_down"); await espera(1.0); Input.action_release("ui_right"); await espera(1.0); Input.action_release("ui_down"); await espera(1.0); fim()
+func p45() -> void:   # trocar de equipamento tem de mudar o personagem: do jeito que o dono joga (mochila -> equipar)
+	comeca("espada_a", 2, "placa"); await espera(0.5); Jogo.missao = 99; P.hud.visible = false; P.grupos.clear(); var J = P.jogador; P.zoom = 4.6; P.zoom_v = 4.6
+	for g in Dados.TALENTOS: for k in Dados.TALENTOS[g]: Jogo.talentos[k] = [100, 0.0]
+	Jogo.equip.erase("capa"); Jogo.mudou.emit(); await espera(0.5); var L := []; var F := Image.create(8 * 250, 420, false, Image.FORMAT_RGB8)
+	for q in [[], ["machado_b", 3], ["arco_c", 4], ["fogo_b", 5], ["peito_couro_b", 4], ["cabeca_pano_e", 5], ["pes_couro_c", 3], ["cabeca_placa_f", 6, "peito_placa_f", "pes_placa_f"]]:
+		for x in q: if x is String: Jogo.mochila.append(Jogo.it(x, q[1])); print("equipou ", x, " ", Jogo.equipar(Jogo.mochila.size() - 1))
+		await espera(0.6); await RenderingServer.frame_post_draw; var im := get_viewport().get_texture().get_image(); im.convert(Image.FORMAT_RGB8); var c := im.get_size() / 2; F.blit_rect(im, Rect2i(c.x - 125, c.y - 230, 250, 420), Vector2i(L.size() * 250, 0)); L.append(q)
+		print("no corpo: ", J.esq.get_children().map(func(m): return m.name), " mao ", J.mao.keys().map(func(k): return J.mao[k].get_meta("nome", "?")))
+	F.save_png(out + "/45troca.png"); P.hud.visible = true; P.hud.janela("mochila"); await espera(0.4); await foto("45mochila"); fim()

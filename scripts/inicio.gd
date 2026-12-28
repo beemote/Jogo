@@ -118,7 +118,7 @@ func _ops() -> void:
 	_linha("Pele", L, visual.pele, func(x): visual.pele = x); _linha("Barba", [[false, "Sem"], [true, "Com"]], visual.barba, func(x): visual.barba = x); L = []; for a in Dados.ARMAS: L.append([a, Dados.ARMAS[a].n[0].replace("Cajado de ", "").replace("Cajado da ", "").replace("Cajado ", "")])
 	_linha("Primeira arma (dá para usar todas depois)", L, arma, func(x): arma = x); _linha("Começo", [[true, "Desde o acampamento"], [false, "Direto na cidade"]], completo, func(x): completo = x); var tp = "pano" if Dados.ARMAS[arma].anim[0] == "conjurar" else ("placa" if arma in ["martelo", "machado", "espada", "lanca", "maca"] else "couro"); var eq = {"arma": {"id": arma + "_a", "t": 1}, "peito": {"id": "peito_" + tp, "t": 1}, "pes": {"id": "pes_" + tp, "t": 1}}; Jogador.pinta(boneco, visual, eq); var esq: Skeleton3D = boneco.find_children("*", "Skeleton3D", true, false)[0]
 	for x in esq.get_children(): if x is BoneAttachment3D: esq.remove_child(x); x.queue_free()
-	Jogador.arma(esq, eq, {}); boneco.set_meta("tp", tp)
+	Jogador.arma(esq, eq, {}); boneco.set_meta("tp", tp); var par: String = "parado" + Jogador.pegada(eq); if Pecas.anima(boneco).current_animation != par: Pecas.anima(boneco).play(par, 0.2)
 var l_nome: Label
 func _pronto() -> void:
 	var n = nome.text.strip_edges(); if n == "": n = "Viajante"

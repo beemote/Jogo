@@ -34,11 +34,11 @@ func montar(tp: String, nivel: int, g: Dictionary, k: int) -> void:
 		corpo = Pecas.cena("gente").instantiate(); add_child(corpo); var v: Dictionary = VISUAL[k % 3].duplicate(); v["roupa"] = Color(0.85, 0.62, 0.5); v["t"] = t
 		var eq = {"peito": {"id": "peito_couro", "t": t}, "pes": {"id": "pes_couro", "t": t}, "arma": {"id": ["espada_a", "machado_a", "adagas_a"][k % 3], "t": t}}
 		if lider: eq.peito.id = "peito_placa"; eq["cabeca"] = {"id": "cabeca_couro", "t": t}; eq["capa"] = {"id": "capa", "t": t}; eq.arma.id = "machado_b"
-		mats = Jogador.pinta(corpo, v, eq); Jogador.arma(corpo.find_children("*", "Skeleton3D", true, false)[0], eq, {})
+		mats = Jogador.pinta(corpo, v, eq); pega = Jogador.pegada(eq); Jogador.arma(corpo.find_children("*", "Skeleton3D", true, false)[0], eq, {})
 	else:
 		corpo = Pecas.cena("esqueleto" if tp.begins_with("esqueleto") else tp).instantiate(); add_child(corpo); mats = Pecas.veste(corpo, tinta)
 		if tp.begins_with("esqueleto"): Jogador.arma(corpo.find_children("*", "Skeleton3D", true, false)[0], {"arma": {"id": "gelo_b" if tp.ends_with("mago") else ["espada_a", "machado_a"][k % 2], "t": t}, "mao2": {"id": "escudo_a", "t": t}} if tp == "esqueleto" and k % 2 == 0 else {"arma": {"id": "raio_a" if tp.ends_with("mago") else "machado_a", "t": t}}, {})
-	anim = Pecas.anima(corpo); anim.play("parado"); anim.seek(randf() * 2, true); corpo.scale = Vector3.ONE * e * (1.0 + 0.04 * (k % 3))
+	anim = Pecas.anima(corpo); anim.play(gesto_de("parado")); anim.seek(randf() * 2, true); corpo.scale = Vector3.ONE * e * (1.0 + 0.04 * (k % 3))
 	var mv = 1.0; var md = 1.0
 	if lider: mv = 3.2; md = 1.25
 	if tp == "rival": mv = 4.4 / (1.0 + 0.45 * (int(g.n) - 1)); md = 1.0
@@ -63,7 +63,7 @@ func _gente(tp: String, k: int) -> void:
 		eq["cabeca"] = {"id": "cabeca_" + tipo_a, "t": t}
 		if tp != "cavaleiro" and k > 0: eq.erase("capa")
 	elif s % 2 == 0: eq["cabeca"] = {"id": "cabeca_" + tipo_a, "t": t}
-	mats = Jogador.pinta(corpo, v, eq); var esq: Skeleton3D = corpo.find_children("*", "Skeleton3D", true, false)[0]; Jogador.arma(esq, eq, {})
+	mats = Jogador.pinta(corpo, v, eq); pega = Jogador.pegada(eq); var esq: Skeleton3D = corpo.find_children("*", "Skeleton3D", true, false)[0]; Jogador.arma(esq, eq, {})
 	if tp in ["rei_ferro", "ventania"]: var b := Jogador.anexa(esq, "cabeca"); var c := Pecas.inst("coroa"); b.add_child(c); c.position.y = 0.21; c.scale = Vector3.ONE * 1.12; return
 	var l := Dados.linha(ar); arma = Dados.ARMAS[l]; habs = [arma.q[s % 2], arma.w[(s / 2) % 2], arma.e[Dados.var_de(ar)], Dados.HAB_ARM["peito_" + tipo_a]]; if FACCAO.has(tp): habs = [habs[0], habs[1]]
 	if k == 0 and tp == "rival": grupo["nome"] = Dados.RIVAIS[int(grupo.rival)][0]

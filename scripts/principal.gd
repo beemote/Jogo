@@ -130,10 +130,10 @@ func _npcs() -> void:
 		var v = {"cabelo": (["cabelo_coque", "cabelo_longo"][mx % 2] if fem else "cabelo_curto"), "cor_cabelo": [1, 0, 5, 2, 4, 1, 0, 5][mx % 8], "barba": not fem and mx % 3 != 0, "pele": [1, 3, 2, 0, 4][mx % 5], "extra": [r[2]] if r[2] != "" else [], "t": 1}
 		var eq = {"pes": {"id": "pes_" + r[1], "t": r[3]}}; if r[0] != "peito_nu": eq["peito"] = {"id": r[0], "t": r[3]}
 		if of == "casa_torre": eq["cabeca"] = {"id": "cabeca_pano", "t": 5}
-		Jogador.pinta(c, v, eq); var a = Pecas.anima(c); a.play("parado"); a.seek(k * 0.37, true); mundo.solida(p, true); npcs.append({"no": n, "of": of, "p": p, "r": 2.4, "anim": a, "nome": pe[0], "titulo": Dados.OFICINAS[of][0] if of != "arena" or Mundo.eh_porto() else "Arena"}); k += 1
+		Jogador.pinta(c, v, eq); var a = Pecas.anima(c); a.play("parado_l"); a.seek(k * 0.37, true); mundo.solida(p, true); npcs.append({"no": n, "of": of, "p": p, "r": 2.4, "anim": a, "nome": pe[0], "titulo": Dados.OFICINAS[of][0] if of != "arena" or Mundo.eh_porto() else "Arena"}); k += 1
 	for g in [[4.0, 40.5, 0], [-4.0, 40.5, 0], [4.0, -40.5, PI], [-4.0, -40.5, PI], [40.5, 4.0, PI / 2], [40.5, -4.0, PI / 2], [-40.5, 4.0, -PI / 2], [-40.5, -4.0, -PI / 2]]:
 		var n = Node3D.new(); n.position = Vector3(g[0], 2, g[1]); n.rotation.y = g[2]; add_child(n); var c = Pecas.cena("gente").instantiate(); n.add_child(c); var eq = {"cabeca": {"id": "cabeca_placa", "t": 4}, "peito": {"id": "peito_placa", "t": 4}, "pes": {"id": "pes_placa", "t": 4}, "capa": {"id": "capa", "t": 4}, "arma": {"id": "espada_a", "t": 3}, "mao2": {"id": "escudo_b", "t": 4}}
-		Jogador.pinta(c, {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": false, "pele": 1}, eq); Jogador.arma(c.find_children("*", "Skeleton3D", true, false)[0], eq, {}); var a = Pecas.anima(c); a.play("parado"); a.seek(randf(), true); npcs.append({"no": n, "of": "", "p": n.position, "r": 2.4, "anim": a, "nome": "Guarda", "titulo": ""})
+		Jogador.pinta(c, {"cabelo": "cabelo_curto", "cor_cabelo": 0, "barba": false, "pele": 1}, eq); Jogador.arma(c.find_children("*", "Skeleton3D", true, false)[0], eq, {}); var a = Pecas.anima(c); a.play("parado" + Jogador.pegada(eq)); a.seek(randf(), true); npcs.append({"no": n, "of": "", "p": n.position, "r": 2.4, "anim": a, "nome": "Guarda", "titulo": ""})
 	_baus_mundo()
 func _baus_mundo() -> void:
 	for b in mundo.dados.baus: var i = Pecas.inst("bau"); i.position = Vector3(b[0], mundo.h(b[0], b[1]), b[1]); i.rotation.y = randf() * TAU; add_child(i); baus.append({"no": i, "p": i.position, "t": int(b[2]), "cheio": true, "volta": 0.0, "tipo": "bau", "r": 1.7})
@@ -236,7 +236,7 @@ func _tumulo() -> void:
 	tumulo_no = Pecas.inst("bau"); tumulo_no.position = Vector3(Jogo.tumulo.x, mundo.h(Jogo.tumulo.x, Jogo.tumulo.z), Jogo.tumulo.z); add_child(tumulo_no); efe.en("coluna", "luz", Vector3.ZERO, Vector3(0.7, 5, 0.7), 0, {"pai": tumulo_no, "forca": 0.8})
 func renascer() -> void:
 	if on and not Jogo.equip.has("arma"): Jogo.equip["arma"] = Jogo.it(Jogo.primeira + "_a", 1); Jogo.equip["peito"] = Jogo.it("peito_couro", 1); Jogo.equip["pes"] = Jogo.it("pes_couro", 1); Jogo.mudou.emit()   # ninguém recomeça de mãos vazias
-	jogador.morto = false; jogador.vida = jogador.vida_max * 0.6; jogador.energia = jogador.energia_max; jogador.anim.play("parado"); ir_cidade()
+	jogador.morto = false; jogador.vida = jogador.vida_max * 0.6; jogador.energia = jogador.energia_max; jogador.anim.play(jogador.gesto_de("parado")); ir_cidade()
 func casa() -> Vector3: return Vector3(Mundo.pouso.x - 2.5, 0, Mundo.pouso.y + 1.5) if Jogo.no_pouso else Vector3(0, 0, 6.5)
 func ir_cidade() -> void:
 	var era = mundo.inst != null; _fecha_inst(); if Mundo.zona.id != Jogo.cidade: viajar(Jogo.cidade); return

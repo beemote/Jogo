@@ -3,6 +3,7 @@ class_name Jogador extends Ator
 const CABELO := [Color("4a3226"), Color("1e1a1c"), Color("8a5a2e"), Color("d8a850"), Color("a83e22"), Color("9a9aa4"), Color("3a5a8a"), Color("7a3a6a")]
 const PELES := [Vector3(1.20, 1.32, 1.40), Vector3(1.0, 1.0, 0.98), Vector3(0.72, 0.66, 0.60), Vector3(0.42, 0.35, 0.30), Vector3(0.22, 0.18, 0.155)]
 var pecas = {}
+var _vestido := ""
 var esq: Skeleton3D
 var mao = {}
 var montaria: Node3D
@@ -20,6 +21,7 @@ var anda_agora = false
 
 func montar() -> void:
 	corpo = Pecas.cena("gente").instantiate(); add_child(corpo); esq = corpo.find_children("*", "Skeleton3D", true, false)[0]; anim = Pecas.anima(corpo); lado = 0; nome = Jogo.nome; vestir(); vida = Jogo.vida_salva if Jogo.vida_salva > 0 else vida_max; vida = minf(vida, vida_max); energia = energia_max
+const COM_CABELO := ["cabeca_couro", "cabeca_couro_f", "cabeca_pano_b", "cabeca_pano_c", "cabeca_pano_f"]
 static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 	var usa = {visual.cabelo: 0}
 	if visual.barba: usa["barba"] = 0
@@ -27,15 +29,16 @@ static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 	if not eq.has("peito"): usa["peito_nu"] = 0
 	if not eq.has("pes"): usa["pes_nu"] = 0
 	var elmo: String = eq.cabeca.id if eq.has("cabeca") else ""
-	if elmo != "" and (not elmo.begins_with("cabeca_pano") or elmo in ["cabeca_pano_c", "cabeca_pano_d", "cabeca_pano_e"]): usa.erase(visual.cabelo)
-	if elmo.begins_with("cabeca_placa"): usa.erase("barba")
+	if elmo != "": usa.erase(visual.cabelo)
+	if elmo in COM_CABELO: usa["cabelo_base"] = 0   # chapéu e coroa deixam ver o cabelo dos lados
+	if elmo in ["cabeca_placa_d", "cabeca_placa_e", "cabeca_placa_f"]: usa.erase("barba")   # elmo fechado
 	else: usa["rosto"] = 0
 	if visual.has("extra"): for x in visual.extra: if x != "mascara" or elmo == "": usa[x] = visual.get("t", 1)
 	var r = []; var e: Skeleton3D = raiz.find_children("*", "Skeleton3D", true, false)[0]
 	for m in e.get_children(): if m is MeshInstance3D: m.free()   # fica só o que está vestido
 	for n in usa:
 		var m := MeshInstance3D.new(); var q: Array = Pecas.roupa(n); m.name = n; m.mesh = q[0]; m.skin = q[1]; e.add_child(m); m.skeleton = NodePath("..")
-		var s := Pecas.vivo("gente_" + n); s.set_shader_parameter("tinta", Dados.TINTA[int(usa[n])] if int(usa[n]) > 0 else Color(0.52, 0.50, 0.47)); s.set_shader_parameter("pele", PELES[int(visual.pele)])
+		var s := Pecas.vivo("gente_" + n); s.set_shader_parameter("tinta", Dados.TINTA[int(usa[n])] if int(usa[n]) > 0 else Color(0.52, 0.50, 0.47)); s.set_shader_parameter("pele", PELES[int(visual.pele)]); s.set_shader_parameter("poder", [0.0, 0.0, 0.0, 0.0, 0.10, 0.22, 0.36, 0.50, 0.65][clampi(int(usa[n]), 0, 8)])
 		if n.begins_with("cabelo") or n == "barba": s.set_shader_parameter("geral", _cab(int(visual.cor_cabelo)))
 		elif n == "capa": s.set_shader_parameter("geral", _cor(Itens.CAPAS[eq.capa.id][1] if eq.capa.id != "capa" else Color(0.92, 0.30, 0.26), 0.62))
 		elif visual.has("roupa") and (n.begins_with("peito") or n.begins_with("cabeca")): s.set_shader_parameter("geral", _cor(visual.roupa, 1.0))
@@ -44,15 +47,28 @@ static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 static func _cor(c: Color, f: float) -> Vector3: return Vector3(c.r, c.g, c.b) * f
 static func _cab(k: int) -> Vector3: var c: Color = CABELO[k].srgb_to_linear(); var y := c.get_luminance(); c = c.lerp(Color(y, y, y), 0.30); return Vector3(c.r, c.g, c.b) / 0.44
 func vestir() -> void:
-	mats = Jogador.pinta(corpo, Jogo.visual, Jogo.equip); _est_cor = Color(0, 0, 0, 0)
+	var ago := var_to_str([Jogo.visual, ["cabeca", "peito", "pes", "capa", "arma", "mao2", "kit"].map(func(s): return [Jogo.equip[s].id, Jogo.equip[s].t, Jogo.equip[s].get("e", 0)] if Jogo.equip.has(s) else 0)]); var trocou := ago != _vestido; _vestido = ago
+	if trocou: mats = Jogador.pinta(corpo, Jogo.visual, Jogo.equip); _est_cor = Color(0, 0, 0, 0)
 	num = Jogo.numeros(); var f = vida / maxf(vida_max, 1); vida_max = num.vida; vida = vida_max * f; energia_max = num.energia; energia = minf(energia, energia_max); atk = num.ataque; defesa = num.defesa; b_recarga = num.recarga; b_cura = num.cura; vel_base = 5.0 * (1.0 + num.vel)
-	segura(colhendo.get("fer", "")); if Jogo.montado and not Jogo.equip.has("montaria"): desmontar()
+	if trocou:
+		segura(colhendo.get("fer", ""))
+		if anim and tr_anim <= 0 and not morto and not Jogo.montado and colhendo.is_empty(): toca(tocando().get_slice("_", 0) if tocando().get_slice("_", 0) in ["andar", "correr"] else "parado", 1.0, 0.0, 0.18)   # muda o jeito de segurar na hora
+	if Jogo.montado and not Jogo.equip.has("montaria"): desmontar()
 static func anexa(e: Skeleton3D, osso: String) -> BoneAttachment3D: var b = BoneAttachment3D.new(); b.bone_name = osso; e.add_child(b); return b
 func segura(ferramenta: String) -> void:
 	for k in mao: mao[k].queue_free()
-	mao = {}
+	mao = {}; pega = "" if ferramenta != "" else Jogador.pegada(Jogo.equip)
 	if ferramenta != "": mao["R"] = Jogador.anexa(esq, "arma.R"); mao.R.add_child(Pecas.inst("arma_" + ferramenta, Dados.TINTA[int(Jogo.equip.kit.t) if Jogo.equip.has("kit") else 1])); mao.R.set_meta("nome", ferramenta); return
 	Jogador.arma(esq, Jogo.equip, mao)
+## família de pegada da arma equipada (escolhe o jogo de animações)
+static func pegada(eq: Dictionary) -> String:
+	if not eq.has("arma"): return "_l"
+	var id: String = eq.arma.id; var l := Dados.linha(id)
+	if l == "arco": return "_a"
+	if l == "besta": return "_b"
+	if l in ["lanca", "bastao", "foice"]: return "_h"
+	if Dados.ARMAS[l].anim[0] == "conjurar": return "_c"
+	return "_2" if l in ["espada", "machado", "martelo", "maca"] and Jogo.duas_maos(eq.arma) else ""
 static func arma(e: Skeleton3D, eq: Dictionary, m: Dictionary) -> void:
 	if eq.has("arma"):
 		var id: String = eq.arma.id; var t: Color = Dados.TINTA[int(eq.arma.t)]; var osso = "L" if id.begins_with("arco") or id.begins_with("besta") else "R"
@@ -165,11 +181,11 @@ func _mexe(andou: bool, d: float) -> void:
 		if andou and passo_t <= 0: passo_t = 0.42; Som.toca("galope", 0.55, null); P.efe.poeira(position, 3, 0.5)
 		return
 	if not colhendo.is_empty(): return
-	var v := vel_v.length(); var passeia := v < (2.9 if anim.current_animation == "andar" else 2.3)
+	var v := vel_v.length(); var passeia := v < (2.9 if tocando() == "andar" else 2.3)
 	if not andou: toca("parado", 1.0, 0.0, 0.20); passo_t = 0.12; return
-	var ant := anim.current_animation; var f := anim.current_animation_position / maxf(anim.current_animation_length, 0.1) if ant in ["andar", "correr"] else 0.0
+	var ant := tocando(); var f := anim.current_animation_position / maxf(anim.current_animation_length, 0.1) if ant in ["andar", "correr"] else 0.0
 	toca("andar" if passeia else "correr", clampf(v / 1.45, 0.7, 2.0) if passeia else clampf(v / PASSADA, 0.75, 1.9), 0.0, 0.16)
-	if anim.current_animation != ant and ant in ["andar", "correr"]: anim.seek(f * anim.current_animation_length)   # troca de passo no mesmo pé
+	if tocando() != ant and tocando() in ["andar", "correr"] and ant in ["andar", "correr"]: anim.seek(f * anim.current_animation_length)   # troca de passo no mesmo pé
 	passo_t -= d * anim.speed_scale / maxf(anim.current_animation_length, 0.1)
 	if passo_t <= 0 and tr_anim <= 0: passo_t += 0.5; Som.toca("passo_%d" % (randi() % 3), 0.28 if passeia else 0.45); if not passeia and P.efe: P.efe.poeira(position, 2, 0.30)
 const PASSADA := 4.0   ## metros por segundo que o pé cobre na corrida em velocidade 1

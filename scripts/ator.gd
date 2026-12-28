@@ -43,12 +43,18 @@ func velocidade() -> float:
 	if estados.has("lento"): v *= 1.0 - estados.lento[1]
 	return v
 func travado() -> bool: return morto or estados.has("atordoado") or not pulo.is_empty()
+var pega := ""   ## jeito de segurar a arma: "" uma mão, _l livre, _2 duas mãos, _h haste, _c cajado, _a arco, _b besta
+func gesto_de(n: String) -> String: return n + pega if pega != "" and anim.has_animation(n + pega) else n
+func tocando() -> String: return anim.current_animation.trim_suffix(pega) if pega != "" else String(anim.current_animation)
 func toca(n: String, esp := 1.0, trava := 0.0, mist := 0.12) -> void:
-	if anim == null or not anim.has_animation(n): return
+	if anim == null: return
+	n = gesto_de(n)
+	if not anim.has_animation(n): return
 	if trava <= 0 and (tr_anim > 0 or anim.current_animation == n): 
 		if tr_anim <= 0: anim.speed_scale = esp
 		return
-	if trava > 0: anim.stop(true); tr_anim = trava
+	if trava > 0: tr_anim = trava
+	if trava > 0 and anim.current_animation == n: anim.stop(true)   # o mesmo golpe outra vez recomeça; golpe diferente entra misturado, sem estalo
 	anim.play(n, mist, 1.0); anim.speed_scale = esp
 	if trava > 0: anim.seek(0, true)
 

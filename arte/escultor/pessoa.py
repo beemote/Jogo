@@ -1,6 +1,7 @@
 """Gente do Ferrovento: um corpo com anatomia real e, por cima, peças de vestir que se combinam (3 linhas x 6 conjuntos x cabeça, peito e pés),
 cabelos, barba, capa, avental. Todas dividem o mesmo esqueleto; cada peça sai num arquivo leve próprio.
 uso: pessoa.py <raiz do jogo> <peça,peça|todos|esqueleto> [textura]   ->  modelos/gente/<peça>.glb + texturas/c/gente_<peça>_*.webp"""
+import os; os.environ.setdefault('LIMPO', '1')   # pintura de herói (0 = mundo sujo da 4.0)
 from monstros import *
 import heroi, time, subprocess; from motor import _uniao; from corpo import _base
 PELE = 1.   # marca da pele na cor do vértice (alfa 1); parte que muda com o nível usa 0..0.45
@@ -8,17 +9,17 @@ F_ = 'abcdef'
 # ---------------------------------------------------------------- paletas: metal, metal 2, filete, pano, pano de destaque, couro, brilho
 def _t(m, m2, o, p, p2, c, l=None): return dict(m=m, m2=m2, o=o, p=p, p2=p2, c=c, l=l)
 TEMA = dict(
-    placa=dict(a=_t('#66676a', '#474a50', '#8a7650', '#2f3036', '#7a2420', '#3b2619'), b=_t('#6e6857', '#4c4a40', '#a5843f', '#2f3a29', '#56702f', '#4a321e'), c=_t('#58534c', '#3e3a36', '#a8987a', '#33261c', '#6e4527', '#3a2517'),
-               d=_t('#3b3533', '#272322', '#8a4424', '#241a19', '#8e2f14', '#221815', '#ff6a1c'), e=_t('#8b97aa', '#5b6880', '#c6d0e0', '#222c44', '#35559a', '#2a2c38', '#8fd0ff'), f=_t('#b7ab8e', '#8a6a30', '#d0a040', '#3e1420', '#8f1c34', '#3a2018', '#ff4a5a')),
-    couro=dict(a=_t('#5d5c5b', '#43444a', '#8a7650', '#3a342c', '#6e4a2a', '#4d3323'), b=_t('#6a6455', '#4a4a40', '#a5843f', '#2c3526', '#5a7434', '#40472c'), c=_t('#58534c', '#3e3a36', '#a8987a', '#30261d', '#7a4c2a', '#5e4129'),
-               d=_t('#3b3533', '#272322', '#8a4424', '#201a1a', '#8e2f14', '#30211e', '#ff6a1c'), e=_t('#8b97aa', '#5b6880', '#c6d0e0', '#1f2738', '#3c5fa6', '#2d374e', '#8fd0ff'), f=_t('#b7ab8e', '#8a6a30', '#d0a040', '#2c1a18', '#a32a34', '#6b2b25', '#ff4a5a')),
-    pano=dict(a=_t('#75603c', '#5a4a30', '#9a8054', '#4a4132', '#6b5a38', '#3b2619'), b=_t('#6a6a60', '#4a4a48', '#a5843f', '#23404a', '#2f7480', '#3b2c1e'), c=_t('#58534c', '#3e3a36', '#a8987a', '#37402a', '#6a7a36', '#4a3420'),
-              d=_t('#3b3533', '#272322', '#a5642e', '#471913', '#a03c16', '#241816', '#ff7a24'), e=_t('#8b97aa', '#5b6880', '#c6d0e0', '#2b2350', '#5a48a8', '#262338', '#a8b8ff'), f=_t('#b7ab8e', '#8a6a30', '#d0a040', '#b9ae98', '#8f1c34', '#5a3a20', '#ffd070')))
+    placa=dict(a=_t('#8f9db0', '#6d7b90', '#d6a44a', '#2b3550', '#b32a2e', '#6b3f24'), b=_t('#a08a5c', '#6e6a4a', '#d9ab45', '#2f4a2c', '#476a38', '#6e4526'), c=_t('#7a6a5c', '#5a4a40', '#d8c49a', '#4a3020', '#a8562a', '#5e3820'),
+               d=_t('#4a4350', '#332d3a', '#c4622a', '#2a1c26', '#7c2616', '#3a2420', '#ff7a2c'), e=_t('#a9bdd8', '#6f8fc0', '#e6d9a0', '#22386e', '#284c84', '#33406a', '#8fd8ff'), f=_t('#e3d6b0', '#d9a63a', '#f0c050', '#5a1428', '#701828', '#6b3520', '#ff5a6a')),
+    couro=dict(a=_t('#8f9db0', '#6d7b90', '#d6a44a', '#6a5a44', '#8a5a34', '#7a4a28'), b=_t('#a9b4c0', '#7f8c9c', '#d9ab45', '#4a5136', '#3a5a3a', '#6a4128'), c=_t('#7a6a5c', '#5a4a40', '#d8c49a', '#5a3a26', '#a8562a', '#8a5a34'),
+               d=_t('#4a4350', '#332d3a', '#c4622a', '#2a2030', '#742818', '#4a2a2a', '#ff7a2c'), e=_t('#a9bdd8', '#6f8fc0', '#d8dcec', '#28407a', '#284c84', '#33508a', '#8fd8ff'), f=_t('#e3d6b0', '#d9a63a', '#f0c050', '#3a1c22', '#701828', '#8a2c2c', '#ff5a6a')),
+    pano=dict(a=_t('#b08a4a', '#8a6a3a', '#d6a44a', '#6e6248', '#8a683c', '#6b3f24'), b=_t('#8fa0a8', '#6a7a82', '#d9ab45', '#24505a', '#2b7a76', '#6b4426'), c=_t('#7a6a5c', '#5a4a40', '#d8c49a', '#4a6a30', '#66782e', '#74481f'),
+              d=_t('#4a4350', '#332d3a', '#d8782c', '#7a1f1a', '#883016', '#3a2420', '#ff8a30'), e=_t('#8f86c0', '#5a5090', '#d9ccf0', '#3a2a78', '#48327e', '#2f2850', '#c0a0ff'), f=_t('#e3d6b0', '#d9a63a', '#f0c050', '#cfc4a8', '#8a1c30', '#8a5424', '#ffdc80')))
 def um(d): return lambda P: {k: np.full(len(P), v) for k, v in d.items()}
 def M3(s): return np.array((s, 1., 1.))
 class Pessoa(Molde):
     GRADE = .006
-    CORPO = dict(alvos={MC_ + 'caucasian-male-young': 1, MC_ + 'universal-male-young-maxmuscle-averageweight': .55, MC_ + 'universal-male-young-averagemuscle-averageweight': .45, 'torso/torso-vshape-incr': .45, 'torso/torso-muscle-dorsi-incr': .2}, pose={'spine02': [(2, X_)]}, alt=1.84, nitido=.4, punho={'.L': 58, '.R': 74})
+    CORPO = dict(alvos={MC_ + 'caucasian-male-young': 1, MC_ + 'universal-male-young-maxmuscle-averageweight': .55, MC_ + 'universal-male-young-averagemuscle-averageweight': .45, 'torso/torso-vshape-incr': .45, 'torso/torso-muscle-dorsi-incr': .3, 'eyes/l-eye-scale-incr': .8, 'eyes/r-eye-scale-incr': .8, 'eyes/l-eye-height2-incr': .35, 'eyes/r-eye-height2-incr': .35, 'chin/chin-width-incr': .35, 'chin/chin-prominent-incr': .35, 'chin/chin-bones-incr': .4, 'neck/neck-scale-horiz-incr': .5, 'eyebrows/eyebrows-angle-down': .5, 'nose/nose-scale-horiz-decr': .3}, pose={'spine02': [(2, X_)]}, escala={'head': (1.05, 1.05), 'clavicle.L': (1.05, 1.07), 'shoulder01.L': (1.08, 1.06), 'wrist.L': (1.08, 1.06), 'upperarm01.L': (1.05, 1.), 'upperarm02.L': (1.05, 1.), 'lowerarm01.L': (1.07, 1.), 'lowerarm02.L': (1.07, 1.)}, alt=1.86, nitido=.4, punho={'.L': 58, '.R': 74})
     @classmethod
     def panos(K, c, O):
         z = c.J['upperleg01.L'][0][2] + .07; y = c.J['root'][0][1] - .02; K.zq, K.yq = z, y; a, t = fios('saia', 'quadril', aneis(0, y, z, .14, .185, .155, 8, 3, 1.55)); p = np.array(c.J['spine01'][1]); K.cp = p
@@ -46,7 +47,7 @@ class Kit:
         return g
     def sino(k, g, z0, z1, a0, a1, amp, n, sem, cor=None, solta=.05, abre=None, t=.0052, osso=None):
         """Saia inteira em sino; abre = meio ângulo aberto na frente."""
-        yq = k.yq
+        yq = k.yq; solta *= .15
         def d(P): th = np.arctan2(P[:, 0], -(P[:, 1] - yq)); q = np.clip((z0 - P[:, 2]) / (z0 - z1), 0, 1.1); R = a0 + (a1 - a0) * q ** 1.15 + amp * (.25 + .75 * q) * (np.sin(th * n + sem + 1.2 * np.sin(q * 2 + sem)) + .4 * np.sin(th * n * 2 + sem * 2)); return (np.hypot(P[:, 0], (P[:, 1] - yq) * 1.12) - R) * .86
         def rc(P):
             th = np.arctan2(P[:, 0], P[:, 1] - yq); r = np.maximum(P[:, 2] - z0, z1 + solta * (ruido(np.column_stack((th * 4, 0 * th, 0 * th + sem)), 5) + np.abs(ruido(np.column_stack((th * 17, 0 * th, P[:, 2] * 3)), 6))) - P[:, 2])
@@ -108,10 +109,10 @@ class Kit:
         n = len(pts) - 1
         for i in range(n): g.cap(tuple(pts[i]), tuple(pts[i + 1]), r0 + (r1 - r0) * i / n, r0 + (r1 - r0) * (i + 1) / n, osso=osso, cor=cor)
     def tabarda(k, t, larg=.080, comp=.58, cor=None, rasgo=.26, tras=True, sem=2, furos=.05, z=.01): pano(t, (0, k.yq - .185, k.zq + z), (0, -1, .06), larg, comp, dobras=.016, nd=4, abre=1.3, raio=.17, osso=k.WS, rasgo=rasgo, sem=sem, furos=furos, cor=cor); tras and pano(t, (0, k.yq + .172, k.zq + z), (0, 1, .06), larg * 1.25, comp * 1.03, dobras=.020, nd=5, abre=1.3, raio=.20, osso=k.WS, rasgo=rasgo + .02, sem=sem + 3, furos=furos, cor=H(cor or t.cor, .8))
-def gp(mat, cor, tr, res=.0062, **a): g = G(mat, cor, k=a.pop('k', 0), res=res, **a); g.alvo = tr; return g
+def gp(mat, cor, tr, res=.0062, **a): g = G(mat, cor, k=a.pop('k', 0), res=res, **a); g.alvo = int(tr * 1.7); g.res = res * .86; return g
 def metal(T, tr, c='m2', **a): return gp('aco', T[c], tr, gasto=1., folheado=np.array(hexa(T['o'])), **a)
 def filete(T, tr): return gp('ouro', T['o'], tr, .0046, k=.002, gasto=1., sujo=.9)
-def tinge(g, q=.32): g.tinge = q; return g
+def tinge(g, q=.32): g.tinge = q if q >= .3 else 0; return g   # só o pano de destaque muda de cor com o nível
 def coroa_(k, v, lz, r=.108, z=.075, n=8, h=.075, lum=False, rx=1., ry=1.18):   # aro com pontas em volta da cabeça
     H_ = k.H; an = lambda P: (np.hypot((P[:, 0]) / rx, (P[:, 1] - H_[1] - .008) / ry) - r); casca(v, an, lambda P: np.abs(P[:, 2] - H_[2] - z) - .013, (H_ + (-.16, -.18, z - .04), H_ + (.16, .18, z + .04)), t=.0040, borda=.004, alto=.003, osso='cabeca')
     for i in range(n): a = i * T2 / n; L_ = h * (1 if i % 2 == 0 else .6); p = H_ + np.array((S(a) * r * rx, .008 - C(a) * r * ry, z + .008)); v.cap(tuple(p), tuple(p + np.array((S(a) * .16, -C(a) * .16, 1)) * L_), .0085, .0016, osso='cabeca'); (lz is not None and i % 2 == 0) and lz.elip(tuple(p + np.array((S(a), -C(a), -.7)) * .009), (.007, .007, .009), osso='cabeca')
@@ -331,9 +332,9 @@ def cabeca_pano(k, f):
 def rosto(k, f=None):
     V, H_, J = k.V, k.H, k.J; g = gp('pele', '#a87a5e', 3300, .0042, sujo=.12); g.tinge = PELE; e1, e2 = J['eye.L']; ex = abs(e1[0]); ez = e1[2]; bo = np.array(J['oris05'][1] if 'oris05' in J else J['jaw'][1]); V.chapa(g, -.0012, lambda P: np.maximum(V.parte('cabeca', 'pescoco', 'mandibula', 'peito', 'clavicula', corte=.40, e=.12)(P), (lambda q: np.linalg.norm(np.column_stack((q[:, 0] / .13, q[:, 1] / .15, np.minimum(q[:, 2], 0) / .20)) * (1 - sst(.0, .06, q[:, 2]))[:, None], axis=1) * .15 - .15)(P - k.nk - (0, 0, .10))), (H_ - (.2, .22, .34), H_ + .20), t=.004, borda=0); base_ = np.array(hexa('#a87a5e')); jb = J['jaw'][1]
     def pinta(P):
-        x = np.abs(P[:, 0]); z = P[:, 2]; fr = P[:, 1] < H_[1] - .03; c = np.repeat(base_[None], len(P), 0); sob = sst(.0046, .0014, np.abs(z - ez - .0195 + .0045 * np.clip((x - ex) / .02, -1, 1.4) ** 2)) * sst(.030, .024, np.abs(x - ex)) * fr * np.clip(.72 + .55 * fluxo(P, (np.array((1, 0, .5))), .0016, .012, 3), 0, 1) * (1 - .55 * sst(ex - .004, ex + .026, x))
+        x = np.abs(P[:, 0]); z = P[:, 2]; fr = P[:, 1] < H_[1] - .03; c = np.repeat(base_[None], len(P), 0); sob = sst(.0066, .0030, np.abs(z - ez - .0195 + .0045 * np.clip((x - ex) / .02, -1, 1.4) ** 2)) * sst(.030, .024, np.abs(x - ex)) * fr * np.clip(.72 + .55 * fluxo(P, (np.array((1, 0, .5))), .0016, .012, 3), 0, 1) * (1 - .55 * sst(ex - .004, ex + .026, x))
         bz = jb[2] + .047; la = sst(1.1, .6, np.hypot(P[:, 0] / .026, (z - bz) / .0105)) * fr; bch = np.exp(-((x - .038) / .018) ** 2 - ((z - ez + .040) / .016) ** 2) * fr; ca = sst(.02, .06, z - ez - .035 - .02 * sst(.0, .06, P[:, 1] - H_[1] + .05)) * 0; som = np.exp(-((x - ex) / .020) ** 2 - ((z - ez - .004) / .011) ** 2) * fr
-        c = c * (1 - .25 * som)[:, None]; c = c + .35 * bch[:, None] * (np.array([.72, .38, .30]) - c); c = c + .75 * la[:, None] * (np.array([.56, .29, .25]) - c); return c + .92 * sob[:, None] * (np.array([.12, .085, .065]) - c)
+        c = c * (1 - .25 * som)[:, None]; c = c + .35 * bch[:, None] * (np.array([.72, .38, .30]) - c); c = c + .75 * la[:, None] * (np.array([.56, .29, .25]) - c); cil = np.hypot((x - ex) / .0185, (z - ez - .0005) / .0092); cil = sst(.80, .95, cil) * sst(1.32, 1.12, cil) * sst(-.001, .003, z - ez) * fr; c = c + .85 * cil[:, None] * (np.array([.09, .055, .045]) - c); return c + .92 * sob[:, None] * (np.array([.12, .085, .065]) - c)
     g.pinta = pinta; V.c.fino(); v, t = V.c.vf, V.c.tf; rec = np.minimum(np.maximum(V.parte('cabeca', 'pescoco', 'mandibula', 'peito', 'clavicula', corte=.40, e=.12)(v), (lambda q: np.linalg.norm(np.column_stack((q[:, 0] / .13, q[:, 1] / .15, np.minimum(q[:, 2], 0) / .20)) * (1 - sst(.0, .06, q[:, 2]))[:, None], axis=1) * .15 - .15)(v - k.nk - (0, 0, .10))), np.where(np.abs(v[:, 0]) < .07, H_[2] - .150, H_[2] - .10) - v[:, 2])
     W0 = V.W; g.p[:] = [(*q[:3], (lambda P: (lambda w: {**w, 'cabeca': w.get('cabeca', 0) + np.clip(1 - sum(w.values()), 0, 1)})(W0(P))), *q[4:]) for q in g.p]
     t = t[(rec[t] < 0).all(1)]; e1_, e2_ = np.array(e1), np.array(e2); u, t = np.unique(t, return_inverse=True); t = t.reshape(-1, 3); v = v[u]; tn = cKDTree(v); fn = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]); vn = np.stack([np.bincount(t.ravel(), np.repeat(fn[:, q], 3), len(v)) for q in range(3)], 1); vn /= np.linalg.norm(vn, axis=1)[:, None] + 1e-12
@@ -341,7 +342,9 @@ def rosto(k, f=None):
     g.malha = (v, t, normal); r_ = np.sort(np.linalg.norm(v - e1_, axis=1))[:12].mean() * 1.0; print('olho', e1_, e2_, r_, len(v), len(t))
     o = gp('pele', '#d8d2c8', 320, .0028, sujo=0)
     for s_ in (1, -1): o.elip((s_ * ex, e1_[1], e1_[2]), (r_, r_, r_), osso='cabeca')
-    o.pinta = lambda P: (lambda q: np.where(q[:, None] < .0024, .02, np.where(q[:, None] < .0062, np.array([[.17, .085, .035]]), np.array([[.56, .51, .47]]))))(np.hypot(np.abs(P[:, 0]) - ex, P[:, 2] - ez))
+    def iris(P):
+        s_ = np.sign(P[:, 0]); dx = np.abs(P[:, 0]) - ex; dz = P[:, 2] - ez; q = np.hypot(dx, dz); c = np.repeat(np.array([[.86, .84, .81]]), len(P), 0) * (1 - .25 * sst(.0, .007, dz))[:, None]; ir = np.array([.16, .42, .56]) * (.75 + .8 * sst(.003, -.006, dz))[:, None]; k = sst(.0074, .0066, q)[:, None]; c = c + k * (ir - c); k = (sst(.0056, .0068, q) * sst(.0080, .0070, q))[:, None]; c = c + .8 * k * (np.array([.03, .06, .09]) - c); k = sst(.0033, .0026, q)[:, None]; c = c + k * (.015 - c); br = sst(.0019, .0012, np.hypot(dx * s_ - .0024, dz - .0028))[:, None]; return c + br * (1. - c)
+    o.pinta = iris
     return [g, o]
 def mechas(k, g, raizes, fim, r0=.012, r1=.003, seg=6, onda=.006, osso='cabeca', folga=.006, sem=1, cai=None):
     """Cada mecha nasce no couro cabeludo e escorre pela cabeça até o destino (fim(p) -> ponto)."""
@@ -356,21 +359,37 @@ def mechas(k, g, raizes, fim, r0=.012, r1=.003, seg=6, onda=.006, osso='cabeca',
 def _couro_cab(k, g, inf=.007, borda=None):   # touca de cabelo colada no crânio com linha do cabelo natural
     H_ = k.H; ez = k.ey[2]; k.V.chapa(g, lambda P: inf * .55 + .003 * fluxo(P, (0, 1, -.5), .012, .10, 3), lambda P: np.maximum.reduce([(ez + .066 - .10 * sst(-.075, .0, P[:, 1] - H_[1]) - .06 * sst(.02, .09, P[:, 1] - H_[1])) - P[:, 2] + .004 * ruido(P * 60, 2)]) , (H_ - (.14, .16, .15), H_ + .16), 'cabeca', t=.0045, borda=0)
 CAB = '#8c8780'
-def cabelo_curto(k, f=None):
-    g = gp('cabelo', CAB, 3000, .0040, k=.0018, dir=(0, .8, -.6), sujo=.1); _couro_cab(k, g); H_ = k.H; R = []; r = np.random.default_rng(3)
-    for i in range(150): a = r.uniform(-2.7, 2.7); h = r.uniform(.045, .125); R.append(H_ + np.array((S(a) * .085 * math.sqrt(max(.05, 1 - (h / .135) ** 2)), .01 - C(a) * .10 * math.sqrt(max(.05, 1 - (h / .135) ** 2)), h)))
-    mechas(k, g, R, lambda p: np.array(p) + ((p[0] - H_[0]) * .45 + .012, .045 + .3 * max(0, p[1] - H_[1]), -.045 if p[1] > H_[1] - .04 else .012), .0074, .0012, 5, .004, folga=.006); return [g]
-def cabelo_longo(k, f=None):
-    g = gp('cabelo', CAB, 3400, .0044, k=.002, dir=(0, .3, -1), sujo=.1); _couro_cab(k, g); H_ = k.H; R = []; n = 66; W = lambda P: {'cabeca': sst(-.22, -.05, P[:, 2] - H_[2]), 'peito': 1 - sst(-.22, -.05, P[:, 2] - H_[2])}
-    for i in range(n): a = math.radians(62 + (236) * i / (n - 1)); R.append(H_ + np.array((S(a) * .030, .0 - C(a) * .030, .132)))
-    def fim(p): a = math.atan2(p[0] - H_[0], -(p[1] - H_[1])); return H_ + np.array((S(a) * .125, .035 - C(a) * .125, -.235 + .02 * S(a * 7)))
-    mechas(k, g, R, fim, .0092, .0018, 8, .006, W, .009, cai=H_[2] - .04)
-    for s_ in (1, -1): mechas(k, g, [H_ + (s_ * (.012 + .008 * j), -.055 - .006 * j, .125) for j in range(5)], lambda p: H_ + np.array((s_ * .100, -.075 + .03 * (abs(p[0]) - .012) / .032, -.02)), .0072, .0015, 6, .002, 'cabeca', .007)
+def mechao(k, g, raiz, dirs, r0, osso='cabeca', solta=.010, n=7):
+    """Mecha grossa de herói: sai do couro, levanta e cai em curva, afinando na ponta. dirs = lista de avanços (m)."""
+    P = [np.array(raiz, float)]; [P.append(P[-1] + np.array(d, float)) for d in dirs]; P = np.array(P); t = np.linspace(0, 1, len(P)); u = np.linspace(0, 1, n); from scipy.interpolate import CubicSpline; X = CubicSpline(t, P)(u); H_ = k.H
+    for i in range(n):
+        y, N = k.V.cola(X[i], .004 + solta * math.sin(math.pi * min(u[i] * 1.1, 1)) ** .7); y = y[0]
+        if np.linalg.norm(y - H_) > np.linalg.norm(X[i] - H_) or i < 2: X[i] = y
+    R = r0 * (1 - u ** 2.2) ** .75 * (.70 + .30 * np.sin(np.pi * np.minimum(u * 1.6, 1))) + .0014
+    for i in range(n - 1): g.cap(tuple(X[i]), tuple(X[i + 1]), R[i], R[i + 1], osso=osso)
+def _cr(H_, a, h, f=0.):   # ponto do couro cabeludo: a = volta (0 = testa), h = altura sobre o centro
+    q = math.sqrt(max(.04, 1 - (h / .137) ** 2)); return H_ + np.array((S(a) * .088 * q, .008 - C(a) * .104 * q, h))
+def cabelo_curto(k, f=None):   # penteado para trás, com topete e lados rentes
+    g = gp('cabelo', CAB, 3000, .0036, k=.0016, dir=(0, .8, -.6), sujo=.1); _couro_cab(k, g, .010); H_ = k.H; r = np.random.default_rng(3)
+    for h, a_, n, r0, sobe in ((.100, 1.05, 8, .0150, .034), (.122, 1.5, 7, .0155, .026), (.132, 2.6, 7, .0150, .014)):
+        for i in range(n): a = -a_ + 2 * a_ * i / (n - 1) + r.normal(0, .05); p = _cr(H_, a, h - .030 * (abs(a) > .75) * (h < .11)); s_ = S(a); mechao(k, g, p, [(s_ * .010, -.004 + .012 * abs(s_), sobe), (s_ * .014 + .006, .038, sobe * .35), (s_ * .010 + .004, .046, -.018), (s_ * .004, .026, -.034)], r0 * r.uniform(.9, 1.1), solta=.014)
+    for s_ in (1, -1):
+        for i in range(7): a = s_ * (1.15 + .30 * i); mechao(k, g, _cr(H_, a, .074 - .004 * i), [(s_ * .003 * C(a), .016, -.012), (0, .016, -.020), (0, .010, -.020)], .0112, solta=.005, n=5)
     return [g]
-def cabelo_coque(k, f=None):
-    g = gp('cabelo', CAB, 2800, .0040, k=.0018, dir=(0, 1, .3), sujo=.1); _couro_cab(k, g, .008); H_ = k.H; b = H_ + (0, .100, .115); mechas(k, g, [H_ + np.array((S(a) * .082, .0 - C(a) * .100, .062 - .05 * (abs(a) > 1.2))) for a in np.linspace(-2.6, 2.6, 52)], lambda p: b, .0062, .0045, 5, .002, folga=.006); g.elip(tuple(b + (0, .012, .012)), (.040, .038, .038), osso='cabeca')
-    for i in range(5): a = i * T2 / 5; g.cap(tuple(b + (C(a) * .020, .02, S(a) * .020 + .012)), tuple(b + (C(a + 1.4) * .036, .02, S(a + 1.4) * .036 + .012)), .015, .012, osso='cabeca')
-    c = gp('couro', '#4a321f', 90, .0046); c.toro(tuple(b + (0, -.008, -.002)), .034, .006, R=rot(60), osso='cabeca'); return [g, c]
+def cabelo_longo(k, f=None):   # solto até o ombro, repartido
+    g = gp('cabelo', CAB, 3600, .0040, k=.0018, dir=(0, .3, -1), sujo=.1); _couro_cab(k, g, .010); H_ = k.H; r = np.random.default_rng(5); W = lambda P: {'cabeca': sst(-.22, -.05, P[:, 2] - H_[2]), 'peito': 1 - sst(-.22, -.05, P[:, 2] - H_[2])}
+    for cam, (n, r0, comp) in enumerate(((15, .0175, .30), (13, .0165, .25))):
+        for i in range(n):
+            a = math.radians(48 + 264 * i / (n - 1)) + r.normal(0, .04); s_, c_ = S(a), -C(a); L_ = comp * (.78 if abs(s_) > .9 and c_ < 0 else 1) * r.uniform(.92, 1.06); p = H_ + np.array((s_ * .016, .0 + c_ * .020 - .006, .136)); mechao(k, g, p, [(s_ * .060, c_ * .066, -.012 - .004 * cam), (s_ * .032, c_ * .036, -.072), (s_ * .010, .008 + c_ * .012, -.09), (s_ * .008, .010, -L_ * .30), (-s_ * .010, -.012, -L_ * .22)], r0, W, .012, 9)
+    for s_ in (1, -1): [mechao(k, g, H_ + (s_ * (.010 + .010 * j), -.062 - .010 * j, .122 - .004 * j), [(s_ * .034, -.030 + .006 * j, .006), (s_ * .034, .010, -.040), (s_ * .012, .012, -.070), (s_ * .002, .004, -.060)], .0128, W, .010, 8) for j in range(3)]
+    return [g]
+def cabelo_coque(k, f=None):   # puxado para trás, nó no alto e franja solta
+    g = gp('cabelo', CAB, 3000, .0036, k=.0016, dir=(0, 1, .3), sujo=.1); _couro_cab(k, g, .010); H_ = k.H; b = H_ + (0, .098, .118)
+    for a in np.linspace(-2.7, 2.7, 26): p = _cr(H_, a, .078 - .060 * sst(1.1, 1.7, abs(a))); d = b - p; mechao(k, g, p, [d * .30 + (S(a) * .012, 0, .014), d * .36 + (0, 0, .008), d * .34 - (S(a) * .012, 0, .022)], .0112, solta=.006, n=6)
+    g.elip(tuple(b + (0, .014, .016)), (.044, .042, .042), osso='cabeca')
+    for i in range(6): a = i * T2 / 6; g.cap(tuple(b + (C(a) * .020, .030, S(a) * .020 + .016)), tuple(b + (C(a + 1.4) * .040, .022, S(a + 1.4) * .040 + .016)), .016, .010, osso='cabeca')
+    for s_ in (1, -1): mechao(k, g, H_ + (s_ * .030, -.080, .108), [(s_ * .030, -.018, -.010), (s_ * .026, .006, -.050), (s_ * .004, .006, -.055)], .0086, solta=.010)
+    c = gp('ouro', '#d6a44a', 90, .0046); c.toro(tuple(b + (0, -.004, .0)), .036, .007, R=rot(60), osso='cabeca'); return [g, c]
 def barba(k, f=None):
     g = gp('cabelo', CAB, 2000, .0038, k=.0016, dir=(0, -.2, -1), sujo=.1); H_ = k.H; ez = k.ey[2]; jb = np.array(k.J['jaw'][1]); bz = jb[2] + .047; V = k.V; W = um({'mandibula': .75, 'cabeca': .25})
     V.chapa(g, lambda P: .0022 + .003 * fluxo(P, (0, -.2, -1), .006, .05, 3), lambda P: np.maximum.reduce([P[:, 2] - (bz + .012 + .55 * np.clip(np.abs(P[:, 0]) - .035, 0, 1)), P[:, 1] - H_[1] + .010, -(np.hypot(P[:, 0] / .029, (P[:, 2] - bz + .001) / .0072) - 1) * .01, jb[2] - .035 - P[:, 2]]), (H_ - (.12, .17, .18), H_ + (.12, .05, .05)), W, t=.0055, borda=0)
@@ -391,7 +410,7 @@ def avental(k, f=None):
     return [g]
 # ================================================================ lista e saída
 PECAS = {f'{p}_{l}' + ('' if f == 'a' else '_' + f): (globals()[f'{p}_{l}'], f) for p in ('peito', 'cabeca', 'pes') for l in ('placa', 'couro', 'pano') for f in F_} | {n: (globals()[n], None) for n in ('rosto', 'peito_nu', 'pes_nu', 'cabelo_curto', 'cabelo_longo', 'cabelo_coque', 'barba', 'capa', 'mascara', 'avental')}
-def tamanho(n): return 1024 if n.startswith('peito') else 512
+def tamanho(n): return 1024 if n.startswith('peito') or n == 'rosto' else 512
 def vestir_(o, arm): m = o.modifiers.new('Armature', 'ARMATURE'); m.object = arm; o.parent = arm
 def fazer(raiz, n, px=None):
     limpar(); k = Kit(); fn, f = PECAS[n]; gs = [g for g in fn(k, f) if g.p]; d = esculpe('gente_' + n, gs, px or tamanho(n), sombra=14, foco=((k.H, .16, 1.6) if n in ('rosto',) else None)); o = leve(d, gs, f'{raiz}/texturas/c'); o.name = n; o.data.name = n; arm = esqueleto('Esqueleto', k.O); vestir_(o, arm); exportar(f'{raiz}/modelos/gente/{n}.glb', [arm, o]); print('PRONTO', n, 'tri', len(d['F']), flush=True)

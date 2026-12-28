@@ -15,6 +15,7 @@ var qtd = 1
 var filtro = "material"
 var rolagem = 0.0
 var _rol: ScrollContainer
+var boneco: Boneco   # fica entre uma troca e outra, para a roupa mudar sem piscar
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_STOP; var f = ColorRect.new(); f.color = Color(0.02, 0.01, 0.03, 0.5); f.set_anchors_and_offsets_preset(PRESET_FULL_RECT); f.mouse_filter = MOUSE_FILTER_IGNORE; add_child(f)
@@ -22,8 +23,10 @@ func _ready() -> void:
 	if extra is String: aba = "refinar" if Dados.REFINA_EM.has(extra) else "criar"
 	refaz(); painel.pivot_offset = painel.size / 2; painel.scale = Vector2.ONE * 0.94; painel.modulate.a = 0; var t = create_tween().set_parallel(); t.tween_property(painel, "scale", Vector2.ONE, 0.14).set_ease(Tween.EASE_OUT); t.tween_property(painel, "modulate:a", 1.0, 0.12)
 func _gui_input(e: InputEvent) -> void: if e is InputEventMouseButton and e.pressed and not tipo in ["morte", "fala"] and not painel.get_global_rect().has_point(e.global_position): H.fechar()
+func _exit_tree() -> void: if boneco and not boneco.get_parent(): boneco.queue_free()
 func refaz() -> void:
 	if _rol and is_instance_valid(_rol): rolagem = _rol.scroll_vertical
+	if boneco and boneco.get_parent(): boneco.get_parent().remove_child(boneco)
 	for c in painel.get_children(): painel.remove_child(c); c.queue_free()
 	cx = Estilo.v(10); painel.add_child(cx); _rol = null
 	match tipo:
@@ -74,16 +77,18 @@ func ficha(i: Dictionary, larg := 300.0) -> VBoxContainer:
 
 const VAZIOS := {"cabeca": "cabeca_placa", "peito": "peito_placa", "pes": "pes_placa", "arma": "arma_espada_a", "mao2": "arma_escudo_a", "capa": "capa", "bolsa": "bolsa_1", "kit": "kit_1", "montaria": "cavalo", "comida": "comida_1", "pocao": "pocao_vida"}
 func _mochila() -> void:
-	topo("Mochila", "%d de %d espaços · toque duas vezes para usar ou guardar" % [Jogo.mochila.size(), Jogo.vagas()]); var h = Estilo.h(16); cx.add_child(h); var e = Estilo.v(8); h.add_child(e); var ge = GridContainer.new(); ge.columns = 3; ge.add_theme_constant_override("h_separation", 8); ge.add_theme_constant_override("v_separation", 8); e.add_child(ge)
+	topo("Mochila", "%d de %d espaços · toque duas vezes para usar ou guardar" % [Jogo.mochila.size(), Jogo.vagas()]); var h = Estilo.h(14); cx.add_child(h)
+	if boneco == null: boneco = Boneco.new()
+	h.add_child(boneco); boneco.veste(Jogo.visual, Jogo.equip); var e = Estilo.v(8); h.add_child(e); var ge = GridContainer.new(); ge.columns = 3; ge.add_theme_constant_override("h_separation", 8); ge.add_theme_constant_override("v_separation", 8); e.add_child(ge)
 	for s in ["bolsa", "cabeca", "capa", "arma", "peito", "mao2", "comida", "pes", "pocao", "kit", "montaria"]:
-		var c = Estilo.Casa.new(Jogo.equip.get(s), 74); c.vazio = Estilo.tex("res://icones/%s.png" % VAZIOS[s]); c.sel = sel_eq == s; c.toque.connect(func(): sel_eq = s if Jogo.equip.has(s) else ""; sel = -1; refaz()); c.duplo.connect(func(): Jogo.desequipar(s)); ge.add_child(c)
+		var c = Estilo.Casa.new(Jogo.equip.get(s), 68); c.vazio = Estilo.tex("res://icones/%s.png" % VAZIOS[s]); c.sel = sel_eq == s; c.toque.connect(func(): sel_eq = s if Jogo.equip.has(s) else ""; sel = -1; refaz()); c.duplo.connect(func(): Jogo.desequipar(s)); ge.add_child(c)
 	var n = Jogo.numeros(); e.add_child(Estilo.rot("Força média %d" % n.forca, 17, Estilo.OURO)); e.add_child(Estilo.rot("Vida %d   Energia %d" % [n.vida, n.energia], 15)); e.add_child(Estilo.rot("Ataque %d   Defesa %d%%" % [n.ataque, n.defesa * 100], 15))
-	grade(Jogo.mochila, 6, 66, 400, func(k): sel = k; sel_eq = ""; refaz(), func(k): sel = -1; Jogo.equipar(k), Jogo.vagas(), sel); h.add_child(_rol); var v = Estilo.v(8); v.custom_minimum_size.x = 290; h.add_child(v)
+	grade(Jogo.mochila, 6, 62, 400, func(k): sel = k; sel_eq = ""; refaz(), func(k): sel = -1; Jogo.equipar(k), Jogo.vagas(), sel); h.add_child(_rol); var v = Estilo.v(8); v.custom_minimum_size.x = 270; h.add_child(v)
 	if sel >= 0 and sel < Jogo.mochila.size():
-		var i: Dictionary = Jogo.mochila[sel]; v.add_child(ficha(i, 290)); if Dados.tipo(i.id) != "material": v.add_child(Estilo.bot("Equipar", func(): var k = sel; sel = -1; Jogo.equipar(k), true))
+		var i: Dictionary = Jogo.mochila[sel]; v.add_child(ficha(i, 270)); if Dados.tipo(i.id) != "material": v.add_child(Estilo.bot("Equipar", func(): var k = sel; sel = -1; Jogo.equipar(k), true))
 		v.add_child(Estilo.bot("Jogar fora", func(): Jogo.mochila.remove_at(sel); sel = -1; Som.toca("item"); Jogo.mudou.emit()))
-	elif sel_eq != "" and Jogo.equip.has(sel_eq): v.add_child(ficha(Jogo.equip[sel_eq], 290)); v.add_child(Estilo.bot("Guardar", func(): var s = sel_eq; sel_eq = ""; Jogo.desequipar(s)))
-	else: v.add_child(Estilo.texto("Escolha um item para ver os detalhes.", 290, 16, Estilo.FRACO)); v.add_child(Estilo.bot("Organizar", func(): Jogo.mochila.sort_custom(func(a, b): return [Dados.tipo(a.id), a.id, -a.t] < [Dados.tipo(b.id), b.id, -b.t]); Jogo.mudou.emit()))
+	elif sel_eq != "" and Jogo.equip.has(sel_eq): v.add_child(ficha(Jogo.equip[sel_eq], 270)); v.add_child(Estilo.bot("Guardar", func(): var s = sel_eq; sel_eq = ""; Jogo.desequipar(s)))
+	else: v.add_child(Estilo.texto("Escolha um item para ver os detalhes.", 270, 16, Estilo.FRACO)); v.add_child(Estilo.bot("Organizar", func(): Jogo.mochila.sort_custom(func(a, b): return [Dados.tipo(a.id), a.id, -a.t] < [Dados.tipo(b.id), b.id, -b.t]); Jogo.mudou.emit()))
 
 func niveis(minimo := 1) -> void:
 	var h = Estilo.h(5); cx.add_child(h); h.add_child(Estilo.rot("Nível", 16, Estilo.FRACO)); nivel = maxi(nivel, minimo)

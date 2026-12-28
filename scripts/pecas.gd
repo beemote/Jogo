@@ -97,5 +97,5 @@ static func veste(raiz: Node, tinta := Color.WHITE) -> Array:
 static func anima(raiz: Node) -> AnimationPlayer:
 	var a: AnimationPlayer = raiz.find_children("*", "AnimationPlayer", true, false)[0]
 	for n in ["parado", "correr", "andar", "montado", "cortar", "minerar", "colher", "girar"]:
-		if a.has_animation(n): a.get_animation(n).loop_mode = Animation.LOOP_LINEAR
+		for s in ["", "_l", "_2", "_h", "_c", "_a", "_b"]: if a.has_animation(n + s) and (s == "" or n != "girar"): a.get_animation(n + s).loop_mode = Animation.LOOP_LINEAR
 	return a

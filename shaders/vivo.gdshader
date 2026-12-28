@@ -11,6 +11,7 @@ uniform vec3 brilho = vec3(1.0);
 uniform float clarao = 0.0;
 uniform float some = 0.0;
 uniform vec4 estado : source_color = vec4(0.0);
+uniform float poder = 0.0; // nível alto: o metal pulsa na cor do nível
 uniform float vulto = 1.0; // luz de recorte só do personagem
 global uniform float vento_t;
 global uniform float noite;
@@ -28,15 +29,15 @@ void fragment() {
 	float metal = COLOR.r * smoothstep(0.92, 0.60, d.b);
 	NORMAL_MAP = vec3(d.rg, 1.0);
 	NORMAL_MAP_DEPTH = 1.15;
-	vec3 alb = c * (1.0 - COLOR.b) * 1.12; float mx = max(alb.r, max(alb.g, alb.b)); alb *= min(1.0, (0.42 + 0.22 * smoothstep(0.42, 1.4, mx)) / max(mx, 0.001)); // branco não estoura no sol
+	vec3 alb = c * (1.0 - COLOR.b) * 1.12; float mx = max(alb.r, max(alb.g, alb.b)); alb *= min(1.0, (0.56 + 0.20 * smoothstep(0.56, 1.4, mx)) / max(mx, 0.001)); // branco não estoura no sol
 	ALBEDO = alb;
 	ROUGHNESS = d.b;
-	METALLIC = metal * 0.72;
+	METALLIC = metal * 0.55;
 	SPECULAR = 0.46;
 	AO = COLOR.g;
 	AO_LIGHT_AFFECT = 0.22;
 	vec3 n = normalize(NORMAL);
 	float borda = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 2.4);
 	float alto = clamp((INV_VIEW_MATRIX * vec4(n, 0.0)).y * 0.6 + 0.4, 0.0, 1.0);
-	EMISSION = c * c * brilho * COLOR.b * (2.6 + 0.5 * sin(vento_t * 2.4 + UV.x * 7.0)) + vulto * (c * 0.10 + (c * 0.75 + vec3(0.020, 0.024, 0.032)) * borda * alto * COLOR.g) + vec3(clarao) + vec3(1.0, 0.45, 0.1) * step(ruido, some + 0.08) * step(0.001, some);
+	EMISSION = c * c * brilho * COLOR.b * (2.6 + 0.5 * sin(vento_t * 2.4 + UV.x * 7.0)) + vulto * (c * 0.14 + (c * 0.9 + vec3(0.05, 0.042, 0.03)) * borda * alto * COLOR.g) + poder * tinta * (muda * l * (0.7 + 0.3 * sin(vento_t * 1.8 + UV.y * 9.0)) + borda * 0.55 * (1.0 - ehpele)) + vec3(clarao) + vec3(1.0, 0.45, 0.1) * step(ruido, some + 0.08) * step(0.001, some);
 }

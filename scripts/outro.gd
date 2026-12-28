@@ -17,21 +17,21 @@ var passo_t = 0.0
 var morreu_t = 0.0
 
 func montar(id: int, f: Dictionary, e: PackedFloat32Array) -> void:
-	pid = id; lado = 0; corpo = Pecas.cena("gente").instantiate(); add_child(corpo); esq = corpo.find_children("*", "Skeleton3D", true, false)[0]; anim = Pecas.anima(corpo); energia = 1e9; veste(f); estado_novo(e); position = alvo_p; rotation.y = alvo_g; anim.play("parado"); anim.seek(randf() * 2, true)
+	pid = id; lado = 0; corpo = Pecas.cena("gente").instantiate(); add_child(corpo); esq = corpo.find_children("*", "Skeleton3D", true, false)[0]; anim = Pecas.anima(corpo); energia = 1e9; veste(f); estado_novo(e); position = alvo_p; rotation.y = alvo_g; anim.play(gesto_de("parado")); anim.seek(randf() * 2, true)
 func veste(f: Dictionary) -> void:
 	var trocou = f.get("equip", {}) != ficha.get("equip", {}) or f.get("visual", {}) != ficha.get("visual", {}); ficha = f; nome = f.nome; if not trocou: return
 	var eq: Dictionary = f.equip; mats = Jogador.pinta(corpo, f.visual, eq); _est_cor = Color(0, 0, 0, 0); t = int(eq.arma.t) if eq.has("arma") else 1; segura(gesto_tool)
 var gesto_tool = ""
 func segura(ferramenta: String) -> void:
 	for k in mao: mao[k].queue_free()
-	mao = {}; gesto_tool = ferramenta
+	mao = {}; gesto_tool = ferramenta; pega = "" if ferramenta != "" else Jogador.pegada(ficha.get("equip", {}))
 	if ferramenta != "": mao["R"] = Jogador.anexa(esq, "arma.R"); mao.R.add_child(Pecas.inst("arma_" + ferramenta, Dados.TINTA[t])); return
 	Jogador.arma(esq, ficha.equip, mao); if is_instance_valid(montaria): for k in mao: mao[k].visible = false
 func estado_novo(e: PackedFloat32Array) -> void:
 	if e.size() < Rede.EST: return
 	alvo_p = Vector3(e[0], e[1], e[2]); alvo_g = e[3]; vida = e[4]; vida_max = maxf(e[5], 1); sinais = int(e[7]); ritmo = e[8]; perigo = int(e[9]); atk = e[10]; defesa = e[11]
 	if (sinais & 1 != 0) != morto:
-		if morto: morto = false; tr_anim = 0; anim.play("parado"); position = alvo_p
+		if morto: morto = false; tr_anim = 0; anim.play(gesto_de("parado")); position = alvo_p
 		else: super.morrer(null); Som.toca("morte", 0.7, position)
 	if (sinais & 2 != 0) != is_instance_valid(montaria): _monta(sinais & 2 != 0)
 	for q in [[32, "preso"], [64, "queima"], [128, "veneno"], [256, "lento"], [512, "atordoado"], [4, "oculto"]]: if sinais & q[0]: estados[q[1]] = [0.5, 0.0, null]
