@@ -134,3 +134,11 @@ Lições que custaram caro:
 - Função criada dentro de laço deve receber as variáveis por valor padrão (`lambda P, a=a:`), senão todas usam a última.
 - Emenda nas chapas quando o braço sobe muito é normal; confira os golpes e a queda.
 - **Chão em camadas (Texture2DArray): nunca comprimir** (`compress/mode=0`, 512 px). Comprimida, o Godot 4.3 lê além da memória e o Android fecha o jogo na abertura; no PC não aparece. Confira todo APK com `testes/celular.sh`.
+
+## Acabamento da versão 4.2 (usar este caminho primeiro)
+- **Roupas, armaduras, cabelo e rosto**: `NP=4 python arte/escultor/trajes.py . <peça,…|todos>` (motor em `alfaiate.py`). Cada peça é separada: trocar uma muda só ela.
+- **Monstros, bichos e montarias**: `NP=4 python arte/escultor/bestiario.py . <nome,…|todos>`. Pelo em mechas de verdade, pedra em blocos, placas e arreios próprios.
+- **Animações**: `python arte/escultor/passos.py .` e depois `python testes/anatomia.py` (tem de dar 0 reprovados).
+- **Dedos**: `corpo.py` para com erro se algum dedo dobrar para as costas da mão. Não desligar.
+- **Sempre olhar** frente, lado e costas, parado, atacando e coletando, com `testes/provador.sh`. Número certo não substitui ver a imagem.
+- **Capa**: usar `frente` = 0.17 em `vivo.gdshader`; assim a armadura não fura a capa quando o corpo se curva.

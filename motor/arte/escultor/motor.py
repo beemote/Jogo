@@ -66,6 +66,7 @@ def membro(g, a, b, r1, r2, frente, ang=75, t0=0., t1=1., ponta=.0, deco=None, a
 def pano(g, c, n, larg, comp, dobras=.02, nd=5, abre=1.25, raio=.4, osso='raiz', t=.0052, rasgo=.12, sem=1, cor=None, espelho=False, cai=0., furos=0., solto=.25):
     """Pano pendurado: c = centro da borda de cima, n = para fora. Dobras que crescem para baixo, barra rasgada, furos."""
     c = np.array(c, float); R = base(n); lo = min(-comp - .1, -.05)
+    if limpo(): rasgo *= .12; furos = 0.; dobras *= .85
     def loc(P): q = (P - c) @ R; return q[:, 0], q[:, 1], q[:, 2]
     def onda(U, h):
         u = U / (larg * (1 + (abre - 1) * h)); am = dobras * (solto + (1 - solto) * h ** .7)
@@ -73,7 +74,7 @@ def pano(g, c, n, larg, comp, dobras=.02, nd=5, abre=1.25, raio=.4, osso='raiz',
     def f(P): U, V, W = loc(P); h = np.clip(-V / comp, 0, 1); w = onda(U, h); dw = (onda(U + .001, h) - w) / .001; return (W - w) / np.sqrt(1 + dw * dw)
     def r(P):
         U, V, W = loc(P); h = np.clip(-V / comp, 0, 1.3); a = larg * (1 + (abre - 1) * h); Q = np.column_stack((U * 9 / max(larg, .05) * .3, 0 * U + sem, V * 1.3)); br = comp * (1 - rasgo * (.5 + .5 * ruido(Q, sem)) - rasgo * .8 * np.abs(ruido(np.column_stack((U * 15, 0 * U + sem * 3, V * 3)), sem + 3)) ** .8)
-        lat = np.abs(U) - a + .012 * np.abs(ruido(np.column_stack((V * 28, 0 * U, U * 0 + sem)), 7)); d = np.maximum(np.maximum(V, -V - br), lat)
+        lat = np.abs(U) - a + (0. if limpo() else .012) * np.abs(ruido(np.column_stack((V * 28, 0 * U, U * 0 + sem)), 7)); d = np.maximum(np.maximum(V, -V - br), lat)
         if furos: d = np.maximum(d, (ruido(np.column_stack((U * 22, V * 10, 0 * U + sem)), sem + 9) - (1 - furos)) * .03 * (h > .25))
         return d
     x, z = larg * max(abre, 1) + .03, comp + .03; e = [c + R @ np.array(q) for q in ((-x, .02, -.0), (x, .02, 0), (-x, -z, cai), (x, -z, cai), (0, 0, dobras * 2), (0, -z, cai + dobras * 2), (-x, -z, cai - raio * .3 - dobras * 2), (x, 0, -min(raio, x * x / (2 * raio) * 1.6) - dobras * 2), (-x, 0, -min(raio, x * x / (2 * raio) * 1.6) - dobras * 2))]; m = .02
@@ -172,6 +173,14 @@ def espiral(u, v, t):
     onda = sst(.075, .04, np.abs(np.abs(y) - .44 - .05 * np.sin(x * T2))) * sst(.36, .44, r); return np.clip(np.maximum(np.maximum(l, no), onda), 0, 1)
 def relevo(g, q, ax):
     mt = g.mat; h = np.zeros(len(q))
+    if limpo() and mt in ('aco', 'ouro', 'ferro', 'couro', 'pano', 'pele', 'carne', 'osso', 'cabelo'):
+        if mt in ('aco', 'ouro', 'ferro'):
+            if getattr(g, 'decos', 0): e, mk = deco_de(g, q * g.esc); h += .0016 * e
+        elif mt == 'couro': h += .0006 * fluxo(q, g.dir, .03, .16, 5)
+        elif mt == 'pano': h += .0024 * fluxo(q, g.dir, .030, .40, 5) + .00010 * ruido(q * (420, 420, 420), 7)
+        elif mt == 'osso': h += .0006 * fluxo(q, g.dir, .008, .11, 3)
+        elif mt == 'cabelo': h += .0016 * fluxo(q, g.dir, .0042, .16, 2)
+        return h * getattr(g, 'relevo', 1.)
     if mt in ('aco', 'ouro', 'ferro'):
         am = 1. if mt != 'ferro' else 2.4
         h += am * (.00055 * ruido(q * 26, 3) + .00022 * ruido(q * 75, 4)) - .00030 * am * sst(.68, .88, ruido(q * 60, 8)) - .00022 * sst(.72, .86, fluxo(q, (1, .3, .6), .0035, .06, 9)) - .00018 * sst(.75, .88, fluxo(q, (.2, 1, -.7), .003, .05, 10))
@@ -205,7 +214,28 @@ def relevo(g, q, ax):
     elif mt == 'planta': h += .0014 * fluxo(q, g.dir, .010, .12, 3) + .0006 * ruido(q * 120, 5)
     elif mt == 'terra': h += .010 * ruido(q * 9, 3) + .006 * ruido(q * 26, 4) + .003 * ruido(q * 80, 5)
     return h * getattr(g, 'relevo', 1.)
+def limpo(): return os.environ.get('LIMPO') == '1'
+def pigmento_limpo(g, q, N, h, cav, quina, A, cor, ax):
+    """Pintura de herói: cor cheia, sombra quente nos vãos, luz clara nas quinas, degradê de cima para baixo. Sem mancha nem sujeira."""
+    mt = g.mat; n = len(q); Q = q * g.esc; r = np.full(n, .8); m = np.zeros(n); c = cor.copy(); gr = ruido(Q * 5, 5); mult = lambda k: c * np.asarray(k)[:, None]
+    pinc = fluxo(Q, g.dir, .020, .22, 5)   # pincelada larga
+    if mt in ('aco', 'ouro', 'ferro', 'malha'):
+        m[:] = 1.; r = .36 + .05 * gr; c = mult(1 + .07 * gr + .16 * np.clip(N[:, 2], -1, 1))
+        if mt == 'malha': tt = np.clip(h / .0024, 0, 1); c = mult(.42 + .75 * tt); r = .55 - .12 * tt
+        if getattr(g, 'decos', 0): e, mk = deco_de(g, q * g.esc); lat = np.array(getattr(g, 'folheado', cor * 1.25)); c = mult(1 - mk * (1 - e) * .30); k = mk * e; c = c + k[:, None] * (np.minimum(lat * 1.12, 1) - c); r = r - .06 * k
+        w = np.clip(quina * 1.0, 0, 1) * .75; c = c + w[:, None] * (np.minimum(cor * 1.45 + .12, .97) - c); r = r - .08 * w
+    elif mt == 'luz': return np.clip(c * (.55 + .75 * sst(-.35, .45, ruido(Q * 14, 3)))[:, None] ** np.array([.6, 1., 1.3]), .004, 1), np.full(n, .9), m
+    elif mt in ('pele', 'carne'): c = mult(1 + .035 * gr); r[:] = .52
+    elif mt == 'cabelo': f = fluxo(Q, g.dir, .0052, .16, 2); c = mult(1 + .26 * f + .10 * pinc); c = c + np.clip(quina * .8, 0, 1)[:, None] * (np.minimum(cor * 1.35 + .05, 1) - c); r[:] = .50
+    else:
+        am = dict(pano=(.05, .92), couro=(.07, .58), osso=(.05, .6), casca=(.10, .85), madeira=(.10, .8)).get(mt, (.06, .8)); c = mult(1 + am[0] * pinc + .04 * gr); r = am[1] + .04 * gr
+        w = np.clip(quina, 0, 1) * (.75 if mt != 'pano' else .55); c = c + w[:, None] * (np.minimum(cor * (1.55 if mt == 'couro' else 1.35) + .05, 1) - c)
+    if mt not in ('pele', 'carne'): c = mult(np.interp(Q[:, 2], (0, .5, 1.5, 1.9), (.80, .92, 1.06, 1.08)))
+    s = np.clip(.80 * (1 - A) + (.75 if mt not in ('pele', 'carne') else .25) * np.clip(cav, 0, 1), 0, .85)   # vão: escurece e satura, não suja de cinza
+    lum = c @ np.array([.3, .6, .1]); som = np.clip(lum[:, None] + (c - lum[:, None]) * 1.35, 0, 1) * np.array([.50, .42, .44]); c = c + s[:, None] * (som - c)
+    return np.clip(c, .004, 1), np.clip(r, .18, 1), np.clip(m, 0, 1)
 def pigmento(g, q, N, h, cav, quina, A, cor, ax):
+    if limpo(): return pigmento_limpo(g, q, N, h, cav, quina, A, cor, ax)
     """Cor (sRGB), aspereza, metal. Nada de luz pintada: só o que a matéria é, mais sujeira e desgaste."""
     mt = g.mat; n = len(q); gr = ruido(q * 9, 5); mn = ruido(q * 33, 6); fn = ruido(q * 140, 7); suj = np.clip(g.sujo * ((.5 if mt == 'pano' else 1.5) * cav + (.5 if mt == 'pano' else .9) * (1 - A) + .35 * sst(.0, .7, gr)), 0, 1); r = np.full(n, .8); m = np.zeros(n); c = cor.copy()
     if mt in ('aco', 'ouro', 'ferro'):

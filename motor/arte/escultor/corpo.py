@@ -48,7 +48,7 @@ class Corpo:
         esp = lambda d, f: {**d, **{k[:-2] + '.R': f(v) for k, v in d.items() if k.endswith('.L') and k[:-2] + '.R' not in d}}
         pose = esp(pose, lambda l: [(-g, (e[0], -e[1], -e[2])) if False else (g, (e[0], -e[1], -e[2])) for g, e in l]); escala = esp(escala, lambda v: v)
         for l, g in punho.items():   # fecha a mão: cada junta dobra para dentro da palma
-            w0, a_, b_ = J[O['wrist' + l]['head']], J[O['finger2-1' + l]['head']], J[O['finger5-1' + l]['head']]; pa = np.cross(a_ - w0, b_ - w0) * (1 if l == '.L' else -1); pa /= np.linalg.norm(pa); s_ = 1
+            w0, a_, b_ = J[O['wrist' + l]['head']], J[O['finger2-1' + l]['head']], J[O['finger5-1' + l]['head']]; pa = np.cross(a_ - w0, b_ - w0) * (-1 if l == '.L' else 1); pa /= np.linalg.norm(pa); s_ = 1
             for d in range(2, 6):
                 for k in (1, 2, 3): n = f'finger{d}-{k}{l}'; v = J[O[n]['tail']] - J[O[n]['head']]; pose = {**pose, n: [(g * (.95, 1.15, .7)[k - 1], tuple(np.cross(v, pa)))]}
             for k in (1, 2, 3): n = f'finger1-{k}{l}'; v = J[O[n]['tail']] - J[O[n]['head']]; q = .5 * (a_ + b_) - J[O[n]['head']]; pose = {**pose, n: [(g * (.25, .45, .5)[k - 1], tuple(np.cross(v, q)))]}
@@ -74,7 +74,10 @@ class Corpo:
             if k.any(): X[k] += w[k, i][:, None] * T[b](V[k])
         us = np.unique(np.concatenate([np.array(f) for f in B['F']])); e = alt / np.ptp(X[us, 2]) if alt else .1; z0 = X[us, 2].min(); y0 = s.J['root'][0][1]
         f = lambda P: (P - (0, y0, z0)) * e
-        s.J = {b: (f(a), f(c)) for b, (a, c) in s.J.items()}; s.R = R; s.e = e; s.alt = alt; mp = np.full(len(V), -1); mp[us] = np.arange(len(us)); s.V = f(X[us]) if molda is None else molda(f(X[us]), s.J); s.F = [[mp[i] for i in q] for q in B['F']]; s.w = w[us]
+        s.J = {b: (f(a), f(c)) for b, (a, c) in s.J.items()}; s.R = R
+        for l in punho:   # trava: os dedos têm de fechar para o lado da palma (o lado para onde a mão aberta já curva)
+            q = lambda b: s.J[b][0]; n_ = np.cross(q('finger2-1' + l) - q('wrist' + l), q('finger5-1' + l) - q('wrist' + l)) * (-1 if l == '.L' else 1); assert (q('finger3-2' + l) - q('finger3-1' + l)) @ n_ > 0, 'mão ao contrário' + l
+        s.e = e; s.alt = alt; mp = np.full(len(V), -1); mp[us] = np.arange(len(us)); s.V = f(X[us]) if molda is None else molda(f(X[us]), s.J); s.F = [[mp[i] for i in q] for q in B['F']]; s.w = w[us]
     def fino(s):
         """Subdivide (Catmull-Clark) e devolve nuvem densa de pontos com normal lisa."""
         if hasattr(s, 'P'): return
