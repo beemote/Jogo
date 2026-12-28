@@ -331,3 +331,8 @@ func p45() -> void:   # trocar de equipamento tem de mudar o personagem: do jeit
 		await espera(0.6); await RenderingServer.frame_post_draw; var im := get_viewport().get_texture().get_image(); im.convert(Image.FORMAT_RGB8); var c := im.get_size() / 2; F.blit_rect(im, Rect2i(c.x - 125, c.y - 230, 250, 420), Vector2i(L.size() * 250, 0)); L.append(q)
 		print("no corpo: ", J.esq.get_children().map(func(m): return m.name), " mao ", J.mao.keys().map(func(k): return J.mao[k].get_meta("nome", "?")))
 	F.save_png(out + "/45troca.png"); P.hud.visible = true; P.hud.janela("mochila"); await espera(0.4); await foto("45mochila"); fim()
+func p46() -> void:   # monstro novo em luta, de perto: --m=escorpiao
+	comeca("espada_c", 5, "placa"); await espera(0.4); P.hud.visible = false; Jogo.missao = 99; P.grupos.clear(); for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+	var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; P.zoom = 8.0; P.zoom_v = 8.0; vai(20, -60); await espera(0.3); var c = bicho(arg("m", "escorpiao"), 4, J.position.x - 1.6, J.position.z - 1.6)[0]; c.vida_max = 1e8; c.vida = 1e8; J.mandar({"tipo": "bater", "alvo": c})
+	for i in 5: await espera(0.55); await foto("46luta%d" % i)
+	fim()

@@ -148,7 +148,7 @@ class Atelie:
 # ================================================================ pintura
 def _pinta(p, P, N, A, cv, bdq, fio):
     n = len(P); mt = p.mat; base = p.cor; c = np.repeat(base[None], n, 0); h = np.zeros(n); br = .5 + .5 * ruido(P * (9, 9, 5), 4); br2 = ruido(P * 31, 6); metal = mt in ('aco', 'ouro')
-    if p.pinta is not None: c, h = p.pinta(P, N, c, h, fio) if fio is not None and mt == 'pelo_' else p.pinta(P, N, c, h)
+    if p.pinta is not None: c, h = p.pinta(P, N, c, h, fio) if fio is not None and mt in ('pelo_', 'mestre_') else p.pinta(P, N, c, h)
     if mt == 'pano':
         d = fluxo(P, (.05, .05, 1), .026, .34, 5); tr = np.sin(P[:, 2] * 1900) * np.sin((P[:, 0] + P[:, 1]) * 1900); h = h + .0016 * d + .00012 * tr; c = c * (1 + .13 * d + .09 * br2 + .05 * tr)[:, None]; ro = .90 + .05 * br2
     elif mt == 'couro':
@@ -162,6 +162,7 @@ def _pinta(p, P, N, A, cv, bdq, fio):
     elif mt == 'pele': ro = .50 + .06 * br2; c = c * (1 + .035 * br2)[:, None]
     elif mt == 'luz': return np.clip(c * (.65 + .5 * br)[:, None], .004, 1), h, np.full(n, .3)
     elif mt == 'olho': return c * np.clip(.55 + .45 * A, 0, 1)[:, None], h, np.full(n, .18)
+    elif mt == 'mestre_': ro = p.aspero(P, fio, c)
     else: ro = np.full(n, getattr(p, 'ro', .7))
     if p.grava is not None:   # gravação em relevo, com fundo escuro e fio dourado
         g, zona = p.grava(P, N); cg = np.array(p.debrum if p.debrum is not None else base * 1.4); c = c * (1 - .38 * zona * (1 - g))[:, None]; c = c + (g * .92)[:, None] * (cg * (.85 + .25 * br)[:, None] - c); h = h + .0012 * g; ro = ro - .06 * g
