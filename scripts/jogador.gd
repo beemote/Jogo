@@ -21,7 +21,7 @@ var anda_agora = false
 
 func montar() -> void:
 	corpo = Pecas.cena("gente").instantiate(); add_child(corpo); esq = corpo.find_children("*", "Skeleton3D", true, false)[0]; anim = Pecas.anima(corpo); lado = 0; nome = Jogo.nome; vestir(); vida = Jogo.vida_salva if Jogo.vida_salva > 0 else vida_max; vida = minf(vida, vida_max); energia = energia_max
-const COM_CABELO := ["cabeca_couro", "cabeca_couro_f", "cabeca_pano_b", "cabeca_pano_c", "cabeca_pano_f"]
+const COM_CABELO := ["cabeca_couro_f", "cabeca_pano_b", "cabeca_pano_f"]
 static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 	var usa = {visual.cabelo: 0}
 	if visual.barba: usa["barba"] = 0
@@ -29,7 +29,7 @@ static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 	if not eq.has("peito"): usa["peito_nu"] = 0
 	if not eq.has("pes"): usa["pes_nu"] = 0
 	var elmo: String = eq.cabeca.id if eq.has("cabeca") else ""
-	if elmo != "": usa.erase(visual.cabelo)
+	if elmo != "" and elmo != "cabeca_pano_c": usa.erase(visual.cabelo)   # a coroa de folhas é aberta: fica o cabelo escolhido
 	if elmo in COM_CABELO: usa["cabelo_base"] = 0   # chapéu e coroa deixam ver o cabelo dos lados
 	if elmo in ["cabeca_placa_d", "cabeca_placa_e", "cabeca_placa_f"]: usa.erase("barba")   # elmo fechado
 	else: usa["rosto"] = 0
@@ -40,7 +40,7 @@ static func pinta(raiz: Node, visual: Dictionary, eq: Dictionary) -> Array:
 		var m := MeshInstance3D.new(); var q: Array = Pecas.roupa(n); m.name = n; m.mesh = q[0]; m.skin = q[1]; e.add_child(m); m.skeleton = NodePath("..")
 		var s := Pecas.vivo("gente_" + n); s.set_shader_parameter("tinta", Dados.TINTA[int(usa[n])] if int(usa[n]) > 0 else Color(0.52, 0.50, 0.47)); s.set_shader_parameter("pele", PELES[int(visual.pele)]); s.set_shader_parameter("poder", [0.0, 0.0, 0.0, 0.0, 0.10, 0.22, 0.36, 0.50, 0.65][clampi(int(usa[n]), 0, 8)])
 		if n.begins_with("cabelo") or n == "barba": s.set_shader_parameter("geral", _cab(int(visual.cor_cabelo)))
-		elif n == "capa": s.set_shader_parameter("geral", _cor(Itens.CAPAS[eq.capa.id][1] if eq.capa.id != "capa" else Color(0.92, 0.30, 0.26), 0.62))
+		elif n == "capa": s.set_shader_parameter("frente", 0.17); s.set_shader_parameter("geral", _cor(Itens.CAPAS[eq.capa.id][1] if eq.capa.id != "capa" else Color(0.92, 0.30, 0.26), 0.62))
 		elif visual.has("roupa") and (n.begins_with("peito") or n.begins_with("cabeca")): s.set_shader_parameter("geral", _cor(visual.roupa, 1.0))
 		m.material_override = s; r.append(s)
 	return r

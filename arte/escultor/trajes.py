@@ -183,6 +183,8 @@ def cabelo_curto(k, f=None):   # para trás, topete alto e lados rentes
     for s_ in (1, -1):
         for j in range(2):
             for i in range(7): a = s_ * (1.12 + .29 * i); _mecha(k, _cr(k, a, .078 - .030 * j), [(s_ * .002, .014, -.010), (0, .018, -.020), (-s_ * .002, .012, -.022)], .0155, L, solta=.004, n=5)
+    for h, n, am in ((.040, 8, 1.15), (.070, 8, 1.2), (.098, 8, 1.3), (.122, 7, 1.4)):   # nuca e redemoinho: fecham a parte de trás
+        for i in range(n): a = math.pi - am + 2 * am * i / (n - 1) + r.normal(0, .04); _mecha(k, _cr(k, a, h), [(S(a) * .010, -C(a) * .016, -.014), (S(a) * .006, -C(a) * .010, -.024), (0, -C(a) * .002, -.024)], .0195, L, solta=.006, n=6)
     k.tufos(L, 'cabelo', CAB2, 'cabeca')
 def cabelo_base(k, f=None):   # só a base e os lados: vai por baixo de chapéu e coroa
     touca(k); r = np.random.default_rng(3); L = []

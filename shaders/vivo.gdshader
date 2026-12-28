@@ -13,8 +13,17 @@ uniform float some = 0.0;
 uniform vec4 estado : source_color = vec4(0.0);
 uniform float poder = 0.0; // nível alto: o metal pulsa na cor do nível
 uniform float vulto = 1.0; // luz de recorte só do personagem
+uniform float frente = 0.0; // capa: o lado de fora fica na frente da armadura (metros), sem furar quando o corpo se curva
 global uniform float vento_t;
 global uniform float noite;
+void vertex() {
+	vec4 v = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	vec4 q = PROJECTION_MATRIX * v;
+	vec3 para = normalize(-v.xyz);
+	float fora = PROJECTION_MATRIX[3][3] > 0.5 ? 0.0 : frente * smoothstep(0.0, 0.35, dot(normalize(MODELVIEW_NORMAL_MATRIX * NORMAL), para));
+	vec4 p = PROJECTION_MATRIX * vec4(v.xyz + para * fora, 1.0);
+	POSITION = vec4(q.xy, p.z / p.w * q.w, q.w);
+}
 void fragment() {
 	vec3 c = texture(cor, UV).rgb;
 	vec3 d = texture(det, UV).rgb;

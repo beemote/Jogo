@@ -12,8 +12,9 @@ var baus: Array = []
 var tiros: Array = []
 var zonas: Array = []
 var quedas: Array = []
-var zoom = 19.0
-var zoom_v = 19.0
+var zoom = 16.0
+var dedos := {}           ## dedos na tela (fora dos botões): dois = pinça de aproximar
+var zoom_v = 16.0
 var tremor = 0.0
 var foco = Vector3.ZERO
 var mira_mundo = Vector3.ZERO
@@ -591,9 +592,16 @@ func mostra_mira(tecla: String, p: Vector3) -> void:
 		var r: float = maxf(h.get("r", 1.0), 0.8); mira_no.position = Vector3(q.x, mundo.chao(q.x, q.z) + 0.15, q.z); mira_no.scale = Vector3(r, 1, r); mira_no.rotation.y = 0
 func solta_mira(tecla: String, p: Vector3) -> void: mira_no.visible = false; if jogador: jogador.usar(tecla, p)
 const TECLAS := {KEY_Q: "Q", KEY_W: "W", KEY_E: "E", KEY_R: "R", KEY_D: "D", KEY_F: "F", KEY_X: "X"}
+func _input(e: InputEvent) -> void: if e is InputEventScreenTouch and not e.pressed: dedos.erase(e.index)   # soltar vale mesmo em cima de botão
 func _unhandled_input(e: InputEvent) -> void:
 	if not Jogo.jogando or jogador == null: return
-	if toque and e is InputEventScreenTouch and e.pressed: clique(e.position, true); return
+	if e is InputEventScreenTouch:
+		if e.pressed: dedos[e.index] = e.position
+		if toque and e.pressed and dedos.size() < 2: clique(e.position, true)
+		if toque: return
+	if e is InputEventScreenDrag and dedos.has(e.index):
+		if dedos.size() == 2: var o: Vector2 = dedos[dedos.keys()[1 if dedos.keys()[0] == e.index else 0]]; zoom = clampf(zoom * maxf(o.distance_to(dedos[e.index]), 40.0) / maxf(o.distance_to(e.position), 40.0), 8.0, 21.0)
+		dedos[e.index] = e.position
 	if e is InputEventMouseButton:
 		if toque and e.device == InputEvent.DEVICE_ID_EMULATION: return
 		if e.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
