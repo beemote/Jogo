@@ -77,7 +77,7 @@ class Bicho(Oficina):
     def orelha(s, t, x, z, comp, larg, tin, abre=.5, tras=.35, dentro=None, gira=.4, alto=1.):
         for sd in (1, -1):
             b = s.h(t, sd * x, z); d = N0_(V3(sd * abre, 0, 0) + s.u * alto - s.d * tras) * comp * s.L; w = N0_(np.cross(d, V3(sd * gira, 0, 0) + s.d)) * larg * s.L; nn = N0_(np.cross(w, d)); nn = nn * np.sign(nn @ s.d + 1e-6)
-            P = lambda f: [b - w * .7 * f, b + w * .7 * f, b + d * .45 - w * f, b + d * .45 + w * f, b + d * .80 - w * .55 * f, b + d * .80 + w * .55 * f, b + d]; e = nn * larg * s.L * .38; s.casco([p - e for p in P(1)] + [p + e * .2 for p in P(1.)], tin, 'cabeca')
+            P = lambda f: [b - w * .7 * f, b + w * .7 * f, b + d * .45 - w * f, b + d * .45 + w * f, b + d * .80 - w * .55 * f, b + d * .80 + w * .55 * f, b + d]; e = nn * larg * s.L * .38; s.casco([p - e * 2.1 for p in P(.62)[:-1]] + [p + e * .2 for p in P(1.)], tin, 'cabeca')   # costas cheias: de lado não vira vareta
             if dentro is not None: s.casco([b + d * .08 + (p - b) * .72 + e * q for p in P(1) for q in (.15, .36)], dentro, 'cabeca')
     def focinho(s, t, z, w, tin, alto=.6): s.casco([s.h(t + a, x * w, z + b * w) for a, x, b in ((-.05, -.8, alto * .7), (-.05, .8, alto * .7), (.03, -1, alto * .3), (.03, 1, alto * .3), (.05, -.6, alto * .7), (.05, .6, alto * .7), (.02, 0, -alto), (-.04, 0, -alto), (.06, 0, 0))], tin, 'cabeca')
     def presas(s, t, x, z, L, r, tin, sobe=1., osso='mandibula', abre=.3, frente=.25):

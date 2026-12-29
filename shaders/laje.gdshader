@@ -17,11 +17,11 @@ void fragment() {
 	vec4 c = texture(cor, vec3(q, 3.0)); vec3 r = texture(rel, vec3(q, 3.0)).rgb;
 	vec3 a = texture(ruido, p / 17.0).rgb; float b = texture(ruido, p / 5.3).g;
 	vec3 k = c.rgb * (0.62 + 0.42 * a.r) * (0.80 + 0.36 * b);
-	k *= 0.45 + 0.65 * smoothstep(0.10, 0.62, c.a);
-	float m = smoothstep(0.52, 0.78, a.g + (0.42 - c.a) * 0.45 + (b - 0.5) * 0.35);
-	k = mix(k, musgo * (0.35 + 0.9 * b), m * 0.72);
-	float u = smoothstep(0.56, 0.74, a.b + (0.5 - c.a) * 0.30);
-	ALBEDO = k * tinta * mix(1.0, 0.62, u);
-	ROUGHNESS = mix(clamp(r.b, 0.45, 1.0), 0.24, u); SPECULAR = 0.42;
+	k *= 0.72 + 0.32 * smoothstep(0.05, 0.40, c.a); // só a junta escurece: a laje fica lisa, em cores chapadas
+	float m = smoothstep(0.60, 0.86, a.g + (b - 0.5) * 0.12);
+	k = mix(k, musgo * 1.1, m * 0.45);
+	float u = smoothstep(0.66, 0.86, a.b);
+	ALBEDO = k * tinta * mix(1.0, 0.80, u);
+	ROUGHNESS = mix(clamp(r.b, 0.55, 1.0), 0.42, u); SPECULAR = 0.35;
 	NORMAL_MAP = vec3(mix(r.rg, vec2(0.5), u * 0.7), 1.0); NORMAL_MAP_DEPTH = 1.2;
 }

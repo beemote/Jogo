@@ -200,14 +200,14 @@ func grama(p: Vector3) -> void:
 	falta.sort_custom(func(a, b): return (a - c).length_squared() < (b - c).length_squared()); _grama[falta[0]] = _moita(falta[0])
 func _moita(k: Vector2i) -> Node3D:
 	var r := RandomNumberGenerator.new(); r.seed = hash(k); var L := []
-	for i in ((900 if Jogo.opcoes.get("efeitos", 1.0) > 0.7 else 520) / (2 if Jogo.alivio() >= 2 else 1)):   # capim em manchas: denso num canto, ralo no outro
+	for i in ((480 if Jogo.opcoes.get("efeitos", 1.0) > 0.7 else 300) / (2 if Jogo.alivio() >= 2 else 1)):   # capim em manchas: denso num canto, ralo no outro
 		var x := (k.x + r.randf()) * 14.0; var z := (k.y + r.randf()) * 14.0; var sorte := r.randf()
 		if absf(x) > M - 2 or absf(z) > M - 2: continue
-		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var man := _mancha.get_noise_2d(x, z) * 0.5 + 0.5; var e := r.randf_range(0.34, 0.58) + 0.30 * man
+		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var man := _mancha.get_noise_2d(x, z) * 0.5 + 0.5; var e := r.randf_range(0.46, 0.76) + 0.34 * man
 		if w < 0.6 or sorte > smoothstep(0.30, 0.68, man) * 0.85 + 0.15 or not livre(x, z) or h(x, z) < agua + 0.3: continue
 		L.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(e, e * r.randf_range(0.7, 1.1), e)), Vector3(x, h(x, z) - 0.03, z)))
 	var n := MultiMeshInstance3D.new(); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = _tufo; mm.instance_count = L.size()
-	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.50, 0.57, 0.33) * r.randf_range(0.86, 1.16))
+	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.45, 0.53, 0.33) * r.randf_range(0.88, 1.12))
 	n.multimesh = mm; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(n); _miudos(k, r, n); return n
 ## miudezas do chão, por região: [modelo, quantos por mancha, tamanho mínimo, tamanho máximo]
 const MIUDO := [

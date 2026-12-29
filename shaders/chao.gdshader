@@ -51,11 +51,11 @@ void fragment() {
 	c *= (0.70 + 0.46 * m.r) * (0.82 + 0.34 * k); // mesma conta do capim em folha.gdshader: tufo e chão mudam juntos
 	c = mix(c, c * vec3(1.20, 1.02, 0.72), smoothstep(0.40, 0.75, m.g) * 0.75);
 	c *= mix(vec3(1.0), vec3(0.50, 0.50, 0.40), a.r); c *= mix(vec3(1.0), vec3(1.40, 1.45, 1.15), b.a * (1.0 - a.r));
-	c *= 0.78 + 0.44 * smoothstep(0.15, 0.75, c1.a); // o fundo de cada folha, grão e pedra fica na sombra
+	c *= 0.90 + 0.20 * smoothstep(0.15, 0.75, c1.a); // o fundo de cada folha, grão e pedra fica na sombra
 	c *= mix(1.0, 0.66 + 0.16 * m.b, a.a); // calçada
 	c *= tom; c *= 0.15 + 0.85 * texture(contato, uv + torto * 0.35).r;
 	float neve = b.g;
-	c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.90) * mix(1.0, 0.46, neve);
+	c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.90) * mix(1.0, 0.56, neve);
 	float asp = r1.b;
 	float molhado = smoothstep(agua + 0.55, agua + 0.02, alt + (c1.a - 0.5) * 0.25);
 	c *= mix(1.0, 0.45, molhado); asp = mix(asp, 0.30, molhado);

@@ -42,14 +42,15 @@ static func cartoes(n: String) -> ShaderMaterial:
 	var f := n in FURA; var r := n in FOLHA; var k := "cartoes%s%s" % [f, r]
 	if not _mat.has(k): var m := ShaderMaterial.new(); m.shader = load("res://shaders/folha.gdshader"); m.set_shader_parameter("atlas", load("res://texturas/folhas.png")); m.set_shader_parameter("ruido", load("res://texturas/ruido.png")); m.set_shader_parameter("fura", 1.0 if f else 0.0); m.set_shader_parameter("rasteira", 1.0 if r else 0.0); m.set_shader_parameter("lisa", 0.78); _mat[k] = m
 	return _mat[k]
-## touceira de capim: folhas de verdade, curvas e afinando, sem recorte (barato no celular)
+## touceira de capim talhada: poucas folhas largas, com vinco no meio e uma face clara e outra escura
 static func capim() -> Mesh:
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var r := RandomNumberGenerator.new(); r.seed = 4
-	for i in 9:
-		var a := i * 2.39996 + r.randf_range(-0.3, 0.3); var d := Vector3(cos(a), 0, sin(a)); var l := Vector3(-d.z, 0, d.x); var p := d * r.randf_range(0.02, 0.22); var alt := r.randf_range(0.42, 0.85); var cai := r.randf_range(0.18, 0.62); var w := r.randf_range(0.032, 0.050); var v := r.randf_range(0.86, 1.10)
-		var P := [p, p + d * cai * 0.30 + Vector3(0, alt * 0.58, 0), p + d * cai + Vector3(0, alt * (1.0 - cai * 0.35), 0)]; var L := [w, w * 0.85, 0.0]; var B := [0.0, 0.5, 1.0]
-		var ve := func(k: int, s: float): st.set_color(Color(v, v, v * 0.95, B[k])); st.set_normal((Vector3.UP * 1.2 + d * 0.5 + l * s * 0.5).normalized()); st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(P[k] + l * L[k] * s)
-		for q in [[0, -1], [0, 1], [1, 1], [0, -1], [1, 1], [1, -1], [1, -1], [1, 1], [2, 0]]: ve.call(q[0], float(q[1]))
+	for i in 6:
+		var a := i * 2.39996 + r.randf_range(-0.3, 0.3); var d := Vector3(cos(a), 0, sin(a)); var l := Vector3(-d.z, 0, d.x); var p := d * r.randf_range(0.03, 0.17); var alt := r.randf_range(0.36, 0.72); var cai := r.randf_range(0.16, 0.42); var w := r.randf_range(0.060, 0.090); var v := r.randf_range(0.88, 1.10)
+		var pe := p; var meio := p + d * cai * 0.34 + Vector3(0, alt * 0.52, 0); var ponta := p + d * cai + Vector3(0, alt * (1.0 - cai * 0.35), 0)
+		for s in [-1.0, 1.0]:
+			var F := [[pe, 0.0], [pe + l * w * 0.55 * s, 0.0], [meio + l * w * s - d * 0.02, 0.5], [pe, 0.0], [meio + l * w * s - d * 0.02, 0.5], [meio + d * 0.02, 0.5], [meio + d * 0.02, 0.5], [meio + l * w * s - d * 0.02, 0.5], [ponta, 1.0]]
+			for q in F: st.set_color(Color(v, v, v * 0.95, q[1]) * (1.0 if s > 0 else 0.90) + Color(0, 0, 0, q[1] * (0.0 if s > 0 else 0.10))); st.set_normal((Vector3.UP * 1.1 + d * 0.35 + l * s * 0.95).normalized()); st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(q[0])
 	var m: ArrayMesh = st.commit(); var ma: ShaderMaterial = cartoes("tufo").duplicate(); ma.set_shader_parameter("lisa", 1.0); m.surface_set_material(0, ma); return m
 ## malha solta (cenário, armas) já com o material certo
 static func malha(n: String, tinta := Color.WHITE) -> Mesh:

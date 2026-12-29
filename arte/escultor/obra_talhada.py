@@ -326,7 +326,7 @@ def pronto(o):   # tinta de chão, musgo, neve e listra por cima da cor
     o.of.pec = vis
 GRANDES = B.GRANDE; TX = dict(B.TX)
 def fazer(raiz, n, px=None):
-    import alfaiate; g_ = n in GRANDES; base = n.replace('_neve', '').replace('_rubra', '').replace('_cinza', '').replace('_luz', ''); limpar(); o = ObraT(sum(map(ord, base)) % 997, larg=.020 if g_ else .012 if n not in ('coroa', 'boia') else .003); ATUAL[0] = o; F_[n](o); pronto(o); objs = []; px = px or TX.get(n, 1024 if g_ else 512); alfaiate.AO_DIST = .55 if g_ else .30
+    import alfaiate; g_ = n in GRANDES; base = n.replace('_neve', '').replace('_rubra', '').replace('_cinza', '').replace('_luz', ''); limpar(); o = ObraT(sum(map(ord, base)) % 997, larg=.020 if g_ else .012 if n not in ('coroa', 'boia') else .003); ATUAL[0] = o; F_[n](o); [setattr(g, 'musgo', g.musgo * .35) for g in {id(g): g for g in o.gs.values()}.values() if n.startswith('m_')]; pronto(o); objs = []; px = px or TX.get(n, 1024 if g_ else 512); alfaiate.AO_DIST = .55 if g_ else .30
     if o.of.pec: o.of.tampa()
     if o.of.pec: d = assa(n, o.of.pec, px, None, 40); objs.append(leve(d, o.of.pec, f'{raiz}/texturas/c'))
     if o.copa.F: objs.append(o.copa.objeto())
