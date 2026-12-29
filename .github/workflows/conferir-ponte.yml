@@ -1,0 +1,21 @@
+name: Conferir a ponte
+# Abre um mundo de mentira no endereço gravado em servidor/ponte/endereco.txt e troca recados por ele.
+on:
+  push:
+    branches: [ferrovento]
+    paths: ["servidor/ponte/endereco.txt"]
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: servidor/ponte
+      - uses: oven-sh/setup-bun@v2
+      - run: |
+          E=$(tr -d '[:space:]' < servidor/ponte/endereco.txt)
+          [ -n "$E" ] || { echo "sem endereço"; exit 0; }
+          for k in 1 2 3; do bun servidor/ponte/prova.js "$E" && exit 0; sleep 10; done; exit 1

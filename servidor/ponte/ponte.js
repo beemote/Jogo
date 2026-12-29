@@ -6,7 +6,7 @@ const LETRAS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", MAX_VISITAS = 12, MAX_SALAS =
 const salas = new Map(), erros = new Map();
 let seq = 0;
 const sorteia = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => LETRAS[b & 31]).join("");
-const ip = (r, s) => r.headers.get("fly-client-ip") || r.headers.get("cf-connecting-ip") || s.requestIP(r)?.address || "?";
+const ip = (r, s) => r.headers.get("fly-client-ip") || r.headers.get("cf-connecting-ip") || r.headers.get("x-real-ip") || (r.headers.get("x-forwarded-for") || "").split(",")[0].trim() || s.requestIP(r)?.address || "?";
 function variante(...L) {   // ["nao", texto] no formato binário do Godot
   const p = []; const u = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n); p.push(b); };
   u(28); u(L.length); for (const t of L) { const b = Buffer.from(t); u(4); u(b.length); p.push(b, Buffer.alloc((4 - b.length % 4) % 4)); }

@@ -61,7 +61,7 @@ Cooperativo como em jogos de ação em que se chama ajuda: uma pessoa abre o pr�
 - Sem ponte, o jogo tenta abrir a porta do roteador (UPnP) e o código passa a ter 7 letras, com o endereço do anfitrião dentro. Se nem isso der, o mundo aparece só para quem está no mesmo Wi-Fi.
 - **Pôr a ponte no ar, grátis:** `servidor/ponte/gratis.js` roda no plano gratuito da Cloudflare. Crie o segredo `CLOUDFLARE_API_TOKEN` (modelo "Edit Cloudflare Workers") neste repositório e rode de novo a ação "Subir a ponte": ela publica, confere com `prova.js` e grava o endereço.
 - Com três pessoas a ponte recebe perto de 37 recados por segundo; o plano gratuito dá em torno de 15 horas por dia de mundos assim, somando todos. Passou disso, só volta no dia seguinte.
-- `ponte.js` faz o mesmo em qualquer máquina própria (`bun ponte.js` ou o `Dockerfile`), com HTTPS na frente.
+- `ponte.js` faz o mesmo em qualquer máquina própria (`bun ponte.js` ou o `Dockerfile`), com HTTPS na frente. No Railway: ramo `ferrovento`, Root Directory `servidor/ponte`, gerar domínio e gravar `wss://dominio` em `endereco.txt` (a ação "Conferir a ponte" testa).
 - Provas: `BUN=/caminho/do/bun testes/rede.sh <saida> 7 8` (abre a ponte junto; com `WRANGLER=/caminho/wrangler.js` usa a gratuita) e parte 9 para fotos.
 
 ## Mundo compartilhado (3.0)
