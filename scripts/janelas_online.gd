@@ -21,11 +21,12 @@ func _ready() -> void:
 	super._ready()
 func da_rede() -> void:   ## chegou novidade: refaz sem roubar o teclado de quem está digitando
 	if get_viewport().gui_get_focus_owner() is LineEdit: if tipo != "troca" or Rede.troca.get("seus", []) == _seus and Rede.troca.get("seu_ok", false) == _seu_ok and Rede.troca.get("seu_reis", 0) == _seu_reis: return
-	var n := str([Rede.quem, Rede.membros.map(func(m): return [m[0], m[3]]), Rede.guilda, Rede.correio, Rede.ofertas, Rede.rank, Rede.troca, Rede.dominios, Rede.duelo]); if n == _velho: return
+	var n := str([Rede.quem, Rede.membros.map(func(m): return [m[0], m[3]]), Rede.guilda, Rede.correio, Rede.ofertas, Rede.rank, Rede.troca, Rede.dominios, Rede.duelo, Rede.livre, Rede.rival, Rede.codigo, Rede.servidor.ponte.estado if Rede.servidor and Rede.servidor.ponte else ""]); if n == _velho: return
 	_velho = n; _seus = Rede.troca.get("seus", []); _seu_ok = Rede.troca.get("seu_ok", false); _seu_reis = Rede.troca.get("seu_reis", 0); refaz()
 func _outra() -> void:
 	match tipo:
-		"social": _social()
+		"amigos": topo("Jogar com amigos"); cx.add_child(PainelCoop.new())
+		"social": (_coop if Rede.coop else _social).call()
 		"pessoa": _pessoa(int(extra))
 		"conversa": _conversa()
 		"feira": _feira()
@@ -38,6 +39,37 @@ func _lista(alt := 380.0, larg := 760.0) -> VBoxContainer: var v = Estilo.v(6); 
 func _linha(v: Control, a: String, b: String, cor := Estilo.TEXTO) -> HBoxContainer:
 	var p = Estilo.painel("painel_claro", 18, 8); v.add_child(p); var h = Estilo.h(8); p.add_child(h); var t = Estilo.v(0); t.size_flags_horizontal = SIZE_EXPAND_FILL; h.add_child(t); t.add_child(Estilo.rot(a, 17, cor)); if b != "": t.add_child(Estilo.rot(b, 14, Estilo.FRACO))
 	return h
+
+# ----------------------------------------------------------------- cooperativo
+func _estado_mundo() -> String:
+	match Rede.servidor.ponte.estado:
+		"abrindo": return "Preparando o código..."
+		"perto": return "Sem ligação pela internet agora. Quem estiver no mesmo Wi-Fi já vê o seu mundo na lista."
+	return "Passe este código para os amigos. Ele vale enquanto você estiver jogando."
+func _coop() -> void:
+	topo(Rede.mundo_nome, "%d de %d jogadores · %d ms" % [maxi(1, Rede.quem.size()), Servidor.MAX_COOP, Rede.lat])
+	if Rede.dono_aqui:
+		var h = Estilo.h(12); cx.add_child(h); if Rede.codigo != "": h.add_child(Estilo.rot(Ponte.bonito(Rede.codigo), 38, Color("a8f0b8"), false, true))
+		var e = Estilo.texto(_estado_mundo(), 300 if Rede.codigo != "" else 720, 15, Estilo.FRACO); h.add_child(e)
+		if Rede.codigo != "":
+			h.add_child(Estilo.bot("Copiar", func(): DisplayServer.clipboard_set(Ponte.bonito(Rede.codigo)); H.avisa("Código copiado", Color("a8f08a")), true, 16))
+			h.add_child(Estilo.bot("WhatsApp", func(): OS.shell_open("https://wa.me/?text=" + ("Entra no meu mundo do Ferrovento! Código: " + Ponte.bonito(Rede.codigo)).uri_encode()), false, 16))
+	var f = Estilo.h(10); cx.add_child(f)
+	var l = Estilo.texto("Luta livre: fora das cidades, todos podem se ferir, inclusive companheiros." if Rede.livre else ("Você é rival: fora das cidades pode lutar com todos." if Rede.rival else "Companheiros não se ferem. Para lutar com um deles, toque em Ver e chame para um duelo."), 500, 15, Estilo.FRACO); l.size_flags_horizontal = SIZE_EXPAND_FILL; f.add_child(l)
+	if Rede.dono_aqui: f.add_child(Estilo.bot("Desligar luta livre" if Rede.livre else "Ligar luta livre", func(): Rede.manda(["livre", not Rede.livre]), not Rede.livre, 16))
+	else: f.add_child(Estilo.bot("Virar companheiro" if Rede.rival else "Virar rival", _vira, false, 16))
+	var v = _lista(250 if Rede.dono_aqui else 310)
+	for x in Rede.quem:
+		if x[0] == Rede.eu: continue
+		var rival: bool = x.size() > 5 and x[5]; var q = _linha(v, x[1] + ("  (anfitrião)" if x.size() > 6 and x[6] else ("  (rival)" if rival else "")), zona_nome(x[3]) + (" · aqui" if x[4] else ""), Color("ff9a86") if rival else (Color("a8f0b8") if x[4] else Estilo.TEXTO))
+		if not Rede.rival: q.add_child(Estilo.bot("Ir até lá", func(): Rede.manda(["onde", x[0]]), true, 15))
+		q.add_child(Estilo.bot("Falar", func(): H.janela("conversa", x[1]), false, 15)); q.add_child(Estilo.bot("Ver", func(): H.janela("pessoa", x[0]), false, 15))
+		if Rede.dono_aqui: q.add_child(Estilo.bot("Tirar", func(): Rede.fala("mundo", "/expulsar " + x[1]); Rede.manda(["quem"]), false, 15))
+	if Rede.quem.size() < 2: v.add_child(Estilo.texto("Ninguém entrou ainda.", 720, 17, Estilo.FRACO))
+	cx.add_child(Estilo.bot("Fechar meu mundo" if Rede.dono_aqui else "Voltar para o meu mundo", func(): P.salva_tudo(); P.sai_do_mundo(), false, 16))
+func _vira() -> void:
+	if P.jogador.fora_combate < 6: Jogo.aviso.emit("Em combate!", Color("ff8a6a")); return
+	Rede.manda(["papel", not Rede.rival]); Rede.manda(["quem"])
 
 # ----------------------------------------------------------------- gente
 func _social() -> void:
@@ -80,7 +112,9 @@ func _pessoa(id: int) -> void:
 	if o: n = o.nome
 	if n == "": topo("Saiu"); vazio("Essa pessoa não está mais aqui."); return
 	topo(n, "%s%s" % ["Força %d" % int(o.ficha.get("forca", 0)) if o else "Em outro mapa", " · " + o.ficha.guilda if o and o.ficha.get("guilda", "") != "" else ""]); if o: var eq = Estilo.h(6); cx.add_child(eq); for s in ["arma", "mao2", "cabeca", "peito", "pes", "capa", "montaria"]: if o.ficha.equip.has(s): eq.add_child(Estilo.Casa.new(Rede._int(o.ficha.equip[s]), 58))
-	var g = GridContainer.new(); g.columns = 3; g.add_theme_constant_override("h_separation", 8); g.add_theme_constant_override("v_separation", 8); cx.add_child(g); var L := [["Conversar", func(): H.janela("conversa", n)], ["Chamar para o grupo", func(): Rede.manda(["grupo", "chama", id])]]
+	var g = GridContainer.new(); g.columns = 3; g.add_theme_constant_override("h_separation", 8); g.add_theme_constant_override("v_separation", 8); cx.add_child(g); var L := [["Conversar", func(): H.janela("conversa", n)]]
+	if not Rede.coop: L.append(["Chamar para o grupo", func(): Rede.manda(["grupo", "chama", id])])
+	elif not Rede.rival: L.append(["Ir até lá", func(): Rede.manda(["onde", id])])
 	if Rede.guilda.get("cargo", 0) >= 1 and not (o and o.ficha.get("guilda", "") != ""): L.append(["Chamar para a guilda", func(): Rede.manda(["guilda", "chama", id])])
 	if o: L.append(["Trocar itens", func(): Rede.manda(["troca", "chama", id]); H.fechar()]); L.append(["Duelo", func(): Rede.manda(["duelo", id]); H.fechar()])
 	L.append(["Ouvir de novo" if Rede.mudos.has(n) else "Silenciar", _silencia.bind(n)])

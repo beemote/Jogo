@@ -35,6 +35,7 @@ func estado() -> PackedFloat32Array:
 	for q in [[32, "preso"], [64, "queima"], [128, "veneno"], [256, "lento"], [512, "atordoado"]]: if J.estados.has(q[1]): s |= q[0]
 	return PackedFloat32Array([J.position.x, J.position.y, J.position.z, J.rotation.y, J.vida, J.vida_max, J.energia, s, J.velocidade(), 0 if P.mundo.na_cidade(J.position) else Mundo.faixa(J.position.x, J.position.z), J.atk, J.defesa])
 func entra_base() -> void:
+	if Rede.coop: pvp = Rede.rival
 	limpa(); var tp: Vector3 = P.mundo.perto_livre(Vector3.ZERO, 12); Rede.manda(["canal", Mundo.zona.id, ficha(), estado(), [tp.x, tp.z] if Mundo.zona.tipo != "cidade" else []])
 func pede_inst(e: Dictionary) -> void:
 	_espera_inst = e; var k: int = P.mundo.dados.entradas.find(e); for i in P.mundo.dados.entradas.size(): if k < 0 and P.mundo.dados.entradas[i].nome == e.nome: k = i
@@ -57,6 +58,10 @@ func amigo(o) -> bool: return o is Outro and (Rede.grupo > 0 and int(o.ficha.get
 func hostil(o) -> bool:
 	if not o is Outro: return false
 	if Rede.duelo == o.pid: return true
+	if P.jogador == null or P.jogador.morto: return false
+	if Rede.coop:
+		if o.perigo <= 0 or P.mundo.na_cidade(P.jogador.position): return false
+		return Rede.livre or not amigo(o) and not P.mundo.inst and (Rede.rival or o.sinais & 8 != 0)
 	if amigo(o) or P.jogador == null or P.mundo.inst: return false
 	var f: int = mini(0 if P.mundo.na_cidade(P.jogador.position) else Mundo.faixa(P.jogador.position.x, P.jogador.position.z), o.perigo); return f >= 5 or f >= 3 and (pvp or o.sinais & 8 != 0)
 func hostis() -> Array: return gente.values().filter(func(o): return not o.morto and o.visible and hostil(o))

@@ -125,7 +125,7 @@ func _est(J: Ator) -> void:
 		var ic: String = {"furia": "punho_sangue", "pressa": "bota_vento", "escudo": "escudo_aco", "sede": "cura_sangue", "regen": "cura_vida", "defesa": "escudo_reflete_luz", "energia": "purificar_luz", "ligeiro": "corte_duplo_aco", "forte": "punho_sangue", "farto": "folha_vida", "robusto": "escudo_terra", "agil": "corte_duplo_aco", "veloz": "bota_vento", "vigor": "purificar_luz", "sanguineo": "cura_sangue", "oculto": "sombra_sombra", "queima": "bola_fogo_fogo", "veneno": "veneno_veneno", "sangra": "sangue_sangue", "lento": "floco_gelo", "preso": "prisao_gelo", "atordoado": "raio_luz", "silencio": "corrente_raio", "reflete": "escudo_reflete_luz"}.get(k, "foco_raio"); var i = Estilo.im(Estilo.tex("res://hud/magias/%s.png" % ic), 30); i.position = Vector2(x, 0); estados_v.add_child(i); var l = Estilo.rot(str(int(ceil(J.estados[k][0]))), 13); l.position = Vector2(x + 8, 26); estados_v.add_child(l); x += 34
 
 # ------------------------------------------------------------------ janelas
-const ONLINE := ["social", "pessoa", "conversa", "feira", "troca"]
+const ONLINE := ["amigos", "social", "pessoa", "conversa", "feira", "troca"]
 func janela(n: String, extra = null) -> void:
 	if jan_nome == n and extra == null: fechar(); return
 	fechar(true); jan_nome = n; jan = load("res://scripts/janelas_online.gd" if n in ONLINE else "res://scripts/janelas.gd").new(); jan.H = self; jan.P = P; jan.tipo = n; jan.extra = extra; raiz.add_child(jan); Som.toca("abrir", 0.8)

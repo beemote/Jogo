@@ -428,7 +428,8 @@ func salvar() -> void:
 	if not jogando: return
 	var t0 := Time.get_ticks_usec(); var d := {"versao": 4}
 	for c in CAMPOS: d[c] = get(c)
-	if Rede.online: Rede.salva(vaga, d.duplicate(true)); return
+	if Rede.grande: Rede.salva(vaga, d.duplicate(true)); return
+	if Rede.coop and not Rede.casa.is_empty(): d.merge(Rede.casa, true)   # visitando: o que ganhei fica, o lugar é o do meu mundo
 	sujo = false
 	if Arquivo.grava(ARQ % vaga, JSON.stringify(Arquivo.limpo(d))): salvo_em = Time.get_ticks_msec(); custo = (Time.get_ticks_usec() - t0) / 1000.0; _avisou = false
 	elif not _avisou: _avisou = true; aviso.emit("O aparelho não deixou salvar. Veja se há espaço livre.", Color("ff8a6a"))
@@ -436,9 +437,9 @@ var sujo := false          ## mudou algo desde o último salvamento
 var salvo_em := -1         ## quando salvou pela última vez, em milissegundos de jogo aberto
 var custo := 0.0           ## quanto o último salvamento demorou (ms): personagem pesado salva mais espaçado
 var _avisou := false
-func salvou() -> bool: return Rede.online or salvo_em >= 0 and not _avisou
+func salvou() -> bool: return Rede.grande or salvo_em >= 0 and not _avisou
 func ver(v: int) -> Dictionary:
-	if Rede.online: return (Rede.fichas.get(v, {}) as Dictionary).duplicate(true)
+	if Rede.grande: return (Rede.fichas.get(v, {}) as Dictionary).duplicate(true)
 	var d := Arquivo.le(ARQ % v); return d if d.has("nome") else {}
 func carregar(v: int) -> bool:
 	var d := ver(v)
@@ -461,7 +462,7 @@ func carregar(v: int) -> bool:
 	for k in talentos: talentos[k][0] = int(talentos[k][0])
 	return true
 func apagar(v: int) -> void:
-	if Rede.online: Rede.fichas.erase(v); Rede.manda(["apaga", v]); return
+	if Rede.grande: Rede.fichas.erase(v); Rede.manda(["apaga", v]); return
 	Arquivo.apaga(ARQ % v)
 func ler_opcoes() -> void:
 	var c := ConfigFile.new()

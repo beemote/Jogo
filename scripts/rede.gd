@@ -36,6 +36,19 @@ var _tenta := 0
 var _espera := 0.0
 var _vaga := -1
 var _salvo := 0
+# cooperativo: o mundo de alguém, aberto com código. O personagem é o do próprio aparelho e continua salvo nele.
+var coop := false
+var rival := false           ## entrei para lutar
+var livre := false           ## o anfitrião liberou luta entre todos
+var casa := {}               ## onde eu estava no meu mundo: é para lá que volto
+var _papel := 0
+var _segredo := ""
+var grande: bool:            ## mundo com contas, feira e guildas (tudo guardado no servidor)
+	get: return online and not coop
+var dono_aqui: bool:         ## o mundo em que estou foi aberto por mim
+	get: return coop and servidor != null
+var codigo: String:
+	get: return servidor.ponte.codigo if servidor and servidor.ponte else ""
 var online: bool:            ## a sessão é de um mundo compartilhado (mesmo enquanto a ligação volta)
 	get: return _vaga >= 0 or fase == "conta"
 
@@ -55,15 +68,41 @@ func abre_mundo(nome: String) -> bool:   ## este aparelho vira o mundo para os a
 	if servidor: return true
 	var s := Servidor.new(); s.nome_mundo = nome; if not s.abrir(): s.free(); return false
 	servidor = s; add_child(s); return true
-func fecha_mundo() -> void: if servidor and not dedicado: servidor.fechar("O dono fechou este mundo"); servidor.queue_free(); servidor = null
+func fecha_mundo() -> void: if servidor and not dedicado: servidor.fechar("O anfitrião fechou o mundo"); servidor.queue_free(); servidor = null
 static func meus_enderecos() -> Array: return Array(IP.get_local_addresses()).filter(func(x): return x.begins_with("192.168.") or x.begins_with("10.") or (x.begins_with("172.") and int(x.get_slice(".", 1)) in range(16, 32)))
 static func url(e: String) -> String:
 	e = e.strip_edges(); if "://" in e: return e.replace("https://", "wss://").replace("http://", "ws://")
 	var h := e.get_slice(":", 0); var local := h.is_valid_ip_address() or h == "localhost" or ":" in e
 	return ("ws://" + e + ("" if ":" in e else ":%d" % Servidor.PORTA)) if local else "wss://" + e
 
+# ----------------------------------------------------------------- cooperativo
+static func aparelho() -> String:   ## segredo deste aparelho: é ele que diz ao mundo dos outros que sou eu de novo
+	var c := ConfigFile.new(); c.load("user://aparelho.cfg"); var s: String = c.get_value("a", "id", "")
+	if s == "": s = Crypto.new().generate_random_bytes(16).hex_encode(); c.set_value("a", "id", s); c.save("user://aparelho.cfg")
+	return s
+func abre_coop(luta_livre := false) -> bool:   ## abre o mundo da ficha atual para os amigos e entra nele
+	fecha_mundo(); var s: Servidor
+	for k in 6:
+		s = Servidor.new(); s.coop = true; s.livre = luta_livre; s.nome_mundo = "Mundo de " + Jogo.nome; if s.abrir(Servidor.PORTA + 2 + k if k else Servidor.PORTA): break
+		s.free(); s = null
+	if s == null: return false
+	_segredo = Crypto.new().generate_random_bytes(16).hex_encode(); s.segredo = _segredo; servidor = s; add_child(s); s.ponte.mudou.connect(func(): mudou.emit()); _liga_coop("127.0.0.1:%d" % s.porta, 0); return true
+func entra_coop(c: String, papel: int, perto := "") -> void:   ## pelo código (ou pelo endereço de quem está na mesma rede)
+	_segredo = ""; if perto != "": _liga_coop(perto, papel); return
+	var q := Ponte.limpa(c); fase = "ligando"; _espera = 12.0
+	if q.length() == 7: var e := Ponte.decifra(q); if e != "": _liga_coop("%s:%d" % [e, Servidor.PORTA], papel); return
+	if q.length() != 6: _recusa("O código tem 6 ou 7 letras e números. Confira e tente de novo."); return
+	await Ponte.acha(self); if fase != "ligando": return
+	if Ponte.endereco == "": _recusa("A ligação pela internet ainda não está no ar."); return
+	_liga_coop(Ponte.endereco + "/entra?c=" + q, papel)
+func _recusa(t: String) -> void: fase = ""; coop = false; resposta.emit.call_deferred(["nao", t])
+func _liga_coop(e: String, papel: int) -> void: coop = true; _papel = papel; rival = papel == 1; endereco = e; _tenta = 0; _vaga = -1; _abre(false)
+func encerra() -> void:   ## saindo do jogo: avisa quem está no meu mundo
+	if coop: desliga()
+	fecha_mundo()
+
 # ----------------------------------------------------------------- ligar
-func liga(e: String, u: String, senha: String, criar: bool) -> void: endereco = e; usuario = u.strip_edges(); _chave = ("ferrovento|" + usuario.to_lower() + "|" + senha).sha256_text(); _tenta = 0; _vaga = -1; _abre(criar)
+func liga(e: String, u: String, senha: String, criar: bool) -> void: coop = false; endereco = e; usuario = u.strip_edges(); _chave = ("ferrovento|" + usuario.to_lower() + "|" + senha).sha256_text(); _tenta = 0; _vaga = -1; _abre(criar)
 var _criar := false
 func _abre(criar: bool) -> void:
 	_criar = criar; ws = WebSocketPeer.new(); ws.inbound_buffer_size = 1 << 21; ws.outbound_buffer_size = 1 << 20; ws.max_queued_packets = 4096; fase = "ligando"; _espera = 10.0; _ultimo = 0.0; _apresentou = false
@@ -72,7 +111,7 @@ var _apresentou := false
 func desliga() -> void:
 	if ws and ws.get_ready_state() == WebSocketPeer.STATE_OPEN: ws.close()
 	for k in 3: if ws: ws.poll()
-	ws = null; fase = ""; _vaga = -1; grupo = 0; membros = []; guilda = {}; correio = []; convite = {}; troca = {}; duelo = 0; conversa = []; fichas = {}; dominios = {}
+	ws = null; fase = ""; _vaga = -1; grupo = 0; membros = []; guilda = {}; correio = []; convite = {}; troca = {}; duelo = 0; conversa = []; fichas = {}; dominios = {}; coop = false; rival = false; livre = false; casa = {}; quem = []
 func manda(m: Array) -> void: if ws and ws.get_ready_state() == WebSocketPeer.STATE_OPEN: ws.put_packet(var_to_bytes(m))
 func _caiu(t: String) -> void:
 	var antes := fase; ws = null
@@ -87,7 +126,7 @@ func _process(d: float) -> void:
 	if ws == null: return
 	ws.poll(); var e := ws.get_ready_state(); _ultimo += d
 	if e == WebSocketPeer.STATE_OPEN:
-		if not _apresentou: _apresentou = true; _ultimo = 0.0; manda(["entra", usuario, _chave, _criar, Servidor.PROTO])
+		if not _apresentou: _apresentou = true; _ultimo = 0.0; manda(["visita", aparelho(), Jogo.nome, _papel, Servidor.PROTO, _segredo] if coop else ["entra", usuario, _chave, _criar, Servidor.PROTO])
 		while ws and ws.get_ready_state() == WebSocketPeer.STATE_OPEN and ws.get_available_packet_count() > 0: _ultimo = 0.0; var m = bytes_to_var(ws.get_packet()); if m is Array and m.size() > 0: _chegou(m)
 		_ping -= d; if _ping <= 0: _ping = 2.0; manda(["ping", Time.get_ticks_msec()])
 		if ws and _ultimo > 12.0: ws.close(); _caiu("O mundo parou de responder")
@@ -98,11 +137,15 @@ func _chegou(m: Array) -> void:
 		"pong": lat = lerpf(lat, Time.get_ticks_msec() - m[1], 0.4)
 		"nao": var t: String = m[1]; ws.close(); ws = null; _tenta = 99; var j := _vaga >= 0; fase = ""; _vaga = -1; resposta.emit(m); if j: motivo = t; P.sai_do_mundo()
 		"dentro":
-			eu = m[1]; mundo_nome = m[2]; adm = m[4]
-			if _vaga < 0: fichas = m[3]; fase = "conta"; resposta.emit(m)
+			eu = m[1]; mundo_nome = m[2]; adm = m[4]; if coop: livre = m[5].livre; rival = m[5].rival; _papel = int(rival)
+			if _vaga < 0 and coop: _vaga = Jogo.vaga; fase = "dentro"; resposta.emit(m); P.entra_coop(m[5].onde)
+			elif _vaga < 0: fichas = m[3]; fase = "conta"; resposta.emit(m)
 			else: fase = "dentro"; _tenta = 0; manda(["joga", _vaga, Jogo.nome]); Jogo.salvar(); Jogo.aviso.emit("De volta ao mundo", Color("a8f08a")); if P and P.on: P.on.entra_base()
 		"nome": resposta.emit(m)
 		"jogando": pass
+		"livre": livre = m[1]; mudou.emit()
+		"papel": rival = m[1]; _papel = int(rival); if P and P.on: P.on.pvp = rival
+		"onde": if P and P.jogador: P.vai_ate(m[1], m[2])
 		"diz": Jogo.aviso.emit(m[1], Color("ff8a6a") if m[2] else Color("c8e8ff"))
 		"fala":
 			if mudos.has(m[2]): return

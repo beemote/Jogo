@@ -3,7 +3,9 @@ class_name Servidor extends Node
 ## Guarda contas, personagens, mercado, correio, guildas, territórios e túmulos; repassa o que acontece em cada mapa.
 const PORTA := 7575
 const PORTA_AVISO := 7576
-const PROTO := 1
+const PROTO := 2
+const MAX_COOP := 8
+const SO_GRANDE := ["entra", "nome", "salva", "apaga", "larga", "joga", "guilda", "feira", "carta", "pega"]   ## não existem no mundo cooperativo
 const MAX_GRUPO := 10
 const TAXA := 0.04          ## parte da venda que fica com a feira
 const CUSTO_GUILDA := 2000
@@ -11,7 +13,7 @@ const DUR_TUMULO := 900.0
 const T_DOMINIO := 60.0     ## segundos para tomar uma torre
 class Pessoa:
 	var id := 0
-	var ws: WebSocketPeer
+	var ws               ## WebSocketPeer ou Ponte.Fio
 	var visto := 0.0
 	var conta := ""
 	var chave := ""      ## conta:vaga do personagem em jogo
@@ -27,6 +29,13 @@ class Pessoa:
 	var falou := 0.0
 	var golpe := [0, 0.0] ## quem me acertou por último e quando
 	var erros := 0
+	var rival := false   ## cooperativo: veio para lutar
+	var so := false      ## cooperativo: saiu do grupo por vontade própria
+	var porta := Vector2.ZERO   ## onde estava antes de entrar na masmorra
+var coop := false           ## mundo de uma pessoa, aberto para amigos com código: sem contas, cada um traz o próprio personagem
+var livre := false          ## cooperativo: todo mundo pode ferir todo mundo
+var segredo := ""           ## prova que a ligação é de quem abriu o mundo
+var ponte: Ponte
 var tcp := TCPServer.new()
 var udp: PacketPeerUDP
 var porta := PORTA
@@ -46,9 +55,12 @@ var _anuncia := 0.0
 
 func abrir(p := PORTA) -> bool:
 	porta = p; if tcp.listen(porta) != OK: return false
+	if coop: pasta = "user://coop"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(pasta + "/p")); contas = _le("contas.json", {}); M = _le("mundo.json", {}).merged(M); M.seq = int(M.seq); Mundo.carrega_continente()
 	for o in M.ordens: _inteiros(o.item); o.id = int(o.id); o.n = int(o.n); o.preco = int(o.preco)
-	udp = PacketPeerUDP.new(); udp.set_broadcast_enabled(true); udp.set_dest_address("255.255.255.255", PORTA_AVISO); return true
+	udp = PacketPeerUDP.new(); udp.set_broadcast_enabled(true); udp.set_dest_address("255.255.255.255", PORTA_AVISO)
+	if coop: ponte = Ponte.new(); ponte.S = self; add_child(ponte)
+	return true
 func fechar(aviso := "") -> void:   ## com aviso, quem está dentro volta ao menu; sem aviso, tenta voltar sozinho
 	gravar(); tcp.stop()
 	if aviso != "":
@@ -56,7 +68,8 @@ func fechar(aviso := "") -> void:   ## com aviso, quem está dentro volta ao men
 		for k in 8: for g in gente.values(): g.ws.poll()
 		OS.delay_msec(300)   # dá tempo de o recado chegar antes de a ligação fechar
 	for g in gente.values(): g.ws.close(); g.ws.poll()
-	gente.clear(); canais.clear()
+	gente.clear(); canais.clear(); grupos.clear(); set_process(false); if ponte: ponte.fecha(); ponte = null
+func chegou_ligacao(w) -> Pessoa: seq += 1; var g := Pessoa.new(); g.id = seq; g.ws = w; g.visto = agora(); gente[g.id] = g; return g
 func _le(a: String, padrao):
 	var d := Arquivo.le(pasta + "/" + a); return padrao if d.is_empty() else d
 func _escreve(a: String, tx: String) -> void:
@@ -70,7 +83,7 @@ func _process(d: float) -> void:
 	while tcp.is_connection_available():
 		var s := tcp.take_connection(); var w := WebSocketPeer.new(); w.inbound_buffer_size = 1 << 20; w.outbound_buffer_size = 1 << 20; w.max_queued_packets = 4096
 		if w.accept_stream(s) != OK or gente.size() >= 200: continue
-		s.set_no_delay(true); seq += 1; var g := Pessoa.new(); g.id = seq; g.ws = w; g.visto = agora(); gente[g.id] = g
+		s.set_no_delay(true); chegou_ligacao(w)
 	for g in gente.values():
 		g.ws.poll(); var e: int = g.ws.get_ready_state()
 		if e == WebSocketPeer.STATE_CLOSED or agora() - g.visto > (20.0 if g.conta != "" else 8.0): _saiu(g); continue
@@ -81,7 +94,7 @@ func _process(d: float) -> void:
 	if _t >= 0.1: _t = 0.0; _tique()
 	if _seg >= 1.0: _seg -= 1.0; _segundo()
 	if _grava >= 5.0: _grava = 0.0; if sujo: gravar()
-	if _anuncia >= 2.0: _anuncia = 0.0; udp.put_packet(("FERROVENTO|%s|%d|%d" % [nome_mundo, porta, gente.size()]).to_utf8_buffer())
+	if _anuncia >= 2.0: _anuncia = 0.0; udp.put_packet(("FERROVENTO|%s|%d|%d|%s" % [nome_mundo.replace("|", ""), porta, gente.size(), "coop" if coop else ""]).to_utf8_buffer())
 func _saiu(g: Pessoa) -> void:
 	if not gente.has(g.id): return
 	if g.ws.get_ready_state() == WebSocketPeer.STATE_OPEN: g.ws.close()
@@ -91,15 +104,62 @@ func diz(g, t: String, ruim := false) -> void: manda(g, ["diz", t, ruim])
 func todos(m: Array, menos := 0) -> void: for g in gente.values(): if g.chave != "" and g.id != menos: manda(g, m)
 func no_canal(c: String, m: Array, menos := 0) -> void:
 	if not canais.has(c): return
-	var b := var_to_bytes(m); for i in canais[c].gente: if i != menos and gente.has(i) and gente[i].ws.get_ready_state() == WebSocketPeer.STATE_OPEN: gente[i].ws.put_packet(b)
+	var b := var_to_bytes(m); var longe := []
+	for i in canais[c].gente:
+		if i == menos or not gente.has(i) or gente[i].ws.get_ready_state() != WebSocketPeer.STATE_OPEN: continue
+		if gente[i].ws is Ponte.Fio: longe.append(gente[i].ws.id)
+		else: gente[i].ws.put_packet(b)
+	if longe.size() > 0: ponte.varios(longe, b)
 func _sistema(t: String) -> void: todos(["fala", "mundo", "", t])
-const LIVRES := ["entra", "ping"]
+const LIVRES := ["entra", "visita", "ping"]
 const DE_CONTA := ["nome", "salva", "apaga", "joga"]
 func _chegou(g: Pessoa, m: Array) -> void:
 	var o: String = m[0]; if g.conta == "" and not o in LIVRES: return
 	if g.chave == "" and not o in LIVRES + DE_CONTA: return
+	if coop and o in SO_GRANDE:
+		if o == "entra": manda(g, ["nao", "Este mundo é cooperativo: entre pelo código"])
+		return
 	if has_method("op_" + o): call("op_" + o, g, m)
 func op_ping(g: Pessoa, m: Array) -> void: manda(g, ["pong", m[1]])
+
+# ----------------------------------------------------------------- cooperativo
+func op_visita(g: Pessoa, m: Array) -> void:   # ["visita", segredo do aparelho, nome, papel (0 companheiro, 1 rival), proto, segredo do dono]
+	if not coop or g.conta != "": return
+	if int(m[4]) != PROTO: manda(g, ["nao", "Quem abriu este mundo usa outra versão do jogo"]); return
+	var dono: bool = segredo != "" and String(m[5]) == segredo; var u := String(m[1]).sha256_text().substr(0, 20); var n := limpo(String(m[2]), 16); if n == "": n = "Viajante"
+	if contas.get(u, {}).get("banido", false) and not dono: manda(g, ["nao", "Você foi banido deste mundo"]); return
+	for x in gente.values(): if x.conta == u and x != g: _saiu(x)   # a mesma pessoa voltando
+	if not dono and gente.values().filter(func(x): return x.conta != "").size() >= MAX_COOP: manda(g, ["nao", "Esse mundo está cheio"]); return
+	var livre_n := n; var k := 2; while por_nome(livre_n): livre_n = "%s %d" % [n, k]; k += 1
+	contas[u] = {"adm": dono, "em": agora()}; g.conta = u; g.chave = u + ":0"; g.nome = livre_n; g.rival = int(m[3]) == 1 and not dono; M.nomes[livre_n.to_lower()] = {"c": g.chave, "n": livre_n}; if not M.rank.has(g.chave): M.rank[g.chave] = {"nome": livre_n, "abates": 0, "mortes": 0}
+	var h := anfitriao(); var onde := _porta_de(h) if h and h != g else []
+	manda(g, ["dentro", g.id, nome_mundo, {}, dono, {"livre": livre, "onde": onde, "nome": livre_n, "rival": g.rival}]); sujo = true
+	_sistema("%s %s" % [g.nome, "abriu o mundo" if dono else ("invadiu o mundo como rival" if g.rival else "chegou como companheiro")]); _junta_coop()
+func anfitriao() -> Pessoa:
+	for g in gente.values(): if g.conta != "" and contas[g.conta].get("adm", false): return g
+	return null
+func _porta_de(g: Pessoa) -> Array:   # [mapa, x, z]; dentro de masmorra vale a entrada dela
+	if g == null or g.canal == "" or g.est.size() < Rede.EST: return []
+	return [zona_de(g.canal), g.porta.x, g.porta.y] if eh_inst(g.canal) else [g.canal, g.est[0], g.est[2]]
+func _junta_coop() -> void:   # companheiros e anfitrião são sempre um grupo só
+	var h := anfitriao(); var L := gente.values().filter(func(g): return g.chave != "" and not g.rival and not g.so); if h == null or L.size() < 2: return
+	if h.grupo == 0 or not grupos.has(h.grupo): seq += 1; h.grupo = seq; grupos[seq] = [h.id]
+	for g in L: if g.grupo != h.grupo: _deixa_grupo(g); g.grupo = h.grupo; grupos[h.grupo].append(g.id)
+	for i in grupos[h.grupo]: var x: Pessoa = gente[i]; x.ficha["grupo"] = x.grupo; if x.canal != "": no_canal(x.canal, ["ficha", x.id, x.ficha], x.id)
+func op_livre(g: Pessoa, m: Array) -> void:
+	if not coop or g != anfitriao(): return
+	livre = bool(m[1]); todos(["livre", livre]); _sistema("Luta livre ligada: todos podem se ferir" if livre else "Luta livre desligada")
+func op_papel(g: Pessoa, m: Array) -> void:   # trocar de lado: 1 rival, 0 companheiro
+	if not coop or g == anfitriao() or g.rival == bool(m[1]): return
+	g.rival = bool(m[1]); g.so = false
+	if g.rival: _deixa_grupo(g)
+	else: _junta_coop()
+	manda(g, ["papel", g.rival]); _sistema("%s agora é %s" % [g.nome, "rival" if g.rival else "companheiro"])
+func op_onde(g: Pessoa, m: Array) -> void:
+	if not coop or g.rival: return
+	var v: Pessoa = gente.get(int(m[1])) if int(m[1]) else anfitriao(); if v == null or v == g: return
+	var o := _porta_de(v); if o.is_empty(): diz(g, v.nome + " está viajando. Tente de novo.", true)
+	else: manda(g, ["onde", v.nome, o])
 
 # ----------------------------------------------------------------- contas
 func _resumo(s: String, sal: String) -> String:
@@ -156,9 +216,10 @@ func op_ficha(g: Pessoa, m: Array) -> void: g.ficha = _ficha(g, m[1]); no_canal(
 func _ficha(g: Pessoa, f: Dictionary) -> Dictionary:
 	f["nome"] = g.nome; var u: Dictionary = guilda_de(g.chave); f["guilda"] = u.get("nome", ""); f["tag"] = u.get("tag", ""); f["grupo"] = g.grupo; return f
 func op_canal(g: Pessoa, m: Array) -> void:   # ["canal", zona, ficha, estado, [torre x, z]]
-	if Mundo.zonas.has(m[1]): _entra(g, m[1], m[2], m[3], m[4])
+	if Mundo.zonas.has(m[1]): _entra(g, m[1], m[2], m[3], [] if coop else m[4])
 func op_inst(g: Pessoa, m: Array) -> void:   # ["inst", índice da entrada, sozinho, ficha, estado]
 	var z := zona_de(g.canal); if z == "": return
+	if not eh_inst(g.canal) and g.est.size() >= Rede.EST: g.porta = Vector2(g.est[0], g.est[2])
 	var b := "%s/%d/" % [z, int(m[1])]; var n := ""
 	var junto: bool = not m[2] and g.grupo > 0; b += ("g%d" % g.grupo) if junto else ("p%d" % g.id)
 	for c in canais: if junto and c.begins_with(b + ".") and canais[c].gente.size() > 0 and not canais[c].get("fim", false): n = c
@@ -226,6 +287,7 @@ func perigo(g: Pessoa) -> int:   # 0 cidade, 1-8 nível do lugar
 func podem(a: Pessoa, b: Pessoa) -> bool:
 	if a.canal != b.canal or a == b: return false
 	if a.duelo == b.id and b.duelo == a.id: return true
+	if coop: return perigo(a) > 0 and perigo(b) > 0 and (livre or not eh_inst(a.canal) and (a.rival or b.rival))
 	if a.grupo and a.grupo == b.grupo or eh_inst(a.canal): return false
 	var u: String = M.de_guilda.get(a.chave, ""); if u != "" and u == M.de_guilda.get(b.chave, ""): return false
 	var f := mini(perigo(a), perigo(b)); if f >= 5: return true
@@ -272,7 +334,7 @@ func op_responde(g: Pessoa, m: Array) -> void:
 		"grupo":
 			_deixa_grupo(g); if a.grupo == 0 or not grupos.has(a.grupo): seq += 1; a.grupo = seq; grupos[seq] = [a.id]
 			if grupos[a.grupo].size() >= MAX_GRUPO: diz(g, "O grupo está cheio", true); return
-			grupos[a.grupo].append(g.id); g.grupo = a.grupo; for i in grupos[a.grupo]: diz(gente[i], g.nome + " entrou no grupo")
+			grupos[a.grupo].append(g.id); g.grupo = a.grupo; g.so = false; for i in grupos[a.grupo]: diz(gente[i], g.nome + " entrou no grupo")
 			for x in [a, g]: x.ficha["grupo"] = x.grupo; no_canal(x.canal, ["ficha", x.id, x.ficha], x.id)
 		"guilda":
 			var u: String = M.de_guilda.get(a.chave, ""); if u == "" or M.de_guilda.has(g.chave): diz(a, g.nome + " já tem guilda", true); return
@@ -290,7 +352,7 @@ func op_grupo(g: Pessoa, m: Array) -> void:
 			if v.grupo: diz(g, v.nome + " já está em um grupo", true); return
 			if g.grupo and grupos[g.grupo][0] != g.id: diz(g, "Só o líder convida", true); return
 			_convida(g, v, "grupo", "%s chama você para o grupo" % g.nome)
-		"sai": _deixa_grupo(g)
+		"sai": g.so = true; _deixa_grupo(g)
 		"tira": var v: Pessoa = gente.get(int(m[2])); if v and g.grupo and v.grupo == g.grupo and grupos[g.grupo][0] == g.id: _deixa_grupo(v); diz(v, "Você saiu do grupo", true)
 func _deixa_grupo(g: Pessoa) -> void:
 	if g.grupo == 0: return
@@ -324,7 +386,7 @@ func _comando(g: Pessoa, t: String) -> bool:   # só quem abriu o mundo (primeir
 		_: return false
 	diz(g, "Feito"); return true
 func op_quem(g: Pessoa, _m: Array) -> void:
-	var L := []; for x in gente.values(): if x.chave != "": L.append([x.id, x.nome, _tag(x.chave), zona_de(x.canal), x.canal == g.canal])
+	var L := []; for x in gente.values(): if x.chave != "": L.append([x.id, x.nome, _tag(x.chave), zona_de(x.canal), x.canal == g.canal, x.rival, coop and contas[x.conta].get("adm", false)])
 	manda(g, ["quem", L])
 func op_rank(g: Pessoa, _m: Array) -> void:
 	var L := []; for c in M.rank: var r: Dictionary = M.rank[c]; L.append([r.nome, _tag(c), int(r.get("talento", 0)), int(r.abates), int(r.reis)])

@@ -64,10 +64,11 @@ func comecar() -> void:
 	Jogo.leva = {}
 	if Rede.online: on = Online.new(); on.P = self; add_child(on); Rede.joga(Jogo.vaga); on.entra_base(); call_deferred("salva_tudo")
 	else: salva_tudo()
+	if Rede.motivo != "" and not Rede.online: Jogo.aviso.emit(Rede.motivo, Color("ff9a7a")); Rede.motivo = ""
 	hud.entrar(); Jogo.confere_missao(); if Jogo.no_pouso and Jogo.missao == 0: hud.janela("fala", {"q": "abertura", "fim": func(): pass})
 	lugar_atual = ""; if DisplayServer.get_name() != "headless": aquece_supremas([Jogo.habilidades().X])
 func _notification(o: int) -> void:
-	if o in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]: salva_tudo(); if o == NOTIFICATION_WM_CLOSE_REQUEST: get_tree().quit()
+	if o in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]: salva_tudo(); if o == NOTIFICATION_WM_CLOSE_REQUEST: Rede.encerra(); get_tree().quit()
 	if o == NOTIFICATION_WM_GO_BACK_REQUEST:   # o botão Voltar do celular nunca fecha o jogo no meio da partida
 		salva_tudo()
 		if Jogo.jogando and hud: hud.voltar()
@@ -76,8 +77,26 @@ func salva_tudo() -> void:
 	if not (jogador and Jogo.jogando) or Jogo.viajando: return
 	var p: Vector3 = casa() if jogador.morto else (mundo.inst.volta if mundo.inst else jogador.position); Jogo.lugar = [p.x, p.z]; Jogo.zona = Jogo.cidade if jogador.morto else Mundo.zona.id; Jogo.vida_salva = jogador.vida if not jogador.morto else -1.0; Jogo.salvar()
 
-func sai_do_mundo() -> void: Jogo.jogando = false; Jogo.viajando = false; Rede.desliga(); Jogo.zona = "porto_ipe"; pronto = false; get_tree().call_deferred("reload_current_scene")   ## a ligação acabou: volta para a tela inicial
+func entra_coop(onde: Array) -> void:   ## o mundo cooperativo abriu ou me aceitou: recarrega o mapa já com os outros
+	if jogador: Rede.casa = {}; salva_tudo()
+	elif not Jogo.jogando: Jogo.carregar(Jogo.vaga)
+	Rede.casa = {} if Rede.dono_aqui else {"zona": Jogo.zona, "lugar": Jogo.lugar.duplicate(), "chega": "=", "cidade": Jogo.cidade, "no_pouso": Jogo.no_pouso, "vida_salva": Jogo.vida_salva, "tempo": Jogo.tempo, "dia": Jogo.dia}
+	if onde.size() == 3: Jogo.no_pouso = false; Jogo.zona = onde[0]; var a := randf() * TAU; var r := 28.0 if Rede.rival else 2.5; Jogo.lugar = [onde[1] + cos(a) * r, onde[2] + sin(a) * r]
+	_recarrega()
+func _recarrega() -> void: Jogo.chega = "="; Jogo.leva = {}; Jogo.jogando = false; Jogo.viajando = true; pronto = false; get_tree().call_deferred("reload_current_scene")
+func vai_ate(nome: String, o: Array) -> void:   ## companheiro: aparece ao lado de quem está em outro lugar
+	if jogador.morto or Jogo.viajando: return
+	if jogador.fora_combate < 6: Jogo.aviso.emit("Em combate!", Color("ff8a6a")); return
+	if hud.jan: hud.fechar()
+	Jogo.no_pouso = false; if o[0] != Mundo.zona.id: Jogo.lugar = [o[1] + 2.0, o[2] + 1.5]; viajar(o[0], "="); return
+	var era = mundo.inst != null; _fecha_inst(); hud.escurece(); jogador.parar(); jogador.position = mundo.perto_livre(Vector3(o[1] + 2.0, 0, o[2] + 1.5)); jogador.position.y = mundo.chao(jogador.position.x, jogador.position.z); foco = jogador.position; efe.chegada(jogador.position, "luz"); Som.toca("salto", 0.7); Jogo.aviso.emit("Você chegou até " + nome, Color("c8e8ff")); if era: on.entra_base()
+func sai_do_mundo() -> void:
+	if Rede.coop:   # volta para o próprio mundo, no lugar onde estava
+		if jogador and Jogo.jogando and not Jogo.viajando: salva_tudo()
+		Jogo.jogando = false; Rede.desliga(); Rede.fecha_mundo(); Jogo.carregar(Jogo.vaga); _recarrega(); return
+	Jogo.jogando = false; Jogo.viajando = false; Rede.desliga(); Jogo.zona = "porto_ipe"; pronto = false; get_tree().call_deferred("reload_current_scene")   ## a ligação acabou: volta para a tela inicial
 func troca_personagem() -> void:
+	if Rede.coop: salva_tudo(); Rede.encerra()
 	salva_tudo(); Jogo.jogando = false; Jogo.zona = "porto_ipe"; if Rede.online: Rede.manda(["larga"]); Rede._vaga = -1; Rede.fase = "conta"; Rede.grupo = 0; Rede.membros = []; Rede.guilda = {}
 	get_tree().reload_current_scene()
 
@@ -224,7 +243,12 @@ func _caiu_online(de: Ator) -> void:   ## no mundo compartilhado o que cai fica 
 		L = Jogo.mochila.duplicate(true); Jogo.mochila.clear(); perdeu = "Sua mochila ficou %s. Qualquer um pode pegar." % ("na porta da masmorra" if mundo.inst else "onde você caiu")
 		if gente: L.append_array(Jogo.equip.values().duplicate(true)); Jogo.equip = {}; perdeu = "%s levou %s réis e tudo o que você vestia ficou no chão." % [de.nome, Dados.dinheiro(reis)]
 	Rede.manda(["morri", reis if gente else 0, L, Mundo.zona.id, onde.x, onde.z]); hud.morreu(de.nome if is_instance_valid(de) else "", perdeu); Jogo.mudou.emit(); Jogo.salvar()
+func _caiu_coop(de: Ator) -> void:   ## entre amigos ninguém perde a mochila: contra gente não se perde nada, contra criaturas só um pouco de réis
+	Jogo.contagem.mortes += 1; var gente: bool = de is Outro; var perdeu = "Luta entre jogadores: nada foi perdido." if gente else ""; var t = Mundo.faixa(jogador.position.x, jogador.position.z)
+	if not gente and t >= 3 and not (mundo.inst and mundo.inst.tipo == "arena"): var v = floorf(Jogo.reis * 0.1); Jogo.reis -= v; perdeu = "Você perdeu %s réis." % Dados.dinheiro(v)
+	Rede.manda(["morri", 0, [], Mundo.zona.id, jogador.position.x, jogador.position.z]); hud.morreu(de.nome if is_instance_valid(de) else "", perdeu); Jogo.mudou.emit(); Jogo.salvar()
 func jogador_caiu(de: Ator) -> void:
+	if on and Rede.coop: _caiu_coop(de); return
 	if on: _caiu_online(de); return
 	Jogo.contagem.mortes += 1; var t = Mundo.faixa(jogador.position.x, jogador.position.z); var perdeu = ""
 	if mundo.inst and mundo.inst.tipo == "arena": perdeu = "Na arena ninguém perde nada. Tente de novo quando quiser."
@@ -239,6 +263,10 @@ func _tumulo() -> void:
 func renascer() -> void:
 	if on and not Jogo.equip.has("arma"): Jogo.equip["arma"] = Jogo.it(Jogo.primeira + "_a", 1); Jogo.equip["peito"] = Jogo.it("peito_couro", 1); Jogo.equip["pes"] = Jogo.it("pes_couro", 1); Jogo.mudou.emit()   # ninguém recomeça de mãos vazias
 	jogador.morto = false; jogador.vida = jogador.vida_max * 0.6; jogador.energia = jogador.energia_max; jogador.anim.play(jogador.gesto_de("parado")); ir_cidade()
+func renasce_junto() -> void:
+	var o := 0; for x in Rede.quem: if x[0] != Rede.eu and not x[5] and (o == 0 or x[6]): o = x[0]
+	if o == 0: renascer(); return
+	jogador.morto = false; jogador.vida = jogador.vida_max * 0.6; jogador.energia = jogador.energia_max; jogador.anim.play(jogador.gesto_de("parado")); jogador.fora_combate = 99; Rede.manda(["onde", o])
 func casa() -> Vector3: return Vector3(Mundo.pouso.x - 2.5, 0, Mundo.pouso.y + 1.5) if Jogo.no_pouso else Vector3(0, 0, 6.5)
 func ir_cidade() -> void:
 	var era = mundo.inst != null; _fecha_inst(); if Mundo.zona.id != Jogo.cidade: viajar(Jogo.cidade); return
@@ -561,7 +589,7 @@ func _guia_aqui(m: Dictionary, tt: String) -> Dictionary:
 func inimigo_perto(r := 14.0) -> Dictionary:
 	var m = {}; var md = r
 	for c in criaturas: if not c.morto and (c.bravo or c.alvo == jogador): var d = jogador.dist(c) - (4 if c.alvo == jogador else 0); if d < md: md = d; m = {"tipo": "bater", "alvo": c}
-	if on: for o in on.hostis(): var d = jogador.dist(o) - 3; if d < md: md = d; m = {"tipo": "bater", "alvo": o}
+	if on: for o in on.hostis(): var d = jogador.dist(o) + (9 if on.amigo(o) else -3); if d < md: md = d; m = {"tipo": "bater", "alvo": o}
 	return m
 func perto_de_mim() -> Dictionary:  ## botão de ação: quem me ataca vem primeiro; fora isso, SEMPRE o que está mais perto (minério, couro, árvore, bicho, baú ou gente)
 	var i := inimigo_perto(9.0); if not i.is_empty() and (i.alvo is Outro or i.alvo.alvo == jogador): return i
@@ -639,7 +667,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_P: hud.janela("habilidades")
 			KEY_O: hud.janela("opcoes")
 			KEY_ENTER, KEY_KP_ENTER: if on: hud.janela("conversa")
-			KEY_L: if on: hud.janela("social")
+			KEY_L: hud.janela("social" if on else "amigos")
 			KEY_ESCAPE: tecla_mira = ""; mira_no.visible = false; hud.voltar()
 func voltar_cidade() -> void:
 	if Jogo.leva_carga() and not mundo.na_cidade(jogador.position): Jogo.aviso.emit("Carga de comércio só viaja a pé ou montada", Color("ff8a6a")); return
@@ -665,7 +693,7 @@ func _process(d: float) -> void:
 	if mede_ritmo and jogador and Jogo.jogando: ritmo(d)
 	_t += d; RenderingServer.global_shader_parameter_set("vento_t", fmod(_t, 3600.0))
 	if Jogo.jogando: Jogo.tempo += d / 960.0; Jogo.contagem.segundos += d; _auto += d
-	if _auto > ((8.0 if Rede.online else maxf(1.5, Jogo.custo * 0.15)) if Jogo.sujo else (25.0 if Rede.online else 8.0)) and jogador and not Jogo.viajando: _auto = 0.0; Jogo.sujo = false; salva_tudo()   # mudou algo: salva logo; andando: a cada 8 segundos
+	if _auto > ((8.0 if Rede.grande else maxf(1.5, Jogo.custo * 0.15)) if Jogo.sujo else (25.0 if Rede.grande else 8.0)) and jogador and not Jogo.viajando: _auto = 0.0; Jogo.sujo = false; salva_tudo()   # mudou algo: salva logo; andando: a cada 8 segundos
 	if Jogo.tempo >= 1: Jogo.tempo -= 1; Jogo.dia += 1; for k in Jogo.mercado: Jogo.mercado[k] = lerpf(Jogo.mercado[k], randf_range(0.85, 1.2), 0.35)
 	var noite = mundo.hora((Jogo.tempo if mundo.inst == null else (0.62 if mundo.inst.tipo == "arena" else 0.0)) if Jogo.jogando else 0.71)
 	if jogador:

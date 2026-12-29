@@ -41,7 +41,7 @@ func menu() -> void:
 			var x = Estilo.bot("Apagar", func(): pass, false, 15); h.add_child(x)
 			x.pressed.connect(_apaga.bind(k, x))
 	if Rede.fase == "conta": v.add_child(Estilo.bot("Sair deste mundo", func(): Rede.desliga(); Rede.fecha_mundo(); menu())); return
-	var on = Estilo.bot("Jogar online", online, true, 21); on.custom_minimum_size.y = 60; v.add_child(on)
+	var on = Estilo.bot("Jogar com amigos", online, true, 21); on.custom_minimum_size.y = 60; v.add_child(on)
 	if not P.toque: v.add_child(Estilo.bot("Sair", func(): get_tree().quit()))
 # ----------------------------------------------------------------- mundos compartilhados
 var aviso_m := ""
@@ -54,10 +54,22 @@ var c_sen: LineEdit
 var l_msg: Label
 var novo := false
 func voltar() -> void:
-	if fase in ["criar", "online"]: _para_ouvir(); menu()
+	if fase in ["criar", "online", "servidor"]: _para_ouvir(); menu()
 	elif fase == "menu": get_tree().quit()
-func online() -> void:
-	fase = "online"; limpa(); logo(24, 54); var c = CenterContainer.new(); c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); c.offset_top = 90; raiz.add_child(c); var p = Estilo.painel(); c.add_child(p); var h = Estilo.h(26); p.add_child(h); var cf = ConfigFile.new(); cf.load("user://mundos.cfg")
+func online() -> void:   ## jogar com amigos: escolhe o personagem do aparelho e abre ou entra
+	fase = "online"; limpa(); logo(24, 54); var c = CenterContainer.new(); c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); c.offset_top = 84; raiz.add_child(c); var p = Estilo.painel(); c.add_child(p); var v = Estilo.v(12); p.add_child(v)
+	var h = Estilo.h(8); v.add_child(h); h.add_child(Estilo.rot("Jogar com", 18, Estilo.FRACO)); var L := []; var ha := 0
+	for k in 3: if not Jogo.ver(k).is_empty(): ha += 1
+	if ha > 0 and Jogo.ver(vaga).is_empty(): for k in 3: if not Jogo.ver(k).is_empty(): vaga = k; break
+	for k in 3:
+		var d = Jogo.ver(k); if d.is_empty(): continue
+		h.add_child(Estilo.bot(d.nome, func(): vaga = k; online(), k == vaga, 17))
+	if ha < 3: h.add_child(Estilo.bot("Criar personagem", func(): for k in 3: if Jogo.ver(k).is_empty(): vaga = k; Jogo.vaga = k; criar(); return, ha == 0, 17))
+	var q = PainelCoop.new(); v.add_child(q)
+	q.pronto = func(): return ha > 0 and Jogo.carregar(vaga)
+	var e = Estilo.h(8); v.add_child(e); e.add_child(Estilo.bot("Voltar", func(): menu())); var u = Estilo.bot("Servidor com conta", servidor, false, 14); u.modulate = Color(0.75, 0.73, 0.78); e.add_child(u)
+func servidor() -> void:   ## mundo grande num computador ligado o tempo todo: contas, feira e guildas
+	fase = "servidor"; limpa(); logo(24, 54); var c = CenterContainer.new(); c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); c.offset_top = 90; raiz.add_child(c); var p = Estilo.painel(); c.add_child(p); var h = Estilo.h(26); p.add_child(h); var cf = ConfigFile.new(); cf.load("user://mundos.cfg")
 	var v = Estilo.v(8); v.custom_minimum_size.x = 420; h.add_child(v); v.add_child(Estilo.rot("Entrar em um mundo", 25, Estilo.OURO, false, true)); v.add_child(Estilo.rot("Endereço", 15, Estilo.FRACO)); c_end = _campo("Ex.: 192.168.0.10", cf.get_value("m", "end", ""), 90); v.add_child(c_end)
 	v.add_child(Estilo.rot("Usuário", 15, Estilo.FRACO)); c_usu = _campo("Seu usuário neste mundo", cf.get_value("m", "usu", ""), 20); v.add_child(c_usu); v.add_child(Estilo.rot("Senha", 15, Estilo.FRACO)); c_sen = _campo("Senha", "", 40); c_sen.secret = true; v.add_child(c_sen); c_sen.text_submitted.connect(func(_t): _liga(false))
 	l_msg = Estilo.texto("Primeira vez neste mundo? Escolha usuário e senha e toque em Criar conta.", 420, 15, Estilo.FRACO); v.add_child(l_msg); var b = Estilo.h(8); v.add_child(b); b.add_child(Estilo.bot("Entrar", func(): _liga(false), true)); b.add_child(Estilo.bot("Criar conta", func(): _liga(true))); b.add_child(Estilo.bot("Voltar", func(): _para_ouvir(); menu()))
@@ -78,7 +90,7 @@ func _liga(criar_: bool) -> void:
 	_msg("Ligando...", false); Rede.liga(c_end.text, c_usu.text, c_sen.text, criar_)
 func _resposta(m: Array) -> void:
 	if m[0] == "nao": _msg(m[1], true); if is_instance_valid(l_nome): l_nome.text = m[1]
-	if m[0] == "dentro" and fase == "online": var cf = ConfigFile.new(); cf.set_value("m", "end", c_end.text); cf.set_value("m", "usu", c_usu.text); cf.save("user://mundos.cfg"); _para_ouvir(); menu()
+	if m[0] == "dentro" and fase == "servidor": var cf = ConfigFile.new(); cf.set_value("m", "end", c_end.text); cf.set_value("m", "usu", c_usu.text); cf.save("user://mundos.cfg"); _para_ouvir(); menu()
 func _mostra_achados() -> void:
 	for x in lista.get_children(): lista.remove_child(x); x.queue_free()
 	for e in achados: lista.add_child(Estilo.bot("%s  (%s)" % achados[e], func(): c_end.text = e, false, 16))

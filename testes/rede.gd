@@ -160,6 +160,84 @@ func p6() -> void:   # "a" abre o mundo de dentro do jogo e joga nele; b e c ent
 	if quem == "a": P.sai_do_mundo(); await espera(0.5); Rede.fecha_mundo(); ok(Rede.servidor == null, "fechou"); ok(Rede.P != null and Rede.P.jogador == null, "voltou ao menu"); await espera(3)
 	else: await espera(5); await ate(func(): return Rede.fase == "" and Rede.P != null and Rede.P.jogador == null, 8, "percebeu que o mundo fechou"); ok(Rede.P.inicio.aviso_m != "" or Rede.motivo != "" or not Rede.P.inicio.find_children("*", "Label", true, false).filter(func(l): return "fechou" in l.text).is_empty(), "leu o aviso"); await espera(2)
 
+func ficha_local(zona: String) -> void:   # personagem guardado no próprio aparelho, como no jogo sozinho
+	Jogo.vaga = 0; Jogo.visto_fim = true; Jogo.novo("Heroi " + quem, {"cabelo": "cabelo_longo", "cor_cabelo": {"a": 4, "b": 1, "c": 6}[quem], "barba": false, "pele": 1}); Jogo.contagem["fim2"] = 1; var tp: String = {"a": "placa", "b": "pano", "c": "couro"}[quem]; Jogo.primeira = "espada"
+	Jogo.equip = {"arma": Jogo.it("espada_a", 4), "cabeca": Jogo.it("cabeca_" + tp, 4), "peito": Jogo.it("peito_" + tp, 4), "pes": Jogo.it("pes_" + tp, 4)}; Jogo.reis = 5000.0; Jogo.missao = Dados.MISSOES.size(); Jogo.avisou_mortal = true; Jogo.no_pouso = false
+	for k in Dados.TALENTOS.Combate: Jogo.talentos[k] = [20, 0.0]
+	Jogo.zona = zona; Jogo.chega = "="; Jogo.lugar = [4.0, 12.0]; Jogo.jogando = true; Jogo.salvar(); Jogo.jogando = false
+func todos_em(n: String) -> void: marca(n + quem); for x in ["a", "b", "c"]: await sinal(n + x, 90)
+func escreve(n: String, t: String) -> void: var a := FileAccess.open(out + "/" + n, FileAccess.WRITE); a.store_string(t); a.close()
+func le(n: String) -> String: return FileAccess.get_file_as_string(out + "/" + n)
+func lutavel() -> String: return "z1007"
+func p7() -> void:   # cooperativo pela ponte: "a" abre, b entra de companheiro e c de rival, cada um com o personagem do próprio aparelho
+	ok(Ponte.decifra(Ponte.cifra("187.65.4.250")) == "187.65.4.250" and Ponte.cifra("187.65.4.250").length() == 7, "código de endereço vai e volta"); ok(not Ponte.publico("100.70.1.2") and not Ponte.publico("192.168.0.4") and Ponte.publico("187.65.4.250"), "endereço público")
+	ficha_local(lutavel() if quem == "a" else "z0706"); Jogo.carregar(0)
+	if quem == "a":
+		ok(Rede.abre_coop(false), "abriu"); await no_mapa(); await ate(func(): return Rede.codigo.length() == 6, 12, "recebeu código"); ok(Mundo.zona.id == lutavel(), "continua no próprio mapa"); escreve("codigo", Rede.codigo); marca("cod")
+	else:
+		await sinal("cod")
+		if quem == "c": Rede.entra_coop("ZZZ-ZZZ", 1); var m = await Rede.resposta; ok(m[0] == "nao" and "Nenhum mundo" in m[1], "código errado avisa"); await espera(0.5)
+		P.inicio.online(); await espera(0.3); var pc: PainelCoop = P.inicio.find_children("*", "PainelCoop", true, false)[0]; pc.c_cod.text = Ponte.bonito(le("codigo")).to_lower(); pc.bots[2 if quem == "c" else 1].pressed.emit(); await no_mapa(); ok(Mundo.zona.id == lutavel(), "apareceu no mapa do anfitrião")
+	await todos_em("1"); var J: Jogador = P.jogador; J.vida_max = 9000; J.vida = 9000
+	for x in ["a", "b", "c"]: if x != quem: await ate(func(): return outro("Heroi " + x) != null, 12, "vê " + x)
+	await espera(1.5); if quem != "c": ok(Rede.membros.size() == 2, "grupo sozinho com o companheiro"); ok(P.on.amigo(outro("Heroi " + ("b" if quem == "a" else "a"))), "companheiro é amigo")
+	else: ok(Rede.membros.is_empty() and Rede.rival, "rival sem grupo")
+	var alvo := {"a": "c", "b": "a", "c": "a"}[quem] as String; J.position = P.mundo.perto_livre(Vector3({"a": 40, "b": 42, "c": 41}[quem], 0, {"a": 40, "b": 41, "c": 43}[quem])); J.position.y = P.mundo.chao(J.position.x, J.position.z); await todos_em("2"); await espera(1.0)
+	ok(P.on.hostil(outro("Heroi " + alvo)) == (quem != "b"), "quem pode lutar com quem")
+	if quem == "c": await insiste_ate("a", 5)
+	if quem == "a": await ate(func(): return J.vida < 9000, 15, "rival me feriu")
+	if quem == "b": Rede.manda(["dj", outro("Heroi a").pid, [500.0, false, "aco", null, 0.0, J.position]])   # trapaça: companheiro tentando ferir
+	await todos_em("3"); if quem == "a": Rede.manda(["livre", true])
+	await ate(func(): return Rede.livre, 5, "luta livre chegou"); ok(P.on.hostil(outro("Heroi " + alvo)), "na luta livre todos podem"); await todos_em("4"); if quem == "b": await insiste_ate("a", 4)
+	var v: float = J.vida; if quem == "a": await ate(func(): return J.vida < v, 12, "companheiro me feriu na luta livre")
+	await todos_em("5"); if quem == "a": Rede.manda(["livre", false])
+	await ate(func(): return not Rede.livre, 5, "luta livre desligada")
+	# queda em luta entre jogadores não tira nada; trocar de lado
+	if quem == "b": Rede.manda(["papel", true]); await ate(func(): return Rede.rival and Rede.membros.is_empty(), 5, "virou rival"); Rede.manda(["papel", false]); await ate(func(): return not Rede.rival and Rede.membros.size() == 2, 5, "voltou a ser companheiro")
+	if quem == "c": Jogo.por("barra", 4, 12); var r := Jogo.reis; J.ferir(99999, outro("Heroi a"), {}); await espera(2.4); ok(J.morto and Jogo.tem("barra", 4) == 12 and Jogo.reis == r and Jogo.equip.has("arma"), "caiu para jogador e não perdeu nada"); P.hud.fechar(); P.renascer(); await espera(1.0); await no_mapa()
+	await todos_em("6")
+	# ir até quem está em outro mapa
+	if quem == "b": P.viajar("porto_ipe", "C"); await espera(1.0); await no_mapa(); Rede.manda(["onde", 0]); await ate(func(): return Mundo.zona.id == lutavel(), 40, "voltou para junto do anfitrião"); await no_mapa(); await ate(func(): var o = outro("Heroi a"); return o != null and P.jogador.dist(o) < 8, 8, "ao lado dele"); Jogo.por("tabua", 3, 7); ok(P != null, "ganhou item no mundo do outro")
+	await todos_em("7"); P = Rede.P
+	if quem == "c": P.salva_tudo(); P.sai_do_mundo()
+	if quem == "a": await espera(3.0); P.sai_do_mundo()
+	if quem != "a": await ate(func(): return not Rede.coop, 20, "saiu do mundo do outro")
+	await espera(1.0); await ate(func(): return Rede.P != null and Rede.P.jogador != null and Jogo.jogando, 40, "voltou para o próprio mundo"); P = Rede.P; await espera(0.5); ok(P.on == null and Rede.fase == "" and Rede.servidor == null, "sozinho de novo")
+	ok(Mundo.zona.id == (lutavel() if quem == "a" else "z0706"), "no próprio mapa"); if quem != "a": ok(Vector2(P.jogador.position.x - 4, P.jogador.position.z - 12).length() < 4, "no mesmo lugar de antes")
+	P.salva_tudo(); var d = Arquivo.le(Jogo.ARQ % 0); ok(d.nome == "Heroi " + quem and d.zona == Mundo.zona.id, "salvo no aparelho"); if quem == "b": ok(Jogo.tem("tabua", 3) == 7, "trouxe o que ganhou")
+	if quem == "c": ok(Jogo.tem("barra", 4) == 12, "trouxe o que ganhou")
+func insiste_ate(n: String, seg: float) -> void:
+	var t0 := Time.get_ticks_msec(); while Time.get_ticks_msec() - t0 < seg * 1000:
+		var a = outro("Heroi " + n); if a and P.jogador.ordem.is_empty(): P.jogador.mandar({"tipo": "bater", "alvo": a})
+		await espera(0.3)
+func p8() -> void:   # a ligação do anfitrião com a ponte cai e volta: mesmo código, todos retornam; masmorra juntos
+	ficha_local(lutavel()); Jogo.carregar(0)
+	if quem == "a": Rede.abre_coop(false); await no_mapa(); await ate(func(): return Rede.codigo.length() == 6, 12, "recebeu código"); escreve("codigo", Rede.codigo); marca("cod")
+	else: await sinal("cod"); Rede.entra_coop(le("codigo"), 0); await no_mapa()
+	await todos_em("1"); await ate(func(): return Rede.membros.size() == 3, 8, "grupo de três"); await todos_em("2")
+	if quem == "a": var c := Rede.codigo; Rede.servidor.ponte._ws.close(); await espera(1.0); await ate(func(): return P.on.gente.is_empty(), 10, "visitas caíram"); await ate(func(): return P.on.gente.size() == 2, 30, "voltaram sozinhas"); ok(Rede.codigo == c, "mesmo código"); marca("volta")
+	else: await ate(func(): return Rede.fase != "dentro", 12, "percebi a queda"); await ate(func(): return Rede.fase == "dentro" and P.on.canal != "", 30, "voltei"); await sinal("volta")
+	await ate(func(): return Rede.membros.size() == 3, 10, "grupo refeito")
+	await todos_em("3"); P.jogador.vida_max = 90000; P.jogador.vida = 90000; var e: Dictionary = P.mundo.dados.entradas.filter(func(x): return x.tipo != "arena")[0]; if quem != "a": await espera(1.0)
+	P.entrar(e); await ate(func(): return "/" in P.on.canal, 10, "entrou na masmorra"); marca("m" + quem); await sinal("ma"); await sinal("mb"); await sinal("mc"); await ate(func(): return P.on.gente.size() == 2, 10, "os três na mesma masmorra"); escreve("canal_" + quem, P.on.canal); await todos_em("4"); ok(le("canal_a") == le("canal_b") and le("canal_b") == le("canal_c"), "mesma sala")
+	await todos_em("5"); if quem == "a": Rede.encerra(); Jogo.jogando = false; await espera(1.0)
+	else: await ate(func(): return not Rede.coop, 15, "anfitrião fechou"); await espera(1.0); await ate(func(): return Rede.P != null and Rede.P.jogador != null and Jogo.jogando, 40, "no próprio mundo")
+
+func p6b() -> void:   # sem ponte no ar: o mundo abre assim mesmo e o vizinho entra pela lista do mesmo Wi-Fi
+	ficha_local(lutavel()); Jogo.carregar(0); Ponte.endereco = ""
+	if quem == "a": P.inicio.online(); await espera(0.3); (P.inicio.find_children("*", "PainelCoop", true, false)[0] as PainelCoop).bots[0].pressed.emit(); await no_mapa(); await ate(func(): return Rede.servidor.ponte.estado == "perto", 15, "avisa que só dá pelo Wi-Fi"); marca("pronto"); await ate(func(): return P.on.gente.size() == 1, 40, "vizinho entrou"); marca("fim6b")
+	elif quem == "b": await sinal("pronto"); Rede.entra_coop("K7F3QX", 0); var m = await Rede.resposta; ok("internet" in m[1], "sem ponte avisa: " + m[1]); P.inicio.online(); var pc: PainelCoop = P.inicio.find_children("*", "PainelCoop", true, false)[0]; if pc.ouve: await ate(func(): return pc.achados.size() > 0, 6, "achou o mundo na rede")
+	if quem == "b": Rede.entra_coop("", 0, "127.0.0.1:7575"); await no_mapa(); await sinal("fim6b")
+func p9() -> void:   # fotos do cooperativo
+	ficha_local(lutavel()); Jogo.carregar(0)
+	if quem == "a":
+		P.inicio.menu(); await espera(0.5); await foto("9menu"); P.inicio.online(); await espera(0.8); await foto("9amigos"); Jogo.jogando = false; Rede.abre_coop(false); await no_mapa(); await ate(func(): return Rede.codigo.length() == 6, 12, "código"); escreve("codigo", Rede.codigo); marca("cod")
+	else: await sinal("cod", 100); await espera(3.0 if quem == "c" else 0.1); Rede.entra_coop(le("codigo"), 1 if quem == "c" else 0); await no_mapa()
+	P.jogador.vida_max = 9000; P.jogador.vida = 9000; var q := {"a": [40, 40], "b": [42.5, 41], "c": [41, 44.5]}[quem] as Array; P.jogador.position = P.mundo.perto_livre(Vector3(q[0], 0, q[1])); marca("1" + quem)
+	if quem != "a": P.jogador.parar(); await sinal("fim9", 120); return
+	await sinal("1b", 100); await sinal("1c", 100); await espera(4.0); P.zoom = 13.0; P.zoom_v = 13.0; await espera(2.0); await foto("9jogo"); P.hud.janela("social"); await espera(1.5); await foto("9gente"); P.hud.fechar(); marca("fim9")
+	P.sai_do_mundo(); await espera(2.0); await ate(func(): return Rede.P != null and Rede.P.jogador != null and Jogo.jogando, 40, "só"); P = Rede.P; await espera(2.0); await foto("9so"); P.hud.janela("amigos"); await espera(1.0); await foto("9janela"); P.hud.janela("opcoes"); await espera(0.6); await foto("9opcoes")
+
 func insiste(a) -> void:   # quem joga toca de novo a cada golpe
 	while is_instance_valid(a) and not a.morto and is_instance_valid(P.jogador) and not P.jogador.morto:
 		if a is Outro and not P.on.hostil(a): return

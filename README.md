@@ -51,6 +51,17 @@ Mundo escuro, pedra fria e luz baixa: quem ilumina a cena é a magia. O chão ra
 - Opções > Efeitos das magias: Leves (padrão no celular) ou Completos.
 - Vídeo de demonstração: `--write-movie saida.avi --fixed-fps 30 -- --roteiro=res://testes/roteiro.gd --parte=30`
 
+## Jogar com amigos (4.5)
+Cooperativo como em jogos de ação em que se chama ajuda: uma pessoa abre o próprio mundo e recebe um código; quem tem o código entra de qualquer rede, com o próprio personagem, como companheiro ou como rival. Até 8 pessoas.
+
+- O mundo roda no aparelho de quem abriu (`Servidor` com `coop = true`) e some quando essa pessoa sai. Quem visitava volta para o próprio mundo, no lugar onde estava, com tudo o que ganhou: o personagem é sempre salvo no aparelho dele.
+- Companheiros formam um grupo só e entram juntos nas masmorras. Rivais lutam com todos fora das cidades. O anfitrião pode ligar a luta livre. Há duelo por convite, e cair para outro jogador não tira nada.
+- **Caminho pela internet:** `scripts/ponte.gd` liga o anfitrião a `servidor/ponte/ponte.js`, que só repassa os recados (não guarda nada). Celular em rede móvel não aceita ligação de fora, por isso a ponte é necessária.
+- O jogo lê o endereço da ponte em `servidor/ponte/endereco.txt` neste ramo (`wss://...`): **colocar ou trocar a ponte não pede versão nova do jogo**.
+- Sem ponte, o jogo tenta abrir a porta do roteador (UPnP) e o código passa a ter 7 letras, com o endereço do anfitrião dentro. Se nem isso der, o mundo aparece só para quem está no mesmo Wi-Fi.
+- Pôr a ponte no ar: `cd servidor/ponte && fly launch --copy-config --now` (256 MB, São Paulo), ou `bun ponte.js` em qualquer máquina com HTTPS na frente.
+- Provas: `BUN=/caminho/do/bun testes/rede.sh <saida> 7 8` (abre a ponte junto) e parte 9 para fotos.
+
 ## Mundo compartilhado (3.0)
 O mesmo jogo, com outras pessoas: conversa, grupo, guilda com cofre, feira entre jogadores, troca, correio, duelo, luta entre pessoas nas terras mortais (quem cai deixa a mochila), torres disputadas por guildas e masmorras em grupo. Jogar sozinho continua sem precisar de internet.
 
