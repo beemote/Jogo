@@ -167,13 +167,13 @@ func _contato() -> void:   ## escurece o chão onde as coisas encostam nele: é 
 	_chao_mat.set_shader_parameter("contato", ImageTexture.create_from_image(Image.create_from_data(n, n, false, Image.FORMAT_L8, b)))
 
 func _espalha(nome: String, L: Array) -> void:
-	var malha := Pecas.malha(nome); var g := {}
+	var malha := Pecas.malha(nome); var g := {}; var lad: float = 40.0 if nome in Pecas.FOLHA or nome == "seixos" else 20.0   # peça pesada em blocos menores: o que está fora da tela não é desenhado
 	for o in L:
-		var k := Vector2i(int(floor(o[0] / 40.0)), int(floor(o[1] / 40.0)))
+		var k := Vector2i(int(floor(o[0] / lad)), int(floor(o[1] / lad)))
 		if not g.has(k): g[k] = []
 		g[k].append(o)
 	for k in g:
-		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = malha; mm.instance_count = g[k].size(); var c := Vector3(k.x * 40 + 20, 0, k.y * 40 + 20)
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = malha; mm.instance_count = g[k].size(); var c := Vector3((k.x + 0.5) * lad, 0, (k.y + 0.5) * lad)
 		for i in g[k].size():
 			var o: Array = g[k][i]; var e: float = o[3]; var b := Basis(Vector3.UP, o[2])
 			if nome == "ponte": b = b * Basis.from_scale(Vector3(1.15, 1, e))

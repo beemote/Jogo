@@ -22,6 +22,7 @@ class GT:   # um material: guarda cor, musgo, listra e as peças
         if corta: return s
         s.prep(cor); r_ = r1 if r2 is None else r2
         if max(r1, r_) < .026: s.o.vara(s, np.array(a, float), np.array(b, float), r1, r_)
+        elif s.mat == 'casca': s.o.galho_(s, np.array(a, float), np.array(b, float), r1, r_)
         else: s.o.A.cap(s, a, b, r1, r2, am)
         return s
     def caixa(s, c, h, ar=.015, R=None, cor=None, corta=False, **k):
@@ -63,12 +64,13 @@ class Copas(folhagem.Copa):
                 return K[k]
             F = [q for a, b, d in F for x, y, z in ((me(a, b), me(b, d), me(d, a)),) for q in ((a, x, z), (x, b, y), (z, y, d), (x, y, z))]; P = np.array(P)
         P = np.array(P) @ rot(*rg.uniform(0, 360, 3)).T; r = np.broadcast_to(np.array(r, float), 3); P = P * (1 + amassa * rg.normal(0, 1, len(P)).clip(-1.4, 1.4))[:, None]; P[:, 2] = np.where(P[:, 2] < -.45, -.45 + (P[:, 2] + .45) * .3, P[:, 2]); V = np.array(c, float) + (P * r) @ R.T; ce = np.array(c, float); base_c = cores[int(rg.integers(len(cores)))]
+        s.MA = getattr(s, 'MA', []); dono = len(s.MA); s.MA.append((ce, r.copy(), np.array(R, float))); s.DO = getattr(s, 'DO', {})
         for f in F:
-            q = V[list(f)]; k = np.cross(q[1] - q[0], q[2] - q[0]); q = q if k @ (q.mean(0) - ce) > 0 else q[[0, 2, 1]]; nn = nz(np.cross(q[1] - q[0], q[2] - q[0])); h = (q.mean(0)[2] - ce[2]) / r[2]; l = esc + (claro - esc) * float(np.clip(.42 + .34 * h + .30 * nn[2], 0, 1)); cr = base_c if rg.random() < .72 else cores[int(rg.integers(len(cores)))]; s.tri(q, cr, bal, l * rg.uniform(.92, 1.08))
+            s.DO[len(s.F)] = dono; q = V[list(f)]; k = np.cross(q[1] - q[0], q[2] - q[0]); q = q if k @ (q.mean(0) - ce) > 0 else q[[0, 2, 1]]; nn = nz(np.cross(q[1] - q[0], q[2] - q[0])); h = (q.mean(0)[2] - ce[2]) / r[2]; l = esc + (claro - esc) * float(np.clip(.42 + .34 * h + .30 * nn[2], 0, 1)); cr = base_c if rg.random() < .72 else cores[int(rg.integers(len(cores)))]; s.tri(q, cr, bal, l * rg.uniform(.92, 1.08))
         for i in range(linguas):
             a = i * T2 / linguas + rg.uniform(-.2, .2); u = np.array((C(a), S(a), 0)); p = ce + (u * .84 + (0, 0, rg.uniform(-.30, .15))) * r; s.folha(p, p + (u * .50 + (0, 0, -.50)) * r * rg.uniform(.7, 1.15), r[:2].mean() * .24, u + (0, 0, .8), base_c, (bal, bal * 1.2), v=rg.uniform(.72, 1.0))
     def bola(s, c, r, q, cel, cores, tam, centro=None, baixo=-.35, bal=1.):
-        r = np.array(r if hasattr(r, '__len__') else (r, r, r), float) + tam * .30; s.massa(c, r * (1, 1, 1.05), cores, 1 if r[0] > .34 else 0, bal=bal, esc=.46 if baixo > -.6 else .34, claro=1.30, linguas=(9 if r[0] > .5 else 6) if baixo > -.6 else 0)
+        r = np.array(r if hasattr(r, '__len__') else (r, r, r), float) + tam * .30; s.massa(c, r * (1, 1, 1.05), cores, 1 if r[0] > .62 else 0, bal=bal, esc=.46 if baixo > -.6 else .34, claro=1.30, linguas=(7 if r[0] > .62 else 4) if baixo > -.6 else 0)
     def cartao(s, cel, c, u, v, cor, n=None, bal=1., pe=False, dobra=0.):
         c, u, v = (np.array(x, float) for x in (c, u, v)); n = np.array((0, 0, 1.)) if n is None else nz(np.array(n, float)); lu, lv = np.linalg.norm(u), np.linalg.norm(v); a, b = (c, c + 2 * v) if pe else (c - v, c + v); rg = s.r; cor = np.array(cor, float); b0 = 0. if pe else bal * .6
         if cel in ('copa', 'florada', 'fina'): x = nz(u); y = nz(np.cross(n, x)); s.massa(c + (v if pe else 0), (lu * .8, lv * .8, min(lu, lv) * .55), [cor], 0, np.column_stack((x, y, np.cross(x, y))), bal)
@@ -89,23 +91,23 @@ class Copas(folhagem.Copa):
             for k in range(6): p = c + u * rg.uniform(-.75, .75) + v * rg.uniform(-.75, .75); an = rg.uniform(-.9, .9) - math.pi / 2; d = x * C(an) + y * S(an); s.folha(p - d * lu * .30, p + d * lu * .42, lu * .30, n + rg.normal(0, .25, 3), cor * rg.uniform(.8, 1.2), (.1, .25), .3, .35)
         elif cel == 'flor':
             x = nz(u); y = nz(np.cross(n, x))
-            for k in range(5): an = k * T2 / 5; d = x * C(an) + y * S(an); s.folha(c, c + d * lu * 1.15 + n * lu * .35, lu * .42, n, cor, (bal, bal), -.3, .60)
+            for k in range(5): an = k * T2 / 5; d = x * C(an) + y * S(an); e_ = np.cross(n, d) * lu * .42; m_ = c + d * lu * .70 + n * lu * .12; b_ = c + d * lu * 1.15 + n * lu * .35; s.tri([c, m_ + e_, b_], cor, bal, 1.10); s.tri([c, b_, m_ - e_], cor, bal, .90)
             for k in range(4): an = k * T2 / 4; P = [c + n * lu * .42] + [c + (x * C(q) + y * S(q)) * lu * .26 + n * lu * .16 for q in (an, an + T2 / 4)]; s.tri(P, np.array(hexa('#d8a03a')), bal, 1.1)
         elif cel == 'larga':
             x = nz(u); y = nz(np.cross(n, x))
             for k in range(6): an = k * T2 / 6 + rg.uniform(-.2, .2); d = x * C(an) + y * S(an); s.folha(c, c + d * lu * 1.2 + n * lu * .5, lu * .42, n, cor, (0., bal), .25, .55, rg.uniform(.85, 1.1))
         elif cel in ('galhos', 'seca'):
             for k in range(5 if cel == 'galhos' else 6):
-                e = (k - 2.2) / 2.6; p1 = a + (b - a) * rg.uniform(.75, 1.05) + u * e; m_ = a + (p1 - a) * .5 + n * lu * rg.uniform(-.1, .1); s.folha(a, m_, .012, n, cor, (0, bal * .4), 1., .5); s.folha(m_, p1, .010, n, cor, (bal * .4, bal), 1., .3)
-                if cel == 'seca': [s.folha(p1, p1 + rg.normal(0, 1, 3) * lu * .28, lu * .10, n + rg.normal(0, .4, 3), cor * rg.uniform(.9, 1.3), (bal, bal)) for _ in range(2)]
+                e = (k - 2.2) / 2.6; p1 = a + (b - a) * rg.uniform(.75, 1.05) + u * e; m_ = a + (p1 - a) * .5 + n * lu * rg.uniform(-.1, .1); xx = nz(np.cross(p1 - a, n)) * .012; s.tri([a - xx, a + xx, m_], cor, (0, 0, bal * .4)); s.tri([m_ - xx * .8, m_ + xx * .8, p1], cor, (bal * .4, bal * .4, bal), 1.1)
+                if cel == 'seca': [s.folha(p1, p1 + rg.normal(0, 1, 3) * lu * .34, lu * .13, n + rg.normal(0, .4, 3), cor * rg.uniform(.9, 1.3), (bal, bal))]
         else:   # capim, junco, espiga, flores: lâminas dobradas
             m = dict(capim=5, junco=5, espiga=5, flores=4).get(cel, 5); x = nz(u)
             for k in range(m):
                 e = (k - (m - 1) / 2) / (m / 2) + rg.uniform(-.12, .12); p = a + u * e * .45; q = a + (b - a) * rg.uniform(.62, 1.0) + u * e * 1.15; f = nz(np.cross(x, b - a)) * rg.choice((-1, 1)); mm = p + (q - p) * .55 + (b - a) * .06; w = lu * .13 if cel == 'capim' else lu * .075; z = cor * rg.uniform(.82, 1.15)
                 for P, B_, l in (((p - x * w * .8, p + x * w * .8, mm + x * w), (b0, b0, bal * .5), .80), ((p - x * w * .8, mm + x * w, mm - x * w), (b0, bal * .5, bal * .5), .95), ((mm - x * w, mm + x * w, q), (bal * .5, bal * .5, bal), 1.15)):
                     k_ = len(s.V); s.tri(P, z, B_, l); s.N[k_:k_ + 3] = [nz(f * .4 + n)] * 3
-                if cel == 'junco' and k % 2 == 0: s.folha(q - (q - mm) * .15, q + (q - mm) * .45, .030, f, np.array(hexa('#6b4226')), (bal, bal), 1., .5); s.folha(q - (q - mm) * .15, q + (q - mm) * .45, .030, -f, np.array(hexa('#6b4226')), (bal, bal), 1., .5)
-                if cel in ('espiga', 'flores'): t = q + (q - mm) * (.75 if cel == 'espiga' else .5); [s.folha(q - (q - mm) * .2, t, .034 if cel == 'espiga' else .050, f * g, np.clip(cor * (1.5, 1.3, .8) if cel == 'espiga' else cor * 1.2, 0, 1), (bal, bal), .8, .4) for g in (1, -1)]
+                if cel == 'junco' and k % 2 == 0: s.folha(q - (q - mm) * .15, q + (q - mm) * .45, .030, f, np.array(hexa('#6b4226')), (bal, bal), 1., .5)
+                if cel in ('espiga', 'flores'): t = q + (q - mm) * (.75 if cel == 'espiga' else .5); [s.folha(q - (q - mm) * .2, t, .034 if cel == 'espiga' else .050, f * g, np.clip(cor * (1.5, 1.3, .8) if cel == 'espiga' else cor * 1.2, 0, 1), (bal, bal), .8, .4) for g in (1,)]
 class ObraT(B.Obra):
     def __init__(s, sem=1, res=.03, larg=.016, **k):
         super().__init__(sem, res, **k); s.larg = larg; s.copa = Copas(sem); s.of = object.__new__(Oficina); s.of.pec = []; s.of.r = np.random.default_rng(5); s.of.n = 0; s.of.passo = .012; A = object.__new__(AT.Talhada); A.o = s.of; A.r = s.of.r; A.v = 'a'; A.gs = {}; A.g = lambda q, *a, **k: q; s.A = A
@@ -122,6 +124,9 @@ class ObraT(B.Obra):
         for q in sg:
             for k in (i, j): p = q * h; p[k] -= q[k] * a; P.append(p)
         P = np.array(P); P = P + s.r.normal(0, 1, P.shape) * a * bate; return s.A.casco(g, c + P @ R.T)
+    def galho_(s, g, a, b, r1, r2):   # gomo de galho: prisma aberto que entra no gomo seguinte
+        n = 7 if max(r1, r2) > .13 else 5; d = nz(b - a); L = np.linalg.norm(b - a); B_ = base_(d, (.1, 1, .2) if abs(d[1]) < .9 else (1, .1, .2)); a = a - d * min(r1 * .45, L * .3); b = b + d * min(r2 * .35, L * .2); f0 = s.r.uniform(0, T2 / n); V = [q + (B_[:, 0] * C(t + f0) + B_[:, 1] * S(t + f0)) * r * s.r.uniform(.94, 1.10) for q, r in ((a, r1), (b, r2)) for t in np.arange(n) * T2 / n]
+        F = [t for i in range(n) for j in ((i + 1) % n,) for t in ((i, j, n + j), (i, n + j, n + i))] + [(n, n + i, n + i + 1) for i in range(1, n - 1)]; V, F = np.array(V), np.array(F); m = V.mean(0); k = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); v = ((V[F].mean(1) - m) * k).sum(1) < 0; F[v] = F[v][:, ::-1]; s.bota(g, V, F)
     def vara(s, g, a, b, r1, r2):   # varão fino: quatro lados
         d = nz(b - a); B_ = base_(d, (.1, 1, .2) if abs(d[1]) < .9 else (1, .1, .2)); V = [q + B_[:, 0] * C(t) * r * 1.2 + B_[:, 1] * S(t) * r * 1.2 for q, r in ((a, r1), (b, r2)) for t in np.arange(4) * T2 / 4 + .785]; F = [t for i in range(4) for j in ((i + 1) % 4,) for t in ((i, j, 4 + j), (i, 4 + j, 4 + i))] + ([(4, 5, 6), (4, 6, 7), (0, 2, 1), (0, 3, 2)] if max(r1, r2) > .015 else []); s.bota(g, V, F, dentro=(a + b) / 2)
     def livre(s, g, d, lo, hi, n=None):   # forma solta: poucas facetas
@@ -263,6 +268,14 @@ def barril(o, x, y, z=0, e=1., deita=None):
 def m_piso(o):
     r = o.r; g = o.g('pedra'); g.prep(hexa(PED) * .5); o.A.casco(g, [(x, y, z) for x in (-2, 2) for y in (-2, 2) for z in (-.07, -.012)])
     for q, i, k in o.malha_(-2, 2, -2, 2, 1.15, .80, .035): g.prep(o.cc(hexa(PED), .15)); o.pedaco(g, q, V3(1, 0, 0), V3(0, 1, 0), V3(0, 0, 1), V3(0, 0, 0), .014 + r.uniform(0, .016), .03, .02)
+def madeira_1(o):   # arvoreta de lenha: três troncos grossos à mostra e a copa fechada por cima
+    r = o.copa.r = np.random.default_rng(6); g = o.g('casca', cor='#6a4c34'); g.musgo = .15; co = B.pal('oliva')
+    for a, x, z, q in ((.3, .46, 1.16, .50), (2.5, .42, 1.30, .46), (4.5, .44, 1.06, .44)):
+        u = np.array((C(a), S(a), 0)); g.cap(u * .10 + (0, 0, -.06), u * x * .55 + (0, 0, z * .48), .095, .070, cor=o.cc('#6a4c34', .1)); g.cap(u * x * .55 + (0, 0, z * .48), u * x + (0, 0, z - .06), .070, .045, cor=o.cc('#6a4c34', .1)); o.copa.massa(u * x + (0, 0, z), (q, q, q * .72), co, 1, linguas=5, esc=.46)
+        b = a + .9; g.cap(u * .08 + (0, 0, .10), u * .30 + (0, 0, -.05), .060, .015)
+def arbusto(o):   # moita: um tufo grande e dois menores encostados
+    o.copa.r = np.random.default_rng(8); co = B.pal('verde')
+    for c, q, li, n_ in (((0, .04, .34), (.50, .44, .42), 5, 1), ((.46, -.12, .22), (.32, .30, .28), 4, 0), ((-.42, -.20, .20), (.34, .28, .26), 4, 0)): o.copa.massa(c, q, co, n_, linguas=li, esc=.46)
 def tenda(o, cor='#6a2a1e', cor2='#8a7858'):
     n = 10; R0 = 1.7; h = 1.22; r = o.r; g = o.g('pano', cor=cor); q = lambda i, R, z: np.array((C((i - .5) * T2 / n - math.pi / 2) * R, S((i - .5) * T2 / n - math.pi / 2) * R, z)); c1, c2 = hexa(cor), hexa(cor2)
     for i in range(n):   # gomos de lona dobrados, um de cada cor
@@ -309,7 +322,7 @@ def barraca(o, cor='#6a1f18'):
     for k in range(3): x = -.78 + .78 * k; o.caixa((x, -.02, .85), (.34, .40, .06), 'madeira', MAD2); [o.pedra((x + r.uniform(-.25, .25), r.uniform(-.32, .28), .95), .085, 'planta', (('#a8461f', '#8a2a1c'), ('#6a7a2e', '#8a8a3a'), ('#a8802a', '#6a445f'))[k][i % 2]) for i in range(8)]
 def barraca_b(o): barraca(o, '#23444c')
 for n_ in ('barraca', 'barraca_b', 'empena', 'barril', 'tenda', 'tenda_b', '_de', 'moedas'): setattr(B, n_, globals()[n_])
-F_ = dict(B.F_); F_.update(barraca=barraca, barraca_b=barraca_b, tenda=tenda, tenda_b=tenda_b, m_piso=m_piso, tronco_caido=tronco_caido, ninho=ninho); F_.update({n: ruina(F_[n]) for n in F_ if n in ('arco_ruina', 'muro_ruina', 'coluna', 'coluna_inteira', 'portal', 'm_braseiro', 'ossada', 'totem', 'trono', 'entrada', 'arquibancada') or n.startswith(('pedra_', 'muralha', 'torre', 'portao'))})
+F_ = dict(B.F_); F_.update(madeira_1=madeira_1, arbusto=arbusto, barraca=barraca, barraca_b=barraca_b, tenda=tenda, tenda_b=tenda_b, m_piso=m_piso, tronco_caido=tronco_caido, ninho=ninho); F_.update({n: ruina(F_[n]) for n in F_ if n in ('arco_ruina', 'muro_ruina', 'coluna', 'coluna_inteira', 'portal', 'm_braseiro', 'ossada', 'totem', 'trono', 'entrada', 'arquibancada') or n.startswith(('pedra_', 'muralha', 'torre', 'portao'))})
 def pronto(o):   # tinta de chão, musgo, neve e listra por cima da cor
     vis = []
     for g in {id(g): g for g in o.gs.values()}.values():
@@ -324,9 +337,22 @@ def pronto(o):   # tinta de chão, musgo, neve e listra por cima da cor
         ch = p.V[p.F]; nn = np.cross(ch[:, 1] - ch[:, 0], ch[:, 2] - ch[:, 0]); L = np.linalg.norm(nn, axis=1) + 1e-12; ok = ~((nn[:, 2] / L < -.55) & (ch[:, :, 2].max(1) < .06)) & (ch[:, :, 2].max(1) > -.10); p.F = p.F[ok]
         if len(p.F): vis.append(p)
     o.of.pec = vis
+def emagrece(o, n):   # tira o que nunca aparece: folha e galho dentro da copa, costas e fundo das paredes da masmorra
+    MA = getattr(o.copa, 'MA', []); MA_ = [(i, m) for i, m in enumerate(MA) if m[1].min() > .16]
+    if MA_:
+        def dentro(P, fora=-1, k=.86):   # P (n, 3, 3): os três cantos dentro da mesma massa
+            tira = np.zeros(len(P), bool)
+            for i, (c, r, R) in MA_: q = ((P - c) @ R) / r; tira |= ((np.linalg.norm(q, axis=2) < k) & (q[:, :, 2] > -.34)).all(1) & (np.asarray(fora) != i)
+            return tira
+        V = np.array(o.copa.V); F = np.array(o.copa.F); t = dentro(V[F], np.array([o.copa.DO.get(i, -1) for i in range(len(F))])); o.copa.F = [tuple(int(x) for x in f) for f in F[~t]]; a = b = 0
+        for p in o.of.pec: t2 = dentro(p.V[p.F]); a += t2.sum(); p.F = p.F[~t2]
+        o.of.pec = [p for p in o.of.pec if len(p.F)]; print('copa enxuta: folhas', int(t.sum()), 'galhos', int(a), flush=True)
+    if n in ('m_parede', 'm_nicho'):
+        for p in o.of.pec: ch = p.V[p.F]; nn = nz(np.cross(ch[:, 1] - ch[:, 0], ch[:, 2] - ch[:, 0])); p.F = p.F[~((nn[:, 1] > .30) | (nn[:, 2] < -.60) | ((ch[:, :, 1].min(1) > .12) & (nn[:, 2] < .5)))]
+        o.of.pec = [p for p in o.of.pec if len(p.F)]
 GRANDES = B.GRANDE; TX = dict(B.TX)
 def fazer(raiz, n, px=None):
-    import alfaiate; g_ = n in GRANDES; base = n.replace('_neve', '').replace('_rubra', '').replace('_cinza', '').replace('_luz', ''); limpar(); o = ObraT(sum(map(ord, base)) % 997, larg=.020 if g_ else .012 if n not in ('coroa', 'boia') else .003); ATUAL[0] = o; F_[n](o); [setattr(g, 'musgo', g.musgo * .35) for g in {id(g): g for g in o.gs.values()}.values() if n.startswith('m_')]; pronto(o); objs = []; px = px or TX.get(n, 1024 if g_ else 512); alfaiate.AO_DIST = .55 if g_ else .30
+    import alfaiate; g_ = n in GRANDES; base = n.replace('_neve', '').replace('_rubra', '').replace('_cinza', '').replace('_luz', ''); limpar(); o = ObraT(sum(map(ord, base)) % 997, larg=.020 if g_ else .012 if n not in ('coroa', 'boia') else .003); ATUAL[0] = o; F_[n](o); [setattr(g, 'musgo', g.musgo * .35) for g in {id(g): g for g in o.gs.values()}.values() if n.startswith('m_')]; pronto(o); emagrece(o, n); objs = []; px = px or TX.get(n, 1024 if g_ else 512); alfaiate.AO_DIST = .55 if g_ else .30
     if o.of.pec: o.of.tampa()
     if o.of.pec: d = assa(n, o.of.pec, px, None, 40); objs.append(leve(d, o.of.pec, f'{raiz}/texturas/c'))
     if o.copa.F: objs.append(o.copa.objeto())

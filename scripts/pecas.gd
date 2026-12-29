@@ -49,7 +49,7 @@ static func capim() -> Mesh:
 		var a := i * 2.39996 + r.randf_range(-0.3, 0.3); var d := Vector3(cos(a), 0, sin(a)); var l := Vector3(-d.z, 0, d.x); var p := d * r.randf_range(0.03, 0.17); var alt := r.randf_range(0.36, 0.72); var cai := r.randf_range(0.16, 0.42); var w := r.randf_range(0.060, 0.090); var v := r.randf_range(0.88, 1.10)
 		var pe := p; var meio := p + d * cai * 0.34 + Vector3(0, alt * 0.52, 0); var ponta := p + d * cai + Vector3(0, alt * (1.0 - cai * 0.35), 0)
 		for s in [-1.0, 1.0]:
-			var F := [[pe, 0.0], [pe + l * w * 0.55 * s, 0.0], [meio + l * w * s - d * 0.02, 0.5], [pe, 0.0], [meio + l * w * s - d * 0.02, 0.5], [meio + d * 0.02, 0.5], [meio + d * 0.02, 0.5], [meio + l * w * s - d * 0.02, 0.5], [ponta, 1.0]]
+			var F := [[pe, 0.0], [meio + l * w * s - d * 0.02, 0.5], [meio + d * 0.02, 0.5], [meio + d * 0.02, 0.5], [meio + l * w * s - d * 0.02, 0.5], [ponta, 1.0]]
 			for q in F: st.set_color(Color(v, v, v * 0.95, q[1]) * (1.0 if s > 0 else 0.90) + Color(0, 0, 0, q[1] * (0.0 if s > 0 else 0.10))); st.set_normal((Vector3.UP * 1.1 + d * 0.35 + l * s * 0.95).normalized()); st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(q[0])
 	var m: ArrayMesh = st.commit(); var ma: ShaderMaterial = cartoes("tufo").duplicate(); ma.set_shader_parameter("lisa", 1.0); m.surface_set_material(0, ma); return m
 ## malha solta (cenário, armas) já com o material certo

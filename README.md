@@ -2,6 +2,14 @@
 
 RPG de mundo aberto visto de cima, feito em Godot 4.3. Toda a arte sai de scripts do Blender e todos os sons são gerados por programa.
 
+## Estilo talhado (4.3)
+Tudo que aparece no mundo (gente, roupas, armas, criaturas, montarias, casas, árvores, pedras e chão) usa o mesmo desenho: facetas grandes de quina viva, como madeira entalhada, poucas cores chapadas e debruns grossos. Sem ruído, sem fibra e sem espinho por enfeite: cada criatura nasce de um objeto ou de uma ideia (escorpião-guindaste, vespa-lamparina, tatu-caldeira).
+- `arte/escultor/faceta.py`: a base (tinta por faceta, membro, casco, placa com debrum, argola, pano). Todas as outras ferramentas saem dela.
+- Gente e roupas: `talhe.py` + `talhe_pecas.py`. Armas: `armas_talhadas.py`. Bichos e montarias: `bichos_talhados.py` + `bichos_corpos.py`. Criaturas de fenda: `criaturas.py`.
+- Cenário: `obra_talhada.py` (usa as plantas de `obra.py`, pedra por pedra e telha por telha). Chão: `chao_talhado.py`.
+- Uso: `python arte/escultor/obra_talhada.py . casa_a,poco` e depois `python3 testes/prepara_tex.py; bash testes/importa.sh`.
+- Conferir uma peça: `testes/provador.sh saida.png "x.casa_a:::::30;lobo:::andar:.3:50" col=2`. Ícones: `testes/icones.gd`.
+
 ## Personagens, monstros e troca de equipamento (4.2)
 - Mãos: os dedos fecham para a palma (`corpo.py` para a geração se fecharem para as costas da mão). `python3 testes/anatomia.py` confere punho, cotovelo, joelho e pegada em todos os movimentos.
 - Roupas, armaduras, rosto e cabelo: `trajes.py` (peças) em cima de `alfaiate.py` (costura, debrum, sombra). Uso: `python arte/escultor/trajes.py . todos|peito_placa,cabeca_pano_b`.
