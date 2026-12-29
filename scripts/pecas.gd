@@ -40,7 +40,7 @@ static func esculpido(n: String, tinta := Color.WHITE) -> ShaderMaterial:
 	m.set_shader_parameter("forca_tinta", 0.75 if n.begins_with("arma_") or n.begins_with("enf_") else 0.0); m.set_shader_parameter("telhado", 1.0 if n in TELHA else 0.0); m.set_shader_parameter("fura", 1.0 if n in FURA else 0.0); m.set_shader_parameter("brilho_noite", 1.0 if n in TELHA or n in ["poste", "fonte", "muralha"] else 0.0); return m
 static func cartoes(n: String) -> ShaderMaterial:
 	var f := n in FURA; var r := n in FOLHA; var k := "cartoes%s%s" % [f, r]
-	if not _mat.has(k): var m := ShaderMaterial.new(); m.shader = load("res://shaders/folha.gdshader"); m.set_shader_parameter("atlas", load("res://texturas/folhas.png")); m.set_shader_parameter("ruido", load("res://texturas/ruido.png")); m.set_shader_parameter("fura", 1.0 if f else 0.0); m.set_shader_parameter("rasteira", 1.0 if r else 0.0); _mat[k] = m
+	if not _mat.has(k): var m := ShaderMaterial.new(); m.shader = load("res://shaders/folha.gdshader"); m.set_shader_parameter("atlas", load("res://texturas/folhas.png")); m.set_shader_parameter("ruido", load("res://texturas/ruido.png")); m.set_shader_parameter("fura", 1.0 if f else 0.0); m.set_shader_parameter("rasteira", 1.0 if r else 0.0); m.set_shader_parameter("lisa", 0.78); _mat[k] = m
 	return _mat[k]
 ## touceira de capim: folhas de verdade, curvas e afinando, sem recorte (barato no celular)
 static func capim() -> Mesh:

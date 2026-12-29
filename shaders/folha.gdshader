@@ -6,7 +6,7 @@ global uniform vec3 jogador_pos;
 global uniform float vento_t;
 global uniform vec3 tom;
 uniform float fura = 0.0;
-uniform float lisa = 0.0; // folha modelada, sem recorte
+uniform float lisa = 0.0; // folha modelada, sem recorte (o valor é a claridade)
 uniform float rasteira = 0.0; // capim e flor: dobra quando se pisa
 uniform vec3 tinta : source_color = vec3(1.0);
 varying vec3 cv;
@@ -44,9 +44,9 @@ void fragment() {
 			if (smoothstep(1.2, 3.0, d) * 0.92 + 0.08 < m[q.x + q.y * 4]) discard;
 		}
 	}
-	vec4 t = lisa > 0.5 ? vec4(1.0) : texture(atlas, UV);
+	vec4 t = lisa > 0.5 ? vec4(vec3(lisa), 1.0) : texture(atlas, UV);
 	if (t.a < 0.42) discard;
-	NORMAL = normalize(mix(nv, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, mix(0.50, 0.85, rasteira)));
+	NORMAL = normalize(mix(nv, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, mix(lisa > 0.5 ? 0.16 : 0.50, 0.85, rasteira)));
 	vec3 c = mix(vec3(0.42), t.rgb, 0.86) * cv * cv * tinta * mix(1.75, 1.75 * mix(0.55, 1.22, pe), rasteira);
 	c *= mix(vec3(1.0), tom, 0.7);
 	ALBEDO = c;

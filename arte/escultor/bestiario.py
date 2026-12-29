@@ -27,6 +27,7 @@ def pedregulho(r_, c, r, R=None, n=12, q=.28, ch=.16):
 def juba_(s, rec, cor, comp=.07, alvo=700, g='juba', res=.012, dir=(0, 1, -.6), bb=None, osso=None):
     s.pedidos.append(dict(rec=rec, cor=cor, comp=comp, n=max(60, int(alvo * .16)), dir=dir, osso=osso, k=2.0)); return s.g(g, 'cabelo', cor, .01, res, 0, dir=dir)
 def crista_(s, n, y0, y1, L, r, cor='#6f604c', tr=.9, g='espinho', osso=None, mat='osso', tinge=.0, alt=.0):
+    if g == 'espinho': s.g(g, mat, cor); return   # sem fileira de espinho: cada bicho se reconhece pelo corpo
     cor = '#4fa8e6' if mat == 'cristal' else cor; f = s.pele(); W = s.peso(); s.g(g, mat, cor)
     for i in range(n):
         y = y0 + (y1 - y0) * (i + .5) / n; zz = np.linspace(2.9, .1, 560); d = f(np.column_stack((0 * zz, 0 * zz + y, zz))); k = np.argmax(d < 0)
@@ -176,11 +177,11 @@ def pronto_(s, raiz, clipes=None, px=1024, tri=9000, vento={}, solto=False, esca
         base = g0.pinta if getattr(g0, 'pinta', None) else (lambda P: np.repeat(cor_(g0.cor0)[None], len(P), 0)); s.corpo = corpo; b_ = base; s.base = base = (lambda P: b_(P) * ck) if ck else b_
         for q in s.pedidos: R_ = q['rec']; mechas(s, corpo, base, lambda P, R_=R_, c_=q['comp']: c_ * q['k'] * (.55 + .45 * sst(.0, -.12, R_(P))), .30, lambda P, R_=R_: R_(P) < 0, q['n'], q['dir'], .42, q['cor'], q['osso'])
     extra and extra(s); print('peças', len(s.pec), {p.mat: sum(len(x.F) for x in s.pec if x.mat == p.mat) for p in s.pec}, flush=True)
-    d = assa(s.nome, s.pec, px, None, 40); o = leve(d, s.pec, f'{raiz}/texturas/c', 90); o.name = o.data.name = s.nome; q = np.array([v.co[:] for v in o.data.vertices]); s.sai_tri = len(d['F'])
+    d = assa(s.nome, s.pec, px, None, AO_); o = leve(d, s.pec, f'{raiz}/texturas/c', 90); o.name = o.data.name = s.nome; q = np.array([v.co[:] for v in o.data.vertices]); s.sai_tri = len(d['F'])
     if solto: exportar(f'{raiz}/modelos/{s.nome}.glb', [o])
     else: from monta import vestir_; A, cl = clipes; arm = esqueleto('Esqueleto', s.O); vestir_(o, arm); finaliza(A, arm, cl, vento); exportar(f'{raiz}/modelos/{s.nome}.glb', [arm, o])
     print('PRONTO', s.nome, 'tri', len(o.data.polygons), 'tam', np.round(np.ptp(q, 0), 2)[[0, 2, 1]], 'ossos', len(s.O), 'sela', round(getattr(s, 'assento', 0), 2), flush=True)
-Fera.pronto = pronto_; PX_ = None
+Fera.pronto = pronto_; PX_ = None; AO_ = 40
 # ================================================================ o que cada bicho ganha de próprio
 EXTRA = {}
 def _escorp(s, g):   # carapaça escura de brasa: dorso quase preto, junta e pinça cor de ferrugem viva
