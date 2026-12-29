@@ -440,7 +440,7 @@ CR = dict(rocha=('#6d675d', None, .45), rocha_neve=('#5f656d', ('#b9c3cf', .62),
 def _rocha(n):
     def f(o): b = n.replace('_grande', ''); cor, tp, m = CR[b]; rochas(o, P2 if 'grande' in n else P1, cor, tp, m); [o.cristal((x, y, z), (x * 1.3, y * 1.3, z + h), .07, '#5f8fb0') for x, y, z, h in ((-.4, .2, .5, .42), (.1, -.2, .6, .30), (.55, 0, .35, .30), (-.55, -.15, .3, .28))] if b == 'rocha_luz' else None
     return f
-def seixos(o): rochas(o, [((-.1, 0, .10), (.20, .17, .15), 8), ((.2, .08, .06), (.12, .11, .09), 7), ((.05, -.18, .05), (.09, .08, .07), 7)], '#6d675d', None, .2)
+def seixos(o): rochas(o, [((-.1, 0, .10), (.20, .17, .15), 8), ((.2, .08, .06), (.12, .11, .09), 7), ((.05, -.18, .05), (.09, .08, .07), 7)], '#6d675d', None, 0)
 def pedra_vazia(o): rochas(o, [((C(a) * .34, S(a) * .42, .06), (o.r.uniform(.14, .24), .17, o.r.uniform(.10, .18)), 8) for a in np.arange(8) * T2 / 8], PED2, None, .1)
 MIN = [((0, .05, .50), (.62, .52, .80), 12), ((-.55, -.25, .30), (.46, .42, .46), 10), ((.55, -.20, .28), (.46, .44, .42), 10), ((.15, .45, .35), (.50, .36, .50), 9), ((-.05, -.55, .18), (.36, .28, .28), 9), ((.82, .25, .14), (.22, .22, .20), 8)]
 CM = {2: ('#5a4a3e', 'v', '#b3622c'), 3: ('#544640', 'v', '#8a3a24'), 4: ('#4a4a4a', 'c', '#9aa2a8'), 5: ('#3d3a48', 'c', '#2f54b0'), 6: ('#443a30', 'v', '#c79a34'), 7: ('#352c2b', 'c', '#b0221a'), 8: ('#4d4f63', 'c', '#d2d8ea')}
@@ -511,7 +511,8 @@ def pinheiro(o, h=5.4, larg=2.8, cores=None, casca='#3f3128', cores2=None, sem=5
     for i in range(nb):
         t = i / (nb - 1); z = .75 + (h - 1.35) * t; R = (larg / 2) * (1 - t) ** .85 + .26; q = max(5, int(9 - 4 * t))
         for j in range(q): a = j * T2 / q + i * 1.3 + r.normal(0, .12); u = np.array((C(a), S(a), 0)); lat = np.array((-S(a), C(a), 0)); L = R * r.uniform(.88, 1.1); d = u * C(.42) + np.array((0, 0, -S(.42) * (1 - .5 * t))); cr = cores[int(r.integers(len(cores)))] * r.uniform(.8, 1.2) * (.75 + .35 * t); o.copa.cartao('pinho', np.array((0, 0, z + .22)) + u * .03, lat * L * .52, d * L * .54, np.clip(cr, 0, 1), u * .6 + (0, 0, .8), .5 + .5 * t, True)
-    for k in range(3): a = k * T2 / 6; o.copa.cartao('pinho', (0, 0, h - .78), np.array((C(a), S(a), 0)) * .26, (0, 0, .42), np.clip(cores[0] * 1.1, 0, 1), (0, 0, 1), 1, True)
+    o.gs['casca'].cap((0, 0, h * .62), (0, 0, h - .45), .065, .03, cor=o.cc(casca, .1))   # guia do pinheiro: liga o tronco à ponta
+    for k in range(5): a = k * T2 / 5; o.copa.cartao('pinho', (0, 0, h - .22), np.array((-S(a), C(a), 0)) * .24, (C(a) * .17, S(a) * .17, -.24), np.clip(cores[0] * 1.1, 0, 1), (C(a), S(a), .6), 1, True)
 def acacia(o): frondosa(o, 4.6, 4.0, pal('oliva'), '#5a4632', 'fina', 4, 110, .58, .56, .15, .30, nuv=7, raio=.36)
 def carvalho(o): frondosa(o, 4.6, 3.8, pal('verde'), '#4a3b2c', 'copa', 3)
 def carvalho_b(o): frondosa(o, 3.8, 3.2, pal('oliva'), '#4a3b2c', 'copa', 8, 84, .48)

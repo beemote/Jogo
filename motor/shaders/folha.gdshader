@@ -6,7 +6,7 @@ global uniform vec3 jogador_pos;
 global uniform float vento_t;
 global uniform vec3 tom;
 uniform float fura = 0.0;
-uniform float lisa = 0.0; // folha modelada, sem recorte
+uniform float lisa = 0.0; // folha modelada, sem recorte (o valor é a claridade)
 uniform float rasteira = 0.0; // capim e flor: dobra quando se pisa
 uniform vec3 tinta : source_color = vec3(1.0);
 varying vec3 cv;
@@ -44,10 +44,13 @@ void fragment() {
 			if (smoothstep(1.2, 3.0, d) * 0.92 + 0.08 < m[q.x + q.y * 4]) discard;
 		}
 	}
-	vec4 t = lisa > 0.5 ? vec4(1.0) : texture(atlas, UV);
+	vec4 t = lisa > 0.5 ? vec4(vec3(lisa), 1.0) : texture(atlas, UV);
 	if (t.a < 0.42) discard;
-	NORMAL = normalize(mix(nv, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, mix(0.50, 0.85, rasteira)));
-	vec3 c = mix(vec3(0.42), t.rgb, 0.86) * cv * cv * tinta * mix(1.75, 1.75 * mix(0.55, 1.22, pe), rasteira);
+	NORMAL = normalize(mix(nv, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, lisa > 0.5 ? mix(0.16, 0.48, rasteira) : mix(0.50, 0.85, rasteira)));
+	vec3 c = mix(vec3(0.42), t.rgb, 0.86) * cv * cv * tinta * mix(1.75, 1.75 * mix(0.66, 1.14, pe), rasteira);
+	if (lisa > 0.5 && rasteira < 0.5) { // copa modelada: verde de mata, sem puxar para o limão; ipê fica com a cor dele
+		c *= mix(vec3(1.0), vec3(0.60, 0.80, 0.95), smoothstep(-0.02, 0.06, cv.g - cv.r)); c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.82);
+	}
 	c *= mix(vec3(1.0), tom, 0.7);
 	ALBEDO = c;
 	EMISSION = c * tom * 0.16; // lado da sombra não vira mancha preta

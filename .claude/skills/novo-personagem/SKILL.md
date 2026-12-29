@@ -1,11 +1,38 @@
 ---
 name: novo-personagem
-description: Cria ou refaz personagens, armaduras, armas, monstros, chefes, cenários, chãos, árvores e mapas para jogo em Godot no estilo sombrio e realista do Ferrovento (metal gravado e gasto, malha, couro, carne, osso, pedra em ruína, sol baixo e sombra quase preta), esculpidos por programa no Blender com cor, relevo e material. Use quando pedirem "cria um personagem", "novo monstro", "armadura", "faz um mapa", "árvore", "cenário", "nesse estilo", "igual a esta imagem", ou quando mandarem imagem ou vídeo de personagem, criatura ou mapa como referência.
+description: Cria ou refaz personagens, armaduras, armas, monstros, chefes, cenários, chãos, árvores e mapas para jogo em Godot no estilo talhado do Ferrovento (facetas grandes de quina viva como madeira entalhada, poucas cores chapadas, debruns grossos), esculpidos por programa no Blender com cor, relevo e material. Use quando pedirem "cria um personagem", "novo monstro", "armadura", "faz um mapa", "árvore", "cenário", "nesse estilo", "igual a esta imagem", ou quando mandarem imagem ou vídeo de personagem, criatura ou mapa como referência.
 ---
 
 # Personagem, monstro ou mapa no estilo da casa
 
 Responda em português do Brasil. O jogo é o Ferrovento: repositório `beemote/Jogo`, branch `ferrovento`, Godot 4.3 (`gl_compatibility`, tem de rodar em celular). Antes de começar, leia [ESTUDO.md](ESTUDO.md): são as medidas e as regras tiradas da referência.
+
+## ESTILO ATUAL: TALHADO (4.3). Comece por aqui
+O dono aprovou este estilo e ele vale para tudo: gente, roupas, armas, criaturas, montarias, casas, árvores, pedras e chão. Onde o resto deste arquivo disser outra coisa (metal realista, muito relevo fino, espinhos, galhada), **vale esta seção**.
+
+**Aparência**
+- Facetas grandes de quina viva, como madeira entalhada. Nada arredondado nem com cara de massinha.
+- 3 ou 4 cores por peça, um pouco apagadas, chapadas, com degradê suave e um fio claro na quina. Sem ruído, sem fibra, sem brilho de plástico.
+- Debrum grosso e modelado, pano dobrado grosso, listras e carimbos pintados. Uma única cor que brilha.
+- **Nada de espinho nem chifre por enfeite.** O dono reclamou disso. Cada criatura nasce de um objeto ou de uma ideia (escorpião-guindaste, vespa-lamparina, tatu-caldeira) e tem silhueta só dela.
+- Galho pelado saindo da copa também parece chifre: feche a copa por cima.
+
+**Ferramentas** (todas em `arte/escultor/`, gravam direto no projeto)
+| O que | Arquivo | Exemplo |
+|---|---|---|
+| base das facetas | `faceta.py` | usada pelas outras |
+| gente, rosto e roupas | `talhe.py`, `talhe_pecas.py` | `python arte/escultor/talhe.py . cabeca_placa_e` |
+| armas | `armas_talhadas.py` | `python arte/escultor/armas_talhadas.py . espada_c` |
+| bichos e montarias | `bichos_talhados.py`, `bichos_corpos.py` | `python arte/escultor/bichos_talhados.py . lobo` |
+| criaturas de fenda | `criaturas.py` | `python arte/escultor/faceta.py . golem` |
+| casas, plantas, masmorra | `obra_talhada.py` | `python arte/escultor/obra_talhada.py . casa_a,poco` |
+| chão | `chao_talhado.py` | `python arte/escultor/chao_talhado.py .` |
+
+Depois de gerar: `python3 testes/prepara_tex.py; bash testes/importa.sh`.
+
+**Peso:** o Godot não cria versões leves de malha facetada, então o número de triângulos da peça é o que o celular desenha sempre. Referência: árvore até 1.600, parede de masmorra 500, moita 160, flor 90, bicho comum perto de 4.000. Tire o que fica escondido dentro da copa e as costas de parede.
+
+**Antes de entregar:** `python3 testes/anatomia.py` com 0 reprovados; olhar mão, pegada e capa parado, andando, batendo e coletando; trocar arma e armadura e ver na mochila; olhar dentro do jogo na câmera de jogo; abrir o APK com `testes/celular.sh`.
 
 ## Regras principais
 - A referência ensina o **estilo**. O desenho é nosso: nada de copiar personagem, monstro, nome, marca, símbolo ou imagem de outro jogo, e nenhum arquivo de fora entra no repositório.
@@ -135,7 +162,7 @@ Lições que custaram caro:
 - Emenda nas chapas quando o braço sobe muito é normal; confira os golpes e a queda.
 - **Chão em camadas (Texture2DArray): nunca comprimir** (`compress/mode=0`, 512 px). Comprimida, o Godot 4.3 lê além da memória e o Android fecha o jogo na abertura; no PC não aparece. Confira todo APK com `testes/celular.sh`.
 
-## Acabamento da versão 4.2 (usar este caminho primeiro)
+## Acabamento da versão 4.2 (caminho antigo, só para consulta)
 - **Roupas, armaduras, cabelo e rosto**: `NP=4 python arte/escultor/trajes.py . <peça,…|todos>` (motor em `alfaiate.py`). Cada peça é separada: trocar uma muda só ela.
 - **Monstros, bichos e montarias**: `NP=4 python arte/escultor/bestiario.py . <nome,…|todos>`. Pelo em mechas de verdade, pedra em blocos, placas e arreios próprios.
 - **Animações**: `python arte/escultor/passos.py .` e depois `python testes/anatomia.py` (tem de dar 0 reprovados).

@@ -315,7 +315,12 @@ def recorta(V, F, GF, foco=None, tam=2048):
     f0 = R / math.sqrt((at * es ** 2).sum() / 2); melhor = None
     for k in (.80, .74, .68, .62, .56, .50, .44, .38, .30, .22, .15, .10, .06):
         p = tenta(f0 * k)
-        if p is not None: melhor = (p, f0 * k); break
+        if p is not None:
+            melhor = (p, f0 * k); sobe = k
+            for z in (1.13, 1.09, 1.045):   # aproveita a folga até o próximo degrau
+                p = tenta(f0 * k * z)
+                if p is not None: melhor = (p, f0 * k * z); sobe = k * z; break
+            k = sobe; break
     if melhor is None: return None
     p, f = melhor; print('ilhas', q, 'uso', round(k * k, 2), flush=True); return ((U * f + p[c][:, None]) / R).reshape(-1, 2)
 def uniform_livre(oc, M, conv):

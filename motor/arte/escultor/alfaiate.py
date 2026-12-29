@@ -148,7 +148,7 @@ class Atelie:
 # ================================================================ pintura
 def _pinta(p, P, N, A, cv, bdq, fio):
     n = len(P); mt = p.mat; base = p.cor; c = np.repeat(base[None], n, 0); h = np.zeros(n); br = .5 + .5 * ruido(P * (9, 9, 5), 4); br2 = ruido(P * 31, 6); metal = mt in ('aco', 'ouro')
-    if p.pinta is not None: c, h = p.pinta(P, N, c, h, fio) if fio is not None and mt == 'pelo_' else p.pinta(P, N, c, h)
+    if p.pinta is not None: c, h = p.pinta(P, N, c, h, fio) if fio is not None and mt in ('pelo_', 'mestre_') else p.pinta(P, N, c, h)
     if mt == 'pano':
         d = fluxo(P, (.05, .05, 1), .026, .34, 5); tr = np.sin(P[:, 2] * 1900) * np.sin((P[:, 0] + P[:, 1]) * 1900); h = h + .0016 * d + .00012 * tr; c = c * (1 + .13 * d + .09 * br2 + .05 * tr)[:, None]; ro = .90 + .05 * br2
     elif mt == 'couro':
@@ -162,6 +162,7 @@ def _pinta(p, P, N, A, cv, bdq, fio):
     elif mt == 'pele': ro = .50 + .06 * br2; c = c * (1 + .035 * br2)[:, None]
     elif mt == 'luz': return np.clip(c * (.65 + .5 * br)[:, None], .004, 1), h, np.full(n, .3)
     elif mt == 'olho': return c * np.clip(.55 + .45 * A, 0, 1)[:, None], h, np.full(n, .18)
+    elif mt == 'mestre_': ro = p.aspero(P, fio, c)
     else: ro = np.full(n, getattr(p, 'ro', .7))
     if p.grava is not None:   # gravação em relevo, com fundo escuro e fio dourado
         g, zona = p.grava(P, N); cg = np.array(p.debrum if p.debrum is not None else base * 1.4); c = c * (1 - .38 * zona * (1 - g))[:, None]; c = c + (g * .92)[:, None] * (cg * (.85 + .25 * br)[:, None] - c); h = h + .0012 * g; ro = ro - .06 * g
@@ -185,7 +186,7 @@ def assa(nome, L, tam, corpo=None, ao=48):
     V, F, N, GF, GV, cv = (np.concatenate(q) for q in (Vs, Fs, Ns, GF, GV, cvs)); u_ = np.sort(np.unique(np.sort(F, 1), axis=0, return_index=True)[1]); F, GF = F[u_], GF[u_]; o = _obj_(nome, V, F); me = o.data; assert len(me.polygons) == len(F), 'malha mudou'; uv = recorta(V, F, GF, None, tam).reshape(-1, 3, 2); me.uv_layers.new(name='UVMap').data.foreach_set('uv', uv.ravel().astype(np.float32)); print(nome, 'tri', len(F), 'recorte', round(time.time() - t0, 1), flush=True)
     me.polygons.foreach_set('use_smooth', [True] * len(F)); me.normals_split_custom_set_from_vertices([tuple(x) for x in N])
     # sombra de contato pelo Cycles
-    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = ao; sc.world = sc.world or bpy.data.worlds.new('w'); sc.world.light_settings.distance = .16; im = bpy.data.images.new('ao', tam, tam, float_buffer=True, is_data=True); m = bpy.data.materials.new('b'); m.use_nodes = True; tx = m.node_tree.nodes.new('ShaderNodeTexImage'); tx.image = im; m.node_tree.nodes.active = tx; me.materials.append(m); oc = None
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = ao; sc.world = sc.world or bpy.data.worlds.new('w'); sc.world.light_settings.distance = globals().get("AO_DIST", .16); im = bpy.data.images.new('ao', tam, tam, float_buffer=True, is_data=True); m = bpy.data.materials.new('b'); m.use_nodes = True; tx = m.node_tree.nodes.new('ShaderNodeTexImage'); tx.image = im; m.node_tree.nodes.active = tx; me.materials.append(m); oc = None
     if corpo is not None: oc = _obj_('corpo', *corpo)
     sc.render.bake.margin = 6; sc.render.bake.use_selected_to_active = False; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.bake(type='AO'); AO = np.zeros(tam * tam * 4, np.float32); im.pixels.foreach_get(AO); AO = AO.reshape(tam, tam, 4)[..., 0]; bpy.data.objects.remove(o); oc and bpy.data.objects.remove(oc); print('sombra', round(time.time() - t0, 1), flush=True)
     T = tam; PX = uv * T - .5; pos = np.zeros((T, T, 3), np.float32); nor = np.zeros((T, T, 3), np.float32); cu = np.zeros((T, T), np.float32); gi = np.full((T, T), -1, np.int16); mpt = np.ones((T, T), np.float32); FI = np.zeros((T, T, 3), np.float32); Fi = np.concatenate(Fi)
