@@ -14,7 +14,17 @@ uniform float brilho_noite = 0.0;
 uniform float clarao = 0.0;
 uniform float geral = 1.0;
 uniform vec4 estado : source_color = vec4(0.0);
+uniform float arvore = 0.0;
+#include "res://shaders/copa.gdshaderinc"
+void vertex() {
+	some = 1.0; some_t = 1.0;
+	if (arvore > 0.5 && PROJECTION_MATRIX[3][3] < 0.5) {
+		vec3 pe = (MODEL_MATRIX * vec4(INSTANCE_CUSTOM.xyz, 1.0)).xyz; float e = INSTANCE_CUSTOM.w > 0.0 ? INSTANCE_CUSTOM.w : length(MODEL_MATRIX[1].xyz);
+		vec2 q = copa_some(pe, e, jogador_pos, CAMERA_POSITION_WORLD); some_t = copa_tela(pe, VIEW_MATRIX, PROJECTION_MATRIX) * q.y; some = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y - pe.y > copa.x * e * 0.52 ? q.x : 1.0;
+	}
+}
 void fragment() {
+	if (arvore > 0.5 && copa_fora(min(some, some_t), FRAGCOORD.xy)) discard;
 	if (fura > 0.5) {
 		vec3 p = (VIEW_MATRIX * vec4(jogador_pos + vec3(0.0, 0.9, 0.0), 1.0)).xyz;
 		if (VERTEX.z > p.z + 1.4) {

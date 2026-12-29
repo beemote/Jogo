@@ -83,7 +83,7 @@ static func arma(e: Skeleton3D, eq: Dictionary, m: Dictionary) -> void:
 func linha() -> Dictionary: return Dados.ARMAS[Dados.linha(Jogo.equip.arma.id)] if Jogo.equip.has("arma") else {"alc": 1.6, "anim": ["golpe1", "golpe2"], "vel": 0.9}
 func mandar(o: Dictionary) -> void:
 	if morto: return
-	ordem = o; colhendo_para(); volta = -1; montando = -1
+	ordem = o; pede_t = 1.3 if o.get("tipo", "") == "bater" else 0.0; colhendo_para(); volta = -1; montando = -1
 	if o.get("tipo", "") == "andar": caminho = P.mundo.rota(position, o.p)
 func colhendo_para() -> void:
 	if is_instance_valid(boia_no): boia_no.queue_free()
@@ -164,9 +164,11 @@ func _process(d: float) -> void:
 		return
 	if not prep.is_empty() and tufao.is_empty(): return
 	var andou = false
-	if direcao.length() > 0.12: 
+	golpe_t = maxf(0.0, golpe_t - d); pede_t = maxf(0.0, pede_t - d)
+	if direcao.length() > 0.12 and _bate_andando(): pass
+	elif direcao.length() > 0.12:
 		if tr_anim > 0 and tr_anim < 0.42: tr_anim = 0
-		caminho.clear(); ordem = {}
+		caminho.clear(); if ordem.get("tipo", "") != "bater" or pede_t <= 0: ordem = {}
 		colhendo_para(); andou = andar(direcao, d, 0.36 if direcao.length() < 0.45 else clampf(remap(direcao.length(), 0.45, 0.85, 0.62, 1.0), 0.62, 1.0))   # manche pouco puxado anda devagar
 	elif not ordem.is_empty() and tufao.is_empty(): andou = _cumpre(d)
 	else: andou = seguir(d)
@@ -198,7 +200,7 @@ func _cumpre(d: float) -> bool:
 			var alc: float = linha().alc + a.raio
 			if dist(a) <= alc and (alc < 4 or P.mundo.reta(position, a.position) or true):
 				caminho.clear(); olha(a.position)
-				if espera_atk <= 0 and tr_anim <= 0.12: _bate(a)
+				if espera_atk <= 0 and tr_anim <= 0.12: ordem = {}; _bate(a)   # um toque, um golpe
 				return false
 			return _ate(a.position, d)
 		"coletar":
@@ -220,11 +222,29 @@ func _ate(p: Vector3, d: float) -> bool:
 	if caminho.is_empty(): return false
 	_rt -= d; if _rt <= 0: _rt = 0.4; caminho = P.mundo.rota(position, p)
 	return seguir(d)
+## Golpe básico: cada toque dá um golpe. Tocar antes da hora guarda UM golpe, que sai assim que a arma volta (l.vel, perto de 1 segundo)
+var golpe_t := 0.0   ## parado no lugar enquanto a arma desce
+var pede_t := 0.0    ## quanto o toque ainda vale com o direcional puxado
+func _bate_andando() -> bool:
+	if golpe_t > 0: return true
+	if ordem.get("tipo", "") != "bater" or pede_t <= 0: return false
+	var a = ordem.alvo; if not is_instance_valid(a) or a.morto: ordem = {}; return false
+	if espera_atk > 0 or dist(a) > linha().alc + a.raio: return false
+	caminho.clear(); ordem = {}; olha(a.position); _bate(a); return true
+func golpe_no_ar() -> void:   ## ninguém por perto: a arma responde ao toque do mesmo jeito
+	if espera_atk > 0 or tr_anim > 0.12 or not prep.is_empty() or travado(): return
+	colhendo_para(); caminho.clear(); ordem = {}; _bate(null)
 func _bate(a: Ator) -> void:
-	if Jogo.montado: desmontar(); return
-	var l = linha(); espera_atk = l.vel; fora_combate = 0; golpe_n += 1; var an: String = l.anim[golpe_n % l.anim.size()]; toca(an, 1.0 if l.vel > 0.9 else 1.35, 0.5, 0.05); if P.on: P.on.golpeou(an, a)
+	if Jogo.montado: desmontar()
+	golpe_t = 0.36; var no_ar := a == null
+	var l = linha(); espera_atk = l.vel; if not no_ar: fora_combate = 0
+	golpe_n += 1; var an: String = l.anim[golpe_n % l.anim.size()]; toca(an, 1.0 if l.vel > 0.9 else 1.35, 0.5, 0.05); if P.on: P.on.golpeou(an, self if no_ar else a)
 	await get_tree().create_timer(0.2 if not l.has("tiro") else 0.3).timeout
-	if morto or not is_instance_valid(a) or a.morto: return
+	if morto: return
+	if no_ar:
+		Som.toca("golpe_%d" % (randi() % 3), 0.55); if not l.has("tiro"): Desenho.basico(P, position, rotation.y, l.alc, 1.0 if golpe_n % 2 else -1.0)
+		return
+	if not is_instance_valid(a) or a.morto: return
 	if l.has("tiro"): P.atira(self, rotation.y, {"n": "", "el": "vento" if l.tiro == "flecha" else l.tiro, "t": "tiro", "dano": 1.0, "alc": 13, "vel": 24, "fx": "flecha" if l.tiro == "flecha" else "", "guia": true, "est": ["lento", 1.4, 0.3], "alvo": a}); Som.toca("flecha" if l.tiro == "flecha" else "golpe_2", 0.7)
 	else: Som.toca("golpe_%d" % (randi() % 3), 0.7); Desenho.basico(P, position, rotation.y, l.alc, 1.0 if golpe_n % 2 else -1.0); bater(a, 1.0)
 func da_conta(r: Dictionary) -> bool: return r.t <= maxi(Jogo.equip.kit.t if Jogo.equip.has("kit") else 0, 1) + 1 and (r.t <= 2 or Jogo.niv("c_" + r.id) >= Dados.PEDE[r.t] - 2)   ## tem ferramenta e talento para colher isto
@@ -290,7 +310,7 @@ func fisgar() -> bool:  ## tocou enquanto pescava
 func levou(de: Ator, _v: float) -> void:
 	fora_combate = 0; volta = -1; if Jogo.montado and randf() < 0.35: desmontar()
 	if colhendo.size() > 0: P.hud.barra_acao("", 0); colhendo_para(); ordem = {}
-	if de is Criatura and ordem.is_empty() and direcao.length() < 0.1 and caminho.is_empty(): ordem = {"tipo": "bater", "alvo": de}
+	if de is Criatura and (P.alvo == null or not is_instance_valid(P.alvo) or P.alvo.morto): P.mira(de)   # só marca quem bateu; atacar é com o toque
 func morrer(de: Ator) -> void:
 	if P.on and Rede.duelo and de is Outro and de.pid == Rede.duelo: vida = maxf(1.0, vida_max * 0.15); estados.clear(); Rede.duelo = 0; Rede.manda(["perdi"]); return   # duelo não mata
 	anda_agora = false

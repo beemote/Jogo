@@ -406,3 +406,18 @@ func p27() -> void:   # pinça de zoom (EXTRA=--toque): dois dedos aproximam e a
 	await dedo(a, true, 1); await dedo(b, true, 2); await arrasta(b + Vector2(100, 0), 2); ok(P.zoom < 13.0, "não aproximou: %.1f" % P.zoom)
 	await arrasta(b, 2); ok(absf(P.zoom - 16.0) < 0.1, "não voltou: %.1f" % P.zoom); await dedo(a, false, 1); await dedo(b, false, 2); ok(P.dedos.is_empty(), "dedo preso")
 	P.jogador.parar(); var p0 = P.jogador.position; await toca(Vector2(760, 330)); await espera(1.0); ok(P.jogador.position.distance_to(p0) > 0.5, "um dedo não anda depois da pinça"); print("RUINS ", ruins); fim()
+func p29() -> void:   # golpe básico: um toque, um golpe; nunca sozinho; vale com o direcional puxado
+	comeca("espada_b", 5, "placa"); await espera(0.4); limpa(); for g in P.grupos: g.volta = 1e6
+	var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; var c = await _lobo(J.position + Vector3(1.6, 0, 0)); c.vida_max = 1e8; c.vida = 1e8; c.atk = 0.0
+	await espera(3.0); ok(J.golpe_n == 0, "bateu sem toque: %d" % J.golpe_n)
+	P.acao(); var mn := 1e8; for i in 35: await espera(0.1); mn = minf(mn, c.vida)
+	ok(J.golpe_n == 1, "um toque deu %d golpes" % J.golpe_n); ok(mn < 1e8, "golpe não feriu")
+	var n: int = J.golpe_n; var t0 := Time.get_ticks_msec(); while J.golpe_n < n + 5 and Time.get_ticks_msec() - t0 < 60000: P.acao(); await espera(0.1)
+	n = J.golpe_n; await espera(3.0); ok(J.golpe_n <= n + 1, "seguiu sozinho depois de parar de tocar: +%d" % (J.golpe_n - n))
+	n = J.golpe_n; var tt := 0.0; while tt < 6.0: P.acao(); await get_tree().process_frame; tt += get_process_delta_time()
+	print("tocando sem parar por 6 s: ", J.golpe_n - n, " golpes"); ok(J.golpe_n - n >= 5 and J.golpe_n - n <= 7, "ritmo fora de 1 s")
+	await espera(2.0); n = J.golpe_n; vai(J.position.x, J.position.z); c.position = J.position + Vector3(1.5, 0, 0); P.mira(c); P.toque = true; J.direcao = Vector3(1, 0, 0); P.acao(); await espera(0.15); J.direcao = Vector3.ZERO; ok(J.golpe_n == n + 1, "toque ignorado com o direcional puxado"); await espera(1.5)
+	c.vida = 1; var d = await _lobo(J.position + Vector3(-2, 0, 0)); d.vida_max = 1e8; d.vida = 1e8; d.alvo = J; c.position = J.position + Vector3(1.5, 0, 0); P.mira(c); P.acao(); await espera(3.0); n = J.golpe_n; ok(c.morto, "não matou"); ok(P.alvo == d, "não marcou o próximo"); await espera(2.5); ok(J.golpe_n == n, "atacou o próximo sozinho")
+	limpa(); await espera(1.2); n = J.golpe_n; P.alvo = null; for r in P.mundo.recursos: r.cheio = 0
+	vai(30, 40); await espera(0.2); if P.perto_de_mim().is_empty(): P.acao(); await espera(0.4); ok(J.golpe_n == n + 1, "sem ninguém perto a arma não respondeu")
+	print("RUINS ", ruins); fim()

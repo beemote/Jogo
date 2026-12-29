@@ -2,6 +2,12 @@
 
 RPG de mundo aberto visto de cima, feito em Godot 4.3. Toda a arte sai de scripts do Blender e todos os sons são gerados por programa.
 
+## Ataque no toque, grama e copas (4.4)
+- Golpe básico: um toque, um golpe (`_bate` em `scripts/jogador.gd`), com o tempo da arma entre um e outro (perto de 1 s). Tocar antes da hora guarda um golpe só. Vale com o direcional puxado. Ninguém ataca nem revida sozinho. O botão mostra o relógio.
+- Capim: cada touceira tomba em volta do próprio pé (`rastro` em `shaders/folha.gdshader`), sem esticar. Em MultiMesh o pé de cada planta vai em INSTANCE_CUSTOM (`_pe_de` em `scripts/mundo.gd`): MODEL_MATRIX ali é a do bloco inteiro.
+- Copa que cobre o herói some inteira (`shaders/copa.gdshaderinc`). Árvores com tronco alto e copa em cima.
+- Provas: parte 29 de `testes/logica.sh` e foto 47.
+
 ## Estilo talhado (4.3)
 Tudo que aparece no mundo (gente, roupas, armas, criaturas, montarias, casas, árvores, pedras e chão) usa o mesmo desenho: facetas grandes de quina viva, como madeira entalhada, poucas cores chapadas e debruns grossos. Sem ruído, sem fibra e sem espinho por enfeite: cada criatura nasce de um objeto ou de uma ideia (escorpião-guindaste, vespa-lamparina, tatu-caldeira).
 - `arte/escultor/faceta.py`: a base (tinta por faceta, membro, casco, placa com debrum, argola, pano). Todas as outras ferramentas saem dela.

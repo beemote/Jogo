@@ -16,7 +16,7 @@ def pedrinha(C, H, r, x, y, R, c, h):
     recorta(C, H, [o + (p - o) * .47 for p in q], c, h, 1.18)
 def base(c, *k): return np.ones((N, N, 1)) * cor(c)
 def tom3(C, v, ca, cb, f=.8): return tinge(tinge(C, f * sst(.55, .6, v), ca), f * sst(-.55, -.6, v), cb)   # três tons chapados
-def grama(cA='#5d7436', cB='#6d8440', cC='#4c622e', sem=1, q=420, cl=('#73893f', '#59702f', '#84934c')):
+def grama(cA='#5d7436', cB='#6d8440', cC='#4c622e', sem=1, q=90, cl=('#657c3a', '#5a7034', '#6f8242')):
     b, s, t = placas(5, sem, .03); b2, s2, t2 = placas(11, sem + 9, .02); r = np.random.default_rng(sem); C = tom3(base(cA), s[0], cB, cC, .55); C = tom3(C, s2[0] * .8, cB, cC, .30); C = C * (1 + .05 * fbm(N, 3, sem + 3) + .035 * t2)[..., None]; C = tinge(C, .22 * sst(.06, .0, b2) * (s2[1] > 0), cC); H = .25 + .06 * s2[2] + .0 * b; h2 = np.zeros((N, N))
     for i in range(q):
         x, y = r.uniform(0, N, 2); c = cor(cl[r.integers(len(cl))]) * r.uniform(.90, 1.10); a0 = r.uniform(0, T2)
@@ -39,7 +39,7 @@ def lama():
     C, H, _ = terra('#4c4732', '#5a543a', '#3d3a2a', 101, ('#6b6650', '#59563f', '#777059')); a = fbm(N, 4, 102, 3); w = sst(.16, .19, a); C = tinge(C, w * .9, '#2a3029'); C = tinge(C, .5 * sst(.13, .155, a) * sst(.185, .165, a), '#6d6a4a'); return C, H * (1 - w) + .06 * w, .94 - .62 * w
 def folhas():
     C, H, _ = terra('#5b4630', '#69512f', '#4a3927', 121, ('#7d6d5b', '#6d5e4c', '#8a7a64')); r = np.random.default_rng(12); h = np.zeros((N, N)); K = ('#a0622a', '#8a4a22', '#b5813a', '#74502c', '#6c7434')
-    for i in range(520): x, y = r.uniform(0, N, 2); L = r.uniform(26, 52); folhinha(C, h, x, y, r.uniform(0, T2), L, L * r.uniform(.24, .36), cor(K[r.integers(5)]) * r.uniform(.78, 1.08), r.uniform(.4, .85))
+    for i in range(150): x, y = r.uniform(0, N, 2); L = r.uniform(26, 52); folhinha(C, h, x, y, r.uniform(0, T2), L, L * r.uniform(.24, .36), cor(K[r.integers(5)]) * r.uniform(.78, 1.08), r.uniform(.4, .85))
     return C, np.maximum(H, h), .94
 F_ = dict(grama=grama, terra=terra, pedra=pedra, lajes=lajes, rubra=rubra, neve=neve, lama=lama, folhas=folhas, areia=lambda: terra('#b0946c', '#c0a47c', '#9c815c', 141, ('#c4ac88', '#a58e6c', '#d0bb98')))
 def fecha(C, H, R):

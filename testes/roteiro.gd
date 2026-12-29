@@ -336,3 +336,15 @@ func p46() -> void:   # monstro novo em luta, de perto: --m=escorpiao
 	var J = P.jogador; J.vida_max = 1e7; J.vida = 1e7; P.zoom = 8.0; P.zoom_v = 8.0; vai(20, -60); await espera(0.3); var c = bicho(arg("m", "escorpiao"), 4, J.position.x - 1.6, J.position.z - 1.6)[0]; c.vida_max = 1e8; c.vida = 1e8; J.mandar({"tipo": "bater", "alvo": c})
 	for i in 5: await espera(0.55); await foto("46luta%d" % i)
 	fim()
+func p47() -> void:   # passada na grama, de perto: quadros seguidos num só cartaz
+	comeca("espada_c", 5, "placa"); await espera(0.4); P.hud.visible = false; P.grupos.clear(); for c in P.criaturas.duplicate(): P.criaturas.erase(c); c.queue_free()
+	var J = P.jogador; P.zoom = 8.0; P.zoom_v = 8.0; var bom := Vector3(20, 0, -60); var mais := -1; seed(11)
+	for i in 400: var x := randf_range(-90, 90); var z := randf_range(-90, 90); var n := 0; for a in 10: n += 1 if P.mundo.livre(x + a * 0.6, z) and P.mundo._peso0.get_pixel(int(x + a * 0.6 + P.mundo.M), int(z + P.mundo.M)).r > 0.6 and P.mundo._mancha.get_noise_2d(x + a * 0.6, z) > 0.25 and not P.mundo.na_cidade(Vector3(x, 0, z)) else 0; if n > mais and Vector2(x, z).length() > 60: mais = n; bom = Vector3(x, 0, z)
+	vai(bom.x, bom.z); await espera(0.5); var F := Image.create(1500, 1000, false, Image.FORMAT_RGB8)
+	for i in 6:
+		J.direcao = Vector3(1, 0, 0) if i < 4 else Vector3.ZERO; await espera(0.6 if i < 4 else 0.4); await RenderingServer.frame_post_draw; var im := get_viewport().get_texture().get_image(); im.convert(Image.FORMAT_RGB8); var c := im.get_size() / 2; F.blit_rect(im, Rect2i(c.x - 250, c.y - 230, 500, 500), Vector2i((i % 3) * 500, (i / 3) * 500))
+	F.save_png(out + "/47grama.png")
+	var arv := []; for r in P.mundo.recursos: if r.id == "madeira" and not P.mundo.na_cidade(r.p): arv.append(r)
+	var v: Vector3 = P.cam.global_position - J.position; v.y = 0; v = v.normalized(); P.zoom = 16.0; P.zoom_v = 16.0; arv.sort_custom(func(x, y): return x.p.length() < y.p.length())
+	for i in 4: var q: Vector3 = arv[i * 3].p - v * [1.2, 2.5, 4.0, 5.5][i]; J.position = q; P.foco = q; await espera(1.6); await foto("47copa%d" % i)
+	fim()

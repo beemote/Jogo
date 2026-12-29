@@ -35,6 +35,7 @@ func resta() -> Array:
 	var J = P.jogador
 	if tipo == "magia": var h = hab(); return [J.recarga.get(h, 0.0), Dados.HAB[h].cd if h != "" else 1.0]
 	if tipo in ["pocao", "comida"]: return [J.recarga.get(tipo, 0.0), 40.0 if tipo == "pocao" else 25.0]
+	if tipo == "acao": return [J.espera_atk, maxf(J.linha().vel, 0.1)]
 	return [0.0, 1.0]
 func ponto() -> Vector3:
 	var h = hab()

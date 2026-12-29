@@ -173,19 +173,20 @@ func _espalha(nome: String, L: Array) -> void:
 		if not g.has(k): g[k] = []
 		g[k].append(o)
 	for k in g:
-		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = malha; mm.instance_count = g[k].size(); var c := Vector3((k.x + 0.5) * lad, 0, (k.y + 0.5) * lad)
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_custom_data = true; mm.use_colors = true; mm.mesh = malha; mm.instance_count = g[k].size(); var c := Vector3((k.x + 0.5) * lad, 0, (k.y + 0.5) * lad)
 		for i in g[k].size():
 			var o: Array = g[k][i]; var e: float = o[3]; var b := Basis(Vector3.UP, o[2])
 			if nome == "ponte": b = b * Basis.from_scale(Vector3(1.15, 1, e))
 			else: b = b.scaled(Vector3.ONE * e)
 			var y: float = o[4] if o.size() > 4 else h(o[0], o[1])
 			if nome in Dados.OFICINAS or nome.begins_with("casa") or nome in ["muralha", "torre", "portao", "fonte"]: y = 2.0 if eh_cidade() and maxf(absf(o[0]), absf(o[1])) < 50 else h(o[0], o[1]) - 0.05
-			mm.set_instance_transform(i, Transform3D(b, Vector3(o[0], y, o[1]) - c))
+			var pp := Vector3(o[0], y, o[1]) - c; mm.set_instance_transform(i, Transform3D(b, pp)); mm.set_instance_custom_data(i, Color(pp.x, pp.y, pp.z, e)); mm.set_instance_color(i, Color.WHITE)
 			if nome in ["poste", "fogueira", "forja", "fornalha", "casa_c", "cristal", "cristal_luz"]: luzes.append([Vector3(o[0], y + (2.5 if nome == "poste" else 1.4), o[1]), Color("7fd0ff") if nome == "cristal" else Color("c79bff") if nome == "cristal_luz" else Color("ffb060"), nome == "fogueira"])
 		var r := MultiMeshInstance3D.new(); r.multimesh = mm; r.position = c
 		if nome in Pecas.FOLHA or nome == "seixos": r.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; r.visibility_range_end = 62
 		add_child(r)
 
+static func _pe_de(t: Transform3D) -> Color: return Color(t.origin.x, t.origin.y, t.origin.z, t.basis.y.length())   ## pé e tamanho da planta, para o shader
 ## tufos de capim só em volta do jogador
 func grama(p: Vector3) -> void:
 	var c := Vector2i(int(floor(p.x / 14.0)), int(floor(p.z / 14.0))); var quer := {}
@@ -206,8 +207,8 @@ func _moita(k: Vector2i) -> Node3D:
 		var w := _peso0.get_pixel(int(x + M), int(z + M)).r; var man := _mancha.get_noise_2d(x, z) * 0.5 + 0.5; var e := r.randf_range(0.46, 0.76) + 0.34 * man
 		if w < 0.6 or sorte > smoothstep(0.30, 0.68, man) * 0.85 + 0.15 or not livre(x, z) or h(x, z) < agua + 0.3: continue
 		L.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(e, e * r.randf_range(0.7, 1.1), e)), Vector3(x, h(x, z) - 0.03, z)))
-	var n := MultiMeshInstance3D.new(); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = _tufo; mm.instance_count = L.size()
-	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_color(i, Color(0.45, 0.53, 0.33) * r.randf_range(0.88, 1.12))
+	var n := MultiMeshInstance3D.new(); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_custom_data = true; mm.use_colors = true; mm.mesh = _tufo; mm.instance_count = L.size()
+	for i in L.size(): mm.set_instance_transform(i, L[i]); mm.set_instance_custom_data(i, _pe_de(L[i])); mm.set_instance_color(i, Color(0.45, 0.53, 0.33) * r.randf_range(0.88, 1.12))
 	n.multimesh = mm; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(n); _miudos(k, r, n); return n
 ## miudezas do chão, por região: [modelo, quantos por mancha, tamanho mínimo, tamanho máximo]
 const MIUDO := [
@@ -234,8 +235,8 @@ func _miudos(k: Vector2i, r: RandomNumberGenerator, pai: Node3D) -> void:
 				if not g.has(q[0]): g[q[0]] = []
 				g[q[0]].append(Transform3D(Basis(Vector3.UP, gi).scaled(Vector3.ONE * e), Vector3(x, h(x, z) - 0.03, z)))
 	for nome in g:
-		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = Pecas.malha(nome); mm.instance_count = g[nome].size()
-		for i in g[nome].size(): mm.set_instance_transform(i, g[nome][i])
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_custom_data = true; mm.use_colors = true; mm.mesh = Pecas.malha(nome); mm.instance_count = g[nome].size()
+		for i in g[nome].size(): mm.set_instance_transform(i, g[nome][i]); mm.set_instance_custom_data(i, _pe_de(g[nome][i])); mm.set_instance_color(i, Color.WHITE)
 		var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; pai.add_child(o)
 ## restos de construção e de viagem espalhados no mapa. Sempre iguais (a semente é o nome do mapa) e só onde sobra espaço em volta, para nunca fechar passagem
 const RESTOS := [

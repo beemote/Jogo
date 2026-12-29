@@ -179,7 +179,7 @@ func _nasce(g: Dictionary) -> void:
 func criatura_caiu(c: Criatura) -> void:
 	var g = c.grupo; g.vivos -= 1; if g.vivos <= 0: g.volta = (75.0 if c.chefe == "" else 420.0) if not g.has("inst") else 1e9
 	if on and not c.fantoche: on.bicho_morreu(c); if g.vivos <= 0: on.grupo_caiu(g)
-	if alvo == c: alvo = null
+	var era: bool = alvo == c; if era: alvo = null
 	if mundo.inst and g.has("inst"): mundo.inst.caiu(c)
 	if c.tipo == "rival": jogador.ordem = {}; return
 	if on and not on.ganho(c): return
@@ -197,9 +197,10 @@ func criatura_caiu(c: Criatura) -> void:
 		Jogo.conta("chefe", c.tipo if Mundo.eh_porto() else "g_" + c.tipo, 1, t); var tp = 6 if Mundo.eh_porto() else t; ganha("essencia", tp, 12); if not Mundo.eh_porto(): ganha("reliquia", tp, randi_range(2, 4))
 		for k in 2: _peca(tp - (randi() % 2), randi_range(1, 2))
 		Jogo.fama(25); Som.toca("missao"); treme(1.0); Jogo.aviso.emit("%s foi derrotado!" % c.chefe, Color("ffd76a"))
-	if J.ordem.has("alvo") and is_same(J.ordem.alvo, c):
-		J.ordem = {}; var pr: Criatura = null; for o in criaturas: if not o.morto and o.alvo == J and (pr == null or J.dist(o) < J.dist(pr)) and J.dist(o) < 12: pr = o
-		if pr: mira(pr); J.mandar({"tipo": "bater", "alvo": pr})
+	if era:   # caiu quem eu mirava: o próximo já fica marcado, mas só apanha quando eu tocar
+		if J.ordem.has("alvo") and is_same(J.ordem.alvo, c): J.ordem = {}
+		var pr: Criatura = null; for o in criaturas: if not o.morto and o.alvo == J and (pr == null or J.dist(o) < J.dist(pr)) and J.dist(o) < 12: pr = o
+		if pr: mira(pr)
 func ganha(id: String, t: int, n: int) -> void: var k = Jogo.por(id, t, n); if k > 0: Jogo.ganhou.emit({"id": id, "t": t}, k)
 func _peca(t: int, e: int) -> void:
 	var L = []; var rara = randf() < 0.22 + 0.12 * e
@@ -393,6 +394,12 @@ func no_chao(s: Vector2) -> Vector3:
 	for k in 4: p = o + v * ((y - o.y) / minf(v.y, -0.05)); y = mundo.chao(p.x, p.z)
 	return Vector3(p.x, y, p.z)
 func mira(a: Ator) -> void: alvo = a
+var _cauda := Vector2.ZERO
+var _passo := Vector2.ZERO
+func _pisa(d: float) -> void:   ## o capim tomba na passagem e levanta uns instantes depois
+	var j := Vector2(jogador.position.x, jogador.position.z); var v := Vector2(jogador.vel_v.x, jogador.vel_v.z) / 5.0
+	if _cauda.distance_to(j) > 6.0: _cauda = j
+	_cauda = _cauda.lerp(j, 1.0 - exp(-1.9 * d)); _passo = _passo.lerp(v.limit_length(1.0), 1.0 - exp(-7.0 * d)); RenderingServer.global_shader_parameter_set("rastro", Vector4(_cauda.x, _cauda.y, _passo.x, _passo.y))
 func sob(s: Vector2) -> Dictionary:  ## o que está debaixo do dedo/ponteiro
 	var folga = 1.55 if toque else 1.0; var m = {}; var md = 1e9
 	var testa = func(p: Vector3, alt: float, r: float, o: Dictionary):
@@ -571,8 +578,11 @@ func perto_de_mim() -> Dictionary:  ## botão de ação: quem me ataca vem prime
 func acao() -> void:
 	if jogador == null or jogador.morto: return
 	if jogador.fisgar(): return
-	if alvo and is_instance_valid(alvo) and not alvo.morto and jogador.dist(alvo) < 16: jogador.mandar({"tipo": "bater", "alvo": alvo}); return
-	var m = perto_de_mim(); if m.is_empty(): return
+	var tem: bool = alvo != null and is_instance_valid(alvo) and not alvo.morto; var al: float = jogador.linha().alc
+	if tem and jogador.dist(alvo) < maxf(8.0, al + 1.5): jogador.mandar({"tipo": "bater", "alvo": alvo}); return
+	var m = perto_de_mim()
+	if m.is_empty() and tem and jogador.dist(alvo) < 16: m = {"tipo": "bater", "alvo": alvo}
+	if m.is_empty(): jogador.golpe_no_ar(); return
 	if m.tipo == "bater": alvo = m.alvo
 	jogador.mandar(m)
 func ponto_auto(id: String) -> Vector3:  ## mira automática
@@ -666,7 +676,7 @@ func _process(d: float) -> void:
 			if tecla_mira != "": mostra_mira(tecla_mira, mira_mundo)
 		_tg -= d; if _tg <= 0: _tg = 0.4; guia = _acha_guia(); if Jogo.missao < Dados.MISSOES.size() and Dados.MISSOES[Jogo.missao].t == "ir" and mundo.na_cidade(jogador.position): Jogo.conta("ir", "cidade", 1)
 		_combate(d); _perto(d, noite); var olha = jogador.position; if is_instance_valid(alvo) and alvo is Criatura and not alvo.morto and alvo.chefe != "" and jogador.dist(alvo) < 16: olha = olha.lerp(alvo.position, 0.36)   # contra chefe a câmera enquadra os dois
-		var segue: float = 9.0 if olha == jogador.position else 5.0; foco = foco.lerp(olha + jogador.vel_v * 0.10, 1.0 - exp(-segue * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position)
+		var segue: float = 9.0 if olha == jogador.position else 5.0; foco = foco.lerp(olha + jogador.vel_v * 0.10, 1.0 - exp(-segue * d)); Som.ouvido = jogador.position; RenderingServer.global_shader_parameter_set("jogador_pos", jogador.position); _pisa(d)
 		var a = alvo if alvo and is_instance_valid(alvo) and not alvo.morto and jogador.dist(alvo) < 26 else null; alvo = a; anel_alvo.visible = a != null
 		if a: anel_alvo.position = a.position + Vector3(0, 0.12, 0); anel_alvo.scale = Vector3(a.raio * 2, 1, a.raio * 2)
 	else: foco = Vector3(3 * sin(_t * 0.05), 2, 5 + 2 * cos(_t * 0.04)); zoom = 13.5; mundo.grama(foco); RenderingServer.global_shader_parameter_set("jogador_pos", foco); _luzes(noite)

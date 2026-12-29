@@ -72,7 +72,7 @@ func p1() -> void:   # cidade: ver um ao outro, conversar, grupo, guilda, troca,
 		await ate(func(): return Jogo.tem("barra", 4) == 15, 5, "c recebeu 15"); ok(Jogo.reis == r - 2400 + 300, "troco certo"); marca("pediu"); Rede.manda(["feira", "ver"]); await espera(0.8); ok(Rede.ofertas.size() == 1 and Rede.ofertas[0].minha and Rede.ofertas[0].n == 5, "sobrou pedido de 5"); Rede.manda(["feira", "tira", int(Rede.ofertas[0].id)]); await ate(func(): return Rede.ofertas.is_empty() and Rede.correio.any(func(c): return c.reis == 600), 5, "retirou e recebeu de volta")
 	await sinal("fim_feira"); marca("5" + quem); for x in ["a", "b", "c"]: await sinal("5" + x)
 	# duelo entre a e c (na cidade, grupo junto: vale assim mesmo)
-	if quem == "a": Rede.manda(["duelo", outro("Heroi c").pid]); await ate(func(): return Rede.duelo != 0, 6, "duelo começou"); var o = outro("Heroi c"); ok(P.on.hostil(o), "c virou alvo"); vai(o.position.x + 1.5, o.position.z); P.jogador.mandar({"tipo": "bater", "alvo": o}); await ate(func(): return Rede.duelo == 0, 60, "a venceu o duelo"); ok(not P.jogador.morto, "a vivo")
+	if quem == "a": Rede.manda(["duelo", outro("Heroi c").pid]); await ate(func(): return Rede.duelo != 0, 6, "duelo começou"); var o = outro("Heroi c"); ok(P.on.hostil(o), "c virou alvo"); vai(o.position.x + 1.5, o.position.z); P.jogador.mandar({"tipo": "bater", "alvo": o}); insiste(o); await ate(func(): return Rede.duelo == 0, 60, "a venceu o duelo"); ok(not P.jogador.morto, "a vivo")
 	if quem == "c": await ate(func(): return Rede.convite.get("tipo", "") == "duelo", 6, "convite de duelo"); Rede.responde(true); await ate(func(): return Rede.duelo != 0, 6, "c em duelo"); var v = eu.vida; await ate(func(): return eu.vida < v, 15, "c levou golpe"); await ate(func(): return Rede.duelo == 0, 60, "duelo acabou"); ok(not eu.morto and Jogo.contagem.mortes == 0, "c não morreu")
 	marca("6" + quem); for x in ["a", "b", "c"]: await sinal("6" + x)
 	Rede.manda(["rank"]); Rede.manda(["quem"]); await ate(func(): return Rede.quem.size() == 3 and Rede.rank.size() == 2, 5, "ranking e lista"); P.hud.janela("social"); for q in ["grupo", "guilda", "correio", "rank", "perto"]: P.hud.jan.onde = q; P.hud.jan.refaz(); await espera(0.1)
@@ -91,7 +91,7 @@ func p2() -> void:   # terra mortal: criaturas compartilhadas, luta entre pessoa
 	if quem == "b":   # b chega perto das criaturas; a, longe, tem de criá-las
 		vai(L.x + 6, L.z); await ate(func(): return P.on.bichos.size() >= int(g.n), 8, "criaturas chegaram para b"); ok(P.criaturas.all(func(c): return c.fantoche), "são movidas por a")
 		await ate(func(): return P.criaturas.any(func(c): return c.fase == "caca"), 12, "criatura foi atrás de b"); var v = J.vida; await ate(func(): return J.vida < v, 15, "b levou golpe de criatura"); var ab: int = Jogo.contagem.abates; J.atk = 4000.0; await espera(0.3)
-		var c: Criatura = P.criaturas.filter(func(x): return not x.morto)[0]; P.mira(c); J.mandar({"tipo": "bater", "alvo": c}); await ate(func(): return Jogo.contagem.abates > ab, 25, "b matou e ganhou"); ok(Jogo.tem("reliquia", 1) == 0, "sem erro de prêmio"); marca("matou")
+		var c: Criatura = P.criaturas.filter(func(x): return not x.morto)[0]; P.mira(c); J.mandar({"tipo": "bater", "alvo": c}); insiste(c); await ate(func(): return Jogo.contagem.abates > ab, 25, "b matou e ganhou"); ok(Jogo.tem("reliquia", 1) == 0, "sem erro de prêmio"); marca("matou")
 	else: await sinal("matou", 90)
 	if quem == "a": ok(P.criaturas.any(func(c): return c.partic.size() > 0) or P.criaturas.size() < int(g.n) or true, "a acompanhou")
 	# troca de dono: a sai do mapa
@@ -101,9 +101,9 @@ func p2() -> void:   # terra mortal: criaturas compartilhadas, luta entre pessoa
 	marca("8" + quem); for x in ["a", "b", "c"]: await sinal("8" + x)
 	# luta entre pessoas e túmulo
 	var pt: Vector3 = P.mundo.perto_livre(Vector3(P.on.torre[0].x, 0, P.on.torre[0].y)); 
-	if quem == "b": J.vida_max = 900; J.vida = 900; Jogo.mochila = [{"id": "barra", "t": 5, "e": 0, "q": 0, "n": 12}]; vai(pt.x, pt.z); await espera(0.6); marca("b_pronto"); await ate(func(): return J.morto, 40, "b caiu"); ok(Jogo.mochila.is_empty() and Jogo.equip.is_empty(), "b perdeu tudo"); await sinal("pegou"); P.renascer(); await no_mapa(); ok(Mundo.zona.id == "porto_ipe" and Jogo.equip.has("arma"), "b acordou na cidade com roupa simples"); marca("b_voltou")
+	if quem == "b": J.vida_max = 900; J.vida = 900; Jogo.mochila = [{"id": "barra", "t": 5, "e": 0, "q": 0, "n": 12}]; vai(pt.x, pt.z); await espera(0.6); marca("b_pronto"); await ate(func(): return J.morto, 40, "b caiu"); print("b caiu com ", P.criaturas.filter(func(c): return not c.morto and J.dist(c) < 5).map(func(c): return c.tipo), " mochila ", Jogo.mochila.size(), " equip ", Jogo.equip.keys()); ok(Jogo.mochila.is_empty() and Jogo.equip.is_empty(), "b perdeu tudo"); await sinal("pegou"); P.renascer(); await no_mapa(); ok(Mundo.zona.id == "porto_ipe" and Jogo.equip.has("arma"), "b acordou na cidade com roupa simples"); marca("b_voltou")
 	if quem == "a":
-		await sinal("b_pronto"); vai(pt.x + 2, pt.z); await espera(0.5); var o = outro("Heroi b"); ok(P.on.hostil(o), "b é alvo na terra mortal"); var r = Jogo.reis; J.mandar({"tipo": "bater", "alvo": o}); J.usar("Q", o.position); await ate(func(): return P.on.tumulos.size() == 1, 40, "túmulo apareceu"); await ate(func(): return Jogo.reis > r, 3, "a recebeu réis")
+		await sinal("b_pronto"); vai(pt.x + 2, pt.z); await espera(0.5); var o = outro("Heroi b"); ok(P.on.hostil(o), "b é alvo na terra mortal"); var r = Jogo.reis; J.mandar({"tipo": "bater", "alvo": o}); insiste(o); J.usar("Q", o.position); await ate(func(): return P.on.tumulos.size() == 1, 40, "túmulo apareceu"); await ate(func(): return Jogo.reis > r, 3, "a recebeu réis")
 		await ate(func(): return Rede.conversa.any(func(l): return "derrotou" in l[2]), 3, "aviso no mundo"); var b: Dictionary = P.on.tumulos.values()[0]; J.mandar({"tipo": "usar", "alvo": b}); await ate(func(): return Jogo.tem("barra", 5) == 12, 12, "a pegou o espólio"); ok(Jogo.mochila.any(func(i): return i.id == "peito_pano"), "roupa de b veio junto"); await ate(func(): return P.on.tumulos.is_empty(), 4, "túmulo sumiu"); marca("pegou")
 		Jogo.reis -= 2000; Rede.manda(["guilda", "cria", "Donos da Terra", "DON"]); vai(pt.x, pt.z); await ate(func(): return Rede.dominios.has(Mundo.zona.id), 80, "guilda tomou a torre"); ok(P.on.domina(), "domínio vale"); marca("dominou")
 	if quem == "c": vai(pt.x + 60, pt.z); await sinal("dominou", 170); ok(Rede.dominios.size() == 1, "c soube do domínio"); await sinal("b_voltou")
@@ -124,7 +124,7 @@ func p3() -> void:   # masmorra em grupo: mesmo lugar, mesmas salas
 	var f: Vector3 = P.mundo.inst.fim; if quem == "a": J.position = Vector3(f.x + 3, 2, f.z + 3)
 	else: J.position = Vector3(f.x - 3, 2, f.z + 4)
 	await ate(func(): return P.criaturas.any(func(c): return c.chefe != ""), 10, "guardião apareceu"); var c: Criatura = P.criaturas.filter(func(x): return x.chefe != "")[0]
-	if quem == "b": ok(c.fantoche, "guardião movido por a"); await espera(1.0); J.mandar({"tipo": "bater", "alvo": c})
+	if quem == "b": ok(c.fantoche, "guardião movido por a"); await espera(1.0); J.mandar({"tipo": "bater", "alvo": c}); insiste(c)
 	await ate(func(): return P.mundo.inst.venceu, 40, "masmorra vencida para os dois"); ok(P.mundo.inst.coisas.any(func(x): return x.get("premio", false)), "tesouro próprio"); await espera(0.5); P.sair(); await ate(func(): return P.on.canal == "porto_ipe", 6, "voltou ao mapa")
 func p4() -> void:   # queda da ligação e personagem guardado no servidor
 	if quem != "a": return
@@ -159,3 +159,9 @@ func p6() -> void:   # "a" abre o mundo de dentro do jogo e joga nele; b e c ent
 	marca("7" + quem); for x in ["a", "b", "c"]: await sinal("7" + x)
 	if quem == "a": P.sai_do_mundo(); await espera(0.5); Rede.fecha_mundo(); ok(Rede.servidor == null, "fechou"); ok(Rede.P != null and Rede.P.jogador == null, "voltou ao menu"); await espera(3)
 	else: await espera(5); await ate(func(): return Rede.fase == "" and Rede.P != null and Rede.P.jogador == null, 8, "percebeu que o mundo fechou"); ok(Rede.P.inicio.aviso_m != "" or Rede.motivo != "" or not Rede.P.inicio.find_children("*", "Label", true, false).filter(func(l): return "fechou" in l.text).is_empty(), "leu o aviso"); await espera(2)
+
+func insiste(a) -> void:   # quem joga toca de novo a cada golpe
+	while is_instance_valid(a) and not a.morto and is_instance_valid(P.jogador) and not P.jogador.morto:
+		if a is Outro and not P.on.hostil(a): return
+		if P.jogador.ordem.is_empty() and P.jogador.dist(a) < 20: P.jogador.mandar({"tipo": "bater", "alvo": a})
+		await espera(0.3)

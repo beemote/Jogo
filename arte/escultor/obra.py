@@ -493,6 +493,7 @@ def tronco(o, h, r0, cor, sem=3, ab=.75, niv=2, ini=.42, raiz=True, L0=.55, musg
     return pts
 def frondosa(o, h, larg, cores, casca='#4a3b2c', cel='copa', sem=3, q=96, tam=.52, tr=.44, r0=.17, ach=.62, nuv=6, raio=.40, **k):
     """Árvore de copa: o tronco abre em braços e cada braço carrega uma nuvem de folhas; as nuvens se encostam e deixam vãos com sombra entre elas."""
+    tr = (h * tr + 1.45) / (h + 1.45); h += 1.45; r0 *= 1.12   # copa no alto: da câmera do jogo se vê o tronco inteiro e o chão limpo embaixo
     r = np.random.default_rng(sem + 1); o.copa.r = r; g = o.g('casca', cor=casca, k=.05, res=.03); g.musgo = .25; g.alvo = 1000; R = larg / 2; cz = h - R * ach * .95; T = np.array((r.normal(0, .12), r.normal(0, .12), h * tr))
     pt = lambda A, B, B2, n: [(1 - t) ** 2 * A + 2 * t * (1 - t) * B + t * t * B2 for t in np.linspace(0, 1, n)]
     def galho(P, a, b): [g.cap(P[i], P[i + 1], a + (b - a) * i / (len(P) - 1), a + (b - a) * (i + 1) / (len(P) - 1), cor=o.cc(casca, .10)) for i in range(len(P) - 1)]
@@ -507,9 +508,9 @@ def frondosa(o, h, larg, cores, casca='#4a3b2c', cel='copa', sem=3, q=96, tam=.5
         x = R * raio * e; o.copa.bola(c, (x, x, x * .66), max(5, round(qn * e * e)), cel, [k * (1.0 if e > .8 else .86) for k in cores], tam * r.uniform(.9, 1.05) * (1 if e > .8 else .85), centro=c * .62 + meio * .38, baixo=-.12)
     o.copa.bola((0, 0, cz - R * ach * .10), (R * .52, R * .52, R * ach * .42), int(q * .14), cel, [x * .42 for x in cores], tam, baixo=-.9)
 def pinheiro(o, h=5.4, larg=2.8, cores=None, casca='#3f3128', cores2=None, sem=5, nb=9):
-    tronco(o, h * .74, .15, casca, sem, niv=0, torto=.03, alvo=500, musgo=.2); r = np.random.default_rng(sem); cores = cores or pal('escuro')
+    h += 1.2; tronco(o, h * .74, .17, casca, sem, niv=0, torto=.03, alvo=500, musgo=.2); r = np.random.default_rng(sem); cores = cores or pal('escuro')
     for i in range(nb):
-        t = i / (nb - 1); z = .75 + (h - 1.35) * t; R = (larg / 2) * (1 - t) ** .85 + .26; q = max(5, int(9 - 4 * t))
+        t = i / (nb - 1); z = 2.45 + (h - 3.05) * t; R = (larg / 2) * (1 - t) ** .85 + .26; q = max(5, int(9 - 4 * t))
         for j in range(q): a = j * T2 / q + i * 1.3 + r.normal(0, .12); u = np.array((C(a), S(a), 0)); lat = np.array((-S(a), C(a), 0)); L = R * r.uniform(.88, 1.1); d = u * C(.42) + np.array((0, 0, -S(.42) * (1 - .5 * t))); cr = cores[int(r.integers(len(cores)))] * r.uniform(.8, 1.2) * (.75 + .35 * t); o.copa.cartao('pinho', np.array((0, 0, z + .22)) + u * .03, lat * L * .52, d * L * .54, np.clip(cr, 0, 1), u * .6 + (0, 0, .8), .5 + .5 * t, True)
     o.gs['casca'].cap((0, 0, h * .62), (0, 0, h - .45), .065, .03, cor=o.cc(casca, .1))   # guia do pinheiro: liga o tronco à ponta
     for k in range(5): a = k * T2 / 5; o.copa.cartao('pinho', (0, 0, h - .22), np.array((-S(a), C(a), 0)) * .24, (C(a) * .17, S(a) * .17, -.24), np.clip(cores[0] * 1.1, 0, 1), (C(a), S(a), .6), 1, True)
@@ -519,7 +520,7 @@ def carvalho_b(o): frondosa(o, 3.8, 3.2, pal('oliva'), '#4a3b2c', 'copa', 8, 84,
 def ipe(cor, sem, h, l): return lambda o: frondosa(o, h, l, pal(cor), '#54463a', 'florada', sem, 96, .50, .42, .15)
 def salgueiro(o):
     frondosa(o, 3.95, 2.7, pal('junco'), '#4a4030', 'copa', 9, 70, .46, .48, .20, ach=.6); r = np.random.default_rng(3)
-    for i in range(20): a = i * T2 / 20 + r.normal(0, .1); R = r.uniform(1.0, 1.35); u = np.array((C(a), S(a), 0)); L = r.uniform(.70, 1.0); z = 2.95 + r.uniform(-.1, .3); o.copa.cartao('salgueiro', u * R + (0, 0, z - L), np.array((-S(a), C(a), 0)) * .36, (u[0] * -.10, u[1] * -.10, L), pal('junco')[i % 3] * r.uniform(.75, 1.15), u + (0, 0, .6), 1.4)
+    for i in range(20): a = i * T2 / 20 + r.normal(0, .1); R = r.uniform(1.0, 1.35); u = np.array((C(a), S(a), 0)); L = r.uniform(.95, 1.45); z = 4.35 + r.uniform(-.1, .3); o.copa.cartao('salgueiro', u * R + (0, 0, z - L), np.array((-S(a), C(a), 0)) * .36, (u[0] * -.10, u[1] * -.10, L), pal('junco')[i % 3] * r.uniform(.75, 1.15), u + (0, 0, .6), 1.4)
 def buriti(o):
     g = o.g('casca', cor='#5d4d38', res=.022); g.alvo = 900; P = [(0, 0, -.1), (.06, 0, 1.2), (.02, .05, 2.5), (.08, 0, 3.7)]; [g.cap(a, b, .17 - .02 * k, .15 - .02 * k) for k, (a, b) in enumerate(zip(P, P[1:]))]; [g.toro((.05 * S(z), 0, z), .15 - .015 * z / 1.2, .022) for z in np.arange(.2, 3.6, .24)]; r = np.random.default_rng(2)
     for i in range(20): a = i * 2.4; el = .95 - 1.25 * i / 20; u = np.array((C(a) * C(el), S(a) * C(el), S(el))); L = r.uniform(.72, .86); c = np.array((.08, 0, 3.7)); lat = np.array((-S(a), C(a), 0)); cr = pal('verde')[i % 3] * r.uniform(.8, 1.15) * (1 if i < 15 else .8); o.copa.cartao('palma', c, lat * .46, u * L, cr, u + (0, 0, 1), .8, True, .10)

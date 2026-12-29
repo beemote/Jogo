@@ -37,7 +37,7 @@ static func tex(n: String) -> Texture2D:
 ## material do escultor: duas texturas por peça e o resto na cor do vértice
 static func esculpido(n: String, tinta := Color.WHITE) -> ShaderMaterial:
 	var m := ShaderMaterial.new(); m.shader = load("res://shaders/esculpido.gdshader"); m.set_shader_parameter("cor", tex(n + "_cor")); m.set_shader_parameter("det", tex(n + "_det")); m.set_shader_parameter("tinta", tinta)
-	m.set_shader_parameter("forca_tinta", 0.75 if n.begins_with("arma_") or n.begins_with("enf_") else 0.0); m.set_shader_parameter("telhado", 1.0 if n in TELHA else 0.0); m.set_shader_parameter("fura", 1.0 if n in FURA else 0.0); m.set_shader_parameter("brilho_noite", 1.0 if n in TELHA or n in ["poste", "fonte", "muralha"] else 0.0); return m
+	m.set_shader_parameter("forca_tinta", 0.75 if n.begins_with("arma_") or n.begins_with("enf_") else 0.0); m.set_shader_parameter("telhado", 1.0 if n in TELHA else 0.0); m.set_shader_parameter("fura", 1.0 if n in FURA else 0.0); m.set_shader_parameter("arvore", 1.0 if n in FURA and ["carvalho", "pinheiro", "salgueiro", "acacia", "ipe", "madeira", "buriti"].any(func(q): return n.begins_with(q)) else 0.0); m.set_shader_parameter("brilho_noite", 1.0 if n in TELHA or n in ["poste", "fonte", "muralha"] else 0.0); return m
 static func cartoes(n: String) -> ShaderMaterial:
 	var f := n in FURA; var r := n in FOLHA; var k := "cartoes%s%s" % [f, r]
 	if not _mat.has(k): var m := ShaderMaterial.new(); m.shader = load("res://shaders/folha.gdshader"); m.set_shader_parameter("atlas", load("res://texturas/folhas.png")); m.set_shader_parameter("ruido", load("res://texturas/ruido.png")); m.set_shader_parameter("fura", 1.0 if f else 0.0); m.set_shader_parameter("rasteira", 1.0 if r else 0.0); m.set_shader_parameter("lisa", 0.78); _mat[k] = m
@@ -53,6 +53,8 @@ static func capim() -> Mesh:
 			for q in F: st.set_color(Color(v, v, v * 0.95, q[1]) * (1.0 if s > 0 else 0.90) + Color(0, 0, 0, q[1] * (0.0 if s > 0 else 0.10))); st.set_normal((Vector3.UP * 1.1 + d * 0.35 + l * s * 0.95).normalized()); st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(q[0])
 	var m: ArrayMesh = st.commit(); var ma: ShaderMaterial = cartoes("tufo").duplicate(); ma.set_shader_parameter("lisa", 1.0); m.surface_set_material(0, ma); return m
 ## malha solta (cenário, armas) já com o material certo
+static func _copa(n: String, m: Mesh) -> Vector2:   ## altura do meio da copa e raio
+	var c := m.get_aabb(); return Vector2(c.end.y * (0.55 if n.begins_with("pinheiro") or n == "madeira_4" else 0.72), maxf(c.size.x, c.size.z) * 0.5)
 static func malha(n: String, tinta := Color.WHITE) -> Mesh:
 	var k := n + tinta.to_html()
 	if not _malha.has(k):
@@ -60,8 +62,11 @@ static func malha(n: String, tinta := Color.WHITE) -> Mesh:
 		var m: Mesh = _acha(c).mesh.duplicate()
 		for s in m.get_surface_count():
 			var o := m.surface_get_material(s); var no := o.resource_name if o else ""
-			if no == "folha": m.surface_set_material(s, cartoes(n))
-			elif no == "esc" and tem(n): m.surface_set_material(s, esculpido(n, tinta))
+			if no == "folha":
+				var mf := cartoes(n)
+				if n in FURA: mf = mf.duplicate(); mf.set_shader_parameter("copa", _copa(n, m))
+				m.surface_set_material(s, mf)
+			elif no == "esc" and tem(n): var me := esculpido(n, tinta); me.set_shader_parameter("copa", _copa(n, m)); m.surface_set_material(s, me)
 			else: m.surface_set_material(s, pintado(tinta, 0.0, n in FURA, n in TELHA, not n.begins_with("arma_") and not n.begins_with("enf_")))
 		_malha[k] = m; c.free()
 	return _malha[k]

@@ -68,9 +68,9 @@ class Copas(folhagem.Copa):
         for f in F:
             s.DO[len(s.F)] = dono; q = V[list(f)]; k = np.cross(q[1] - q[0], q[2] - q[0]); q = q if k @ (q.mean(0) - ce) > 0 else q[[0, 2, 1]]; nn = nz(np.cross(q[1] - q[0], q[2] - q[0])); h = (q.mean(0)[2] - ce[2]) / r[2]; l = esc + (claro - esc) * float(np.clip(.42 + .34 * h + .30 * nn[2], 0, 1)); cr = base_c if rg.random() < .72 else cores[int(rg.integers(len(cores)))]; s.tri(q, cr, bal, l * rg.uniform(.92, 1.08))
         for i in range(linguas):
-            a = i * T2 / linguas + rg.uniform(-.2, .2); u = np.array((C(a), S(a), 0)); p = ce + (u * .84 + (0, 0, rg.uniform(-.30, .15))) * r; s.folha(p, p + (u * .50 + (0, 0, -.50)) * r * rg.uniform(.7, 1.15), r[:2].mean() * .24, u + (0, 0, .8), base_c, (bal, bal * 1.2), v=rg.uniform(.72, 1.0))
+            a = i * T2 / linguas + rg.uniform(-.2, .2); u = np.array((C(a), S(a), 0)); p = ce + (u * .84 + (0, 0, rg.uniform(-.30, .15))) * r; s.folha(p, p + (u * .52 + (0, 0, -.24)) * r * rg.uniform(.6, .95), r[:2].mean() * .24, u + (0, 0, .8), base_c, (bal, bal * 1.2), v=rg.uniform(.72, 1.0))
     def bola(s, c, r, q, cel, cores, tam, centro=None, baixo=-.35, bal=1.):
-        r = np.array(r if hasattr(r, '__len__') else (r, r, r), float) + tam * .30; s.massa(c, r * (1, 1, 1.05), cores, 1 if r[0] > .62 else 0, bal=bal, esc=.46 if baixo > -.6 else .34, claro=1.30, linguas=(7 if r[0] > .62 else 4) if baixo > -.6 else 0)
+        r = np.array(r if hasattr(r, '__len__') else (r, r, r), float) + tam * .30; s.massa(c, r * (1, 1, 1.05), cores, 1 if r[0] > .62 else 0, bal=bal, esc=.46 if baixo > -.6 else .34, claro=1.30, linguas=(3 if r[0] > .62 else 2) if baixo > -.6 else 0)
     def cartao(s, cel, c, u, v, cor, n=None, bal=1., pe=False, dobra=0.):
         c, u, v = (np.array(x, float) for x in (c, u, v)); n = np.array((0, 0, 1.)) if n is None else nz(np.array(n, float)); lu, lv = np.linalg.norm(u), np.linalg.norm(v); a, b = (c, c + 2 * v) if pe else (c - v, c + v); rg = s.r; cor = np.array(cor, float); b0 = 0. if pe else bal * .6
         if cel in ('copa', 'florada', 'fina'): x = nz(u); y = nz(np.cross(n, x)); s.massa(c + (v if pe else 0), (lu * .8, lv * .8, min(lu, lv) * .55), [cor], 0, np.column_stack((x, y, np.cross(x, y))), bal)
@@ -269,9 +269,9 @@ def m_piso(o):
     r = o.r; g = o.g('pedra'); g.prep(hexa(PED) * .5); o.A.casco(g, [(x, y, z) for x in (-2, 2) for y in (-2, 2) for z in (-.07, -.012)])
     for q, i, k in o.malha_(-2, 2, -2, 2, 1.15, .80, .035): g.prep(o.cc(hexa(PED), .15)); o.pedaco(g, q, V3(1, 0, 0), V3(0, 1, 0), V3(0, 0, 1), V3(0, 0, 0), .014 + r.uniform(0, .016), .03, .02)
 def madeira_1(o):   # arvoreta de lenha: três troncos grossos à mostra e a copa fechada por cima
-    r = o.copa.r = np.random.default_rng(6); g = o.g('casca', cor='#6a4c34'); g.musgo = .15; co = B.pal('oliva')
-    for a, x, z, q in ((.3, .46, 1.16, .50), (2.5, .42, 1.30, .46), (4.5, .44, 1.06, .44)):
-        u = np.array((C(a), S(a), 0)); g.cap(u * .10 + (0, 0, -.06), u * x * .55 + (0, 0, z * .48), .095, .070, cor=o.cc('#6a4c34', .1)); g.cap(u * x * .55 + (0, 0, z * .48), u * x + (0, 0, z - .06), .070, .045, cor=o.cc('#6a4c34', .1)); o.copa.massa(u * x + (0, 0, z), (q, q, q * .72), co, 1, linguas=5, esc=.46)
+    r = o.copa.r = np.random.default_rng(6); g = o.g('casca', cor='#6a4c34'); g.musgo = .15; co = [.55 * np.array(B.pal('oliva')[i]) + .45 * np.array(B.pal('verde')[i]) for i in range(3)]
+    for a, x, z, q in ((.3, .44, 2.25, .56), (2.5, .42, 2.50, .52), (4.5, .44, 2.10, .48)):
+        u = np.array((C(a), S(a), 0)); g.cap(u * .10 + (0, 0, -.06), u * x * .55 + (0, 0, z * .48), .11, .085, cor=o.cc('#6a4c34', .1)); g.cap(u * x * .55 + (0, 0, z * .48), u * x + (0, 0, z - .06), .085, .05, cor=o.cc('#6a4c34', .1)); o.copa.massa(u * x + (0, 0, z), (q, q, q * .72), co, 1, linguas=2, esc=.46)
         b = a + .9; g.cap(u * .08 + (0, 0, .10), u * .30 + (0, 0, -.05), .060, .015)
 def arbusto(o):   # moita: um tufo grande e dois menores encostados
     o.copa.r = np.random.default_rng(8); co = B.pal('verde')
