@@ -1,0 +1,54 @@
+name: Subir a ponte
+# Põe no ar, no plano gratuito da Cloudflare, a ponte que liga os jogadores pela internet (servidor/ponte)
+# e grava o endereço que o jogo lê. Precisa do segredo CLOUDFLARE_API_TOKEN no repositório.
+on:
+  push:
+    branches: [ferrovento]
+    paths: ["servidor/ponte/**", ".github/workflows/ponte.yml", "!servidor/ponte/endereco.txt"]
+permissions:
+  contents: write
+concurrency: ponte
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Conferir a chave
+        id: chave
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "tem=sim" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "::warning::Falta o segredo CLOUDFLARE_API_TOKEN (Settings > Secrets and variables > Actions). Depois de criar, volte aqui e toque em Re-run all jobs."
+      - if: steps.chave.outputs.tem
+        uses: actions/checkout@v4
+        with:
+          ref: ferrovento
+          sparse-checkout: servidor/ponte
+      - if: steps.chave.outputs.tem
+        uses: oven-sh/setup-bun@v2
+      - if: steps.chave.outputs.tem
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Subir
+        if: steps.chave.outputs.tem
+        working-directory: servidor/ponte
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4 deploy 2>&1 | tee /tmp/saida.txt
+          SITE=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/saida.txt | head -1 | sed 's#https://##')
+          [ -n "$SITE" ] || { echo "::error::A Cloudflare não devolveu o endereço. Abra uma vez a página Workers no painel dela para criar o seu endereço workers.dev e toque em Re-run jobs."; exit 1; }
+          echo "SITE=$SITE" >> "$GITHUB_ENV"
+      - name: Conferir no ar
+        if: steps.chave.outputs.tem
+        working-directory: servidor/ponte
+        run: for k in 1 2 3 4 5 6 7 8 9 10; do bun prova.js "wss://$SITE" && exit 0; sleep 12; done; exit 1
+      - name: Avisar o jogo do endereço
+        if: steps.chave.outputs.tem
+        run: |
+          echo "wss://$SITE" > servidor/ponte/endereco.txt
+          git add servidor/ponte/endereco.txt
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Ponte no ar"; git push origin HEAD:ferrovento

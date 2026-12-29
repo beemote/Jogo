@@ -59,8 +59,10 @@ Cooperativo como em jogos de ação em que se chama ajuda: uma pessoa abre o pr�
 - **Caminho pela internet:** `scripts/ponte.gd` liga o anfitrião a `servidor/ponte/ponte.js`, que só repassa os recados (não guarda nada). Celular em rede móvel não aceita ligação de fora, por isso a ponte é necessária.
 - O jogo lê o endereço da ponte em `servidor/ponte/endereco.txt` neste ramo (`wss://...`): **colocar ou trocar a ponte não pede versão nova do jogo**.
 - Sem ponte, o jogo tenta abrir a porta do roteador (UPnP) e o código passa a ter 7 letras, com o endereço do anfitrião dentro. Se nem isso der, o mundo aparece só para quem está no mesmo Wi-Fi.
-- Pôr a ponte no ar: `cd servidor/ponte && fly launch --copy-config --now` (256 MB, São Paulo), ou `bun ponte.js` em qualquer máquina com HTTPS na frente.
-- Provas: `BUN=/caminho/do/bun testes/rede.sh <saida> 7 8` (abre a ponte junto) e parte 9 para fotos.
+- **Pôr a ponte no ar, grátis:** `servidor/ponte/gratis.js` roda no plano gratuito da Cloudflare. Crie o segredo `CLOUDFLARE_API_TOKEN` (modelo "Edit Cloudflare Workers") neste repositório e rode de novo a ação "Subir a ponte": ela publica, confere com `prova.js` e grava o endereço.
+- Com três pessoas a ponte recebe perto de 37 recados por segundo; o plano gratuito dá em torno de 15 horas por dia de mundos assim, somando todos. Passou disso, só volta no dia seguinte.
+- `ponte.js` faz o mesmo em qualquer máquina própria (`bun ponte.js` ou o `Dockerfile`), com HTTPS na frente.
+- Provas: `BUN=/caminho/do/bun testes/rede.sh <saida> 7 8` (abre a ponte junto; com `WRANGLER=/caminho/wrangler.js` usa a gratuita) e parte 9 para fotos.
 
 ## Mundo compartilhado (3.0)
 O mesmo jogo, com outras pessoas: conversa, grupo, guilda com cofre, feira entre jogadores, troca, correio, duelo, luta entre pessoas nas terras mortais (quem cai deixa a mochila), torres disputadas por guildas e masmorras em grupo. Jogar sozinho continua sem precisar de internet.
