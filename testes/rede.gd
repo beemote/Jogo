@@ -101,6 +101,9 @@ func p2() -> void:   # terra mortal: criaturas compartilhadas, luta entre pessoa
 	marca("8" + quem); for x in ["a", "b", "c"]: await sinal("8" + x)
 	# luta entre pessoas e túmulo
 	var pt: Vector3 = P.mundo.perto_livre(Vector3(P.on.torre[0].x, 0, P.on.torre[0].y)); 
+	if P.on.manda_aqui:   # sem criaturas por perto: aqui quem derruba tem de ser gente
+		for g2 in P.grupos: if Vector2(g2.x - pt.x, g2.z - pt.z).length() < 60: g2.volta = 900.0
+		for c in P.criaturas.duplicate(): if not c.morto and Vector2(c.position.x - pt.x, c.position.z - pt.z).length() < 60: c.morrer(null)
 	if quem == "b": J.vida_max = 900; J.vida = 900; Jogo.mochila = [{"id": "barra", "t": 5, "e": 0, "q": 0, "n": 12}]; vai(pt.x, pt.z); await espera(0.6); marca("b_pronto"); await ate(func(): return J.morto, 40, "b caiu"); print("b caiu com ", P.criaturas.filter(func(c): return not c.morto and J.dist(c) < 5).map(func(c): return c.tipo), " mochila ", Jogo.mochila.size(), " equip ", Jogo.equip.keys()); ok(Jogo.mochila.is_empty() and Jogo.equip.is_empty(), "b perdeu tudo"); await sinal("pegou"); P.renascer(); await no_mapa(); ok(Mundo.zona.id == "porto_ipe" and Jogo.equip.has("arma"), "b acordou na cidade com roupa simples"); marca("b_voltou")
 	if quem == "a":
 		await sinal("b_pronto"); vai(pt.x + 2, pt.z); await espera(0.5); var o = outro("Heroi b"); ok(P.on.hostil(o), "b é alvo na terra mortal"); var r = Jogo.reis; J.mandar({"tipo": "bater", "alvo": o}); insiste(o); J.usar("Q", o.position); await ate(func(): return P.on.tumulos.size() == 1, 40, "túmulo apareceu"); await ate(func(): return Jogo.reis > r, 3, "a recebeu réis")
